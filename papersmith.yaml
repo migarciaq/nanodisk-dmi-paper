@@ -97,6 +97,7 @@ paper_ingestion:
   # marker (opt-in; weights free only below USD 5M in funding or revenue).
   engine: auto
   mode: fast
+  formulas_on_cpu: true  # no NVIDIA GPU on this machine; ~40 s per formula
   strip_references: true
   source_base: guidance
   source_roots: []
