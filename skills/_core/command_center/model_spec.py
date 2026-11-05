@@ -7,11 +7,58 @@ A workspace that wants its own specification writes it to
 ``.papersmith/model_spec.json``; otherwise this module answers a neutral
 specification built only from ``papersmith.yaml``. No project's data ships with
 the framework; the test suite carries one worked example under ``tests/fixtures/``.
+
+The workspace's file is English, like every artifact an agent writes, and the
+dashboard shows it as written: it is never translated nor dropped. A file whose
+prose reads as Spanish gets a ``language_notice`` naming the fields that do, so
+the panel can say so in the dashboard's language instead of passing it off as
+the English view. The detector is the manuscript's own (``paper_language``).
 """
 
+import importlib.util
 import json
+from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+
+SPEC_REL = ".papersmith/model_spec.json"
+_PAPER_LANGUAGE = Path(__file__).resolve().parents[2] / "paper-writing" / "scripts" / "paper_language.py"
+#: Machine values: identifiers, colours, symbols and references are never prose.
+_MACHINE_KEYS = frozenset({"id", "color", "colour", "symbol", "status", "badge", "tag", "group",
+                           "source", "target", "thesis_ref", "paper_blocks"})
+
+
+@lru_cache(maxsize=1)
+def _spanish_detector():
+    """``paper_language.is_spanish_prose``, or None when the skill is absent."""
+    if not _PAPER_LANGUAGE.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location("papersmith_paper_language", _PAPER_LANGUAGE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.is_spanish_prose
+
+
+def _strings(value: Any, path: str = "") -> Iterator[tuple[str, str]]:
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key not in _MACHINE_KEYS:
+                yield from _strings(item, f"{path}.{key}" if path else str(key))
+    elif isinstance(value, list):
+        for item in value:
+            yield from _strings(item, path)
+    elif isinstance(value, str):
+        yield path, value
+
+
+def language_notice(spec: dict[str, Any], file: str = SPEC_REL) -> dict[str, Any] | None:
+    """The fields of a workspace data file whose prose is not English; ``file``
+    names it in the notice (the model specification by default)."""
+    detector = _spanish_detector()
+    if detector is None:
+        return None
+    fields = list(dict.fromkeys(path for path, text in _strings(spec) if detector(text)))
+    return {"expected": "en", "file": file, "fields": fields} if fields else None
 
 
 def get_model_specification(root_path: Path | None = None) -> dict[str, Any]:
@@ -22,14 +69,19 @@ def get_model_specification(root_path: Path | None = None) -> dict[str, Any]:
         spec_json = root / ".papersmith" / "model_spec.json"
         if spec_json.is_file():
             try:
-                return json.loads(spec_json.read_text(encoding="utf-8"))
+                spec = json.loads(spec_json.read_text(encoding="utf-8"))
             except Exception:
                 pass
+            else:
+                notice = language_notice(spec) if isinstance(spec, dict) else None
+                if notice:
+                    spec["language_notice"] = notice
+                return spec
 
         yaml_file = root / "papersmith.yaml"
         title = ""
         topic = ""
-        authors_str = "Sin autor asignado"
+        authors_str = "No author assigned"
         venue = "unspecified"
         if yaml_file.is_file():
             try:
@@ -50,55 +102,55 @@ def get_model_specification(root_path: Path | None = None) -> dict[str, Any]:
             "title": project_title,
             "target_journal": venue,
             "authors": authors_str,
-            "trl": "Fase Inicial (Pendiente de deliberación)",
+            "trl": "Initial Phase (Pending deliberation)",
             "executive_summary": (
-                f"Modelo conceptual y formal para el proyecto {project_title}. "
-                "La arquitectura conceptual, el modelo matemático y el plan de prueba de concepto "
-                "se formalizan durante la Fase 4 (Deliberación de Propuesta en proposals/) y la "
-                "Fase 5 (Deliberación Experimental en experiments/)."
+                f"Conceptual and formal model for the {project_title} project. "
+                "The conceptual architecture, the mathematical model and the proof-of-concept plan "
+                "are formalized during Phase 4 (Proposal Deliberation in proposals/) and "
+                "Phase 5 (Experimental Deliberation in experiments/)."
             ),
             "novelty": {
-                "problem_statement": f"Planteamiento del problema y brecha técnica para {project_title} en proceso de deliberación.",
+                "problem_statement": f"Problem statement and technical gap for {project_title}, under deliberation.",
                 "pillars": [
                     {
                         "id": "pillar-1",
-                        "name": "Pilar 1: Innovación Metodológica / Teórica",
+                        "name": "Pillar 1: Methodological / Theoretical Innovation",
                         "badge": "CONCEPTUAL",
                         "color": "#38bdf8",
-                        "summary": f"Contribución principal de {project_title}.",
-                        "details": "Pendiente de formalización durante deliberación de propuesta (proposals/)."
+                        "summary": f"Main contribution of {project_title}.",
+                        "details": "Pending formalization during the proposal deliberation (proposals/)."
                     },
                     {
                         "id": "pillar-2",
-                        "name": "Pilar 2: Arquitectura del Sistema",
-                        "badge": "ARQUITECTURA",
+                        "name": "Pillar 2: System Architecture",
+                        "badge": "ARCHITECTURE",
                         "color": "#10b981",
-                        "summary": "Diseño y estructura técnica del sistema.",
-                        "details": "Pendiente de andamiaje y verificación empírica."
+                        "summary": "Design and technical structure of the system.",
+                        "details": "Pending scaffolding and empirical verification."
                     },
                     {
                         "id": "pillar-3",
-                        "name": "Pilar 3: Validación Empírica & Contrastes",
-                        "badge": "METROLOGÍA",
+                        "name": "Pillar 3: Empirical Validation & Contrasts",
+                        "badge": "METROLOGY",
                         "color": "#f59e0b",
-                        "summary": "Protocolos de prueba y métricas de rendimiento.",
-                        "details": "Pendiente de ejecución de experimentos (experiments/)."
+                        "summary": "Test protocols and performance metrics.",
+                        "details": "Pending the run of the experiments (experiments/)."
                     }
                 ]
             },
             "conceptual_map": {
                 "layers": [
-                    {"layer": "Capa 1: Insumos & Datos", "desc": "Datos crudos, referencias bibliográficas e instrumentación."},
-                    {"layer": "Capa 2: Preprocesamiento & Feature Extraction", "desc": "Acondicionamiento y representaciones latentes."},
-                    {"layer": "Capa 3: Núcleo Algorítmico", "desc": "Modelos teóricos, matemáticos o de aprendizaje automático."},
-                    {"layer": "Capa 4: Inferencia & Métricas", "desc": "Evaluación cuantitativa y funciones de costo."},
-                    {"layer": "Capa 5: Síntesis & Manuscrito", "desc": "Redacción técnica y compilación PDF."}
+                    {"layer": "Layer 1: Inputs & Data", "desc": "Raw data, bibliographic references and instrumentation."},
+                    {"layer": "Layer 2: Preprocessing & Feature Extraction", "desc": "Conditioning and hidden representations."},
+                    {"layer": "Layer 3: Algorithmic Core", "desc": "Theoretical, mathematical or machine-learning models."},
+                    {"layer": "Layer 4: Inference & Metrics", "desc": "Quantitative evaluation and cost functions."},
+                    {"layer": "Layer 5: Synthesis & Manuscript", "desc": "Technical writing and PDF compilation."}
                 ]
             },
             "mathematical_model": {
                 "domains": [
-                    {"name": "Espacio de Entrada", "symbol": "X", "definition": "Dominio de observaciones y datos de entrada."},
-                    {"name": "Espacio de Salida", "symbol": "Y", "definition": "Dominio de predicción o transducción."}
+                    {"name": "Input Space", "symbol": "X", "definition": "Domain of the observations and input data."},
+                    {"name": "Output Space", "symbol": "Y", "definition": "Domain of prediction or transduction."}
                 ],
                 "equations": [],
                 "optimization_problems": []

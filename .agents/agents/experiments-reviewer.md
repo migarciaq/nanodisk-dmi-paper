@@ -60,6 +60,25 @@ a suggested change in words. You never write the change.
    computed differently from the protocol's definition, dead or duplicated
    code paths, hard-coded paths, and missing or failing tests. Run the
    target's own suite under its own interpreter and quote the result.
+
+   Figure code is part of this dimension, because every figure that leaves
+   `Results/**/figures/` may enter the manuscript, where `paper_cli.py place`
+   refuses it at the door. Find the plotting calls with an AST walk of the
+   target's `.py` files and notebook code cells, never a text search: a
+   `Call` whose function is the attribute `set_title`, `suptitle` or `title`
+   (`ax.set_title`, `fig.suptitle`, `plt.title`) is a `major` finding (the
+   caption carries the title; `place` refuses `FIGURE_IN_FIGURE_TITLE`). A
+   `savefig` call writing a line, scatter or bar plot only as `.png`/`.jpg`
+   (no `.pdf`) is `major` (raster-only plot: `FIGURE_NO_TEXT_LAYER`); a
+   `savefig` to `.pdf` without `transparent=True` or without
+   `bbox_inches="tight"` is `major` (`FIGURE_FULL_PAGE_BACKGROUND`,
+   `FIGURE_MARGIN_WASTE`). The fix you suggest is the shipped helper,
+   `skills/experimental-implementation/assets/kit/ps_figures.py`
+   (`apply_style(body_pt, printed_width_fraction)` then `save_figure(fig,
+   path_pdf)`), which sets the printed size so every label, tick and legend
+   prints between 0.70 and 0.90 x the manuscript body (`place` refuses text
+   above the cap too: `FIGURE_TEXT_ABOVE_PRINT_CAP`). A plotting
+   script that sets its own font sizes is checked against that range.
 2. **Optimisation.** Look for per-sample Python loops where a batched or
    vectorised call exists; quantum-circuit simulation run with the
    parameter-shift rule when an exact-gradient simulator is available (for
@@ -95,6 +114,23 @@ a suggested change in words. You never write the change.
    **Results layout** says the dashboard reads them
    (`Results/history*`, `Results/significance*.json`). Suggest which tests to
    add when the protocol declares none or an inappropriate one.
+
+   When `Results/discussion.json` exists, review it under this dimension too
+   (the skill's **After the runs: the results discussion**): run
+   `python skills/_core/results/discussion_cli.py check --product
+   implementations/<repo>/<Name>` and quote its status. Then judge each
+   hypothesis against the protocol and the results on disk: its verdict must
+   follow from the declared criterion and the declared test (a `supported`
+   verdict whose significance row does not meet the criterion, or a criterion
+   and test rewritten to match what was measured, is a `blocker`); every
+   `observed` figure must trace to a table, `summary.json` or significance row,
+   and a number with no source in `Results/` is a `blocker` as an invented
+   result; a `significance:<comparison>` must name the row of that hypothesis;
+   the novelty verdict must rest on the comparison the protocol named; a
+   qualitative reading must not claim more than its figure shows. A `complete`
+   status from `check` is not evidence that these hold, only that the file is
+   well formed. When results exist and the file does not, report the missing
+   discussion as a `major` finding.
 
 ## Reviewing a split campaign
 

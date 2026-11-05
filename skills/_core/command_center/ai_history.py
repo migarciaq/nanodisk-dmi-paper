@@ -1,4 +1,4 @@
-"""The "Historia con IA" pane: what happened in each phase, with whom.
+"""The "AI History" pane: what happened in each phase, with whom.
 
 ``build_ai_history(root, fases)`` answers, per dashboard phase (the ``fases``
 list of ``/api/status``): its gate, a colour and a short timeline of the
@@ -105,8 +105,8 @@ def _revision_events(root: Path) -> list[dict[str, Any]]:
         found = _REVISION_RE.search(name)
         if found:
             out.append({"ts": None, "source": "revisions", "kind": "revision",
-                        "summary": f"Revisión r{found.group(1)} de la propuesta",
-                        "ref": f"proposals/{name}", "actor": "agente"})
+                        "summary": f"Proposal revision r{found.group(1)}",
+                        "ref": f"proposals/{name}", "actor": "agent"})
     return out
 
 
@@ -126,20 +126,20 @@ def _assess(status: str, events: list[dict[str, Any]]) -> tuple[str, list[str], 
     }
     reasons = []
     if counts["errors"]:
-        reasons.append(f"{counts['errors']} error(es) registrados")
+        reasons.append(f"{counts['errors']} error(s) recorded")
     if counts["revisions"] > 1:
-        reasons.append(f"{counts['revisions']} revisiones (refactorización)")
+        reasons.append(f"{counts['revisions']} revisions (refactoring)")
     if counts["edits"] > 1:
-        reasons.append(f"{counts['edits']} ediciones deliberadas")
+        reasons.append(f"{counts['edits']} deliberated edits")
     if counts["commands"] > 1:
-        reasons.append(f"{counts['commands']} invocaciones del comando de la fase")
+        reasons.append(f"{counts['commands']} invocations of the phase command")
     if counts["user_messages"]:
-        reasons.append(f"{counts['user_messages']} iteración(es) con el operador")
+        reasons.append(f"{counts['user_messages']} iteration(s) with the operator")
     if reasons:
         return "orange", reasons, counts
     if status == "PASS":
-        return "green", ["Pasó de forma directa"], counts
-    return "red", ["Falta por ejecutar" if status != "ACTIVE" else "En curso, sin cerrar"], counts
+        return "green", ["Passed directly"], counts
+    return "red", ["Still to run" if status != "ACTIVE" else "In progress, not closed"], counts
 
 
 MAX_PHASE_ROUNDS = 40
@@ -155,7 +155,7 @@ _CORRECTION_RE = re.compile(
     r"otra vez|de nuevo|vuelve a|cambia|revierte|fix|wrong|redo|retry|again|broken|revert)",
     re.I)
 _APPROVAL_RE = re.compile(
-    r"^\s*(aprob|acept|ok\b|okay|listo|perfecto|de acuerdo|s[ií]\b|dale\b|bien\b|correcto|"
+    r"^\s*(aprob|acept|ok\b|okay|listo|perfecto|de acuerdo|s[i\u00ed]\b|dale\b|bien\b|correcto|"
     r"approve|accept|lgtm|looks good|yes\b)", re.I)
 APPROVAL_MAX = 80
 
@@ -219,22 +219,22 @@ def decision_rounds(status: str, events: list[dict[str, Any]]) -> list[dict[str,
     for i, current in enumerate(rounds):
         nxt = rounds[i + 1] if i + 1 < len(rounds) else None
         if current["errors"]:
-            outcome, reason = "rework", f"{current['errors']} error(es) o rechazo(s) durante la iteración"
+            outcome, reason = "rework", f"{current['errors']} error(s) or rejection(s) during the iteration"
         elif nxt and nxt["kind"] == "command":
-            outcome, reason = "rework", "Se relanzó el comando de la fase"
+            outcome, reason = "rework", "The phase command was run again"
         elif nxt and current["opener"] == nxt["opener"] == "submitted":
-            outcome, reason = "rework", "Se relanzó la ejecución remota"
+            outcome, reason = "rework", "The remote run was launched again"
         elif nxt and _CORRECTION_RE.search(nxt["prompt"]):
-            outcome, reason = "rework", "El operador pidió corregir o rehacer"
+            outcome, reason = "rework", "The operator asked to fix or redo it"
         elif current["approved"]:
-            outcome, reason = "success", "El operador la aprobó"
+            outcome, reason = "success", "The operator approved it"
         elif nxt:
-            outcome, reason = "iteration", ("La decisión siguió refinándose" if current["kind"] == "decision"
-                                            else "El operador continuó refinando")
+            outcome, reason = "iteration", ("The decision kept being refined" if current["kind"] == "decision"
+                                            else "The operator kept refining")
         elif status == "PASS":
-            outcome, reason = "success", "La fase pasó su compuerta"
+            outcome, reason = "success", "The phase passed its gate"
         else:
-            outcome, reason = "pending", "Falta por definir: la fase no ha cerrado"
+            outcome, reason = "pending", "To be decided: the phase has not closed"
         current.update(outcome=outcome, reason=reason)
         del current["approved"], current["opener"]
     return rounds
@@ -244,9 +244,10 @@ def _sort_key(event: dict[str, Any]) -> tuple[int, str]:
     return (0, event["ts"]) if event.get("ts") else (1, "")
 
 
-def build_ai_history(root: Path | str, fases: list[dict[str, Any]],
-                     sessions: dict[str, Path | None] | None = None) -> dict[str, Any]:
-    """``sessions`` overrides each harness's store (see :func:`ai_transcripts.read_all`)."""
+def _collect(root: Path | str, sessions: dict[str, Path | None] | None
+             ) -> tuple[Path, dict[str, list[dict[str, Any]]], dict[str, Any]]:
+    """Every phase's events (decisions, revisions, chats) and each source's
+    status: the one read both the pane and the AI-usage record build on."""
     original = Path(root).expanduser().absolute()
     root = original.resolve()
     by_stage: dict[str, list[dict[str, Any]]] = {}
@@ -259,7 +260,7 @@ def build_ai_history(root: Path | str, fases: list[dict[str, Any]],
             stage = SOURCE_STAGES.get(event.get("source"))
             if stage:
                 by_stage.setdefault(stage, []).append(
-                    {**event, "summary": _clip(event.get("summary")), "actor": "agente"})
+                    {**event, "summary": _clip(event.get("summary")), "actor": "agent"})
     except Exception as exc:  # noqa: BLE001 - one broken source never fails the pane
         sources["decisions"] = {"status": "unreadable", "detail": type(exc).__name__}
 
@@ -270,7 +271,13 @@ def build_ai_history(root: Path | str, fases: list[dict[str, Any]],
     chats, sources["chats"] = ai_transcripts.read_all(root, sessions, original)
     for stage, items in chats.items():
         by_stage.setdefault(stage, []).extend(items)
+    return root, by_stage, sources
 
+
+def build_ai_history(root: Path | str, fases: list[dict[str, Any]],
+                     sessions: dict[str, Path | None] | None = None) -> dict[str, Any]:
+    """``sessions`` overrides each harness's store (see :func:`ai_transcripts.read_all`)."""
+    root, by_stage, sources = _collect(root, sessions)
     phases = []
     totals = dict.fromkeys(OUTCOMES, 0)
     pending = []
@@ -302,8 +309,58 @@ def build_ai_history(root: Path | str, fases: list[dict[str, Any]],
             "total_rounds": len(rounds), "decision_summary": summary,
         })
     return {"phases": phases, "sources": sources, "decision_summary": totals, "pending": pending,
-            "note": ("Resumen de solo lectura: decisiones persistidas, revisiones y "
-                     "sesiones de chat (Claude Code, Pi, OpenCode) de este espacio de trabajo.")}
+            "note": ("Read-only summary: persisted decisions, revisions and chat sessions "
+                     "(Claude Code, Pi, OpenCode) of this workspace.")}
 
 
-__all__ = ["build_ai_history"]
+def _harness_of(ref: Any) -> str | None:
+    """``claude-code:1a2b3c4d`` -> ``claude-code``; ``None`` for a non-chat ref."""
+    if not isinstance(ref, str) or ":" not in ref:
+        return None
+    harness = ref.split(":", 1)[0]
+    return harness if harness in ai_transcripts.HARNESSES else None
+
+
+def build_ai_usage(root: Path | str,
+                   sessions: dict[str, Path | None] | None = None) -> dict[str, Any]:
+    """What the pipeline record shows about AI use, per phase, for a paper's
+    AI-use declaration. Read-only; same sources as :func:`build_ai_history`.
+
+    Each phase with any recorded event reports its agent roles
+    (``phase_actions.ACTIONS``), the harnesses (tools) whose chat sessions
+    worked on it and how many sessions, the operator's commands, follow-up
+    messages and approvals, the revisions, the persisted decisions and the
+    errors. Phases with nothing recorded are omitted. The harness model or
+    version is not part of the record: ``model`` is always ``None`` so a
+    declaration never invents one."""
+    root, by_stage, sources = _collect(root, sessions)
+    phases = []
+    harnesses: set[str] = set()
+    for stage in phase_actions.STAGES:
+        events = by_stage.get(stage, [])
+        if not events:
+            continue
+        refs = {e.get("ref") for e in events if e.get("source") == "chats"}
+        tools = sorted({h for h in map(_harness_of, refs) if h})
+        harnesses.update(tools)
+        counts = {
+            "sessions": len({r for r in refs if _harness_of(r)}),
+            "commands": sum(1 for e in events if e.get("kind") == "command"),
+            "user_messages": sum(1 for e in events if e.get("kind") == "user_message"
+                                 and not _is_approval(e)),
+            "approvals": sum(1 for e in events if _is_approval(e)),
+            "agent_replies": sum(1 for e in events if e.get("kind") == "agent_reply"),
+            "revisions": sum(1 for e in events if e.get("kind") == "revision"),
+            "decisions": sum(1 for e in events if e.get("source") in SOURCE_STAGES),
+            "errors": sum(1 for e in events if _is_error(e)),
+        }
+        phases.append({
+            "stage_id": stage,
+            "label": phase_actions.PHASE_LABELS.get(stage, stage),
+            "agent": (phase_actions.ACTIONS.get(stage) or {}).get("agent"),
+            "harnesses": tools, "model": None, "counts": counts,
+        })
+    return {"phases": phases, "harnesses": sorted(harnesses), "sources": sources}
+
+
+__all__ = ["build_ai_history", "build_ai_usage"]

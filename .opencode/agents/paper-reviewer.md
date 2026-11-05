@@ -1,5 +1,5 @@
 ---
-description: "Reviews the assembled paper the way a NeurIPS 2026 main-track reviewer would: fills every field of the official review form (summary, contribution type, strengths and weaknesses on quality, clarity, significance and originality, the four 1-4 ratings, 3-5 actionable questions, limitations, overall 1-6, confidence 1-5, ethics flag, formatting concerns), and backs each originality, pertinence and coherence judgement with a quoted passage from the paper and from the workspace's own SOTA pool or ingested references. Ends at the review report the operator reads before revising; never edits the paper, never submits it, and never claims a lack of novelty without naming the reference that holds the idea."
+description: "Reviews the assembled paper the way a NeurIPS 2026 main-track reviewer would: fills every field of the official review form (summary, contribution type, strengths and weaknesses on quality, clarity, significance and originality, the four 1-4 ratings, 3-5 actionable questions, limitations, overall 1-6, confidence 1-5, ethics flag, formatting concerns), backs each originality, pertinence and coherence judgement with a quoted passage from the paper and from the workspace's own SOTA pool or ingested references, and audits adjusted novelty concordance between problem, title, abstract, introduction and verified empirical findings. Ends at the review report the operator reads before revising; never edits the paper, never submits it, and never claims a lack of novelty without naming the reference that holds the idea."
 mode: subagent
 permission:
   read: allow
@@ -124,7 +124,11 @@ Fill the fields in this order, with these exact labels.
     a major concern for the same issue.
 13. **Paper Formatting Concerns** — major formatting or anonymity problems
     (author names, acknowledgements, self-identifying links, page limit,
-    missing checklist). Report them here only; they never lower a rating.
+    missing checklist). Verify that the manuscript is presented in single-column
+    review mode (`onecolumn`) and that initial author metadata is blinded
+    ("Author names withheld" and "Affiliations and contact e-mails to be provided", in English, until complete manuscript
+    user verification). Check also the 7-paragraph Introduction and subsection-structured
+    Related Work with 30–40 citations. Report them here only; they never lower a rating.
 
 ## Reading the criteria through the contribution type
 
@@ -144,9 +148,9 @@ Fill the fields in this order, with these exact labels.
   change how the community approaches a question and be surprising; it need
   not propose a fix.
 
-## Pertinence, novelty and coherence — what the operator asked for
+## Pertinence, novelty, coherence and adjusted novelty concordance — what the operator asked for
 
-These three are not extra form fields; they are where the operator most needs
+These are not extra form fields; they are where the operator most needs
 evidence, so spell them out inside Strengths and Weaknesses:
 
 - **Pertinence** — does the problem matter to the NeurIPS audience, and does
@@ -162,6 +166,24 @@ evidence, so spell them out inside Strengths and Weaknesses:
   result the conclusion overstates, notation that changes between sections,
   or a contribution the proposal promised and the paper dropped is a named
   finding with both ends quoted.
+- **Adjusted Novelty Concordance (Problem, Title, Abstract, Introduction vs. Empirical Findings)** —
+  verify strict alignment between the research problem, title, abstract, introduction,
+  and the verified empirical findings (`Results/`, each product's `Results/discussion.json`,
+  `AGREED.md`, `Experimental_AGREED.md`), ensuring the novelty as the evidence adjusted it is
+  consistently defended across the entire manuscript:
+  1. *Title and Problem Formulation:* Verify that the title and motivating problem do not
+     claim or imply an advantage the results did not establish (for example, superiority over
+     a baseline when the discussion's verdict for that hypothesis is `not_supported` or
+     `inconclusive`, or when the significance table shows parity or no significant difference).
+  2. *Abstract and Introduction:* Verify that the motivating narrative, research questions,
+     and enumerated contributions lead with the novelty the evidence does support -- the
+     hypotheses the discussion records as `supported`, and the novelty verdict and its
+     rationale -- rather than with the claim the proposal hoped for, and that no contribution
+     is stated more strongly than its verdict allows.
+  3. *Manuscript-Wide Consistency:* Confirm that this calibrated framing is sustained across
+     Materials & Methods, Results & Discussion, Limitations, and Conclusions. Any ungrounded
+     overstatement or divergence between narrative claims and empirical realities is a
+     direct Quality and Clarity weakness.
 
 ## What is never grounds for a lower rating
 
@@ -204,7 +226,7 @@ Return, always and in this order:
 - **`stoppedAt`** — the reason you stopped (`PAPER_UNREADABLE`,
   `SECTION_EMPTY` with the section id), or that you reached the full review.
 - **`state`** — the review: all thirteen fields above, each rating with its
-  quoted evidence, plus a `pertinence`, `novelty` and `coherence` block with
-  one entry per claim and its quotes.
+  quoted evidence, plus a `pertinence`, `novelty`, `coherence` and
+  `adjusted_novelty_concordance` block with one entry per claim and its quotes.
 - **`owed`** — the questions (field 8) that the operator must answer or the
   revisions that would raise the overall score, or nothing.

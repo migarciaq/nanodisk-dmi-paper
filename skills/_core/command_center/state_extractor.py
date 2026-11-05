@@ -167,12 +167,19 @@ AGENT_STAGES = {
     "redactor": "writing",
     "contract-auditor": "writing",
     "style-sampler": "writing",
+    "ai-auditor": "writing",
     # Reviews the compiled paper against the NeurIPS review form.
     "paper-reviewer": "audit",
     "diagram-author": "figures",
     "figure-auditor": "figures",
+    # One visual pass over a rendered diagram whose mechanical audit passed.
+    "figure-visual-reviewer": "figures",
     "section-grounding-auditor": "figures",
     "audit-report": "audit",
+    # Adapts the finished manuscript to the chosen journal: reads the guidelines,
+    # audits smith's template against them and proposes the plan the operator
+    # approves; the venue build lands beside the paper, never over it.
+    "venue-adapter": "paper",
 }
 
 _EXTENT_RE = re.compile(
@@ -478,7 +485,8 @@ def _section_status(
     written = [value for value in own.values() if value["has_body"]]
     if not written:
         return "CONTRACTED"
-    if len(written) < len(blocks):
+    required = [b for b in blocks if not b.get("optional")]
+    if len(written) < len(required):
         return "DRAFTING"
     if placeholders:
         return "DRAFTING"

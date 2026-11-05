@@ -21,6 +21,7 @@ import asyncio
 import contextlib
 import hashlib
 import html
+import importlib.util
 import json
 import platform
 import re
@@ -29,16 +30,18 @@ import subprocess
 import sys
 import logging
 import os
+import tempfile
 import threading
 import time
+import unicodedata
 from pathlib import Path
 from typing import Any, AsyncIterator, Callable
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 
-from . import agents_view, ai_history, ai_transcripts, atlas, atlas_build, decisions, experiments_tutor, experiments_view, math_view, phase_actions, terminal, tutor, history, paper_preview, novelty_graph, model_spec
-from . import doctor_view, toolchain
+from . import agents_view, ai_history, banco_suggest, ai_transcripts, atlas, atlas_build, atlas_manuscript, decisions, experiments_tutor, experiments_view, math_view, phase_actions, terminal, tutor, history, paper_preview, novelty_graph, model_spec, manuscript_graph
+from . import doctor_view, localize, toolchain
 from .health_inspector import get_wiring_health
 from .state_extractor import get_workspace_state, memo_by_file
 from .watcher import EventBus, WorkspaceWatcher, is_health_path
@@ -314,14 +317,45 @@ def _block_count(root: Path) -> int:
     return len(re.findall(r"%% paper-writing block [\w.-]+ begin", text))
 
 
-def _candidate_count(root: Path) -> int:
+def candidate_pool(root: Path) -> dict[str, Any]:
+    """``sota-pool/candidates.json`` in one shape, whichever the file holds.
+
+    `/plausibility` writes an object (``candidates`` beside the pool's
+    ``families``, ``excluded``, ``plausibility_note``, ``owed`` and
+    ``retrieved``); a bare list of candidates is the older shape. Both are what
+    ``check_atlas.py --pool`` accepts. A missing or unreadable file is an empty
+    pool; ``error`` says which, and no candidate is ever invented.
+    """
+    pool: dict[str, Any] = {"candidates": [], "families": [], "excluded": 0,
+                            "plausibility_note": "", "owed": [], "retrieved": "", "error": ""}
+    path = root / "sota-pool" / "candidates.json"
+    if not path.is_file():
+        return pool
     try:
-        data = json.loads((root / "sota-pool" / "candidates.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return 0
-    if isinstance(data, dict):
-        data = data.get("candidates", [])
-    return len(data) if isinstance(data, list) else 0
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        pool["error"] = f"sota-pool/candidates.json cannot be read ({exc})"
+        return pool
+    meta = data if isinstance(data, dict) else {}
+    listed = meta.get("candidates") if isinstance(data, dict) else data
+    if not isinstance(listed, list):
+        pool["error"] = "sota-pool/candidates.json holds no list of candidates"
+        return pool
+    candidates = [c for c in listed if isinstance(c, dict)]
+    pool["candidates"] = candidates
+    pool["families"] = sorted({str(c["family"]) for c in candidates if c.get("family")})
+    excluded = meta.get("excluded")
+    pool["excluded"] = len(excluded) if isinstance(excluded, list) else 0
+    for key in ("plausibility_note", "retrieved"):
+        if isinstance(meta.get(key), str):
+            pool[key] = meta[key]
+    owed = meta.get("owed")
+    pool["owed"] = [str(item) for item in owed] if isinstance(owed, list) else []
+    return pool
+
+
+def _candidate_count(root: Path) -> int:
+    return len(candidate_pool(root)["candidates"])
 
 
 AUDIT_TIMEOUT_SECONDS = 120
@@ -369,6 +403,65 @@ def _dirs(folder: Path) -> list[Path]:
         return []
 
 
+DISCUSSION_CLI = "python skills/_core/results/discussion_cli.py"
+MAX_REVIEW_REPORT_BYTES = 2 * 1024 * 1024
+
+
+def _discussion_module():
+    """The results-discussion contract (``skills/_core/results/discussion.py``),
+    loaded by file path because that folder is not a package; the one owner of
+    what a ``complete`` ``Results/discussion.json`` is."""
+    import importlib.util
+    name = "papersmith_results_discussion"
+    if name not in sys.modules:
+        script = Path(__file__).resolve().parents[1] / "results" / "discussion.py"
+        spec = importlib.util.spec_from_file_location(name, script)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return sys.modules[name]
+
+
+def _discussion_status(product: Path) -> str:
+    """``complete``, ``draft``, ``invalid`` or ``absent``; never raises."""
+    try:
+        status = _discussion_module().load_and_check(product).get("status")
+    except Exception:
+        return "invalid"
+    return status if status in ("complete", "draft", "invalid", "absent") else "invalid"
+
+
+def _review_state(results: Path) -> tuple[bool, bool]:
+    """``(a parseable reviewer report exists, it is resolved)`` for one product's
+    ``Results/``: ``status`` is ``resolved`` or ``summary.blockers_resolved``
+    equals ``summary.blockers``. Bounded and never raises."""
+    present = resolved = False
+    for name in ("reviewer_report.json", "reviewer-report.json"):
+        path = results / name
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_REVIEW_REPORT_BYTES:
+                continue
+            report = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, RecursionError):
+            continue
+        if not isinstance(report, dict):
+            continue
+        present = True
+        summary = report.get("summary")
+        blockers = summary.get("blockers") if isinstance(summary, dict) else None
+        done = summary.get("blockers_resolved") if isinstance(summary, dict) else None
+        if report.get("status") == "resolved" or (
+                isinstance(blockers, int) and isinstance(done, int)
+                and not isinstance(blockers, bool) and not isinstance(done, bool) and done == blockers):
+            resolved = True
+    return present, resolved
+
+
 def _phase5_evidence(root: Path) -> dict[str, Any]:
     """What Phase 5 has on disk, from evidence rather than file names; bounded
     and never raises.
@@ -378,11 +471,19 @@ def _phase5_evidence(root: Path) -> dict[str, Any]:
     ``implementations/<repo>/<Name>/`` is a proof of concept when it holds
     ``AGREED.md`` and a full experiment when it holds ``Experimental_AGREED.md``,
     and it counts as done only with a ``Results/`` directory beside the marker.
+    ``poc_discussed`` / ``full_discussed`` count the products whose
+    ``Results/discussion.json`` is ``complete`` (hypothesis verdicts backed by
+    tests, novelty, qualitative analysis; ``results/discussion.py``) and the
+    ``*_discussion_drafts`` those with a draft or invalid one; ``review_reports``
+    counts products with a parseable ``Results/reviewer_report.json`` and
+    ``reviewed`` those whose report is resolved.
     """
     from . import remote_services
     out: dict[str, Any] = {"files": 0, "revisions": 0, "toy": False, "registry": False,
                            "replications": 0, "poc": 0, "poc_results": 0, "full": 0, "full_results": 0,
-                           "timing": 0, "hpo": 0}
+                           "poc_discussed": 0, "poc_discussion_drafts": 0,
+                           "full_discussed": 0, "full_discussion_drafts": 0,
+                           "reviewed": 0, "review_reports": 0, "timing": 0, "hpo": 0}
     exp_dir = root / "experiments"
     try:
         names = [f for f in exp_dir.iterdir() if f.is_file() and not f.name.startswith(".")] \
@@ -406,12 +507,20 @@ def _phase5_evidence(root: Path) -> dict[str, Any]:
             if (product / "REPLICATION.md").is_file():
                 out["replications"] += 1
             results = (product / "Results").is_dir()
-            if (product / "Experimental_AGREED.md").is_file():
-                out["full"] += 1
-                out["full_results"] += results
-            elif (product / "AGREED.md").is_file():
-                out["poc"] += 1
-                out["poc_results"] += results
+            kind = ("full" if (product / "Experimental_AGREED.md").is_file()
+                    else "poc" if (product / "AGREED.md").is_file() else None)
+            if kind:
+                out[kind] += 1
+                out[f"{kind}_results"] += results
+                if results:
+                    discussion = _discussion_status(product)
+                    if discussion == "complete":
+                        out[f"{kind}_discussed"] += 1
+                    elif discussion in ("draft", "invalid"):
+                        out[f"{kind}_discussion_drafts"] += 1
+                    present, resolved = _review_state(product / "Results")
+                    out["review_reports"] += present
+                    out["reviewed"] += resolved
             if (product / "Results" / "timing.json").is_file():
                 out["timing"] += 1
             if any((study / "summary.json").is_file() for study in _dirs(product / "Results" / "hpo")):
@@ -468,8 +577,9 @@ def _pdf_page_count(pdf: Path) -> int:
         return 0
 
 
-def _compile_paper(root: Path) -> tuple[dict[str, Any], int]:
-    """pdflatex, bibtex, pdflatex twice in paper/, each bounded by a timeout.
+def _compile_tex(root: Path, workdir: Path, pdf: Path,
+                 extra_env: dict[str, str] | None = None) -> tuple[dict[str, Any], int]:
+    """pdflatex, bibtex, pdflatex twice in `workdir`, each bounded by a timeout.
     Blocking: the caller runs it off the event loop, holding _PAPER_LOCK."""
     env = os.environ.copy()
     # PATH first, then the shared fallback directories (MacTeX, Homebrew, TeX
@@ -480,25 +590,94 @@ def _compile_paper(root: Path) -> tuple[dict[str, Any], int]:
     found = [toolchain.find_tool(name, path=env.get("PATH")) for name in ("pdflatex", "bibtex")]
     lead = list(dict.fromkeys(os.path.dirname(f) for f in found if f and os.path.isabs(f)))
     env["PATH"] = os.pathsep.join(filter(None, (*lead, env.get("PATH", ""))))
-    p_dir = str(root / "paper")
+    env.update(extra_env or {})
+    label = pdf.relative_to(root).as_posix()
     pdflatex = ["pdflatex", "-interaction=nonstopmode", "main.tex"]
     first = None
     for argv in (pdflatex, ["bibtex", "main"], pdflatex, pdflatex):
         try:
-            res = subprocess.run(argv, cwd=p_dir, capture_output=True, text=True, env=env,
+            res = subprocess.run(argv, cwd=str(workdir), capture_output=True, text=True, env=env,
                                  timeout=TEX_TIMEOUT_SECONDS)
         except subprocess.TimeoutExpired:
             return {"ok": False, "outputs": [],
-                    "error": f"{argv[0]} no terminó en {TEX_TIMEOUT_SECONDS} s; compilación detenida."}, 504
+                    "error": f"{argv[0]} did not finish in {TEX_TIMEOUT_SECONDS} s; compilation stopped."}, 504
+        except OSError as exc:
+            return {"ok": False, "outputs": [],
+                    "error": f"{argv[0]} could not start ({exc}); is a TeX distribution installed?"}, 500
         first = first or res
     return {
         "ok": True,
-        "message": (f"paper/main.pdf compilado ({_pdf_page_count(root / 'paper' / 'main.pdf')} páginas)."
+        "message": (f"{label} compiled ({_pdf_page_count(pdf)} pages)."
                     if first.returncode == 0 else
-                    f"pdflatex terminó con código {first.returncode}; revisa el registro."),
-        "outputs": ["paper/main.pdf"],
+                    f"pdflatex ended with code {first.returncode}; check the log."),
+        "outputs": [label],
         "log_tail": first.stdout[-300:] if first.stdout else "",
     }, 200
+
+
+def _compile_paper(root: Path) -> tuple[dict[str, Any], int]:
+    """The canonical paper/main.tex. Blocking: the caller runs it off the
+    event loop, holding _PAPER_LOCK."""
+    body, status = _compile_tex(root, root / "paper", root / "paper" / "main.pdf")
+    if body.get("ok"):
+        # A compiled manuscript refreshes the atlas manuscript layer. Never fails
+        # the compile: a builder error rides along as a warning.
+        layer = atlas_manuscript.refresh(root)
+        if layer is not None:
+            body = {**body, "atlas_manuscript": layer}
+        # ...and the manuscript summary graph, under the same rule.
+        graph = manuscript_graph.refresh(root)
+        if graph is not None:
+            body = {**body, "manuscript_graph": graph}
+        # ...and the visual QA of the compiled PDF (spec S6), under the same
+        # rule: an error is a warning, never a failed compile.
+        qa = _manuscript_qa_refresh(root)
+        if qa is not None:
+            body = {**body, "manuscript_qa": qa}
+    return body, status
+
+
+def _manuscript_qa_refresh(root: Path) -> dict[str, Any] | None:
+    """`manuscript_qa.refresh`, or a warning when the module itself cannot
+    load (pypdfium2 missing): never raises."""
+    if not (root / "papersmith.yaml").is_file() or not (root / "paper" / "main.pdf").is_file():
+        return None
+    try:
+        return _manuscript_qa_module().refresh(root)
+    except Exception as exc:  # noqa: BLE001 - a trigger never fails its command
+        return {"ok": False, "status": "error", "path": "paper/.qa/qa.json",
+                "warning": f"manuscript QA not run: {type(exc).__name__}: {exc}"[:300]}
+
+
+#: The only variables a venue's `compile_env` may set: where TeX looks for a
+#: publisher's class and bibliography style.
+TEX_ENV_KEYS = ("TEXINPUTS", "BSTINPUTS")
+TEX_ENV_VALUE_MAX = 512
+
+
+def _tex_environment(report: Any) -> dict[str, str]:
+    """The TeX search variables of a `compile_env` report, nothing else."""
+    if not isinstance(report, dict):
+        return {}
+    return {key: value for key in TEX_ENV_KEYS
+            if isinstance(value := report.get(key), str) and value and "\0" not in value
+            and len(value) <= TEX_ENV_VALUE_MAX}
+
+
+def _compile_venue(root: Path, slug: str) -> tuple[dict[str, Any], int]:
+    """paper/venues/<slug>/main.tex, with the template's TeX search path.
+    Blocking: the caller runs it off the event loop, holding _PAPER_LOCK."""
+    directory = paper_preview.venue_directory(root, slug)
+    if directory is None:
+        return _venue_error("VENUE_ABSENT", f"no venue {slug!r}"), 404
+    if not (directory / "main.tex").is_file():
+        return {"ok": False, "error": "VENUE_NOT_BUILT", "outputs": [],
+                "message": f"paper/venues/{slug}/main.tex does not exist: build the venue first."}, 409
+    try:
+        report = _venue_module().status(root / "paper", slug).get("compile_env")
+    except Exception:  # noqa: BLE001 - a venue that cannot report compiles without extras
+        report = None
+    return _compile_tex(root, directory, directory / "main.pdf", _tex_environment(report))
 
 
 def _build_manuscript(root: Path) -> tuple[dict[str, Any], int]:
@@ -508,16 +687,399 @@ def _build_manuscript(root: Path) -> tuple[dict[str, Any], int]:
     if b_script.is_file():
         res = subprocess.run([sys.executable, str(b_script)], cwd=str(root), capture_output=True,
                              text=True, timeout=BUILD_TIMEOUT_SECONDS)
-        msg = (f"Transposición ejecutada: {_block_count(root)} bloques en paper/main.tex "
-               f"(build_manuscript.py terminó con código {res.returncode}).")
+        msg = (f"Transposition run: {_block_count(root)} blocks in paper/main.tex "
+               f"(build_manuscript.py ended with code {res.returncode}).")
     else:
-        msg = f"Redacción: {_block_count(root)} bloques en paper/main.tex."
+        msg = f"Writing: {_block_count(root)} blocks in paper/main.tex."
     return {"ok": True, "message": msg, "outputs": ["paper/main.tex"]}, 200
+
+
+# --------------------------------------------------------------------------
+# journal finder and venues
+# --------------------------------------------------------------------------
+_SKILLS = Path(__file__).resolve().parents[2]
+#: The journal finder's CLI (stdlib only), run as a child process.
+JOURNAL_CLI = _SKILLS / "journal-finder" / "scripts" / "journal_cli.py"
+#: The venue verbs, imported by file path so `approve` can record `via=dashboard`.
+PAPER_VENUE = _SKILLS / "paper-writing" / "scripts" / "paper_venue.py"
+#: The writing-quality style metrics module (cadence, overused phrasing, lexical diversity).
+PAPER_AI_METRICS = _SKILLS / "paper-writing" / "scripts" / "paper_ai_metrics.py"
+#: The visual QA of the compiled manuscript (pypdfium2 geometry, pdftoppm pages).
+MANUSCRIPT_QA = _SKILLS / "_core" / "figure" / "manuscript_qa.py"
+#: `paper/.qa/pages/page-<n>.png`, as pdftoppm names them (zero-padded
+#: when the document has ten pages or more).
+_QA_PAGE_RE = re.compile(r"^page-0*(\d+)\.png$")
+SJR_DOWNLOAD_URL = "https://www.scimagojr.com/journalrank.php"
+#: The CLI's own search deadline is 300 s; the child is killed shortly after.
+JOURNAL_SEARCH_TIMEOUT_SECONDS = 330.0
+JOURNAL_QUICK_TIMEOUT_SECONDS = 30.0
+JOURNALS_FILE_MAX_BYTES = 4 * 1024 * 1024
+SJR_UPLOAD_MAX_BYTES = 16 * 1024 * 1024
+VENUE_JSON_MAX_BYTES = 1024 * 1024
+VENUE_TEXT_MAX_BYTES = 256 * 1024
+SJR_FIRST_YEAR = 1999
+JOURNAL_MAX_LIMIT = 50
+JOURNAL_SOURCES = ("auto", "openalex", "crossref")
+#: One journal search at a time: it spends a shared API budget and writes
+#: `paper/journal-candidates.json`.
+_JOURNAL_LOCK = threading.Lock()
+
+_JOURNAL_ERROR_STATUS = {
+    "QUARTILE_RANGE_INVALID": 422, "FILTER_INVALID": 422, "SJR_FILE_INVALID": 422, "USAGE": 422,
+    "PAPER_ABSENT": 409, "CANDIDATES_UNREADABLE": 409, "WORKSPACE_ABSENT": 404,
+    "NETWORK_UNAVAILABLE": 502, "TIMEOUT": 504, "INTERNAL_ERROR": 500,
+}
+_VENUE_ERROR_STATUS = {
+    "VENUE_SLUG_INVALID": 400, "VENUE_ABSENT": 404, "CANDIDATE_UNKNOWN": 404,
+    "VENUE_EXISTS": 409, "PAPER_ABSENT": 409, "CANDIDATES_ABSENT": 409, "PLAN_ABSENT": 409,
+    "PLAN_HASH_MISMATCH": 409, "PLAN_NOT_APPROVED": 409, "AUDIT_STALE": 409, "AUDIT_ABSENT": 409,
+    "REQUIREMENTS_ABSENT": 409, "TEMPLATE_ABSENT": 409, "BLOCK_HAND_EDITED": 409,
+}
+_QUARTILE_RE = re.compile(r"^\s*[Qq]([1-4])\s*(?:-\s*[Qq]([1-4]))?\s*$")
+
+
+def _journal_error(code: str, message: str, status: int | None = None) -> tuple[dict[str, Any], int]:
+    return {"ok": False, "error": code, "message": message}, status or _JOURNAL_ERROR_STATUS.get(code, 500)
+
+
+def _venue_error(code: str, detail: str) -> dict[str, Any]:
+    return {"ok": False, "status": "refused", "code": code, "error": code, "detail": detail}
+
+
+def _venue_module():
+    """paper_venue, loaded once from its file."""
+    name = "papersmith_paper_venue"
+    module = sys.modules.get(name)
+    if module is None:
+        spec = importlib.util.spec_from_file_location(name, PAPER_VENUE)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {PAPER_VENUE}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return module
+
+
+def _manuscript_qa_module():
+    """manuscript_qa, loaded once from its file (it imports pypdfium2, so
+    only a compile or a QA read pays for it)."""
+    name = "papersmith_manuscript_qa"
+    module = sys.modules.get(name)
+    if module is None:
+        spec = importlib.util.spec_from_file_location(name, MANUSCRIPT_QA)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {MANUSCRIPT_QA}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return module
+
+
+def _ai_metrics_module():
+    """paper_ai_metrics, loaded once from its file."""
+    name = "papersmith_paper_ai_metrics"
+    module = sys.modules.get(name)
+    if module is None:
+        spec = importlib.util.spec_from_file_location(name, PAPER_AI_METRICS)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {PAPER_AI_METRICS}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return module
+
+
+def _run_journal_cli(root: Path, argv: list[str], timeout: float) -> tuple[dict[str, Any], int]:
+    """One journal_cli.py verb as a child process: (its JSON object, HTTP status).
+
+    Blocking: callers run it off the event loop. Never raises.
+    """
+    if not JOURNAL_CLI.is_file():
+        return _journal_error("JOURNAL_CLI_ABSENT", f"{JOURNAL_CLI.name} is not installed beside the dashboard", 503)
+    try:
+        done = subprocess.run([sys.executable, str(JOURNAL_CLI), *argv], cwd=str(root),
+                              capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return _journal_error("TIMEOUT", f"the journal CLI did not finish in {timeout:g} s and was stopped")
+    except OSError as exc:
+        return _journal_error("JOURNAL_CLI_FAILED", f"the journal CLI could not start: {exc}", 502)
+    lines = [line for line in done.stdout.splitlines() if line.strip()]
+    try:
+        payload = json.loads(lines[-1]) if lines else None
+    except ValueError:
+        payload = None
+    if not isinstance(payload, dict):
+        tail = (done.stderr or done.stdout or "no output").strip()[-300:]
+        return _journal_error("JOURNAL_CLI_FAILED",
+                              f"the journal CLI answered no JSON (exit {done.returncode}): {tail}", 502)
+    if payload.get("ok") is False:
+        return payload, _JOURNAL_ERROR_STATUS.get(str(payload.get("error")), 500)
+    return payload, 200
+
+
+def _read_candidates(root: Path) -> tuple[dict[str, Any] | None, dict[str, str] | None]:
+    """paper/journal-candidates.json as (document, error); both None when absent."""
+    path = root / "paper" / "journal-candidates.json"
+    status, text = paper_preview.bounded_read(root, path, JOURNALS_FILE_MAX_BYTES)
+    if status == "absent":
+        return None, None
+    if status != "ok" or text is None:
+        return None, {"code": "CANDIDATES_UNREADABLE",
+                      "message": f"paper/journal-candidates.json is {status.replace('_', ' ')}"}
+    try:
+        document = json.loads(text)
+        if not isinstance(document, dict) or not isinstance(document.get("candidates"), list):
+            raise ValueError("no candidates list")
+    except ValueError as exc:
+        return None, {"code": "CANDIDATES_UNREADABLE",
+                      "message": f"paper/journal-candidates.json cannot be read ({exc})"}
+    return document, None
+
+
+def _journals_state(root: Path) -> dict[str, Any]:
+    document, error = _read_candidates(root)
+    sjr = None
+    status_payload, status_code = _run_journal_cli(
+        root, ["status", "--workspace", str(root)], JOURNAL_QUICK_TIMEOUT_SECONDS)
+    if status_code == 200 and isinstance(status_payload.get("sjr"), dict):
+        sjr = status_payload["sjr"]
+    notes = paper_preview.bounded_read(root, root / "paper" / "journal-candidates.md", 1)[0] in ("ok", "too_large")
+    state: dict[str, Any] = {"ok": True, "candidates": document, "sjr": sjr,
+                             "sjr_download_url": SJR_DOWNLOAD_URL, "notes_md": notes,
+                             "busy": _JOURNAL_LOCK.locked()}
+    if error:
+        state["candidates_error"] = error
+    return state
+
+
+def _search_arguments(payload: Any) -> tuple[list[str] | None, dict[str, Any] | None]:
+    """The CLI flags for a search body, or the 422 body that refuses it."""
+    def refuse(code: str, message: str):
+        return None, _journal_error(code, message)[0]
+
+    if not isinstance(payload, dict):
+        return refuse("FILTER_INVALID", "expected a JSON object {quartiles, oa_only, max_apc, max_review_days, limit, no_cache, "
+                      "source, include_unknown_quartile}")
+    raw = payload.get("quartiles")
+    match = _QUARTILE_RE.match(raw) if isinstance(raw, str) else None
+    low = int(match.group(1)) if match else 0
+    high = int(match.group(2) or match.group(1)) if match else 0
+    if not match or low > high:
+        return refuse("QUARTILE_RANGE_INVALID",
+                      "quartiles must be one quartile or an ascending range such as Q1, Q2-Q3 or Q1-Q4")
+    argv = ["--quartiles", f"Q{low}" if low == high else f"Q{low}-Q{high}"]
+
+    oa_only = payload.get("oa_only")
+    if oa_only is not None and not isinstance(oa_only, bool):
+        return refuse("FILTER_INVALID", "oa_only must be true or false")
+    if oa_only:
+        argv.append("--oa-only")
+
+    def whole(name: str, low_bound: int, high_bound: int) -> int | None | bool:
+        value = payload.get(name)
+        if value is None:
+            return None
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value != int(value) \
+                or not low_bound <= int(value) <= high_bound:
+            return False
+        return int(value)
+
+    apc = payload.get("max_apc")
+    if apc is not None:
+        if isinstance(apc, bool) or not isinstance(apc, (int, float)) or not 0 <= apc <= 10_000_000:
+            return refuse("FILTER_INVALID", "max_apc must be a number of USD from 0 to 10000000")
+        argv += ["--max-apc", str(int(apc)) if apc == int(apc) else repr(float(apc))]
+    days = whole("max_review_days", 1, 3650)
+    if days is False:
+        return refuse("FILTER_INVALID", "max_review_days must be a whole number of days from 1 to 3650")
+    if days is not None:
+        argv += ["--max-review-days", str(days)]
+    limit = whole("limit", 1, JOURNAL_MAX_LIMIT)
+    if limit is False:
+        return refuse("FILTER_INVALID", f"limit must be a whole number from 1 to {JOURNAL_MAX_LIMIT}")
+    if limit is not None:
+        argv += ["--limit", str(limit)]
+    no_cache = payload.get("no_cache")
+    if no_cache is not None and not isinstance(no_cache, bool):
+        return refuse("FILTER_INVALID", "no_cache must be true or false")
+    if no_cache:
+        argv.append("--no-cache")
+    source = payload.get("source")
+    if source is not None:
+        if not isinstance(source, str) or source not in JOURNAL_SOURCES:
+            return refuse("FILTER_INVALID", f"source must be one of {', '.join(JOURNAL_SOURCES)}")
+        argv += ["--source", source]
+    unknown = payload.get("include_unknown_quartile")
+    if unknown is not None and not isinstance(unknown, bool):
+        return refuse("FILTER_INVALID", "include_unknown_quartile must be true or false")
+    if unknown:
+        argv.append("--include-unknown-quartile")
+    return argv, None
+
+
+def _safe_csv_name(raw: str) -> str:
+    base = re.sub(r"[^A-Za-z0-9._-]", "_", Path(raw.replace("\\", "/")).name).lstrip(".")[:80]
+    if not base.lower().endswith(".csv"):
+        base = (base or "upload") + ".csv"
+    return base
+
+
+def _import_sjr(root: Path, data: bytes, name: str, year: int | None) -> tuple[dict[str, Any], int]:
+    """Hand an uploaded CSV to `sjr-import` from a private temp directory."""
+    with tempfile.TemporaryDirectory(prefix="papersmith-sjr-") as folder:
+        source = Path(folder) / _safe_csv_name(name)
+        source.write_bytes(data)
+        argv = ["sjr-import", "--file", str(source)]
+        if year is not None:
+            argv += ["--year", str(year)]
+        return _run_journal_cli(root, argv, JOURNAL_QUICK_TIMEOUT_SECONDS)
+
+
+def _slugify(text: str) -> str:
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")[:63].strip("-")
+
+
+def _source_key(value: Any) -> str:
+    """The OpenAlex id's last segment, lowercase letters and digits only."""
+    return re.sub(r"[^a-z0-9]", "", str(value or "").rstrip("/").rsplit("/", 1)[-1].lower())
+
+
+def _candidate_key(value: Any) -> str:
+    """A candidate id in comparable form: fallback ids (`issn:<n>`, `title:<n>`) exactly as written."""
+    text = str(value or "").strip()
+    return text if text.startswith(("issn:", "title:")) else _source_key(text)
+
+
+def _venue_slug_for(root: Path, payload: dict[str, Any]) -> str:
+    """The slug the body names, else one derived from the journal's name."""
+    explicit = payload.get("slug")
+    if isinstance(explicit, str) and explicit:
+        return explicit
+    candidate, name = payload.get("candidate"), payload.get("journal")
+    if isinstance(candidate, str) and candidate:
+        key = _candidate_key(candidate)
+        document, _ = _read_candidates(root)
+        for entry in (document or {}).get("candidates", []):
+            if isinstance(entry, dict) and key and key in (_candidate_key(entry.get("openalex_id")),
+                                                           _candidate_key(entry.get("id"))):
+                name = entry.get("display_name")
+                break
+        return _slugify(str(name or "")) or f"venue-{_slugify(key)}"[:63].strip("-") or "venue"
+    return _slugify(str(name or "")) or "venue"
+
+
+def _read_json_part(root: Path, path: Path, errors: dict[str, Any], key: str) -> Any:
+    status, text = paper_preview.bounded_read(root, path, VENUE_JSON_MAX_BYTES)
+    if status == "absent":
+        return None
+    if status != "ok" or text is None:
+        errors[f"{key}_error"] = {"code": "FILE_TOO_LARGE" if status == "too_large" else "UNREADABLE",
+                                  "message": f"{path.name} is {status.replace('_', ' ')}"}
+        return None
+    try:
+        return json.loads(text)
+    except ValueError:
+        errors[f"{key}_error"] = {"code": "UNREADABLE", "message": f"{path.name} is not valid JSON"}
+        return None
+
+
+def _venue_detail(root: Path, slug: str) -> tuple[dict[str, Any], int]:
+    """Everything the venue card shows, read-only and contained."""
+    directory = paper_preview.venue_directory(root, slug)
+    if directory is None or not (directory / "venue.json").is_file():
+        return _venue_error("VENUE_ABSENT", f"no venue {slug!r}"), 404
+    module = _venue_module()
+    try:
+        status = module.status(root / "paper", slug)
+    except module.Refused as refusal:
+        return _venue_error(refusal.code, refusal.detail), _VENUE_ERROR_STATUS.get(refusal.code, 422)
+    errors: dict[str, Any] = {}
+    detail: dict[str, Any] = {"ok": True, "slug": slug, "status": status}
+    for key, name in (("venue", "venue.json"), ("requirements", "requirements.json"),
+                      ("template", "template.json"), ("audit", "audit.json"), ("build", "build.json")):
+        detail[key] = _read_json_part(root, directory / name, errors, key)
+    plan_status, plan_bytes = paper_preview.read_capped_bytes(root, directory / "plan.md", VENUE_TEXT_MAX_BYTES)
+    plan_sha = None
+    detail["plan"] = None
+    if plan_status == "ok" and plan_bytes is not None:
+        plan_sha = hashlib.sha256(plan_bytes).hexdigest()
+        detail["plan"] = {"text": plan_bytes.decode("utf-8", errors="replace"), "sha256": plan_sha}
+    elif plan_status != "absent":
+        errors["plan_error"] = {"code": "FILE_TOO_LARGE" if plan_status == "too_large" else "UNREADABLE",
+                                "message": f"plan.md is {plan_status.replace('_', ' ')}"}
+    approval = _read_json_part(root, directory / "approval.json", errors, "approval")
+    if isinstance(approval, dict):
+        approval = {**approval, "valid": plan_sha is not None and approval.get("plan_sha256") == plan_sha}
+    detail["approval"] = approval if isinstance(approval, dict) else None
+    detail["pdf"] = paper_preview.resolve_venue_pdf(root, slug)[0] == "ok"
+    detail["compile_env"] = status.get("compile_env", {})
+    detail.update(errors)
+    return detail, 200
+
+
+def _venue_list(root: Path) -> dict[str, Any]:
+    module = _venue_module()
+    venues: list[dict[str, Any]] = []
+    try:
+        names = sorted(entry.name for entry in (root / "paper" / "venues").iterdir())
+    except OSError:
+        names = []
+    for name in names:
+        directory = paper_preview.venue_directory(root, name)
+        if directory is None or not (directory / "venue.json").is_file():
+            continue
+        try:
+            summary = module.status(root / "paper", name)
+            venues.append({key: summary.get(key) for key in
+                           ("slug", "journal", "quartile", "state", "blockers", "next_action")})
+        except Exception:  # noqa: BLE001 - one corrupt venue must not hide the others
+            venues.append({"slug": name, "journal": None, "quartile": None, "state": "unreadable",
+                           "blockers": 0, "next_action": ""})
+    return {"ok": True, "venues": venues}
+
+
+def _venue_call(function: Callable[[], dict[str, Any]]) -> tuple[dict[str, Any], int]:
+    """Run a paper_venue verb; a refusal keeps its code, a bug is a typed 500."""
+    module = _venue_module()
+    try:
+        return {"ok": True, **function()}, 200
+    except module.Refused as refusal:
+        return _venue_error(refusal.code, refusal.detail), _VENUE_ERROR_STATUS.get(refusal.code, 422)
+    except Exception as exc:  # noqa: BLE001 - a verb bug is reported, never raised into the loop
+        _log.exception("venue verb failed")
+        return {"ok": False, "error": "INTERNAL_ERROR", "message": f"{type(exc).__name__}: {exc}"}, 500
 
 
 def terminal_allowed(host: str) -> bool:
     """The support terminal is a shell: offer it only on a loopback bind."""
     return is_loopback_bind(host)
+
+
+def _novelty_gate():
+    """Import and return the novelty_gate module safely."""
+    name = "papersmith_novelty_gate"
+    if name not in sys.modules:
+        script = Path(__file__).resolve().parents[1] / "results" / "novelty_gate.py"
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(name, script)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return sys.modules[name]
 
 
 def create_app(root: Path | str, *, debounce_ms: int = 300,
@@ -620,6 +1182,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
     app.state.watcher = watcher
     app.state.measure_health = measure_health
     app.state.history = store
+    # Display labels in English, or Spanish on `?lang=es` (see localize.py).
+    app.add_middleware(localize.LocalizeMiddleware)
     if allowed_hosts is not None:
         app.add_middleware(HostAllowListMiddleware, allowed_hosts=allowed_hosts)
     # One in-flight wiring-smoke run at a time: repeated or concurrent POSTs
@@ -637,14 +1201,14 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         target_title = paper_meta.get("title") or state.get("title") or project_name
         topic = paper_meta.get("topic") or "unspecified"
         authors_raw = paper_meta.get("authors") or []
-        authors = ", ".join(a if isinstance(a, str) else a.get("name", "") for a in authors_raw) if authors_raw else "Sin autor asignado"
+        authors = ", ".join(a if isinstance(a, str) else a.get("name", "") for a in authors_raw) if authors_raw else "No author assigned"
 
         proposals_dir = root_path / "proposals"
         prop_files = sorted(
             [p.name for p in proposals_dir.glob("*.md") if p.is_file() and not p.name.startswith(".")],
             reverse=True
         ) if proposals_dir.is_dir() else []
-        active_prop = prop_files[0] if prop_files else "Sin propuesta activa"
+        active_prop = prop_files[0] if prop_files else "No active proposal"
         match = re.search(r"-(r\d+)\.md$", active_prop)
         active_run = match.group(1) if match else ("r00" if not prop_files else "r01")
 
@@ -713,37 +1277,39 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         audit_file = root_path / ".papersmith" / "audit.json"
         has_audit = _audit_verdict(root_path) is True
 
-        # Fase 1
+        # Phase 1
         fase1_status = "PASS" if harness_ok else "PENDING"
-        # Fase 2
+        # Phase 2
         if sota_atlas:
-            fase2_status, fase2_prog, fase2_det = "PASS", 1.0, "Atlas SOTA 3D compilado en sota-pool/"
+            fase2_status, fase2_prog, fase2_det = "PASS", 1.0, "3D SOTA atlas compiled in sota-pool/"
         elif sota_cand:
-            fase2_status, fase2_prog, fase2_det = "ACTIVE", 0.5, "Candidatos SOTA descubiertos, pendiente atlas"
+            fase2_status, fase2_prog, fase2_det = "ACTIVE", 0.5, "SOTA candidates found, atlas pending"
         else:
-            fase2_status, fase2_prog, fase2_det = "PENDING", 0.0, "Sin artefactos en sota-pool/"
+            fase2_status, fase2_prog, fase2_det = "PENDING", 0.0, "No artifacts in sota-pool/"
 
-        # Fase 3
+        # Phase 3
         if guidance_refs and not guidance_loose_pdfs:
-            fase3_status, fase3_prog, fase3_det = "PASS", 1.0, f"{len(guidance_refs)} referencias ingeridas, cero PDFs sueltos"
+            fase3_status, fase3_prog, fase3_det = "PASS", 1.0, f"{len(guidance_refs)} references ingested, zero loose PDFs"
         elif guidance_loose_pdfs or guidance_refs:
-            fase3_status, fase3_prog, fase3_det = "ACTIVE", 0.5, f"{len(guidance_loose_pdfs)} PDFs pendientes de ingerir"
+            fase3_status, fase3_prog, fase3_det = "ACTIVE", 0.5, f"{len(guidance_loose_pdfs)} PDFs awaiting ingestion"
         else:
-            fase3_status, fase3_prog, fase3_det = "PENDING", 0.0, "Sin artículos de referencia en guidance/"
+            fase3_status, fase3_prog, fase3_det = "PENDING", 0.0, "No reference articles in guidance/"
 
-        # Fase 4
+        # Phase 4
         if has_deliberated_prop:
-            fase4_status, fase4_prog, fase4_det = "PASS", 1.0, f"Propuesta deliberada ({active_prop})"
+            fase4_status, fase4_prog, fase4_det = "PASS", 1.0, f"Proposal deliberated ({active_prop})"
         elif prop_files:
-            fase4_status, fase4_prog, fase4_det = "ACTIVE", 0.5, f"Borrador en curso ({prop_files[0]})"
+            fase4_status, fase4_prog, fase4_det = "ACTIVE", 0.5, f"Draft in progress ({prop_files[0]})"
         else:
-            fase4_status, fase4_prog, fase4_det = "PENDING", 0.0, "Sin propuesta en proposals/"
+            fase4_status, fase4_prog, fase4_det = "PENDING", 0.0, "No proposal in proposals/"
 
-        # Fase 5: a published protocol revision, a proof of concept with
-        # results and a full experiment with results; never a file name.
-        p5_done = [p5["revisions"] > 0, p5["poc_results"] > 0, p5["full_results"] > 0]
-        fase5_det = (f"Protocolo publicado: {'sí' if p5_done[0] else 'no'} · PoC con Results/: {p5['poc_results']}"
-                     f" · experimentos completos con Results/: {p5['full_results']}")
+        # Phase 5: a published protocol revision, a proof of concept and a full
+        # experiment that each close with a complete Results/discussion.json;
+        # never a file name or a bare Results/ folder.
+        p5_done = [p5["revisions"] > 0, p5["poc_discussed"] > 0, p5["full_discussed"] > 0]
+        fase5_det = (f"Protocol published: {'yes' if p5_done[0] else 'no'}"
+                     f" · PoC with a complete discussion: {p5['poc_discussed']} of {p5['poc']}"
+                     f" · full experiments with a complete discussion: {p5['full_discussed']} of {p5['full']}")
         if all(p5_done):
             fase5_status, fase5_prog = "PASS", 1.0
         elif any(p5_done) or p5["files"] or p5["poc"] or p5["full"]:
@@ -756,76 +1322,76 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
         p5_protocol = _p5(p5["revisions"] > 0, p5["files"] > 0)
 
-        # Fase 6
+        # Phase 6
         if has_scaffold:
-            fase6_status, fase6_prog, fase6_det = "PASS", 1.0, "paper/main.tex y contratos de sección andamiados"
+            fase6_status, fase6_prog, fase6_det = "PASS", 1.0, "paper/main.tex and section contracts scaffolded"
         else:
-            fase6_status, fase6_prog, fase6_det = "PENDING", 0.0, "paper/main.tex pendiente de andamiaje"
+            fase6_status, fase6_prog, fase6_det = "PENDING", 0.0, "paper/main.tex awaiting scaffolding"
 
-        # Fase 7
+        # Phase 7
         if has_decl:
-            fase7_status, fase7_prog, fase7_det = "PASS", 1.0, "Declaraciones operativas fijadas en main.tex"
+            fase7_status, fase7_prog, fase7_det = "PASS", 1.0, "Operational declarations recorded in main.tex"
         else:
-            fase7_status, fase7_prog, fase7_det = "PENDING", 0.0, "Declaraciones pendientes de fijación"
+            fase7_status, fase7_prog, fase7_det = "PENDING", 0.0, "Declarations not yet recorded"
 
-        # Fase 8
+        # Phase 8
         if written_blocks >= total_blocks and total_blocks > 0:
             fase8_status, fase8_prog = "PASS", 1.0
         elif written_blocks > 0:
             fase8_status, fase8_prog = "ACTIVE", round(written_blocks / max(1, total_blocks), 3)
         else:
             fase8_status, fase8_prog = "PENDING", 0.0
-        fase8_det = f"{written_blocks}/{total_blocks} bloques canónicos redactados ({total_words} palabras)"
+        fase8_det = f"{written_blocks}/{total_blocks} canonical blocks written ({total_words} words)"
 
-        # Fase 9
+        # Phase 9
         if fig_count >= 1:
-            fase9_status, fase9_prog, fase9_det = "PASS", 1.0, f"{fig_count} figura(s) vectorial(es) en paper/Figures/"
+            fase9_status, fase9_prog, fase9_det = "PASS", 1.0, f"{fig_count} vector figure(s) in paper/Figures/"
         else:
-            fase9_status, fase9_prog, fase9_det = "PENDING", 0.0, "0 figuras en paper/Figures/"
+            fase9_status, fase9_prog, fase9_det = "PENDING", 0.0, "0 figures in paper/Figures/"
 
-        # Fase 10
+        # Phase 10
         if pdf_exists:
-            fase10_status, fase10_prog, fase10_det = "PASS", 1.0, f"Manuscrito PDF compilado ({pdf_pages} págs, {round(pdf_size / 1024, 1)} KB)"
+            fase10_status, fase10_prog, fase10_det = "PASS", 1.0, f"PDF manuscript compiled ({pdf_pages} pages, {round(pdf_size / 1024, 1)} KB)"
         else:
-            fase10_status, fase10_prog, fase10_det = "PENDING", 0.0, "paper/main.pdf pendiente de compilación"
+            fase10_status, fase10_prog, fase10_det = "PENDING", 0.0, "paper/main.pdf not compiled yet"
 
-        # Fase 11
+        # Phase 11
         if has_audit:
-            fase11_status, fase11_prog, fase11_det = "PASS", 1.0, "Auditoría transversal ejecutada y superada"
+            fase11_status, fase11_prog, fase11_det = "PASS", 1.0, "Cross-cutting audit run and passed"
         else:
             fase11_status, fase11_prog, fase11_det = "PENDING", 0.0, (
-                "La última auditoría falló: revisa .papersmith/audit.json"
-                if _audit_verdict(root_path) is False else "Auditoría transversal pendiente")
+                "The last audit failed: check .papersmith/audit.json"
+                if _audit_verdict(root_path) is False else "Cross-cutting audit pending")
 
         fases = [
             {
                 "id": "Fase 1",
                 "stage_id": "harness",
-                "name": "Fase 1: Configuración de Entorno & Harness",
+                "name": "Phase 1: Environment Setup & Harness",
                 "gate": "G-HARNESS",
                 "agent": "ecosystem-orchestrator",
-                "desc": "Estructura de workspace, proyecciones de harness (.claude, .opencode, .pi, .agents), entorno micromamba y validación de runtimes.",
+                "desc": "Workspace structure, harness projections (.claude, .opencode, .pi, .agents), the micromamba environment and runtime validation.",
                 "tools": ["read", "bash"],
                 "skills": ["harness-setup", "workspace-verifier"],
                 "cli_command": "smith init --harness-only",
                 "outputs": [".papersmith/", "papersmith.yaml", "pyproject.toml"],
                 "status": fase1_status,
                 "progress": 1.0 if fase1_status == "PASS" else 0.0,
-                "detail": "Proyecciones de harness operativas" if fase1_status == "PASS" else "Entorno pendiente de inicialización",
+                "detail": "Harness projections in place" if fase1_status == "PASS" else "Environment awaiting initialization",
                 "subfases": [
-                    {"id": "1.1", "name": "Workspace & Manifiesto", "status": fase1_status, "detail": "papersmith.yaml y estructura base versionada"},
-                    {"id": "1.2", "name": "Proyección de Agentes", "status": fase1_status, "detail": "Enlaces simbólicos a arneses operacionales"},
-                    {"id": "1.3", "name": "Aislamiento Micromamba", "status": fase1_status, "detail": "Python 3.12 y dependencias del entorno"},
-                    {"id": "1.4", "name": "Integridad de CLI", "status": fase1_status, "detail": "CLI papersmith verificado"}
+                    {"id": "1.1", "name": "Workspace & Manifest", "status": fase1_status, "detail": "papersmith.yaml and the versioned base structure"},
+                    {"id": "1.2", "name": "Agent Projection", "status": fase1_status, "detail": "Symbolic links to the operational harnesses"},
+                    {"id": "1.3", "name": "Micromamba Isolation", "status": fase1_status, "detail": "Python 3.12 and the environment's dependencies"},
+                    {"id": "1.4", "name": "CLI Integrity", "status": fase1_status, "detail": "papersmith CLI verified"}
                 ]
             },
             {
                 "id": "Fase 2",
                 "stage_id": "plausibility",
-                "name": "Fase 2: Plausibilidad & SOTA Atlas 3D",
+                "name": "Phase 2: Plausibility & 3D SOTA Atlas",
                 "gate": "G-SOTA",
                 "agent": "sota-scout & sota-grapher & novelty-screener",
-                "desc": "Exploración SOTA, validación de plausibilidad y compilación del Atlas 3D de candidatos y constelación conceptual.",
+                "desc": "SOTA exploration, plausibility validation and compilation of the 3D atlas of candidates and the conceptual constellation. Without a clear idea, the optional thematic help turns 3 to 5 keywords into a proposed idea from the Banco LIA, which the operator edits, approves and launches.",
                 "tools": ["read", "write", "mcp"],
                 "skills": ["sota-scout", "semantic-scholar", "pubmed-search"],
                 "cli_command": "smith run --stage plausibility",
@@ -834,19 +1400,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase2_prog,
                 "detail": fase2_det,
                 "subfases": [
-                    {"id": "2.1", "name": "Discovery de Artículos SOTA", "status": fase2_status, "detail": "Búsqueda y filtrado de literatura Q1/Q2"},
-                    {"id": "2.2", "name": "Extracción de Metadatos & Familias", "status": fase2_status, "detail": "Clasificación taxonómica de candidatos"},
-                    {"id": "2.3", "name": "Embedding Espacial & Constelación 3D", "status": fase2_status, "detail": "Generación de atlas.json para visualización WebGL"},
-                    {"id": "2.4", "name": "Detección de Brecha de Novedad", "status": fase2_status, "detail": "Identificación de vacíos conceptuales y oportunidad"}
+                    {"id": "2.1", "name": "SOTA Article Discovery", "status": fase2_status, "detail": "Search and filtering of Q1/Q2 literature"},
+                    {"id": "2.2", "name": "Metadata & Family Extraction", "status": fase2_status, "detail": "Taxonomic classification of candidates"},
+                    {"id": "2.3", "name": "Spatial Embedding & 3D Constellation", "status": fase2_status, "detail": "Generation of atlas.json for the WebGL view"},
+                    {"id": "2.4", "name": "Novelty Gap Detection", "status": fase2_status, "detail": "Identification of conceptual voids and opportunity"}
                 ]
             },
             {
                 "id": "Fase 3",
                 "stage_id": "ingestion",
-                "name": "Fase 3: Ingestión de Referencias & Literatura",
+                "name": "Phase 3: Reference & Literature Ingestion",
                 "gate": "G-INGEST",
                 "agent": "paper-ingestion",
-                "desc": "Ingestión a Markdown de artículos de referencia, normalización BibTeX de bibliografía y extracción de insumos base.",
+                "desc": "Markdown ingestion of reference articles, BibTeX normalization of the bibliography and extraction of base inputs.",
                 "tools": ["read", "write", "marker"],
                 "skills": ["paper-ingestion", "pdf-extractor", "bibtex-parser"],
                 "cli_command": "smith ingest guidance/reference-papers/",
@@ -855,19 +1421,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase3_prog,
                 "detail": fase3_det,
                 "subfases": [
-                    {"id": "3.1", "name": "Ingestión de Artículos Base", "status": fase3_status, "detail": "Conversión estructural de PDFs a Markdown limpio"},
-                    {"id": "3.2", "name": "Normalización BibTeX (refs.bib)", "status": fase3_status, "detail": "Citas verificadas y consolidadas"},
-                    {"id": "3.3", "name": "Extracción Vectorial de Figuras", "status": fase3_status, "detail": "Figuras y diagramas de referencia"},
-                    {"id": "3.4", "name": "Extracción de Hechos e Insumos", "status": fase3_status, "detail": "Extracción de parámetros para el manuscrito"}
+                    {"id": "3.1", "name": "Base Article Ingestion", "status": fase3_status, "detail": "Structural conversion of PDFs into clean Markdown"},
+                    {"id": "3.2", "name": "BibTeX Normalization (refs.bib)", "status": fase3_status, "detail": "Verified and consolidated citations"},
+                    {"id": "3.3", "name": "Vector Figure Extraction", "status": fase3_status, "detail": "Reference figures and diagrams"},
+                    {"id": "3.4", "name": "Fact & Input Extraction", "status": fase3_status, "detail": "Parameter extraction for the manuscript"}
                 ]
             },
             {
                 "id": "Fase 4",
                 "stage_id": "proposal",
-                "name": "Fase 4: Deliberación de Propuesta & Modelo Conceptual",
+                "name": "Phase 4: Proposal Deliberation & Conceptual Model",
                 "gate": "G-PROP",
                 "agent": "deliberation-publish & mathematical-tutor",
-                "desc": "Deliberación científica formal de la propuesta (rNN), definición de novedad, discusión del mapa conceptual y de la matemática con el tutor socrático.",
+                "desc": "Formal scientific deliberation of the proposal (rNN), novelty definition, and discussion of the concept map and the mathematics with the Socratic tutor.",
                 "tools": ["read", "write", "deliberate"],
                 "skills": ["proposal-deliberation", "peer-review-simulator"],
                 "cli_command": "smith deliberate proposals/",
@@ -876,21 +1442,21 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase4_prog,
                 "detail": fase4_det,
                 "subfases": [
-                    {"id": "4.1", "name": "Stage bound: Delimitación & Locus", "status": fase4_status, "detail": "Definición del problema y anclaje de locus conceptual"},
-                    {"id": "4.2", "name": "Stage deliberated: Novedad & Consenso", "status": fase4_status, "detail": "Discusión de hipótesis y pilares de innovación"},
-                    {"id": "4.3", "name": "Stage composed: Modelo Matemático Básico", "status": fase4_status, "detail": "Formalización matemática y ecuaciones clave"},
-                    {"id": "4.4", "name": "Stage published: Publicación & Recibo Criptográfico", "status": fase4_status, "detail": "Revisión sellada con hash SHA-256"},
-                    {"id": "4.5", "name": "Discusión del mapa conceptual", "status": fase4_status, "detail": "Pilares, hipótesis y capas del concepto (pestaña Mapa Conceptual)"},
-                    {"id": "4.6", "name": "Matemática y tutor socrático", "status": fase4_status, "detail": "Ecuaciones en LaTeX, tarjeta de novedad y tutor con imágenes a mano (math-tutor)"}
+                    {"id": "4.1", "name": "Stage bound: Delimitation & Locus", "status": fase4_status, "detail": "Problem definition and anchoring of the conceptual locus"},
+                    {"id": "4.2", "name": "Stage deliberated: Novelty & Consensus", "status": fase4_status, "detail": "Discussion of hypotheses and innovation pillars"},
+                    {"id": "4.3", "name": "Stage composed: Basic Mathematical Model", "status": fase4_status, "detail": "Mathematical formalization and key equations"},
+                    {"id": "4.4", "name": "Stage published: Publication & Cryptographic Receipt", "status": fase4_status, "detail": "Revision sealed with a SHA-256 hash"},
+                    {"id": "4.5", "name": "Concept map discussion", "status": fase4_status, "detail": "Pillars, hypotheses and layers of the concept (Concept Map tab)"},
+                    {"id": "4.6", "name": "Mathematics and Socratic tutor", "status": fase4_status, "detail": "Equations in LaTeX, the novelty card and a tutor with hand-drawn images (math-tutor)"}
                 ]
             },
             {
                 "id": "Fase 5",
                 "stage_id": "poc_experiments",
-                "name": f"Fase 5: {phase_actions.PHASE_LABELS['poc_experiments']}",
+                "name": f"Phase 5: {phase_actions.PHASE_LABELS['poc_experiments']}",
                 "gate": "G-EXP-POC",
                 "agent": phase_actions.ACTIONS["poc_experiments"]["agent"],
-                "desc": "Deliberación del protocolo experimental, toy set, réplica de los métodos de comparación, prueba de concepto, estimación de tiempo, búsqueda de hiperparámetros opcional, experimentos completos, revisión del código, ensayo remoto y lanzamiento autorizado por el operador, en local o en un servicio remoto (CLI o MCP).",
+                "desc": "Experimental protocol deliberation, toy set, replication of the comparison methods, proof of concept, time estimation, optional hyperparameter search, full experiments, code review, remote rehearsal and an operator-authorized launch, locally or on a remote service (CLI or MCP).",
                 "tools": ["read", "write", "validate"],
                 "skills": ["experimental-deliberation", "datasets", "proposal-implementation", "experimental-implementation"],
                 "cli_command": "/experimental-deliberation <texto>",
@@ -899,28 +1465,28 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase5_prog,
                 "detail": fase5_det,
                 "subfases": [
-                    {"id": "5.1", "name": "Stage bound: Anclaje de Claims & Métricas", "status": p5_protocol, "detail": "Criterios de éxito y métricas cuantificables (pasa con la revisión publicada)"},
-                    {"id": "5.2", "name": "Stage validated: Baselines & SOTA", "status": p5_protocol, "detail": "experimental-validation contrasta protocolo, métricas y baselines con búsquedas fechadas"},
-                    {"id": "5.3", "name": "Stage deliberated: Diseño Metrológico & Protocolos", "status": p5_protocol, "detail": "Protocolos de ensayo y validación"},
-                    {"id": "5.4", "name": "Stage composed: Especificación de Experimentos", "status": p5_protocol, "detail": "Formalización de experimentos con instrumentación"},
-                    {"id": "5.5", "name": "Stage published: Aprobación de Gate", "status": p5_protocol, "detail": f"experimental-publish deja experiments/experiments-<slug>-vNN.md con el marcador de artefacto ({p5['revisions']} revisión(es) publicada(s))"},
-                    {"id": "5.6", "name": "Datos: toy set siempre y dataset oficial", "status": _p5(p5["toy"], p5["registry"]), "detail": "/datasets synth|search|license|qc|prepare|publish con dataset-scout y dataset-curator; pasa con un toy set en datasets/registry.json; publicación privada solo con consentimiento del operador"},
-                    {"id": "5.7", "name": "Réplica de métodos de comparación", "status": _p5(p5["replications"] > 0), "detail": f"/proposal-implementation → paper-replicator: primero el código publicado, adoptado y auditado; si no existe, reimplementación ({p5['replications']} REPLICATION.md)"},
-                    {"id": "5.8", "name": "Prueba de concepto", "status": _p5(p5["poc_results"] > 0, p5["poc"] > 0), "detail": f"/proposal-implementation (implementation-build): carpeta con AGREED.md y Results/ ({p5['poc_results']} de {p5['poc']})"},
-                    {"id": "5.9", "name": "Estimar tiempo y elegir dónde correr", "status": _p5(p5["timing"] > 0), "detail": "Antes del piloto y otra vez antes de la corrida completa: sonda de tiempo corta (una época de un fold por brazo) en Results/timing.json; la pestaña Experimentos estima la PoC y la corrida completa (±20%) y lista las opciones local y remotas"},
-                    {"id": "5.10", "name": "Búsqueda de hiperparámetros (Optuna, opcional)", "status": _p5(p5["hpo"] > 0), "detail": f"Solo si la deliberación la estimó conveniente: /hyperparameter-search plan|report|status, anidada dentro de cada fold externo, mismo presupuesto por brazo, evaluador de importancia declarado; contornos e importancia en Results/hpo/ ({p5['hpo']} producto(s) con estudios)"},
-                    {"id": "5.11", "name": "Experimentos completos", "status": _p5(p5["full_results"] > 0, p5["full"] > 0), "detail": f"/experimental-implementation (experiments-build): carpeta con Experimental_AGREED.md y Results/ ({p5['full_results']} de {p5['full']})"},
-                    {"id": "5.12", "name": "Revisión del código (experiments-reviewer) antes del ensayo", "status": "PENDING", "detail": "Calidad del código, optimización, uso de GPU y pruebas estadísticas declaradas; el informe va al operador y no deja archivo, así que esta subfase no se verifica desde el disco"},
-                    {"id": "5.13", "name": "Ensayo remoto y autorización del lanzamiento (operador)", "status": _p5(p5["launched"] > 0, p5["jobs"] > 0 or p5["smokes"] > 0), "detail": f"Solo para corridas remotas (local corre directo). /kaggle-accounts validate y smith team add --attest (una cuenta por persona y servicio); luego generate-job → submit --smoke → fetch --smoke y smoke record → readiness → gate (operador) → submit → status / poll → fetch. Ensayos aprobados: {p5['rehearsals_passed']}; ledgers con envíos: {p5['launched']}"}
+                    {"id": "5.1", "name": "Stage bound: Anchoring Claims & Metrics", "status": p5_protocol, "detail": "Success criteria and quantifiable metrics (passes with the published revision)"},
+                    {"id": "5.2", "name": "Stage validated: Baselines & SOTA", "status": p5_protocol, "detail": "experimental-validation checks protocol, metrics and baselines against dated searches"},
+                    {"id": "5.3", "name": "Stage deliberated: Metrological Design & Protocols", "status": p5_protocol, "detail": "Test and validation protocols"},
+                    {"id": "5.4", "name": "Stage composed: Experiment Specification", "status": p5_protocol, "detail": "Formalization of experiments with instrumentation"},
+                    {"id": "5.5", "name": "Stage published: Gate Approval", "status": p5_protocol, "detail": f"experimental-publish leaves experiments/experiments-<slug>-vNN.md with the artifact marker ({p5['revisions']} published revision(s))"},
+                    {"id": "5.6", "name": "Data: always a toy set, plus the official dataset", "status": _p5(p5["toy"], p5["registry"]), "detail": "/datasets synth|search|license|qc|prepare|publish with dataset-scout and dataset-curator; passes with a toy set in datasets/registry.json; private publishing only with the operator's consent"},
+                    {"id": "5.7", "name": "Replication of comparison methods", "status": _p5(p5["replications"] > 0), "detail": f"/proposal-implementation → paper-replicator: the published code first, adopted and audited; when there is none, a reimplementation ({p5['replications']} REPLICATION.md)"},
+                    {"id": "5.8", "name": "Proof of concept", "status": _p5(p5["poc_discussed"] > 0, p5["poc"] > 0), "detail": f"/proposal-implementation (implementation-build): a folder with AGREED.md, Results/ and a complete Results/discussion.json (hypothesis verdicts, tests, novelty, qualitative analysis): {p5['poc_discussed']} of {p5['poc']}; check with `{DISCUSSION_CLI} check --product <path>`"},
+                    {"id": "5.9", "name": "Estimate the time and choose where to run", "status": _p5(p5["timing"] > 0), "detail": "Before the pilot and again before the full run: a short timing probe (one epoch of one fold per arm) in Results/timing.json; the Experiments tab estimates the PoC and the full run (±20%) and lists the local and remote options"},
+                    {"id": "5.10", "name": "Hyperparameter search (Optuna, optional)", "status": _p5(p5["hpo"] > 0), "detail": f"Only when the deliberation judged it worthwhile: /hyperparameter-search plan|report|status, nested inside each outer fold, the same budget per arm, a declared importance evaluator; contours and importances in Results/hpo/ ({p5['hpo']} product(s) with studies)"},
+                    {"id": "5.11", "name": "Full experiments", "status": _p5(p5["full_discussed"] > 0, p5["full"] > 0), "detail": f"/experimental-implementation (experiments-build): a folder with Experimental_AGREED.md, Results/ and a complete Results/discussion.json (hypothesis verdicts backed by tests, novelty, qualitative analysis): {p5['full_discussed']} of {p5['full']}; check with `{DISCUSSION_CLI} check --product <path>`"},
+                    {"id": "5.12", "name": "Code review (experiments-reviewer) before the rehearsal", "status": _p5(p5["reviewed"] > 0, p5["review_reports"] > 0), "detail": f"Code quality, optimization, GPU use and declared statistical tests; it reads Results/reviewer_report.json (status resolved, or every blocker resolved): {p5['reviewed']} resolved of {p5['review_reports']} report(s)"},
+                    {"id": "5.13", "name": "Remote rehearsal and launch authorization (operator)", "status": _p5(p5["launched"] > 0, p5["jobs"] > 0 or p5["smokes"] > 0), "detail": f"Only for remote runs (local runs directly). /kaggle-accounts validate and smith team add --attest (one account per person and service); then generate-job → submit --smoke → fetch --smoke and smoke record → readiness → gate (operator) → submit → status / poll → fetch. Passed rehearsals: {p5['rehearsals_passed']}; ledgers with submissions: {p5['launched']}"}
                 ]
             },
             {
                 "id": "Fase 6",
                 "stage_id": "scaffolding",
-                "name": "Fase 6: Andamiaje de Manuscrito & Contratos",
+                "name": "Phase 6: Manuscript Scaffolding & Contracts",
                 "gate": "G-SCAFFOLD",
                 "agent": "contract-auditor",
-                "desc": "Andamiaje de paper/main.tex con bloques canónicos y contratos de sección bajo la clase tipográfica del journal.",
+                "desc": "Scaffolding of paper/main.tex with canonical blocks and section contracts under the journal's document class.",
                 "tools": ["read", "write"],
                 "skills": ["scaffold-generator", "latex-contract-indexer"],
                 "cli_command": "smith implement scaffold",
@@ -929,19 +1495,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase6_prog,
                 "detail": fase6_det,
                 "subfases": [
-                    {"id": "6.1", "name": "Estructura de Secciones", "status": fase6_status, "detail": "Contratos canónicos en sections/*.md"},
-                    {"id": "6.2", "name": "Apertura de Bloques Canónicos", "status": fase6_status, "detail": "Marcadores y hashes SHA-256 integrados"},
-                    {"id": "6.3", "name": "Asignación de Roles Retóricos", "status": fase6_status, "detail": "Preguntas editoriales y acoplamiento de hechos"},
-                    {"id": "6.4", "name": "Configuración Tipográfica", "status": fase6_status, "detail": "Plantilla LaTeX del journal objetivo"}
+                    {"id": "6.1", "name": "Section Structure", "status": fase6_status, "detail": "Canonical contracts in sections/*.md"},
+                    {"id": "6.2", "name": "Opening of Canonical Blocks", "status": fase6_status, "detail": "Integrated markers and SHA-256 hashes"},
+                    {"id": "6.3", "name": "Rhetorical Role Assignment", "status": fase6_status, "detail": "Editorial questions and fact coupling"},
+                    {"id": "6.4", "name": "Typographic Setup", "status": fase6_status, "detail": "LaTeX template of the target journal"}
                 ]
             },
             {
                 "id": "Fase 7",
                 "stage_id": "declarations",
-                "name": "Fase 7: Declaraciones Operativas & Coautoría",
+                "name": "Phase 7: Operational Declarations & Co-authorship",
                 "gate": "G-DECLARATIONS",
                 "agent": "declarations-recorder",
-                "desc": "Fijación de declaraciones operativas: autoría CRediT, financiación, repositorio abierto y consideraciones éticas.",
+                "desc": "Recording of the operational declarations: CRediT authorship, funding, open repository and ethical considerations.",
                 "tools": ["read", "write"],
                 "skills": ["credit-taxonomy", "ethics-compliance"],
                 "cli_command": "smith implement declarations",
@@ -950,19 +1516,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase7_prog,
                 "detail": fase7_det,
                 "subfases": [
-                    {"id": "7.1", "name": "Taxonomía CRediT de Coautoría", "status": fase7_status, "detail": "Roles autorales formalizados"},
-                    {"id": "7.2", "name": "Declaración Ética", "status": fase7_status, "detail": "Protocolos éticos e institucionales"},
-                    {"id": "7.3", "name": "Disponibilidad de Datos y Código", "status": fase7_status, "detail": "Repositorio y accesibilidad"},
-                    {"id": "7.4", "name": "Sellado en main.tex", "status": fase7_status, "detail": "Región declarations bloqueada con hash"}
+                    {"id": "7.1", "name": "CRediT Co-authorship Taxonomy", "status": fase7_status, "detail": "Formalized author roles"},
+                    {"id": "7.2", "name": "Ethics Statement", "status": fase7_status, "detail": "Ethical and institutional protocols"},
+                    {"id": "7.3", "name": "Data and Code Availability", "status": fase7_status, "detail": "Repository and accessibility"},
+                    {"id": "7.4", "name": "Sealing in main.tex", "status": fase7_status, "detail": "declarations region locked with a hash"}
                 ]
             },
             {
                 "id": "Fase 8",
                 "stage_id": "writing",
-                "name": "Fase 8: Redacción Técnica & Transposición",
+                "name": "Phase 8: Technical Writing & Transposition",
                 "gate": "G-WRITING",
                 "agent": "redactor & style-sampler & insumos-observer",
-                "desc": "Redacción técnica por oleadas de los bloques canónicos del manuscrito a partir de los datos experimentales.",
+                "desc": "Technical writing, in waves, of the manuscript's canonical blocks from the experimental data.",
                 "tools": ["read", "write", "substitute"],
                 "skills": ["technical-writing", "facts-coupler", "style-shield"],
                 "cli_command": "python3 scripts/build_manuscript.py",
@@ -972,19 +1538,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "detail": fase8_det,
                 "manuscript_ref": {"pages": "1–10", "words": total_words},
                 "subfases": [
-                    {"id": "8.1", "name": "Wave 1: Título, Keywords & Abstract", "status": fase8_status, "detail": "Slots iniciales en pág. 1"},
-                    {"id": "8.2", "name": "Wave 2: Introducción & Hipótesis", "status": fase8_status, "detail": "Bloques de introducción y motivación"},
-                    {"id": "8.3", "name": "Wave 3: Related Work & SOTA", "status": fase8_status, "detail": "Estado del arte y tabla comparativa"},
-                    {"id": "8.4", "name": "Wave 4–9: Métodos, Resultados & Conclusiones", "status": fase8_status, "detail": "Bloques técnicos y experimentales"}
+                    {"id": "8.1", "name": "Wave 1: Title, Keywords & Abstract", "status": fase8_status, "detail": "Opening slots on p. 1"},
+                    {"id": "8.2", "name": "Wave 2: Introduction & Hypotheses", "status": fase8_status, "detail": "Introduction and motivation blocks"},
+                    {"id": "8.3", "name": "Wave 3: Related Work & SOTA", "status": fase8_status, "detail": "State of the art and comparison table"},
+                    {"id": "8.4", "name": "Wave 4–9: Methods, Results & Conclusions", "status": fase8_status, "detail": "Technical and experimental blocks"}
                 ]
             },
             {
                 "id": "Fase 9",
                 "stage_id": "figures",
-                "name": "Fase 9: Diagramas Técnicos & Grounding",
+                "name": "Phase 9: Technical Diagrams & Grounding",
                 "gate": "G-FIGURES",
                 "agent": "diagram-author & figure-auditor",
-                "desc": "Elaboración de diagramas de arquitectura, figuras vectoriales, esquemas y grounding con el texto.",
+                "desc": "Architecture diagrams, vector figures, schemes and grounding in the text.",
                 "tools": ["read", "write", "latexmk"],
                 "skills": ["vector-graphics", "sips-optimizer", "figure-grounding"],
                 "cli_command": "smith audit --figures",
@@ -993,19 +1559,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase9_prog,
                 "detail": fase9_det,
                 "subfases": [
-                    {"id": "9.1", "name": "Diagramas de Arquitectura & Sistema", "status": fase9_status, "detail": "Figuras estructurales y topológicas"},
-                    {"id": "9.2", "name": "Curvas y Gráficas Experimentales", "status": fase9_status, "detail": "Rendimiento y contrastes empíricos"},
-                    {"id": "9.3", "name": "Esquemas Metodológicos", "status": fase9_status, "detail": "Flujos de procesamiento y transducción"},
-                    {"id": "9.4", "name": "Grounding de Figuras en Texto", "status": fase9_status, "detail": "Anclaje de referencias cruzadas"}
+                    {"id": "9.1", "name": "Architecture & System Diagrams", "status": fase9_status, "detail": "Structural and topological figures"},
+                    {"id": "9.2", "name": "Experimental Curves and Plots", "status": fase9_status, "detail": "Performance and empirical contrasts"},
+                    {"id": "9.3", "name": "Methodological Schemes", "status": fase9_status, "detail": "Processing and transduction flows"},
+                    {"id": "9.4", "name": "Figure Grounding in the Text", "status": fase9_status, "detail": "Anchoring of cross-references"}
                 ]
             },
             {
                 "id": "Fase 10",
                 "stage_id": "paper",
-                "name": "Fase 10: Compilación & Manuscrito PDF",
+                "name": "Phase 10: Compilation & PDF Manuscript",
                 "gate": "G-PDF",
                 "agent": "latex-compiler",
-                "desc": "Compilación del manuscrito LaTeX a PDF con maquetación editorial, verificación de referencias BibTeX y visor interactivo.",
+                "desc": "Compilation of the LaTeX manuscript to PDF with editorial layout, BibTeX reference checks and an interactive viewer.",
                 "tools": ["read", "bash"],
                 "skills": ["pdflatex-engine", "bibtex-linker", "pdfjs-viewer"],
                 "cli_command": "cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex main.tex",
@@ -1015,19 +1581,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "detail": fase10_det,
                 "manuscript_ref": {"pages": pdf_pages, "size_mb": round(pdf_size / (1024*1024), 2), "file": "paper/main.pdf"},
                 "subfases": [
-                    {"id": "10.1", "name": "Compilación pdfTeX", "status": fase10_status, "detail": "0 errores fatales en compilación"},
-                    {"id": "10.2", "name": "Vinculación BibTeX", "status": fase10_status, "detail": f"{bib_count} citas vinculadas sin huérfanas"},
-                    {"id": "10.3", "name": "Optimización Vectorial", "status": fase10_status, "detail": "Generación de PDF optimizado"},
-                    {"id": "10.4", "name": "Visor PDF Interactivo", "status": fase10_status, "detail": "Visor PDF.js con control de cambios"}
+                    {"id": "10.1", "name": "pdfTeX Compilation", "status": fase10_status, "detail": "0 fatal compilation errors"},
+                    {"id": "10.2", "name": "BibTeX Linking", "status": fase10_status, "detail": f"{bib_count} citations linked, none orphaned"},
+                    {"id": "10.3", "name": "Vector Optimization", "status": fase10_status, "detail": "Generation of an optimized PDF"},
+                    {"id": "10.4", "name": "Interactive PDF Viewer", "status": fase10_status, "detail": "PDF.js viewer with change control"}
                 ]
             },
             {
                 "id": "Fase 11",
                 "stage_id": "audit",
-                "name": "Fase 11: Auditoría Transversal & Gates",
+                "name": "Phase 11: Cross-cutting Audit & Gates",
                 "gate": "G-AUDIT",
                 "agent": "audit-report",
-                "desc": "Verificación estricta de las 4 compuertas del framework: readiness, acoplamiento de hechos, blindaje de estilo y figuras.",
+                "desc": "Strict verification of the framework's 4 gates: readiness, fact coupling, style shielding and figures.",
                 "tools": ["read", "bash"],
                 "skills": ["cross-auditor", "gate-checker", "hash-verifier"],
                 "cli_command": "smith audit",
@@ -1036,10 +1602,10 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "progress": fase11_prog,
                 "detail": fase11_det,
                 "subfases": [
-                    {"id": "11.1", "name": "Gate G1: Writing Readiness", "status": fase11_status, "detail": "Contratos canónicos validados"},
-                    {"id": "11.2", "name": "Gate G2: Coupling Verification", "status": fase11_status, "detail": "Hechos acoplados con fuentes de insumo"},
-                    {"id": "11.3", "name": "Gate G3: Style Shield", "status": fase11_status, "detail": "Blindaje retórico y de citas"},
-                    {"id": "11.4", "name": "Gate G4: Figure Grounding", "status": fase11_status, "detail": "Figuras ancladas con referencias en texto"}
+                    {"id": "11.1", "name": "Gate G1: Writing Readiness", "status": fase11_status, "detail": "Canonical contracts validated"},
+                    {"id": "11.2", "name": "Gate G2: Coupling Verification", "status": fase11_status, "detail": "Facts coupled with input sources"},
+                    {"id": "11.3", "name": "Gate G3: Style Shield", "status": fase11_status, "detail": "Rhetorical and citation shielding"},
+                    {"id": "11.4", "name": "Gate G4: Figure Grounding", "status": fase11_status, "detail": "Figures anchored with references in the text"}
                 ]
             }
         ]
@@ -1054,7 +1620,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             artifacts.append({
                 "rel_path": str(p.relative_to(root_path)),
                 "name": p.name,
-                "category": "Propuestas",
+                "category": "Proposals",
                 "size_kb": round(p.stat().st_size / 1024, 1)
             })
         if (root_path / "paper" / "main.tex").is_file():
@@ -1062,7 +1628,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             artifacts.append({
                 "rel_path": "paper/main.tex",
                 "name": "main.tex",
-                "category": "Manuscrito LaTeX",
+                "category": "LaTeX Manuscript",
                 "size_kb": round(tex.stat().st_size / 1024, 1)
             })
         guidance_guide = root_path / "guidance" / "paper-guide"
@@ -1071,7 +1637,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 artifacts.append({
                     "rel_path": str(gp.relative_to(root_path)),
                     "name": gp.name,
-                    "category": "Guía Científica",
+                    "category": "Scientific Guide",
                     "size_kb": round(gp.stat().st_size / 1024, 1)
                 })
         guidance_ref = root_path / "guidance" / "reference-papers"
@@ -1080,14 +1646,14 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 artifacts.append({
                     "rel_path": str(rp.relative_to(root_path)),
                     "name": rp.name,
-                    "category": "Referencia / Insumo",
+                    "category": "Reference / Input",
                     "size_kb": round(rp.stat().st_size / 1024, 1)
                 })
         if (root_path / "sota-pool" / "atlas.json").is_file():
             artifacts.append({
                 "rel_path": "sota-pool/atlas.json",
                 "name": "atlas.json (SOTA)",
-                "category": "Constelación SOTA",
+                "category": "SOTA Constellation",
                 "size_kb": round((root_path / "sota-pool" / "atlas.json").stat().st_size / 1024, 1)
             })
         experiments_dir = root_path / "experiments"
@@ -1096,7 +1662,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 artifacts.append({
                     "rel_path": f"experiments/{ep.name}",
                     "name": ep.name,
-                    "category": "Experimentos",
+                    "category": "Experiments",
                     "size_kb": round(ep.stat().st_size / 1024, 1)
                 })
         sections_dir = root_path / "sections"
@@ -1104,127 +1670,127 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             for sp in sorted(sections_dir.glob("*.md")):
                 artifacts.append({
                     "rel_path": f"sections/{sp.name}",
-                    "name": f"Reglas: {sp.name}",
-                    "category": "Reglas de Sección",
+                    "name": f"Rules: {sp.name}",
+                    "category": "Section Rules",
                     "size_kb": round(sp.stat().st_size / 1024, 1)
                 })
 
         SECTION_METADATA = {
             "09-title-and-keywords": {
                 "page": 1,
-                "principles": "Concisión técnica informativa sin acrónimos ambiguos. Identificar el sistema/modelo y dominio de aplicación.",
+                "principles": "Informative technical concision without ambiguous acronyms. Identify the system/model and the application domain.",
                 "blocks": [
-                    {"id": "title-and-keywords.title", "role": "Título Principal", "question": "¿Cuál es la contribución técnica y el dominio de aplicación del trabajo?"},
-                    {"id": "title-and-keywords.keywords", "role": "Palabras Clave Indexables", "question": "¿Cuáles son los términos y descriptores indexables del manuscrito?"}
+                    {"id": "title-and-keywords.title", "role": "Main Title", "question": "What is the work's technical contribution and application domain?"},
+                    {"id": "title-and-keywords.keywords", "role": "Indexable Keywords", "question": "What are the manuscript's indexable terms and descriptors?"}
                 ],
-                "cross_relations": "Proyecta los términos clave que se desarrollan en el Abstract y se formalizan en la Introducción."
+                "cross_relations": "Projects the key terms that the Abstract develops and the Introduction formalizes."
             },
             "08-abstract": {
                 "page": 1,
-                "principles": "Estructura canónica de slots: Contexto -> Brecha técnica -> Propuesta metodológica -> Arquitectura/Diseño -> Resultados experimentales -> Precisión/Rendimiento -> Impacto y reproducibilidad.",
+                "principles": "Canonical slot structure: Context -> Technical gap -> Methodological proposal -> Architecture/Design -> Experimental results -> Accuracy/Performance -> Impact and reproducibility.",
                 "blocks": [
-                    {"id": "abstract.slot-1", "role": "Contexto del Problema", "question": "¿Por qué es crucial este problema y cuál es el dominio de aplicación?"},
-                    {"id": "abstract.slot-2", "role": "Brecha Tecnológica / Científica", "question": "¿Qué deficiencias o limitaciones presentan las aproximaciones actuales?"},
-                    {"id": "abstract.slot-3", "role": "Propuesta Principal", "question": "¿Qué propone este trabajo para resolver dicha brecha?"},
-                    {"id": "abstract.slot-4", "role": "Arquitectura y Metodología", "question": "¿Qué componentes integran el sistema o modelo propuesto?"},
-                    {"id": "abstract.slot-5", "role": "Resultados Experimentales", "question": "¿Qué métricas de rendimiento y validación empírica se alcanzaron?"},
-                    {"id": "abstract.slot-6", "role": "Métrica Diferenciadora", "question": "¿Cuál es la precisión, latencia o ventaja empírica demostrada?"},
-                    {"id": "abstract.slot-7", "role": "Impacto y Reproducibilidad", "question": "¿Cómo transforma este avance el campo de investigación?"}
+                    {"id": "abstract.slot-1", "role": "Problem Context", "question": "Why does this problem matter and what is the application domain?"},
+                    {"id": "abstract.slot-2", "role": "Technological / Scientific Gap", "question": "What shortcomings or limitations do current approaches have?"},
+                    {"id": "abstract.slot-3", "role": "Main Proposal", "question": "What does this work propose to close that gap?"},
+                    {"id": "abstract.slot-4", "role": "Architecture and Methodology", "question": "What components make up the proposed system or model?"},
+                    {"id": "abstract.slot-5", "role": "Experimental Results", "question": "What performance metrics and empirical validation were reached?"},
+                    {"id": "abstract.slot-6", "role": "Differentiating Metric", "question": "What accuracy, latency or empirical advantage was shown?"},
+                    {"id": "abstract.slot-7", "role": "Impact and Reproducibility", "question": "How does this advance change the research field?"}
                 ],
-                "cross_relations": "Resume la totalidad del manuscrito; cada slot anticipa una sección del paper."
+                "cross_relations": "Summarizes the whole manuscript; every slot anticipates a section of the paper."
             },
             "06-introduction": {
                 "page": 1,
-                "principles": "Construcción de argumento secuencial: justificación del problema, mapa metodológico, cuello de botella actual, solución propuesta, hipótesis comprobables y contribuciones.",
+                "principles": "Sequential argument construction: problem justification, methodological map, current bottleneck, proposed solution, testable hypotheses and contributions.",
                 "blocks": [
-                    {"id": "introduction.block-1", "role": "Escenario y Motivación", "question": "¿Cuál es el contexto y la motivación fundamental del problema?"},
-                    {"id": "introduction.block-4a", "role": "Hoja de Ruta Metodológica", "question": "¿Cómo se estructuró la investigación y el marco de trabajo?"},
-                    {"id": "introduction.block-2", "role": "Cuello de Botella y Desafíos", "question": "¿Qué limitaciones técnicas o teóricas impiden resolver el problema hoy?"},
-                    {"id": "introduction.block-3", "role": "Solución Propuesta", "question": "¿Cómo aborda el sistema propuesto las limitaciones identificadas?"},
-                    {"id": "introduction.block-4b", "role": "Hipótesis Comprobables", "question": "¿Cuáles son las hipótesis que el estudio somete a prueba empírica?"},
-                    {"id": "introduction.block-5", "role": "Estructura del Manuscrito", "question": "¿Cómo está organizada la lectura de las siguientes secciones?"},
-                    {"id": "introduction.block-6", "role": "Contribuciones Clave", "question": "¿Cuáles son los aportes científicos y técnicos definitivos del artículo?"}
+                    {"id": "introduction.block-1", "role": "Setting and Motivation", "question": "What is the problem's context and fundamental motivation?"},
+                    {"id": "introduction.block-4a", "role": "Methodological Roadmap", "question": "How were the research and its framework structured?"},
+                    {"id": "introduction.block-2", "role": "Bottleneck and Challenges", "question": "What technical or theoretical limitations prevent solving the problem today?"},
+                    {"id": "introduction.block-3", "role": "Proposed Solution", "question": "How does the proposed system address the identified limitations?"},
+                    {"id": "introduction.block-4b", "role": "Testable Hypotheses", "question": "What hypotheses does the study put to an empirical test?"},
+                    {"id": "introduction.block-5", "role": "Manuscript Structure", "question": "How is the reading of the following sections organized?"},
+                    {"id": "introduction.block-6", "role": "Key Contributions", "question": "What are the article's definitive scientific and technical contributions?"}
                 ],
-                "cross_relations": "Las hipótesis planteadas se validan individualmente en Results y se sintetizan en Conclusions."
+                "cross_relations": "The stated hypotheses are validated one by one in Results and synthesized in Conclusions."
             },
             "05-related-work": {
                 "page": 3,
-                "principles": "Taxonomía comparativa rigurosa contra el estado del arte (SOTA). Tabla formal confrontando características clave, métricas y brechas.",
+                "principles": "Rigorous comparative taxonomy against the state of the art (SOTA). A formal table contrasting key features, metrics and gaps.",
                 "blocks": [
-                    {"id": "related-work.rw-preamble", "role": "Evolución y Panorama", "question": "¿Cómo ha evolucionado el área y qué vertientes principales existen?"},
-                    {"id": "related-work.rw-panorama", "role": "Aproximaciones Actuales y Limitaciones", "question": "¿Qué fortalezas y debilidades presentan los trabajos previos relevantes?"},
-                    {"id": "related-work.rw-problem-blocks", "role": "Impacto de las Brechas No Resueltas", "question": "¿De qué manera impactan las limitaciones existentes en el rendimiento global?"},
-                    {"id": "related-work.rw-closing", "role": "Posicionamiento de la Propuesta", "question": "¿Por qué la propuesta se sitúa en una posición diferencial respecto al SOTA?"},
-                    {"id": "related-work.rw-synthesis-artefact", "role": "Síntesis del Atlas SOTA", "question": "¿Cómo sustenta el análisis comparativo las decisiones metodológicas tomadas?"}
+                    {"id": "related-work.rw-preamble", "role": "Evolution and Landscape", "question": "How has the field evolved and what are its main strands?"},
+                    {"id": "related-work.rw-panorama", "role": "Current Approaches and Limitations", "question": "What strengths and weaknesses do the relevant prior works show?"},
+                    {"id": "related-work.rw-problem-blocks", "role": "Impact of the Unresolved Gaps", "question": "How do the existing limitations affect overall performance?"},
+                    {"id": "related-work.rw-closing", "role": "Positioning of the Proposal", "question": "Why does the proposal stand apart from the SOTA?"},
+                    {"id": "related-work.rw-synthesis-artefact", "role": "SOTA Atlas Synthesis", "question": "How does the comparative analysis support the methodological decisions taken?"}
                 ],
-                "cross_relations": "Establece el marco de referencia que justifica las decisiones de diseño y experimentación."
+                "cross_relations": "Sets the frame of reference that justifies the design and experimentation decisions."
             },
             "01-materials-and-methods": {
                 "page": 4,
-                "principles": "Descripción rigurosa y reproducible sin ambigüedades. Modelos formales, formulación matemática y arquitectura del sistema.",
+                "principles": "A rigorous, reproducible description without ambiguity. Formal models, mathematical formulation and system architecture.",
                 "blocks": [
-                    {"id": "materials-and-methods.mm-preamble", "role": "Visión Modular del Sistema", "question": "¿Cuáles son los módulos y componentes principales del sistema o modelo?"},
-                    {"id": "materials-and-methods.mm-borrowed-machinery", "role": "Fundamentos y Topología", "question": "¿Qué mecanismos o arquitecturas base se adoptan y cómo se conectan?"},
-                    {"id": "materials-and-methods.mm-proposal", "role": "Innovación Metodológica Específica", "question": "¿Cuál es la formulación matemática o diseño específico introducido?"}
+                    {"id": "materials-and-methods.mm-preamble", "role": "Modular View of the System", "question": "What are the main modules and components of the system or model?"},
+                    {"id": "materials-and-methods.mm-borrowed-machinery", "role": "Foundations and Topology", "question": "What base mechanisms or architectures are adopted and how do they connect?"},
+                    {"id": "materials-and-methods.mm-proposal", "role": "Specific Methodological Innovation", "question": "What specific mathematical formulation or design is introduced?"}
                 ],
-                "cross_relations": "Especifica la arquitectura y métodos cuyo rendimiento se evalúa en las secciones experimentales."
+                "cross_relations": "Specifies the architecture and methods whose performance the experimental sections evaluate."
             },
             "02-experimental-setup": {
                 "page": 5,
-                "principles": "Protocolos reproducibles de validación: configuración de banco/datasets, instrumental, métricas de evaluación y parámetros.",
+                "principles": "Reproducible validation protocols: bench/dataset setup, instrumentation, evaluation metrics and parameters.",
                 "blocks": [
-                    {"id": "experimental-setup.es-preamble", "role": "Estrategia Experimental", "question": "¿Cuál es la estrategia metodológica adoptada para validar la propuesta?"},
-                    {"id": "experimental-setup.es-dataset", "role": "Datasets o Fuentes de Señales", "question": "¿Qué fuentes de datos, instrumentos o entornos de prueba se utilizaron?"},
-                    {"id": "experimental-setup.es-assessment", "role": "Métricas de Evaluación", "question": "¿Cuáles son los criterios de éxito y métricas formales de desempeño?"},
-                    {"id": "experimental-setup.es-training-details", "role": "Parámetros y Protocolos", "question": "¿Cuáles son los hiperparámetros, tasas y protocolos de experimentación?"}
+                    {"id": "experimental-setup.es-preamble", "role": "Experimental Strategy", "question": "What methodological strategy validates the proposal?"},
+                    {"id": "experimental-setup.es-dataset", "role": "Datasets or Signal Sources", "question": "What data sources, instruments or test environments were used?"},
+                    {"id": "experimental-setup.es-assessment", "role": "Evaluation Metrics", "question": "What are the success criteria and formal performance metrics?"},
+                    {"id": "experimental-setup.es-training-details", "role": "Parameters and Protocols", "question": "What are the hyperparameters, rates and experimentation protocols?"}
                 ],
-                "cross_relations": "Fija las reglas y condiciones empíricas para evaluar las hipótesis planteadas en la Introducción."
+                "cross_relations": "Fixes the empirical rules and conditions to evaluate the hypotheses stated in the Introduction."
             },
             "03-results-and-discussion": {
                 "page": 6,
-                "principles": "Densidad de evidencia cuantitativa. Corroboración con gráficas, tablas de rendimiento y contraste con baselines.",
+                "principles": "Density of quantitative evidence. Corroboration with plots, performance tables and contrast with baselines.",
                 "blocks": [
-                    {"id": "results-and-discussion.rd-general-task", "role": "Validación de Hipótesis y Tarea Principal", "question": "¿Se corroboran las hipótesis principales planteadas en la introducción?"},
-                    {"id": "results-and-discussion.rd-contribution-blocks", "role": "Análisis Cuantitativo y Desempeño", "question": "¿Cuáles son los resultados empíricos obtenidos frente a las métricas de éxito?"},
-                    {"id": "results-and-discussion.rd-cost", "role": "Contraste con Baselines y Discusión", "question": "¿Qué ventajas cuantitativas y cualitativas se demuestran respecto al estado del arte?"}
+                    {"id": "results-and-discussion.rd-general-task", "role": "Hypothesis Validation and Main Task", "question": "Are the main hypotheses stated in the introduction corroborated?"},
+                    {"id": "results-and-discussion.rd-contribution-blocks", "role": "Quantitative Analysis and Performance", "question": "What empirical results were obtained against the success metrics?"},
+                    {"id": "results-and-discussion.rd-cost", "role": "Contrast with Baselines and Discussion", "question": "What quantitative and qualitative advantages are shown over the state of the art?"}
                 ],
-                "cross_relations": "Valida empíricamente las hipótesis planteadas, confirmando los claims del Abstract."
+                "cross_relations": "Empirically validates the stated hypotheses, confirming the Abstract's claims."
             },
             "04-limitations": {
                 "page": 8,
-                "principles": "Autocrítica constructiva y honestidad científica: supuestos, complejidad computacional, trade-offs y condiciones de fallo.",
+                "principles": "Constructive self-criticism and scientific honesty: assumptions, computational complexity, trade-offs and failure conditions.",
                 "blocks": [
-                    {"id": "limitations.lim-opening-concession", "role": "Concesión Inicial y Alcance", "question": "¿Cuáles son los límites de validez y supuestos asumidos en el trabajo?"},
-                    {"id": "limitations.lim-proposal-items", "role": "Restricciones de Recursos o Cómputo", "question": "¿Qué requerimientos de cómputo, energía o datos condicionan el sistema?"},
-                    {"id": "limitations.lim-validation-items", "role": "Representatividad de la Muestra/Datos", "question": "¿Qué escenarios o distribuciones aún no han sido cubiertos exhaustivamente?"},
-                    {"id": "limitations.lim-failure-mode", "role": "Modos de Fallo Potenciales", "question": "¿En qué casos extremos o bajo qué perturbaciones podría degradarse el rendimiento?"},
-                    {"id": "limitations.lim-closing", "role": "Perspectiva Constructiva", "question": "¿Cómo pueden mitigarse estas limitaciones en futuras iteraciones?"}
+                    {"id": "limitations.lim-opening-concession", "role": "Opening Concession and Scope", "question": "What are the work's validity limits and assumptions?"},
+                    {"id": "limitations.lim-proposal-items", "role": "Resource or Compute Constraints", "question": "What compute, energy or data requirements constrain the system?"},
+                    {"id": "limitations.lim-validation-items", "role": "Representativeness of the Sample/Data", "question": "What scenarios or distributions have not been covered exhaustively yet?"},
+                    {"id": "limitations.lim-failure-mode", "role": "Potential Failure Modes", "question": "In which edge cases or under which perturbations could performance degrade?"},
+                    {"id": "limitations.lim-closing", "role": "Constructive Outlook", "question": "How can these limitations be mitigated in future iterations?"}
                 ],
-                "cross_relations": "Dialoga con el Related Work y establece las líneas prioritarias para el trabajo futuro."
+                "cross_relations": "Engages with the Related Work and sets the priority lines for future work."
             },
             "07-conclusions": {
                 "page": 8,
-                "principles": "Síntesis concluyente de las aportaciones fundamentales sin reiterar datos brutos. Proyección y direcciones de trabajo futuro.",
+                "principles": "A conclusive synthesis of the fundamental contributions without repeating raw data. Outlook and directions for future work.",
                 "blocks": [
-                    {"id": "conclusions.concl-block-1", "role": "Recapitulación del Problema", "question": "¿Qué reto fundamental abordó y resolvió esta investigación?"},
-                    {"id": "conclusions.concl-block-2", "role": "Síntesis de Contribución Principal", "question": "¿Cuáles son los principales hallazgos y avances consolidados?"},
-                    {"id": "conclusions.concl-block-3", "role": "Implicaciones Científicas o Tecnológicas", "question": "¿Qué implicaciones prácticas o teóricas tiene este avance para la disciplina?"},
-                    {"id": "conclusions.concl-block-4", "role": "Líneas Futuras y Reproducibilidad", "question": "¿Qué recursos quedan disponibles para la comunidad y qué trabajo futuro se abre?"}
+                    {"id": "conclusions.concl-block-1", "role": "Problem Recap", "question": "What fundamental challenge did this research take on and solve?"},
+                    {"id": "conclusions.concl-block-2", "role": "Main Contribution Synthesis", "question": "What are the main findings and consolidated advances?"},
+                    {"id": "conclusions.concl-block-3", "role": "Scientific or Technological Implications", "question": "What practical or theoretical implications does this advance have for the discipline?"},
+                    {"id": "conclusions.concl-block-4", "role": "Future Lines and Reproducibility", "question": "What resources remain available to the community and what future work opens?"}
                 ],
-                "cross_relations": "Cierra el ciclo argumentativo abierto en el Abstract y la Introducción."
+                "cross_relations": "Closes the argumentative cycle opened in the Abstract and the Introduction."
             },
             "10-back-matter": {
                 "page": 9,
-                "principles": "Transparencia formal: autoría CRediT, fuentes de financiación, disponibilidad de datos/código y declaraciones éticas.",
+                "principles": "Formal transparency: CRediT authorship, funding sources, data/code availability and ethics statements.",
                 "blocks": [
-                    {"id": "back-matter.bm-author-contributions", "role": "Taxonomía CRediT de Coautoría", "question": "¿Qué roles y contribuciones desempeñó cada autor del manuscrito?"},
-                    {"id": "back-matter.bm-funding", "role": "Declaración de Financiación", "question": "¿Qué proyectos, becas o entidades financiaron la investigación?"},
-                    {"id": "back-matter.bm-data-availability", "role": "Disponibilidad de Datos y Código", "question": "¿Dónde reposan los datasets, código fuente y artefactos reproducibles?"},
-                    {"id": "back-matter.bm-conflicts-of-interest", "role": "Conflictos de Interés", "question": "¿Existe algún conflicto de interés financiero o personal que declarar?"},
-                    {"id": "back-matter.bm-acknowledgments", "role": "Agradecimientos", "question": "¿A qué instituciones, revisores o colaboradores técnicos se agradece?"},
-                    {"id": "back-matter.bm-appendices", "role": "Apéndices Técnicos", "question": "¿Qué derivaciones matemáticas, tablas suplementarias o detalles se anexan?"}
+                    {"id": "back-matter.bm-author-contributions", "role": "CRediT Co-authorship Taxonomy", "question": "What roles and contributions did each author of the manuscript take on?"},
+                    {"id": "back-matter.bm-funding", "role": "Funding Statement", "question": "What projects, grants or bodies funded the research?"},
+                    {"id": "back-matter.bm-data-availability", "role": "Data and Code Availability", "question": "Where do the datasets, source code and reproducible artifacts live?"},
+                    {"id": "back-matter.bm-conflicts-of-interest", "role": "Conflicts of Interest", "question": "Is there any financial or personal conflict of interest to declare?"},
+                    {"id": "back-matter.bm-acknowledgments", "role": "Acknowledgments", "question": "Which institutions, reviewers or technical collaborators are thanked?"},
+                    {"id": "back-matter.bm-appendices", "role": "Technical Appendices", "question": "What mathematical derivations, supplementary tables or details are appended?"}
                 ],
-                "cross_relations": "Cumple los requisitos regulatorios y éticos de publicación académica."
+                "cross_relations": "Meets the regulatory and ethical requirements of academic publishing."
             }
         }
 
@@ -1243,25 +1809,50 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "blocks_written": s.get("blocks_written", 0),
                 "blocks_total": s.get("blocks_total", 0),
                 "pdf_page": sec_meta.get("page", 1),
-                "principles": sec_meta.get("principles", "Redacción técnica formal bajo directrices de publicación."),
+                "principles": sec_meta.get("principles", "Formal technical writing under publication guidelines."),
                 "canonical_blocks": sec_meta.get("blocks", []),
-                "cross_relations": sec_meta.get("cross_relations", "Trazabilidad cruzada con el resto del manuscrito.")
+                "cross_relations": sec_meta.get("cross_relations", "Cross traceability with the rest of the manuscript.")
             })
+
+        gate_mod = _novelty_gate()
+        nov_gate_data = gate_mod.read_gate(root_path)
+        nov_status = nov_gate_data.get("status", "pending")
+        g_nov_status = (
+            "PASS"
+            if nov_status == "approved"
+            else (
+                "ACTIVE"
+                if fase5_status == "PASS" and nov_status == "pending"
+                else (
+                    "ACTIVE"
+                    if nov_status.startswith("iterating_")
+                    else "PENDING"
+                )
+            )
+        )
 
         gates_list = [
             {
                 "id": "G-EXP-POC",
                 "name": "Proof-of-Concept & Experimental Design Gate",
                 "status": "PASS" if fase5_status == "PASS" else ("ACTIVE" if fase5_status == "ACTIVE" else "PENDING"),
-                "criteria": "Validación empírica y diseño experimental: reproducibilidad de pruebas, especificación de baseline y criterios de éxito cuantitativos.",
+                "criteria": "Empirical validation and experimental design: test reproducibility, baseline specification and quantitative success criteria; hypothesis verdicts backed by hypothesis tests, novelty justification, qualitative or interpretability analysis where it applies and a summarized discussion per stage.",
                 "reviewer": "experiments-reviewer",
                 "phase": "Fase 5"
+            },
+            {
+                "id": "G-NOVELTY",
+                "name": "Novelty & Findings Gate",
+                "status": g_nov_status,
+                "criteria": "Scientific novelty assessment and empirical evidence support: hypothesis contrast vs SOTA, reviewer defense audit, and explicit operator authorization before manuscript scaffolding and drafting.",
+                "reviewer": "novelty-screener & operator",
+                "phase": "Fase 5.5 (Novedad)"
             },
             {
                 "id": "G1",
                 "name": "Writing Readiness Gate",
                 "status": "PASS" if fase6_status == "PASS" else ("ACTIVE" if fase6_status == "ACTIVE" else "PENDING"),
-                "criteria": "Contratos de sección validados con gramática cerrada y dependencias resueltas.",
+                "criteria": "Section contracts validated with a closed grammar and resolved dependencies.",
                 "reviewer": "contract-auditor",
                 "phase": "Fase 6"
             },
@@ -1269,7 +1860,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "id": "G2",
                 "name": "Coupling Verification Gate",
                 "status": "PASS" if fase7_status == "PASS" else ("ACTIVE" if fase7_status == "ACTIVE" else "PENDING"),
-                "criteria": "Hechos demandados (formulación, diseño, resultados) acoplados con declaraciones de autoría y financiación.",
+                "criteria": "Demanded facts (formulation, design, results) coupled with the authorship and funding declarations.",
                 "reviewer": "paper-graph-auditor",
                 "phase": "Fase 7"
             },
@@ -1277,7 +1868,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "id": "G3",
                 "name": "Grounding & Style Leak Gate",
                 "status": "PASS" if fase8_status == "PASS" else ("ACTIVE" if fase8_status == "ACTIVE" else "PENDING"),
-                "criteria": "Ausencia de citas vacías o placeholders, aislamiento estricto de fuentes bibliográficas.",
+                "criteria": "No empty citations or placeholders; strict isolation of bibliographic sources.",
                 "reviewer": "grounding-auditor",
                 "phase": "Fase 8"
             },
@@ -1285,24 +1876,24 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "id": "G4",
                 "name": "Diagram & Raster Gate",
                 "status": "PASS" if fase9_status == "PASS" else ("ACTIVE" if fase9_status == "ACTIVE" else "PENDING"),
-                "criteria": "Validación de compilación de diagramas TikZ, esquemas metodológicos y figuras vectoriales.",
+                "criteria": "Compilation check of TikZ diagrams, methodological schemes and vector figures.",
                 "reviewer": "figure-auditor",
                 "phase": "Fase 9"
             }
         ]
 
         telemetry_defaults = {
-            "Fase 1": {"fase": "Fase 1: Configuración de Entorno & Harness", "gate": "G-HARNESS", "tool_uses": 8, "duracion": "1m 12s", "tokens": "14,250"},
-            "Fase 2": {"fase": "Fase 2: Plausibilidad & SOTA Atlas 3D", "gate": "G-SOTA", "tool_uses": 16, "duracion": "3m 45s", "tokens": "32,800"},
-            "Fase 3": {"fase": "Fase 3: Ingestión de Referencias & Tesis Principal", "gate": "G-INGEST", "tool_uses": 24, "duracion": "5m 20s", "tokens": "48,500"},
-            "Fase 4": {"fase": "Fase 4: Deliberación de Propuesta & Modelo Conceptual", "gate": "G-PROP", "tool_uses": 14, "duracion": "2m 30s", "tokens": "26,100"},
-            "Fase 5": {"fase": "Fase 5: Prueba de concepto y experimentos", "gate": "G-EXP-POC", "tool_uses": 15, "duracion": "2m 55s", "tokens": "29,400"},
-            "Fase 6": {"fase": "Fase 6: Andamiaje de Manuscrito & Contratos", "gate": "G-SCAFFOLD", "tool_uses": 10, "duracion": "1m 50s", "tokens": "18,900"},
-            "Fase 7": {"fase": "Fase 7: Declaraciones Operativas & Coautoría", "gate": "G-DECLARATIONS", "tool_uses": 7, "duracion": "1m 10s", "tokens": "12,400"},
-            "Fase 8": {"fase": "Fase 8: Redacción Técnica & Transposición", "gate": "G-WRITING", "tool_uses": 19, "duracion": "4m 15s", "tokens": "38,200"},
-            "Fase 9": {"fase": "Fase 9: Diagramas Técnicos & Grounding", "gate": "G-FIGURES", "tool_uses": 9, "duracion": "1m 40s", "tokens": "16,500"},
-            "Fase 10": {"fase": "Fase 10: Compilación & Manuscrito PDF", "gate": "G-PDF", "tool_uses": 6, "duracion": "50s", "tokens": "9,800"},
-            "Fase 11": {"fase": "Fase 11: Auditoría Transversal & Gates", "gate": "G-AUDIT", "tool_uses": 8, "duracion": "1m 30s", "tokens": "15,600"},
+            "Fase 1": {"fase": "Phase 1: Environment Setup & Harness", "gate": "G-HARNESS", "tool_uses": 8, "duracion": "1m 12s", "tokens": "14,250"},
+            "Fase 2": {"fase": "Phase 2: Plausibility & 3D SOTA Atlas", "gate": "G-SOTA", "tool_uses": 16, "duracion": "3m 45s", "tokens": "32,800"},
+            "Fase 3": {"fase": "Phase 3: Reference Ingestion & Main Thesis", "gate": "G-INGEST", "tool_uses": 24, "duracion": "5m 20s", "tokens": "48,500"},
+            "Fase 4": {"fase": "Phase 4: Proposal Deliberation & Conceptual Model", "gate": "G-PROP", "tool_uses": 14, "duracion": "2m 30s", "tokens": "26,100"},
+            "Fase 5": {"fase": "Phase 5: Proof of concept and experiments", "gate": "G-EXP-POC", "tool_uses": 15, "duracion": "2m 55s", "tokens": "29,400"},
+            "Fase 6": {"fase": "Phase 6: Manuscript Scaffolding & Contracts", "gate": "G-SCAFFOLD", "tool_uses": 10, "duracion": "1m 50s", "tokens": "18,900"},
+            "Fase 7": {"fase": "Phase 7: Operational Declarations & Co-authorship", "gate": "G-DECLARATIONS", "tool_uses": 7, "duracion": "1m 10s", "tokens": "12,400"},
+            "Fase 8": {"fase": "Phase 8: Technical Writing & Transposition", "gate": "G-WRITING", "tool_uses": 19, "duracion": "4m 15s", "tokens": "38,200"},
+            "Fase 9": {"fase": "Phase 9: Technical Diagrams & Grounding", "gate": "G-FIGURES", "tool_uses": 9, "duracion": "1m 40s", "tokens": "16,500"},
+            "Fase 10": {"fase": "Phase 10: Compilation & PDF Manuscript", "gate": "G-PDF", "tool_uses": 6, "duracion": "50s", "tokens": "9,800"},
+            "Fase 11": {"fase": "Phase 11: Cross-cutting Audit & Gates", "gate": "G-AUDIT", "tool_uses": 8, "duracion": "1m 30s", "tokens": "15,600"},
         }
         telemetria = []
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -1521,6 +2112,43 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         return JSONResponse(paper_preview.build_preview(root_path),
                             headers=dict(_PAPER_HEADERS))
 
+    @app.get("/api/paper/qa")
+    def api_paper_qa() -> JSONResponse:
+        # Read-only: the last manuscript QA report and whether main.pdf has
+        # changed since it was measured (stdlib JSON read, no pypdfium2).
+        qa_json = root_path / "paper" / ".qa" / "qa.json"
+        if not qa_json.is_file():
+            return JSONResponse({"status": "absent", "stale": None, "report": None},
+                                headers=dict(_PAPER_HEADERS))
+        try:
+            report = json.loads(qa_json.read_text(encoding="utf-8"))
+            if not isinstance(report, dict):
+                raise ValueError("not an object")
+        except (OSError, ValueError):
+            return JSONResponse({"status": "invalid", "stale": None, "report": None},
+                                headers=dict(_PAPER_HEADERS))
+        pdf = root_path / "paper" / "main.pdf"
+        try:
+            stale = hashlib.sha256(pdf.read_bytes()).hexdigest() != report.get("pdf_sha256")
+        except OSError:
+            stale = True
+        return JSONResponse({"status": "ok", "stale": stale, "report": report},
+                            headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/paper/qa/page")
+    def api_paper_qa_page(n: int = 0) -> Response:
+        # One rendered page of the last QA pass, by page number only: the
+        # name is matched against the directory listing, never joined from
+        # the request.
+        pages = root_path / "paper" / ".qa" / "pages"
+        if n >= 1 and pages.is_dir():
+            for path in pages.iterdir():
+                match = _QA_PAGE_RE.match(path.name)
+                if match and int(match.group(1)) == n and path.is_file() and not path.is_symlink():
+                    return Response(path.read_bytes(), media_type="image/png",
+                                    headers=dict(_PAPER_HEADERS))
+        return JSONResponse({"detail": "page image not found"}, status_code=404)
+
     @app.get("/api/model/math")
     def api_model_math() -> JSONResponse:
         # The math panel: the paper's own LaTeX and its novelty card (read-only).
@@ -1554,9 +2182,11 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             payload = None
         if not isinstance(payload, dict):
             return JSONResponse({"ok": False, "error": "expected {repo, name, kind}"}, status_code=422)
+        override = payload.get("auditOverride")
         status, body = experiments_view.validate_diagram(
             root_path, str(payload.get("repo", "")), str(payload.get("name", "")),
-            str(payload.get("kind", "")))
+            str(payload.get("kind", "")),
+            audit_override=override if isinstance(override, str) else None)
         return JSONResponse(body, status_code=status)
 
     @app.get("/api/model")
@@ -1584,8 +2214,18 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             **_PAPER_HEADERS, "Content-Disposition": "inline"})
 
     @app.get("/api/pdf")
-    def api_pdf_direct(request: Request) -> Response:
+    def api_pdf_direct(request: Request, venue: str | None = None) -> Response:
+        # `?venue=<slug>` serves paper/venues/<slug>/main.pdf instead.
         pdf_path = root_path / "paper" / "main.pdf"
+        if venue is not None:
+            found, resolved = paper_preview.resolve_venue_pdf(root_path, venue)
+            if found == "bad":
+                return JSONResponse({"detail": "malformed venue slug"}, status_code=400)
+            if found == "too_large":
+                return JSONResponse({"detail": "artifact exceeds the 100 MiB limit"}, status_code=413)
+            if resolved is None:
+                return JSONResponse({"detail": "venue main.pdf not found"}, status_code=404)
+            pdf_path = resolved
         if not pdf_path.is_file():
             return JSONResponse({"detail": "main.pdf not found in paper/"}, status_code=404)
         # Revalidatable rather than no-store: the live preview re-requests the
@@ -1617,7 +2257,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         try:
             payload = await request.json()
         except Exception as e:
-            return JSONResponse({"ok": False, "error": f"JSON payload inválido: {e}"}, status_code=400)
+            return JSONResponse({"ok": False, "error": f"Invalid JSON payload: {e}"}, status_code=400)
         annotations = payload.get("annotations", [])
         ann_path = root_path / ".papersmith" / "anotaciones_pdf.json"
         ann_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1646,21 +2286,123 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         ann_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
         
         md_lines = [
-            "# Reporte de Anotaciones Editoriales y Humanización",
-            f"**Fecha:** {summary['timestamp']}",
-            f"- ✂️ Textos tachados (eliminar): {len(strikes)}",
-            f"- 💬 Comentarios editoriales: {len(comments)}",
-            f"- ✨ Pasajes para humanizar: {len(humanizes)}",
-            "\n## Detalle de anotaciones:\n"
+            "# Editorial Annotation and Humanization Report",
+            f"**Date:** {summary['timestamp']}",
+            f"- ✂️ Struck-through texts (delete): {len(strikes)}",
+            f"- 💬 Editorial comments: {len(comments)}",
+            f"- ✨ Passages to humanize: {len(humanizes)}",
+            "\n## Annotation details:\n"
         ]
         for idx, ann in enumerate(annotations, 1):
-            t = ann.get("type", "nota")
+            t = ann.get("type", "note")
             txt = ann.get("text", "")
             comm = ann.get("comment", "")
-            md_lines.append(f"{idx}. **[{t.upper()}]** \"{txt}\" {f'— Nota: {comm}' if comm else ''}")
+            md_lines.append(f"{idx}. **[{t.upper()}]** \"{txt}\" {f'— Note: {comm}' if comm else ''}")
         (root_path / ".papersmith" / "anotaciones_pdf.md").write_text("\n".join(md_lines), encoding="utf-8")
         
         return JSONResponse({"ok": True, "summary": summary["summary"]})
+
+    @app.post("/api/pdf/ai-audit")
+    async def api_pdf_ai_audit(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"},
+                                status_code=403)
+        try:
+            payload = await request.json()
+        except Exception as e:
+            return JSONResponse({"ok": False, "error": f"Invalid JSON payload: {e}"}, status_code=400)
+
+        text = payload.get("text", "")
+        if not text:
+            block_id = payload.get("block")
+            if block_id:
+                main_tex = root_path / "paper" / "main.tex"
+                if main_tex.is_file():
+                    content = main_tex.read_text(encoding="utf-8", errors="replace")
+                    match = re.search(
+                        rf"%% paper-writing block {re.escape(block_id)} begin[^\n]*\n(.*?)%% paper-writing block {re.escape(block_id)} end",
+                        content,
+                        re.DOTALL,
+                    )
+                    if match:
+                        text = match.group(1).strip()
+            else:
+                # Whole manuscript audit
+                main_tex = root_path / "paper" / "main.tex"
+                if not main_tex.is_file():
+                    return JSONResponse({
+                        "ok": True,
+                        "scope": "manuscript",
+                        "blocks_analyzed": 0,
+                        "style_score": 0.0,
+                        "style_verdict": "clear",
+                        # Deprecated aliases, removed in the next release.
+                        "composite_score": 0.0,
+                        "risk": "low",
+                        "blocks": {},
+                    })
+                content = main_tex.read_text(encoding="utf-8", errors="replace")
+                pattern = re.compile(
+                    r"%% paper-writing block (?P<id>[A-Za-z0-9._-]+) begin[^\n]*\n(?P<body>.*?)%% paper-writing block (?P=id) end",
+                    re.DOTALL,
+                )
+                blocks_data = {}
+                all_blocks_text = []
+                mod = _ai_metrics_module()
+                for match in pattern.finditer(content):
+                    b_id = match.group("id")
+                    b_text = match.group("body").strip()
+                    if b_text:
+                        b_res = mod.analyze_style(b_text)
+                        blocks_data[b_id] = {
+                            "style_score": b_res["style_score"],
+                            "style_verdict": b_res["style_verdict"],
+                            "cliches": b_res.get("overused_phrasing", {}).get("total_count", 0),
+                            # Deprecated aliases, removed in the next release.
+                            "composite_score": b_res["style_score"],
+                            "risk": b_res.get("verdict", "low"),
+                        }
+                        all_blocks_text.append(b_text)
+
+                full_text = "\n\n".join(all_blocks_text)
+                if not full_text:
+                    return JSONResponse({
+                        "ok": True,
+                        "scope": "manuscript",
+                        "blocks_analyzed": 0,
+                        "style_score": 0.0,
+                        "style_verdict": "clear",
+                        # Deprecated aliases, removed in the next release.
+                        "composite_score": 0.0,
+                        "risk": "low",
+                        "blocks": {},
+                    })
+                manuscript_res = mod.analyze_style(full_text)
+                return JSONResponse({
+                    "ok": True,
+                    "scope": "manuscript",
+                    "blocks_analyzed": len(blocks_data),
+                    "style_score": manuscript_res["style_score"],
+                    "style_verdict": manuscript_res["style_verdict"],
+                    "disclosure_notice": manuscript_res.get("disclosure_notice"),
+                    # Deprecated aliases, removed in the next release.
+                    "composite_score": manuscript_res["style_score"],
+                    "risk": manuscript_res.get("verdict", "low"),
+                    "burstiness": manuscript_res.get("burstiness"),
+                    "cliches": manuscript_res.get("cliches"),
+                    "lexical_diversity": manuscript_res.get("lexical_diversity"),
+                    "blocks": blocks_data,
+                })
+
+        if not text:
+            return JSONResponse({"ok": False, "error": "No text or valid block provided to audit"}, status_code=400)
+
+        try:
+            mod = _ai_metrics_module()
+            results = mod.analyze_style(text)
+            return JSONResponse({"ok": True, **results})
+        except Exception as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=500)
 
     @app.post("/api/phase/run")
     async def api_phase_run(request: Request) -> JSONResponse:
@@ -1684,6 +2426,28 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             body["evidence"] = phase.get("evidence", [])
         return JSONResponse(body, status_code=response.status_code)
 
+    @app.post("/api/plausibility/suggest")
+    async def api_plausibility_suggest(request: Request) -> JSONResponse:
+        """Thematic help for phase 2: 3 to 5 keywords in, the Banco LIA items
+        and topics that match plus a proposed /plausibility idea out. Read only:
+        it queries the banco-lia MCP server and never touches the workspace;
+        the operator launches the idea from the phase card."""
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"},
+                                status_code=403)
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = None
+        payload = payload if isinstance(payload, dict) else {}
+        try:
+            result = await asyncio.to_thread(
+                banco_suggest.suggest, payload.get("keywords"), str(payload.get("language") or "es"),
+                root=root_path)
+        except banco_suggest.KeywordsInvalid as exc:
+            return JSONResponse({"ok": False, "code": exc.code, "error": str(exc)}, status_code=422)
+        return JSONResponse(result)
+
     async def _phase_check(request: Request) -> JSONResponse:
         try:
             payload = await request.json()
@@ -1692,19 +2456,19 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         phase_id = str(payload.get("phase_id", ""))
         stage = phase_actions.stage_for(phase_id)
         if stage is None:
-            return JSONResponse({"ok": False, "error": f"fase desconocida: {phase_id}"}, status_code=422)
+            return JSONResponse({"ok": False, "error": f"unknown phase: {phase_id}"}, status_code=422)
 
         if stage == "paper" and not (root_path / "paper" / "main.tex").is_file():
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": "No hay paper/main.tex que compilar: ábrelo primero con /paper-writing (Fase 6).",
+                "message": "There is no paper/main.tex to compile: open it first with /paper-writing (Phase 6).",
                 "outputs": []
             })
         if stage in ("paper", "writing"):
             if not _PAPER_LOCK.acquire(blocking=False):
                 return JSONResponse({"ok": False, "phase_id": phase_id, "stage": stage,
-                                     "error": "Otra compilación de paper/ sigue en curso; espera a que termine."},
+                                     "error": "Another compilation of paper/ is still running; wait for it to finish."},
                                     status_code=409)
             job = _compile_paper if stage == "paper" else _build_manuscript
 
@@ -1728,7 +2492,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": f"Diagramas y figuras técnicas verificadas ({len(figs)} figuras vectoriales optimizadas).",
+                "message": f"Diagrams and technical figures verified ({len(figs)} optimized vector figures).",
                 "outputs": [f"paper/Figures/{f}" for f in figs]
             })
             
@@ -1736,8 +2500,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": f"Plausibilidad: {_candidate_count(root_path)} candidatos en sota-pool/candidates.json; "
-                           f"atlas {'presente' if (root_path / 'sota-pool' / 'atlas.html').is_file() else 'pendiente'}.",
+                "message": f"Plausibility: {_candidate_count(root_path)} candidates in sota-pool/candidates.json; "
+                           f"atlas {'present' if (root_path / 'sota-pool' / 'atlas.html').is_file() else 'pending'}.",
                 "outputs": ["sota-pool/atlas.json", "sota-pool/atlas.html", "sota-pool/candidates.json"]
             })
             
@@ -1745,7 +2509,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": f"Ingestión: {len(_children(root_path / 'guidance' / 'reference-papers'))} referencias ingeridas en guidance/reference-papers/.",
+                "message": f"Ingestion: {len(_children(root_path / 'guidance' / 'reference-papers'))} references ingested in guidance/reference-papers/.",
                 "outputs": [f"guidance/reference-papers/{name}/" for name in _children(root_path / 'guidance' / 'reference-papers')]
             })
             
@@ -1753,7 +2517,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": f"Propuesta: {len(list((root_path / 'proposals').glob('research-concept-*.md')))} revisiones de propuesta en proposals/.",
+                "message": f"Proposal: {len(list((root_path / 'proposals').glob('research-concept-*.md')))} proposal revisions in proposals/.",
                 "outputs": ["proposals/"]
             })
             
@@ -1761,7 +2525,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": f"Andamiaje: {_block_count(root_path)} bloques canónicos en paper/main.tex.",
+                "message": f"Scaffolding: {_block_count(root_path)} canonical blocks in paper/main.tex.",
                 "outputs": ["paper/main.tex", "sections/"]
             })
             
@@ -1769,23 +2533,23 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": "Declaraciones: registra o revisa cada una con /paper-writing mark.",
+                "message": "Declarations: record or review each one with /paper-writing mark.",
                 "outputs": ["paper/main.tex"]
             })
             
         elif stage == "audit":
             record = await asyncio.to_thread(_run_audit, root_path)
             if record is None:
-                message, log = "Ya hay una auditoría en curso: espera su resultado.", ""
+                message, log = "An audit is already running: wait for its result.", ""
             else:
                 if not record["ran"]:
-                    message = "La auditoría no pudo ejecutarse (papersmith no disponible o tiempo agotado)."
+                    message = "The audit could not run (papersmith unavailable or timed out)."
                 elif record["ok"]:
-                    message = "Auditoría superada: smith audit --check-drift sin hallazgos."
+                    message = "Audit passed: smith audit --check-drift with no findings."
                 else:
-                    message = f"La auditoría encontró problemas (código {record['returncode']})."
+                    message = f"The audit found problems (code {record['returncode']})."
                 if not record["written"]:
-                    message += f" No se pudo escribir .papersmith/audit.json: {record['write_error']}"
+                    message += f" Could not write .papersmith/audit.json: {record['write_error']}"
                 log = record["output"][-600:]
             return JSONResponse({
                 "ok": True,
@@ -1799,7 +2563,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             return JSONResponse({
                 "ok": True,
                 "phase_id": phase_id, "stage": stage,
-                "message": f"{phase_id}: se ejecuta desde su recuadro (comando del agente o panel).",
+                "message": f"Phase {phase_actions.STAGES.index(stage) + 1}: it runs from its card (agent command or panel).",
                 "outputs": []
             })
 
@@ -1810,35 +2574,71 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         # fixed path (workspace Python runs in this process; see atlas.py).
         return JSONResponse(atlas.build_atlas(root_path), headers=dict(_PAPER_HEADERS))
 
+    @app.get("/api/atlas/manuscript")
+    def api_atlas_manuscript() -> JSONResponse:
+        # Read-only: the manuscript layer (sota-pool/atlas.manuscript.json) and
+        # whether its inputs changed since it was written. Written by `bib build`,
+        # `verify`, a successful compile, or `smith atlas cited`.
+        return JSONResponse(atlas_manuscript.read_layer(root_path), headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/atlas/manuscript/build")
+    def api_atlas_manuscript_build(request: Request) -> JSONResponse:
+        # Writes only sota-pool/atlas.manuscript.json (never atlas.json).
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "status": "origin",
+                                 "detail": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        try:
+            result = atlas_manuscript.write_layer(root_path)
+        except Exception as exc:  # noqa: BLE001 - reported to the panel
+            result = {"ok": False, "status": "error", "detail": f"{type(exc).__name__}: {exc}"[:300]}
+        code = 200 if result["ok"] else (404 if result["status"] == "absent" else 422)
+        return JSONResponse(result, status_code=code, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/atlas/manuscript-graph")
+    def api_atlas_manuscript_graph() -> JSONResponse:
+        # Read-only: .papersmith/manuscript_graph.json and whether its inputs
+        # changed since it was written. Written by `bib build`, `verify`, a
+        # successful compile, `smith atlas summary` or the build route below.
+        return JSONResponse(manuscript_graph.read_graph(root_path), headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/atlas/manuscript-graph/view")
+    def api_atlas_manuscript_graph_view(lang: str = "en") -> Response:
+        # Offline HTML (no CDN): the stored graph, else a live reading.
+        html = manuscript_graph.view_html(root_path, lang)
+        return Response(html, media_type="text/html; charset=utf-8", headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/atlas/manuscript-graph/build")
+    def api_atlas_manuscript_graph_build(request: Request) -> JSONResponse:
+        # Writes only .papersmith/manuscript_graph.json.
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "status": "origin",
+                                 "detail": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        try:
+            result = manuscript_graph.write_graph(root_path)
+        except Exception as exc:  # noqa: BLE001 - reported to the panel
+            result = {"ok": False, "status": "error", "detail": f"{type(exc).__name__}: {exc}"[:300]}
+        return JSONResponse(result, status_code=200 if result["ok"] else 422,
+                            headers=dict(_PAPER_HEADERS))
+
     @app.get("/api/candidates")
     def api_candidates() -> JSONResponse:
-        cand_file = root_path / "sota-pool" / "candidates.json"
-        if not cand_file.is_file():
-            return JSONResponse({"count": 0, "candidates": [], "families": []}, headers=dict(_PAPER_HEADERS))
-        try:
-            with open(cand_file, "r", encoding="utf-8") as f:
-                candidates = json.load(f)
-            families = sorted(list({c.get("family", "general") for c in candidates if c.get("family")}))
-            return JSONResponse({
-                "count": len(candidates),
-                "candidates": candidates,
-                "families": families
-            }, headers=dict(_PAPER_HEADERS))
-        except Exception as exc:
-            return JSONResponse({"error": str(exc), "count": 0, "candidates": [], "families": []}, status_code=500)
+        pool = candidate_pool(root_path)
+        return JSONResponse({"count": len(pool["candidates"]), **pool}, headers=dict(_PAPER_HEADERS))
 
     @app.get("/api/atlas/candidates/view")
-    def api_atlas_candidates_view() -> Response:
-        cand_file = root_path / "sota-pool" / "candidates.json"
-        candidates = []
-        families = []
-        if cand_file.is_file():
-            try:
-                with open(cand_file, "r", encoding="utf-8") as f:
-                    candidates = json.load(f)
-                families = sorted(list({c.get("family", "general") for c in candidates if c.get("family")}))
-            except Exception:
-                pass
+    def api_atlas_candidates_view(lang: str = "en") -> Response:
+        # English, or Spanish on ?lang=es (localize.py): the view is a page of
+        # its own, so its labels are translated here rather than in JSON.
+        def T(text: str) -> str:
+            return html.escape(localize.translate(text, lang))
+
+        def J(text: str) -> str:
+            return json.dumps(localize.translate(text, lang), ensure_ascii=False).replace("<", "\\u003c")
+
+        pool = candidate_pool(root_path)
+        candidates, families = pool["candidates"], pool["families"]
         
         # Candidates come from scouted literature (titles, abstracts, URLs), so
         # nothing from them reaches the page unescaped: the JSON cannot close
@@ -1850,12 +2650,43 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             f'<option value="{html.escape(str(f), quote=True)}">{html.escape(str(f))}</option>'
             for f in families)
         
+                # Every label of the page, translated once; the f-string below only
+        # indexes this list (3.11 f-strings take no backslashes or nested quotes).
+        _label = [
+            T("SOTA Candidate Matrix"),
+            T("State-of-the-Art (SOTA) Candidate Matrix"),
+            T("Literature Mapping and Methodological Plausibility"),
+            T("← Back to the Main Dashboard"),
+            T("Q1/Q2 Candidate Articles"),
+            T("Thematic Families"),
+            T("SOTA Time Window"),
+            T("Validated Plausibility"),
+            T("Search by title, author, journal, DOI or keyword..."),
+            T("Year (newest)"),
+            T("Year (oldest)"),
+            T("Title (A-Z)"),
+            T("Year"),
+            T("Article & Authors"),
+            T("Journal / Venue"),
+            T("Family / Cluster"),
+            T("Contribution & Plausibility"),
+            J("📄 Abstract ▾"),
+            J("Hide ▴"),
+            J("No articles match that search."),
+            J("Q1 Journal"),
+            J("Methodological plausibility validated"),
+            T("Full Scientific Abstract"),
+            J("No abstract recorded."),
+            T("All authors:"),
+        ]
+        page_lang = "es" if lang in localize.LANGUAGES else "en"
+        all_families = T(f"All Families ({len(families)})")
         html_content = f"""<!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="{page_lang}" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matriz de Candidatos SOTA — {html.escape(root_path.name)}</title>
+  <title>{_label[0]} — {html.escape(root_path.name)}</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
     :root {{
@@ -2056,45 +2887,45 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
       <div class="brand">
         <img src="/smith-logo.png" alt="Smith">
         <div>
-          <h1>Matriz de Candidatos del Estado del Arte (SOTA)</h1>
-          <p>{html.escape(root_path.name)} · Mapeo de Literatura y Plausibilidad Metodológica</p>
+          <h1>{_label[1]}</h1>
+          <p>{html.escape(root_path.name)} · {_label[2]}</p>
         </div>
       </div>
       <div>
-        <a href="/#atlas" class="btn">← Volver al Tablero Principal</a>
+        <a href="/#atlas" class="btn">{_label[3]}</a>
       </div>
     </header>
 
     <div class="stats-bar">
       <div class="stat-chip">
         <div class="stat-chip__val">{len(candidates)}</div>
-        <div class="stat-chip__lbl">Artículos Candidatos Q1/Q2</div>
+        <div class="stat-chip__lbl">{_label[4]}</div>
       </div>
       <div class="stat-chip">
         <div class="stat-chip__val">{len(families)}</div>
-        <div class="stat-chip__lbl">Familias Temáticas</div>
+        <div class="stat-chip__lbl">{_label[5]}</div>
       </div>
       <div class="stat-chip">
         <div class="stat-chip__val">2020 – 2025</div>
-        <div class="stat-chip__lbl">Ventana Temporal SOTA</div>
+        <div class="stat-chip__lbl">{_label[6]}</div>
       </div>
       <div class="stat-chip">
         <div class="stat-chip__val" style="color: var(--ok);">100% PASS</div>
-        <div class="stat-chip__lbl">Plausibilidad Validada</div>
+        <div class="stat-chip__lbl">{_label[7]}</div>
       </div>
     </div>
 
     <div class="toolbar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por título, autor, revista, DOI o palabra clave..." oninput="renderTable()">
+      <input type="text" id="searchInput" class="search-input" placeholder="{_label[8]}" oninput="renderTable()">
       <div style="display: flex; gap: 0.5rem;">
         <select id="familySelect" onchange="renderTable()">
-          <option value="">Todas las Familias ({len(families)})</option>
+          <option value="">{all_families}</option>
           {families_options}
         </select>
         <select id="sortSelect" onchange="renderTable()">
-          <option value="year_desc">Año (más reciente)</option>
-          <option value="year_asc">Año (más antiguo)</option>
-          <option value="title_asc">Título (A-Z)</option>
+          <option value="year_desc">{_label[9]}</option>
+          <option value="year_asc">{_label[10]}</option>
+          <option value="title_asc">{_label[11]}</option>
         </select>
       </div>
     </div>
@@ -2104,11 +2935,11 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         <thead>
           <tr>
             <th style="width: 45px; text-align: center;">#</th>
-            <th style="width: 65px; text-align: center;">Año</th>
-            <th style="min-width: 320px;">Artículo &amp; Autores</th>
-            <th style="width: 180px;">Revista / Venue</th>
-            <th style="width: 160px;">Familia / Clúster</th>
-            <th style="min-width: 260px;">Aporte &amp; Plausibilidad</th>
+            <th style="width: 65px; text-align: center;">{_label[12]}</th>
+            <th style="min-width: 320px;">{_label[13]}</th>
+            <th style="width: 180px;">{_label[14]}</th>
+            <th style="width: 160px;">{_label[15]}</th>
+            <th style="min-width: 260px;">{_label[16]}</th>
             <th style="width: 100px; text-align: center;">Abstract</th>
           </tr>
         </thead>
@@ -2119,6 +2950,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
   <script>
     const CANDIDATES = {candidates_json};
+    const LABEL_SHOW = {_label[17]};
+    const LABEL_HIDE = {_label[18]};
     function esc(v) {{
       return String(v ?? '').replace(/[&<>"']/g, ch => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}})[ch]);
     }}
@@ -2152,7 +2985,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
       const tbody = document.getElementById('tableBody');
       tbody.innerHTML = '';
       if (list.length === 0) {{
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">No se encontraron artículos con ese criterio de búsqueda.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">' + esc({_label[19]}) + '</td></tr>';
         return;
       }}
 
@@ -2169,10 +3002,10 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
               ${{c.identifier ? `<a href="${{esc(safeUrl(c.source_url || ('https://doi.org/' + c.identifier)))}}" target="_blank" rel="noopener noreferrer" class="badge badge--info">🔗 ${{esc(c.identifier)}}</a>` : ''}}
             </div>
           </td>
-          <td><span style="font-style: italic; color: var(--text-dim);">${{esc(c.venue || 'Revista Q1')}}</span></td>
+          <td><span style="font-style: italic; color: var(--text-dim);">${{esc(c.venue || {_label[20]})}}</span></td>
           <td><span class="badge ${{getFamilyBadgeClass(c.family)}}">${{esc(c.family || 'general')}}</span></td>
-          <td><div style="font-size: 0.78rem; color: var(--text); background: rgba(56, 189, 248, 0.05); padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 2px solid var(--accent);">${{esc(c.plausibility_note || 'Plausibilidad metodológica validada')}}</div></td>
-          <td style="text-align: center;"><button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="toggleAbs(${{idx}})" id="btn-${{idx}}">📄 Resumen ▾</button></td>
+          <td><div style="font-size: 0.78rem; color: var(--text); background: rgba(56, 189, 248, 0.05); padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 2px solid var(--accent);">${{esc(c.plausibility_note || {_label[21]})}}</div></td>
+          <td style="text-align: center;"><button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="toggleAbs(${{idx}})" id="btn-${{idx}}">${{esc(LABEL_SHOW)}}</button></td>
         `;
         tbody.appendChild(tr);
 
@@ -2181,9 +3014,9 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         trAbs.style.display = 'none';
         trAbs.innerHTML = `
           <td colspan="7" style="background: var(--surface-2); padding: 1rem 1.25rem;">
-            <div style="font-weight: 700; color: var(--accent); font-size: 0.8rem; margin-bottom: 0.35rem; text-transform: uppercase;">Resumen Científico Completo</div>
-            <p style="font-size: 0.81rem; line-height: 1.6; color: var(--text); text-align: justify; margin-bottom: 0.5rem;">${{esc(c.abstract || 'Sin resumen registrado.')}}</p>
-            <div style="font-size: 0.74rem; color: var(--text-dim);"><strong>Autores completos:</strong> ${{ esc((c.authors || []).join(', ')) }}</div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 0.8rem; margin-bottom: 0.35rem; text-transform: uppercase;">{_label[22]}</div>
+            <p style="font-size: 0.81rem; line-height: 1.6; color: var(--text); text-align: justify; margin-bottom: 0.5rem;">${{esc(c.abstract || {_label[23]})}}</p>
+            <div style="font-size: 0.74rem; color: var(--text-dim);"><strong>{_label[24]}</strong> ${{ esc((c.authors || []).join(', ')) }}</div>
           </td>
         `;
         tbody.appendChild(trAbs);
@@ -2195,7 +3028,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
       const btn = document.getElementById(`btn-${{idx}}`);
       const open = row.style.display === 'none';
       row.style.display = open ? 'table-row' : 'none';
-      btn.textContent = open ? 'Ocultar ▴' : '📄 Resumen ▾';
+      btn.textContent = open ? LABEL_HIDE : LABEL_SHOW;
     }}
 
     renderTable();
@@ -2235,6 +3068,212 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         else:
             status_code = 422
         return JSONResponse(result, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    # ------------------------------------------------- journals and venues
+    # The PDF Preview tab's journal finder and venue adapter. Reads are
+    # bounded and contained; every POST is same-origin; nothing here submits
+    # anything. A refusal keeps the code of the CLI or verb that gave it.
+    def _slug_or_400(slug: str) -> JSONResponse | None:
+        if not paper_preview.VENUE_SLUG_RE.match(slug):
+            return JSONResponse(_venue_error("VENUE_SLUG_INVALID",
+                                             "a venue slug is lowercase letters, digits and hyphens"),
+                                status_code=400, headers=dict(_PAPER_HEADERS))
+        return None
+
+    async def _json_object(request: Request) -> dict[str, Any] | None:
+        try:
+            payload = await request.json()
+        except Exception:  # noqa: BLE001 - any unreadable body is a bad request
+            return None
+        return payload if isinstance(payload, dict) else None
+
+    def _forbidden() -> JSONResponse:
+        return JSONResponse({"ok": False, "error": "FORBIDDEN", "code": "FORBIDDEN",
+                             "message": "cross-origin request rejected"},
+                            status_code=403, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/journals")
+    def api_journals() -> JSONResponse:
+        return JSONResponse(_journals_state(root_path), headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/journals/search")
+    async def api_journals_search(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return _forbidden()
+        try:
+            payload = await request.json()
+        except Exception:  # noqa: BLE001
+            payload = None
+        argv, refusal = _search_arguments(payload)
+        if refusal is not None:
+            return JSONResponse(refusal, status_code=422, headers=dict(_PAPER_HEADERS))
+        if not _JOURNAL_LOCK.acquire(blocking=False):
+            body, status_code = _journal_error("SEARCH_RUNNING", "a journal search is already running", 409)
+            return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+        def locked_search() -> tuple[dict[str, Any], int]:
+            # Released by the worker thread, so a cancelled request never
+            # frees the lock while the CLI still runs.
+            try:
+                return _run_journal_cli(root_path, ["search", "--workspace", str(root_path), *argv],
+                                        JOURNAL_SEARCH_TIMEOUT_SECONDS)
+            finally:
+                _JOURNAL_LOCK.release()
+
+        body, status_code = await asyncio.to_thread(locked_search)
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/journals/sjr")
+    async def api_journals_sjr(request: Request) -> JSONResponse:
+        # The raw CSV is the request body (no multipart dependency); its file
+        # name and year travel in the query string.
+        if not origin_is_same(request):
+            return _forbidden()
+        year_text = request.query_params.get("year")
+        year = None
+        if year_text:
+            if not year_text.isdigit() or not SJR_FIRST_YEAR <= int(year_text) <= time.gmtime().tm_year + 1:
+                body, _ = _journal_error("FILTER_INVALID", f"year must be {SJR_FIRST_YEAR} to next year")
+                return JSONResponse(body, status_code=422, headers=dict(_PAPER_HEADERS))
+            year = int(year_text)
+        too_large = _journal_error("FILE_TOO_LARGE", f"the upload exceeds {SJR_UPLOAD_MAX_BYTES} bytes", 413)
+        declared = request.headers.get("content-length", "")
+        if declared.isdigit() and int(declared) > SJR_UPLOAD_MAX_BYTES:
+            return JSONResponse(too_large[0], status_code=413, headers=dict(_PAPER_HEADERS))
+        chunks: list[bytes] = []
+        total = 0
+        async for chunk in request.stream():
+            total += len(chunk)
+            if total > SJR_UPLOAD_MAX_BYTES:
+                return JSONResponse(too_large[0], status_code=413, headers=dict(_PAPER_HEADERS))
+            chunks.append(chunk)
+        if total == 0:
+            body, _ = _journal_error("SJR_FILE_INVALID", "the upload is empty")
+            return JSONResponse(body, status_code=422, headers=dict(_PAPER_HEADERS))
+        body, status_code = await asyncio.to_thread(
+            _import_sjr, root_path, b"".join(chunks), request.query_params.get("name", ""), year)
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/venues")
+    def api_venues() -> JSONResponse:
+        try:
+            return JSONResponse(_venue_list(root_path), headers=dict(_PAPER_HEADERS))
+        except Exception as exc:  # noqa: BLE001 - the card shows the failure, the page stays up
+            return JSONResponse({"ok": False, "error": "INTERNAL_ERROR", "message": str(exc), "venues": []},
+                                status_code=500, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/venues/select")
+    async def api_venues_select(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return _forbidden()
+        payload = await _json_object(request)
+        if payload is None:
+            return JSONResponse(_venue_error("SELECT_MODE_REQUIRED", "expected {candidate} or {journal, issn}"),
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+
+        def select() -> tuple[dict[str, Any], int]:
+            module = _venue_module()
+
+            def run() -> dict[str, Any]:
+                candidate, journal, issn = payload.get("candidate"), payload.get("journal"), payload.get("issn")
+                if candidate and (journal or issn):
+                    raise module.Refused("SELECT_MODE_CONFLICT", "give a candidate, or a journal with its ISSN, not both")
+                if not candidate and not (journal and issn):
+                    raise module.Refused("SELECT_MODE_REQUIRED", "give a candidate, or a journal with its ISSN")
+                for value in (candidate, journal, issn):
+                    if value is not None and not isinstance(value, str):
+                        raise module.Refused("SELECT_MODE_REQUIRED", "candidate, journal and issn are text")
+                slug = _venue_slug_for(root_path, payload)
+                return module.select(root_path / "paper", slug, candidate=candidate or None,
+                                     journal=journal or None, issn=issn or None)
+            return _venue_call(run)
+
+        body, status_code = await asyncio.to_thread(select)
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/venues/{slug}")
+    def api_venue(slug: str) -> JSONResponse:
+        refused = _slug_or_400(slug)
+        if refused is not None:
+            return refused
+        try:
+            body, status_code = _venue_detail(root_path, slug)
+        except Exception as exc:  # noqa: BLE001
+            body, status_code = {"ok": False, "error": "INTERNAL_ERROR", "message": str(exc)}, 500
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/venues/{slug}/approve")
+    async def api_venue_approve(slug: str, request: Request) -> JSONResponse:
+        # The operator's own button: like "Validar diagrama", a request with
+        # no Origin header (curl, an agent's shell) is refused too, so a
+        # `via: dashboard` record always came from the page.
+        if not request.headers.get("origin") or not origin_is_same(request):
+            return _forbidden()
+        refused = _slug_or_400(slug)
+        if refused is not None:
+            return refused
+        payload = await _json_object(request)
+        statement = payload.get("statement") if payload else None
+        digest = payload.get("plan_sha256") if payload else None
+        if not isinstance(statement, str) or not isinstance(digest, str):
+            return JSONResponse(_venue_error("STATEMENT_EMPTY", "expected {statement, plan_sha256} as text"),
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+        body, status_code = await asyncio.to_thread(
+            _venue_call, lambda: _venue_module().approve(
+                root_path / "paper", slug, statement=statement, plan_sha256=digest, via="dashboard"))
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/venues/{slug}/build")
+    async def api_venue_build(slug: str, request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return _forbidden()
+        refused = _slug_or_400(slug)
+        if refused is not None:
+            return refused
+        if not _PAPER_LOCK.acquire(blocking=False):
+            return JSONResponse({"ok": False, "error": "PAPER_BUSY",
+                                 "message": "Another compilation of paper/ is still running; wait for it to finish."},
+                                status_code=409, headers=dict(_PAPER_HEADERS))
+
+        def locked_build() -> tuple[dict[str, Any], int]:
+            try:
+                return _venue_call(lambda: _venue_module().build(root_path / "paper", slug))
+            finally:
+                _PAPER_LOCK.release()
+
+        body, status_code = await asyncio.to_thread(locked_build)
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/paper/compile")
+    async def api_paper_compile(request: Request) -> JSONResponse:
+        # `?venue=<slug>` compiles paper/venues/<slug>/main.tex; without it the
+        # canonical paper/main.tex. Same sequence, same lock as the phase card.
+        if not origin_is_same(request):
+            return _forbidden()
+        slug = request.query_params.get("venue")
+        if slug is not None:
+            refused = _slug_or_400(slug)
+            if refused is not None:
+                return refused
+            if paper_preview.venue_directory(root_path, slug) is None:
+                return JSONResponse(_venue_error("VENUE_ABSENT", f"no venue {slug!r}"),
+                                    status_code=404, headers=dict(_PAPER_HEADERS))
+        if not _PAPER_LOCK.acquire(blocking=False):
+            return JSONResponse({"ok": False, "error": "PAPER_BUSY",
+                                 "message": "Another compilation of paper/ is still running; wait for it to finish."},
+                                status_code=409, headers=dict(_PAPER_HEADERS))
+
+        def locked_compile() -> tuple[dict[str, Any], int]:
+            try:
+                return _compile_paper(root_path) if slug is None else _compile_venue(root_path, slug)
+            finally:
+                _PAPER_LOCK.release()
+
+        try:
+            body, status_code = await asyncio.to_thread(locked_compile)
+        except Exception as exc:  # noqa: BLE001
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=500, headers=dict(_PAPER_HEADERS))
+        return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
 
     # ---------------------------------------------------------------- terminal
     app.state.terminal = terminals
@@ -2500,9 +3539,34 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         return JSONResponse(novelty_graph.build_novelty_graph(root_path), headers=dict(_PAPER_HEADERS))
 
     @app.get("/api/atlas/novelty/view")
-    def api_atlas_novelty_view() -> Response:
-        html = novelty_graph.build_novelty_viewer_html(root_path)
+    def api_atlas_novelty_view(lang: str = "en") -> Response:
+        html = novelty_graph.build_novelty_viewer_html(root_path, lang)
         return Response(html, media_type="text/html; charset=utf-8", headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/novelty/status")
+    def api_novelty_status() -> JSONResponse:
+        overview = _novelty_gate().get_novelty_overview(root_path)
+        return JSONResponse(overview, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/novelty/decision")
+    async def api_novelty_decision(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"},
+                                status_code=403)
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        action = str(payload.get("action", "") or "")
+        notes = str(payload.get("notes", "") or "")
+        actor = str(payload.get("actor", "operator") or "operator")
+        try:
+            record = _novelty_gate().record_decision(root_path, action, rationale=notes, actor=actor)
+            return JSONResponse({"ok": True, "action": action, "gate": record},
+                                headers=dict(_PAPER_HEADERS))
+        except _novelty_gate().NoveltyRefusal as ref:
+            return JSONResponse({"ok": False, "error": ref.code, "message": ref.message},
+                                status_code=422)
 
     @app.get("/api/decisions")
     def api_decisions(source: str | None = None,
@@ -2519,7 +3583,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
     @app.get("/api/ai-history")
     def api_ai_history() -> JSONResponse:
-        # The Historia con IA pane: each phase's gate, colour and timeline,
+        # The AI History pane: each phase's gate, colour and timeline,
         # read-only from decisions, revisions and this workspace's transcripts.
         try:
             phases = json.loads(bytes(api_status_adapter().body)).get("fases") or []
@@ -2786,7 +3850,7 @@ def open_browser(url: str) -> None:
 
 def warm_caches(root: Path, *extra: Callable[[], Any]) -> None:
     """Fill the slow caches before the first visit: the experiments tab's
-    interpreter and CLI probes, the chat sessions Historia con IA reads and
+    interpreter and CLI probes, the chat sessions AI History reads and
     ``extra`` (``main`` passes the Smith Doctor report). Runs off the request
     path; a failure only means the first visit pays."""
     for warm in (lambda: experiments_view.get_experiments_view(root),

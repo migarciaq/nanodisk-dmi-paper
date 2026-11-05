@@ -168,12 +168,54 @@ relative to the product folder `<Name>/`. One folder per experiment (`Results/e1
 | `Results/tables/**`, or `Results/<experiment>/tables/**` | The experiment's tables | `csv`, `md` or `json` files, in a `tables` folder at any depth. |
 | `Results/summary.json`, or `Results/<experiment>/summary.json` | The run's headline numbers | One JSON object; a `summary.json` deeper than one experiment folder is not read. |
 | `Results/significance*.json` | The significance table | A JSON list of objects with the keys `comparison`, `test`, `statistic`, `p_value`, `p_adjusted`, `correction`, `effect_size`, `effect_size_name`, `ci_low`, `ci_high`, `n` and `alpha`. |
+| `Results/significance*.json` (optional keys) | Which hypothesis a row tests | Each row may also carry `hypothesis` (the id in the protocol's hypothesis matrix) and `experiment` (its `[exp:E#]`); the panel reads and shows them, and the discussion's `significance:<comparison>` evidence resolves against the row's `comparison`. |
+| `Results/qualitative/**` | Qualitative, interpretability and explainability figures | `png`, `svg`, `jpg` or `pdf` files (saliency or attribution maps, attention, embeddings, error cases). The panel shows them in their own gallery, never among the generic figures. |
+| `Results/discussion.json` | The results discussion | One JSON object, schema 1, written by `discussion_cli.py scaffold` and completed from the results on disk; see [After the runs](#after-the-runs-the-results-discussion). |
 
 The test, correction and effect size written there are the ones the bound
 experiments revision declares (see `experimental-deliberation`'s **Choosing
 the significance test by experiment type**); the instrumentation stage is not
 closed for an experiment whose declared significance table has nowhere to
 land.
+
+### Figures that enter the manuscript
+
+Every figure under `figures/` may be placed in the paper, and
+`paper_cli.py place` refuses one that would print badly. Draw them with the
+shipped helper, `assets/kit/ps_figures.py`: copy it into the target
+repository beside the plotting code (matplotlib lives there, never in the
+papersmith environment) and call it in every figure:
+
+```python
+from ps_figures import apply_style, save_figure
+
+apply_style(body_pt=10, printed_width_fraction=0.8)   # the manuscript's body size and inclusion width
+fig, ax = plt.subplots()                               # already the printed size
+ax.plot(...); ax.set_xlabel(...); ax.set_ylabel(...)  # no set_title, no suptitle
+save_figure(fig, "Results/figures/accuracy.pdf", png_preview=True)
+```
+
+- **PDF with embedded text.** The manuscript copy is a vector PDF (TrueType
+  fonts embedded, `pdf.fonttype 42`); a PNG is only a preview. `place`
+  refuses a plot without a text layer (`FIGURE_NO_TEXT_LAYER`).
+- **Tight, transparent, no wasted space.** `save_figure` writes
+  `savefig(pdf, bbox_inches="tight", pad_inches=0.02, transparent=True)`;
+  `place` refuses a full-page background (`FIGURE_FULL_PAGE_BACKGROUND`) and a
+  margin wider than 4 pt (`FIGURE_MARGIN_WASTE`).
+- **Text between 70 % and 90 % of the body, at printed size.** `apply_style`
+  makes the figure its printed size (scale ~1) and sets axis labels to 0.80 x
+  the body and ticks, legend and annotations to 0.75 x the body, leaving
+  room for the ~10 % enlargement a tight crop causes; `place` refuses a span
+  below 0.70 x body (`FIGURE_TEXT_BELOW_PRINT_FLOOR`) or above 0.90 x body
+  (`FIGURE_TEXT_ABOVE_PRINT_CAP`) at the width the figure's provenance
+  declares as `"printedWidthFraction"` (default 1.0, the full text width).
+- **No title in the figure.** The caption carries it. `save_figure` refuses
+  a figure with `set_title`/`suptitle`, and `place` refuses a title row above
+  the plotting area (`FIGURE_IN_FIGURE_TITLE`).
+
+A photograph or micrograph (a raster by nature) declares
+`"figureKind": "image"` in its provenance record; it is held to every rule
+except the text layer.
 
 The panel classifies a product folder by its checklist holder: one holding
 `Experimental_AGREED.md` is a full experiment (this skill), and one holding
@@ -243,7 +285,7 @@ and each agent's first instruction is to load this file.
 | Stretch | Delegated to | Begins after | Ends at | Measure this before delegating |
 | --- | --- | --- | --- | --- |
 | Build | this skill delegates to the `experiments-build` agent | the object-to-map is approved | every declared measurement has a place to land (`instrumentation`) | `verify` -- the protocol's declared steps must already be traced to runnable commands |
-| Review | this skill delegates to the `experiments-reviewer` agent | every declared measurement has a place to land (`instrumentation`) | a findings report on code quality, optimisation, remote GPU use and statistical tests, read by the operator before the rehearsal and the launch | `verify` -- every declared measurement resolves, so the code under review is the code that will run |
+| Review | this skill delegates to the `experiments-reviewer` agent | every declared measurement has a place to land (`instrumentation`) | a findings report on code quality, optimisation, remote GPU use and statistical tests, read by the operator before the rehearsal and the launch; persisted as `<Product>/Results/reviewer_report.json` and `reviewer_report.md` pinned in `panel.json` | `verify` -- every declared measurement resolves, so the code under review is the code that will run |
 | Walk | this skill delegates to the `experiments-walk` agent | each step's placement is decided | the launch the operator must authorize | `verify` -- `undeclaredPlacement` is empty, so every step says where it runs |
 
 Each agent also refuses from inside when it finds itself before its own start --
@@ -502,6 +544,22 @@ narrowed to what this domain actually has:
    re-documents that table or re-asks its own gate; this skill drives the
    same shared scripts (`REMOTE_EXECUTION_CLI_SCRIPT` et al., already
    `FORGE_ROOT`-derived) rather than rebuilding them.
+
+## After the runs: the results discussion
+
+When the full run's results are on disk, the experiments close with one `Results/discussion.json` per product: the hypothesis verdicts backed by their tests, the novelty justification, the qualitative or interpretability analysis, and a summarized discussion. The dashboard shows it per stage and gates sub-phase 5.11 on a **complete** discussion; a run with results and no checked discussion has not finished. The measures, the hypothesis matrix, the novelty claim and the analyses it reports against were decided in the protocol (`experimental-deliberation`, *Deliberating the results discussion before the run*); this step reads them back and never decides them again.
+
+```bash
+python skills/_core/results/discussion_cli.py scaffold --product implementations/<repo>/<Name>
+python skills/_core/results/discussion_cli.py check    --product implementations/<repo>/<Name>
+python skills/_core/results/discussion_cli.py status   --product implementations/<repo>/<Name>
+```
+
+1. **`scaffold`** reads the holder to set the stage (`Experimental_AGREED.md` is `full`), binds the latest `experiments-*-vNN.md`, and writes one hypothesis per `## Experiment [exp:E#]` with its declared hypothesis and success criterion copied verbatim, every verdict `pending`, and the figures, tables and significance comparisons that exist listed under `available_evidence`. It refuses `DISCUSSION_EXISTS` rather than overwrite a file that is there.
+2. **Fill it from the results on disk, and only from them.** Never invent a number: each `observed` is read from a table, `summary.json` or a significance row, and a number with no source in `Results/` does not go in. Each verdict follows from the hypothesis's declared criterion and its significance row (`supported`, `partially_supported`, `not_supported`, `inconclusive`), with the criterion quoted in the `rationale`; a result that disagrees with the hypothesis is reported as it came out, as `not_supported` or `inconclusive`, never softened. Do not change the criterion, the test or the metric to fit what was measured; that is a change to the protocol and goes back through `experimental-deliberation`. The `novelty` verdict names the comparison that justifies it. Write the qualitative figures under `Results/qualitative/`, with their method and reading, or state in `qualitative_not_applicable` the reason none applies.
+3. **At the full stage, every decided hypothesis cites a `significance:<comparison>`** row from `Results/significance*.json`: a `supported`, `partially_supported` or `not_supported` verdict with no test behind it is an error, not a warning. Give the significance rows their `hypothesis` and `experiment` keys so the panel can link them.
+4. **Repeat `check` until the status is `complete`.** `invalid` lists errors to fix (a verdict outside the enum, evidence that does not exist, a `significance:` that matches no row); `draft` means valid with a hypothesis or the novelty still `pending`. Fix the file, never the check.
+5. **Declare the two new outputs** in the benchmark's `records` (`Results/discussion.json`, `Results/qualitative`), or `verify` reports them under `undeclaredRecords`.
 
 ## Entry command
 

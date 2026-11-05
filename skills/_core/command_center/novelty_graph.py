@@ -9,142 +9,444 @@ framework; the test suite carries one worked example under ``tests/fixtures/``.
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
+from . import localize, model_spec
+
+#: The display fields of the graph (localize.py): labels the framework wrote.
+#: Ids, groups, colours, links' ends, file references and page numbers are
+#: never touched.
+NOVELTY_FIELDS = frozenset({
+    "title", "target_journal", "authors", "summary", "nodes.label", "nodes.category", "nodes.badge",
+    "nodes.desc", "nodes.rhetorical_question", "nodes.paragraph_text", "nodes.metrics",
+    "nodes.novelty_claim", "nodes.thesis_ref", "nodes.section_ref", "links.label",
+})
+
+GRAPH_REL = ".papersmith/novelty_graph.json"
+LANGUAGE_NOTICE = ("This graph ({file}) is not written in English (fields: {fields}). The dashboard "
+                   "shows workspace files as written; ask /proposal-deliberation to rewrite it in English.")
+
+
+def _language_banner(data: dict[str, Any], lang: str) -> str:
+    """The viewer's notice for a graph that is not English, or nothing."""
+    notice = data.get("language_notice")
+    if not isinstance(notice, dict):
+        return ""
+    text = LANGUAGE_NOTICE.format(file=notice.get("file", GRAPH_REL),
+                                  fields=", ".join(notice.get("fields") or []))
+    return ('<div id="langnote" role="status" style="margin:0 0 6px;font-size:12px;color:#e8b339">'
+            f"{html.escape(localize.translate(text, lang))}</div>")
+
+
 def build_novelty_graph(root_path: Path | None = None) -> dict[str, Any]:
     """The workspace's own ``.papersmith/novelty_graph.json`` when it holds a
-    graph, else a neutral initial graph named after the workspace."""
+    graph, else a neutral initial graph named after the workspace.
+
+    The workspace's graph is English like every artifact an agent writes and
+    is drawn as written; one whose prose reads as Spanish carries a
+    ``language_notice`` naming those fields (``model_spec.language_notice``)."""
     if root_path is not None:
         own = Path(root_path) / ".papersmith" / "novelty_graph.json"
         try:
             data = json.loads(own.read_text(encoding="utf-8"))
             if isinstance(data, dict) and isinstance(data.get("nodes"), list):
+                notice = model_spec.language_notice(data, GRAPH_REL)
+                if notice:
+                    data["language_notice"] = notice
                 return data
         except (OSError, ValueError):
             pass
 
     project_name = root_path.name if root_path else "Paper"
     return {
-        "title": f"Grafo 3D de Novedad e Ideas del Manuscrito — {project_name}",
-        "target_journal": "Objetivo Editorial",
-        "authors": "Equipo de Investigación",
+        "title": f"3D Graph of the Manuscript's Novelty and Ideas — {project_name}",
+        "target_journal": "Editorial Target",
+        "authors": "Research Team",
         "project": project_name,
-        "summary": f"Estructura conceptual en fase inicial para {project_name}. Los nodos semánticos se pueblan durante las fases 2 (SOTA), 4 (Deliberación de Propuesta) y 5 (PoC Experimental).",
+        "summary": f"Conceptual structure at an initial stage for {project_name}. The semantic nodes are populated during phases 2 (SOTA), 4 (Proposal Deliberation) and 5 (Experimental PoC).",
         "nodes": [
             {
                 "id": "core-project",
-                "label": f"{project_name}: Propuesta en Deliberación",
+                "label": f"{project_name}: Proposal under Deliberation",
                 "group": "core",
                 "color": "#38bdf8",
                 "size": 9.0,
-                "category": "Contribución Global",
-                "badge": "ARQUITECTURA PRINCIPAL",
-                "desc": f"Marco de trabajo e investigación para {project_name} en fase inicial de formulación.",
-                "rhetorical_question": f"¿Cuál es la hipótesis central y contribución esperada de {project_name}?",
-                "paragraph_text": f"El proyecto {project_name} se encuentra en etapa inicial de deliberación de propuesta científica y acoplamiento con el estado del arte.",
-                "metrics": "Fase 1 completada (Harness). Fases de deliberación y experimentación pendientes.",
-                "novelty_claim": "Innovación metodológica y teórica en formalización.",
-                "thesis_ref": "Insumos en guidance/",
+                "category": "Overall Contribution",
+                "badge": "MAIN ARCHITECTURE",
+                "desc": f"Working and research framework for {project_name}, at an initial formulation stage.",
+                "rhetorical_question": f"What is the central hypothesis and expected contribution of {project_name}?",
+                "paragraph_text": f"The {project_name} project is at an initial stage of scientific proposal deliberation and coupling with the state of the art.",
+                "metrics": "Phase 1 complete (Harness). Deliberation and experimentation phases pending.",
+                "novelty_claim": "Methodological and theoretical innovation under formalization.",
+                "thesis_ref": "Inputs in guidance/",
                 "pdf_page": 1,
-                "section_ref": "Sección 1 (Introducción)",
+                "section_ref": "Section 1 (Introduction)",
                 "paper_blocks": ["title-and-keywords.title", "abstract.slot-1", "introduction.block-1"]
             },
             {
                 "id": "hub-problem",
-                "label": "Problema & Brecha Técnica",
+                "label": "Problem & Technical Gap",
                 "group": "problem",
                 "color": "#ef4444",
                 "size": 7.0,
-                "category": "Desafíos",
-                "badge": "BRECHA CIENTÍFICA",
-                "desc": "Limitaciones y cuellos de botella en las aproximaciones actuales.",
-                "rhetorical_question": "¿Qué problema fundamental no resuelto aborda esta investigación?",
-                "paragraph_text": "Pendiente de formalización durante Fase 4.",
-                "metrics": "Pendiente",
-                "novelty_claim": "Definición rigurosa de la brecha científica.",
+                "category": "Challenges",
+                "badge": "SCIENTIFIC GAP",
+                "desc": "Limitations and bottlenecks in current approaches.",
+                "rhetorical_question": "What fundamental unsolved problem does this research address?",
+                "paragraph_text": "Pending formalization during Phase 4.",
+                "metrics": "Pending",
+                "novelty_claim": "Rigorous definition of the scientific gap.",
                 "thesis_ref": "proposals/",
                 "pdf_page": 1,
-                "section_ref": "Sección 1 (Introducción)",
+                "section_ref": "Section 1 (Introduction)",
                 "paper_blocks": ["abstract.slot-2", "introduction.block-2"]
             },
             {
                 "id": "hub-sota",
-                "label": "Constelación SOTA & Baselines",
+                "label": "SOTA Constellation & Baselines",
                 "group": "sota",
                 "color": "#10b981",
                 "size": 7.0,
-                "category": "Estado del Arte",
-                "badge": "LITERATURA Q1",
-                "desc": "Mapeo de sistemas comparativos y papers de referencia.",
-                "rhetorical_question": "¿Cuáles son los baselines de referencia frente a los cuales se contrastará la propuesta?",
-                "paragraph_text": "Atlas 3D en construcción en sota-pool/.",
-                "metrics": "Pendiente",
-                "novelty_claim": "Taxonomía comparativa con literatura especializada.",
+                "category": "State of the Art",
+                "badge": "Q1 LITERATURE",
+                "desc": "Mapping of comparison systems and reference papers.",
+                "rhetorical_question": "Which reference baselines will the proposal be contrasted against?",
+                "paragraph_text": "3D atlas under construction in sota-pool/.",
+                "metrics": "Pending",
+                "novelty_claim": "Comparative taxonomy with specialized literature.",
                 "thesis_ref": "sota-pool/atlas.json",
                 "pdf_page": 3,
-                "section_ref": "Sección 2 (Related Work)",
+                "section_ref": "Section 2 (Related Work)",
                 "paper_blocks": ["related-work.rw-preamble", "related-work.rw-panorama"]
             },
             {
                 "id": "hub-novelty",
-                "label": "Metodología & Arquitectura",
+                "label": "Methodology & Architecture",
                 "group": "novelty",
                 "color": "#f59e0b",
                 "size": 7.0,
-                "category": "Innovación",
-                "badge": "PILAR METODOLÓGICO",
-                "desc": "Componentes, formulación matemática y diseño del sistema.",
-                "rhetorical_question": "¿Cuál es la metodología o arquitectura propuesta para resolver la brecha?",
-                "paragraph_text": "Pendiente de especificación formal.",
-                "metrics": "Pendiente",
-                "novelty_claim": "Innovación algorítmica / arquitectónica.",
+                "category": "Innovation",
+                "badge": "METHODOLOGICAL PILLAR",
+                "desc": "Components, mathematical formulation and system design.",
+                "rhetorical_question": "What methodology or architecture is proposed to close the gap?",
+                "paragraph_text": "Pending formal specification.",
+                "metrics": "Pending",
+                "novelty_claim": "Algorithmic / architectural innovation.",
                 "thesis_ref": "sections/01-materials-and-methods.md",
                 "pdf_page": 4,
-                "section_ref": "Sección 3 (Materials and Methods)",
+                "section_ref": "Section 3 (Materials and Methods)",
                 "paper_blocks": ["materials-and-methods.mm-preamble", "materials-and-methods.mm-proposal"]
             },
             {
                 "id": "hub-eval",
-                "label": "Validación Empírica & Experimentos",
+                "label": "Empirical Validation & Experiments",
                 "group": "eval",
                 "color": "#a855f7",
                 "size": 7.0,
-                "category": "Metrología",
-                "badge": "PROTOCOLO POC",
-                "desc": "Diseño experimental, métricas de éxito y contrastes empíricos.",
-                "rhetorical_question": "¿Cómo se validarán cuantitativamente las hipótesis del trabajo?",
-                "paragraph_text": "Plan experimental en experiments/.",
-                "metrics": "Pendiente",
-                "novelty_claim": "Criterios de éxito reproducibles.",
+                "category": "Metrology",
+                "badge": "POC PROTOCOL",
+                "desc": "Experimental design, success metrics and empirical contrasts.",
+                "rhetorical_question": "How will the work's hypotheses be validated quantitatively?",
+                "paragraph_text": "Experimental plan in experiments/.",
+                "metrics": "Pending",
+                "novelty_claim": "Reproducible success criteria.",
                 "thesis_ref": "experiments/",
                 "pdf_page": 5,
-                "section_ref": "Sección 4 (Experimental Setup)",
+                "section_ref": "Section 4 (Experimental Setup)",
                 "paper_blocks": ["experimental-setup.es-preamble", "results-and-discussion.rd-general-task"]
             }
         ],
         "links": [
-            {"source": "core-project", "target": "hub-problem", "label": "aborda", "value": 3.0},
-            {"source": "core-project", "target": "hub-sota", "label": "supera", "value": 3.0},
-            {"source": "core-project", "target": "hub-novelty", "label": "implementa", "value": 4.0},
-            {"source": "core-project", "target": "hub-eval", "label": "valida con", "value": 3.5}
+            {"source": "core-project", "target": "hub-problem", "label": "addresses", "value": 3.0},
+            {"source": "core-project", "target": "hub-sota", "label": "surpasses", "value": 3.0},
+            {"source": "core-project", "target": "hub-novelty", "label": "implements", "value": 4.0},
+            {"source": "core-project", "target": "hub-eval", "label": "validates with", "value": 3.5}
         ]
     }
 
 
-def build_novelty_viewer_html(root_path: Path | None = None) -> str:
-    """Generate the full responsive 3D WebGL viewer for the novelty graph,
-    matching the exact style, typography, libraries, and constellation aesthetics of SOTA Atlas."""
-    data = build_novelty_graph(root_path)
-    graph_json = json.dumps(data, ensure_ascii=False)
-    graph_title = html.escape(str(data.get("title", "Grafo 3D de Novedad e Ideas del Manuscrito")))
+def _load_render_atlas():
+    for candidate in (
+        Path(__file__).resolve().parents[1] / "plausibility" / "scripts" / "render_atlas.py",
+        Path(__file__).resolve().parents[2] / "plausibility" / "scripts" / "render_atlas.py",
+    ):
+        if candidate.is_file():
+            import importlib.util  # noqa: PLC0415
+            spec = importlib.util.spec_from_file_location("render_atlas", candidate)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    return None
+
+
+def build_novelty_constellation(data: dict[str, Any]) -> dict[str, Any]:
+    """Convert a novelty graph (nodes, links) into a rich 3D Solar Constellation.
+
+    Each node becomes a full solar system with:
+      - Orbit 0 (sun): Concept name, description, badge and main paragraph.
+      - Orbit 1 (quest): Rhetorical question and research hypothesis (slot: topic_ai).
+      - Orbit 1 (claim): Specific novelty claim and scientific delta (slot: novelty).
+      - Orbit 1 (challenge): Scientific gap, problem or bottleneck (slot: problem).
+      - Orbit 1 (app): Target domain, clinical scope and application (slot: topic_app).
+      - Orbit 2 (fam): Conceptual family / pillar category (slot: family).
+      - Orbit 2 (blocks): Associated paper blocks and sections (slot: branch).
+      - Orbit 3 (metric): Formal equations, benchmark metrics, empirical results (slot: result).
+      - Orbit 3 (ref): Deliverable / proposal / thesis ref and PDF page (slot: conclusion).
+    """
+    systems = []
+    links = []
+    nodes = data.get("nodes", [])
+
+    for node in nodes:
+        nid = str(node.get("id", ""))
+        if not nid:
+            continue
+        label = str(node.get("label", nid))
+        category = str(node.get("category", node.get("group", "Novelty")))
+        badge = str(node.get("badge", ""))
+        desc = str(node.get("desc", ""))
+        question = str(node.get("rhetorical_question", ""))
+        paragraph = str(node.get("paragraph_text", ""))
+        metrics = str(node.get("metrics", ""))
+        claim = str(node.get("novelty_claim", ""))
+        thesis_ref = str(node.get("thesis_ref", ""))
+        pdf_page = node.get("pdf_page", 1)
+        section_ref = str(node.get("section_ref", ""))
+        paper_blocks = node.get("paper_blocks") or []
+        blocks_text = ", ".join(paper_blocks) if paper_blocks else section_ref or "manuscript"
+
+        sun_parts = []
+        if badge:
+            sun_parts.append(f"[{badge}]")
+        if desc:
+            sun_parts.append(desc)
+        if paragraph:
+            sun_parts.append(f"\n\n{paragraph}")
+        sun_detail = " ".join(sun_parts) if sun_parts else label
+
+        planets = [
+            {
+                "id": "sun",
+                "slot": "sun",
+                "orbit": 0,
+                "label": label,
+                "detail": sun_detail,
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": question or label}
+            },
+            {
+                "id": "fam",
+                "slot": "family",
+                "orbit": 2,
+                "label": category.title(),
+                "detail": f"Family Cluster: {category} ({badge})" if badge else f"Family Cluster: {category}",
+                "provenance": "grouped",
+                "evidence": {"origin": thesis_ref or nid, "quote": category}
+            },
+            {
+                "id": "blocks",
+                "slot": "branch",
+                "orbit": 2,
+                "label": f"📄 Sections: {section_ref or 'manuscript'}",
+                "detail": f"Manuscript Sections & Blocks:\nSections: {section_ref}\nBlocks: {blocks_text}",
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": blocks_text}
+            },
+            {
+                "id": "quest",
+                "slot": "topic_ai",
+                "orbit": 1,
+                "label": f"❓ {question[:45]}..." if question else "❓ Scientific Hypothesis",
+                "detail": f"Rhetorical Question:\n{question}\n\nHypothesis & Formulation:\n{paragraph}" if question else paragraph,
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": question or paragraph}
+            },
+            {
+                "id": "claim",
+                "slot": "novelty",
+                "orbit": 1,
+                "label": f"✨ {claim[:45]}..." if claim else "✨ Novelty Claim",
+                "detail": f"Novelty Claim:\n{claim}\n\nCategory: {category}",
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": claim or desc}
+            },
+            {
+                "id": "challenge",
+                "slot": "problem",
+                "orbit": 1,
+                "label": f"🎯 Gap: {category}",
+                "detail": f"Scientific Gap & Challenge:\n{desc}",
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": desc or label}
+            },
+            {
+                "id": "app",
+                "slot": "topic_app",
+                "orbit": 1,
+                "label": f"🔬 Scope: {blocks_text[:40]}",
+                "detail": f"Domain & Scope:\n{paragraph}\n\nBlocks: {blocks_text}",
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": paragraph or desc}
+            },
+            {
+                "id": "metric",
+                "slot": "result",
+                "orbit": 3,
+                "label": f"📊 Metrics: {metrics[:40]}..." if metrics else "📊 Formal Verification",
+                "detail": f"Measured Metrics / Formal Math:\n{metrics}",
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": metrics or label}
+            },
+            {
+                "id": "ref",
+                "slot": "conclusion",
+                "orbit": 3,
+                "label": f"🏷️ Ref: {thesis_ref[:35]}..." if thesis_ref else f"🏷️ Section: {section_ref}",
+                "detail": f"Artifact / Proposal Reference:\n{thesis_ref}\n\nSection: {section_ref}\nPDF Page: {pdf_page}",
+                "provenance": "stated",
+                "evidence": {"origin": thesis_ref or nid, "quote": thesis_ref or section_ref}
+            }
+        ]
+
+        for pid in ("fam", "blocks", "quest", "claim", "challenge", "app", "metric", "ref"):
+            links.append({
+                "from_system": nid, "from": "sun",
+                "to_system": nid, "to": pid,
+                "rel": "supports"
+            })
+
+        systems.append({
+            "id": nid,
+            "title": label,
+            "year": node.get("year", 2026),
+            "identifier": thesis_ref or nid,
+            "source_url": thesis_ref or "",
+            "planets": planets
+        })
+
+    system_ids = {s["id"] for s in systems}
+    for raw_link in data.get("links", []):
+        src = str(raw_link.get("source", ""))
+        tgt = str(raw_link.get("target", ""))
+        if src in system_ids and tgt in system_ids:
+            rel_label = str(raw_link.get("label", "relates-to")).lower()
+            if "extend" in rel_label:
+                rel = "extends"
+            elif "address" in rel_label or "solve" in rel_label:
+                rel = "addresses"
+            elif "support" in rel_label:
+                rel = "supports"
+            elif "yield" in rel_label or "produc" in rel_label:
+                rel = "yields"
+            elif "contradict" in rel_label or "conflict" in rel_label:
+                rel = "contradicts"
+            else:
+                rel = "extends"
+            links.append({
+                "from_system": src, "from": "claim",
+                "to_system": tgt, "to": "challenge",
+                "rel": rel
+            })
+
+    return {
+        "systems": systems,
+        "links": links
+    }
+
+
+def build_novelty_viewer_html(root_path: Path | None = None, lang: str = "en") -> str:
+    """Generate the full responsive 3D celestial constellation viewer for the novelty graph,
+    matching the exact Three.js solar-system aesthetics of the SOTA Atlas.
+    """
+    raw_data = build_novelty_graph(root_path)
+    data = localize.localize(raw_data, lang, NOVELTY_FIELDS)
+    render_atlas = _load_render_atlas()
+    if render_atlas is not None:
+        constellation = build_novelty_constellation(data)
+        proj_name = data.get("project") or "Paper"
+        title = f"3D Novelty Constellation — {proj_name}"
+        heading = f"3D Constellation of Novelty and Scientific Contributions — {proj_name}"
+        html_out = render_atlas.render(constellation, title=title, heading=heading)
+        banner = _language_banner(raw_data, lang)
+        if banner:
+            html_out = html_out.replace("</h1>\n", f"</h1>\n{banner}\n", 1)
+        if root_path is not None:
+            try:
+                ps_dir = Path(root_path) / ".papersmith"
+                if ps_dir.is_dir():
+                    (ps_dir / "novelty_graph.html").write_text(html_out, encoding="utf-8")
+            except Exception:
+                pass
+        return html_out
+    return _build_fallback_viewer_html(data, lang)
+
+
+def _build_fallback_viewer_html(data: dict[str, Any], lang: str = "en") -> str:
+    page_lang = "es" if lang in localize.LANGUAGES else "en"
+    # Escaped so the JSON can never close the page's <script>.
+    graph_json = (json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+                  .replace(">", "\\u003e").replace("&", "\\u0026"))
+    graph_title = html.escape(str(data.get("title") or localize.translate("3D Graph of the Manuscript's Novelty and Ideas", lang)))
     graph_subtitle = html.escape(f"{data.get('target_journal', '')} · {data.get('project', '')}")
-    core_label = json.dumps(str(data.get("project") or "Proyecto"), ensure_ascii=False)
+    core_label = json.dumps(str(data.get("project") or localize.translate("Project", lang)), ensure_ascii=False)
+    # Every label of the page, translated once; the f-string below only
+    # indexes these (3.11 f-strings take no backslashes or nested quotes).
+    _html = [html.escape(localize.translate(text, lang)) for text in (
+        "Drag with the mouse to rotate (smooth orbit), wheel for a sensitive 3D zoom, right click to pan. Click any node to inspect its evidence and paragraphs. Use the colour chips to filter by the 8 key dimensions.",
+        "8 Key Dimensions:",
+        "Links:",
+        "overall architecture",
+        "claimed novelty",
+        "closes a gap",
+        "experimental evidence",
+        "comparative metrics",
+        "Move the camera closer",
+        "Move the camera away",
+        "Reset to the centred view",
+        "Pause or resume the camera's smooth rotation",
+        "⏸️ Pause rotation",
+        "Switch what the mouse wheel does",
+        "🖱️ Wheel: 3D Zoom",
+        "🔍 Search a node, metric or paragraph...",
+        "Category",
+        "✕ close",
+        "Node Name",
+        "Detailed description of the node and its role in the research.",
+        "📜 Excerpt of the Manuscript Paragraph (LaTeX)",
+        "❓ Rhetorical Question It Answers",
+        "🎯 Answer to the Novelty (Elsevier BSPC)",
+        "⚡ Quantitative Metric / Fact",
+        "📖 Grounding in the Thesis",
+        "📑 Canonical Blocks and Location",
+        "📄 Go to this Section in the PDF Viewer",
+        "p. 1",
+    )]
+    labels_json = json.dumps({
+        "pause": localize.translate("⏸️ Pause rotation", lang),
+        "resume": localize.translate("▶️ Resume rotation", lang),
+        "wheelZoom": localize.translate("🖱️ Wheel: 3D Zoom", lang),
+        "wheelPage": localize.translate("📜 Wheel: Page Scroll", lang),
+        "thesis": localize.translate("Master's Thesis", lang),
+        "pageShort": localize.translate("p.", lang),
+        "manuscript": localize.translate("Manuscript", lang),
+        "location": localize.translate("Location in the document: page", lang),
+        "gApp": localize.translate("1. Applications", lang),
+        "gProblem": localize.translate("2. Central Problem", lang),
+        "gSota": localize.translate("3. Nearby SOTA Ideas", lang),
+        "gNovelty": localize.translate("4. Novelty", lang),
+        "gDataset": localize.translate("5. Datasets Tested", lang),
+        "gEval": localize.translate("6. Metrics & Comparison", lang),
+        "gConclusion": localize.translate("7. Conclusions", lang),
+        "gFuture": localize.translate("8. Future Work", lang),
+    }, ensure_ascii=False).replace("<", "\\u003c")
     
     return f"""<!DOCTYPE html>
-<html lang="es">
+<html lang="{page_lang}">
 <head>
   <meta charset="utf-8">
   <title>{graph_title}</title>
@@ -432,20 +734,20 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
     <span>🕸️ {graph_title}</span>
     <small>{graph_subtitle}</small>
   </h1>
-  <div id="panel">Arrastra con el ratón para rotar (órbita suave), rueda para zoom 3D sensible, clic derecho para desplazar. Clic en cualquier nodo para inspeccionar evidencia y párrafos. Usa los chips de colores para filtrar por las 8 dimensiones clave.</div>
+  <div id="panel">{_html[0]}</div>
 
   <!-- Legend & Color Grouping Chips (Atlas Style) -->
-  <div id="famlegend"><em>8 Dimensiones Clave:</em> <span id="famchips"></span></div>
-  <div id="rellegend"><em>Enlaces:</em> <span class="dot" style="border-color:#38bdf8"></span>arquitectura global <span class="dot" style="border-color:#10b981"></span>novedad vendida <span class="dot" style="border-color:#f43f5e"></span>resuelve brecha <span class="dot" style="border-color:#a855f7"></span>evidencia experimental <span class="dot" style="border-color:#eab308"></span>métricas comparativas</div>
+  <div id="famlegend"><em>{_html[1]}</em> <span id="famchips"></span></div>
+  <div id="rellegend"><em>{_html[2]}</em> <span class="dot" style="border-color:#38bdf8"></span>{_html[3]} <span class="dot" style="border-color:#10b981"></span>{_html[4]} <span class="dot" style="border-color:#f43f5e"></span>{_html[5]} <span class="dot" style="border-color:#a855f7"></span>{_html[6]} <span class="dot" style="border-color:#eab308"></span>{_html[7]}</div>
 
   <!-- Toolbar Controls (Atlas Style) -->
   <div id="toolbar">
-    <button id="zoomin" title="Acercar cámara">🔍 Zoom +</button>
-    <button id="zoomout" title="Alejar cámara">🔍 Zoom −</button>
-    <button id="zoomreset" title="Restablecer vista centrada">↺ Reset</button>
-    <button id="btnAutoRotate" class="active" title="Pausar o reanudar giro suave de la cámara">⏸️ Pausar giro</button>
-    <button id="btnWheelMode" title="Alternar función de la rueda del ratón">🖱️ Rueda: Zoom 3D</button>
-    <input type="text" id="nodeSearchInput" placeholder="🔍 Buscar nodo, métrica o párrafo..." oninput="searchNodes(this.value)">
+    <button id="zoomin" title="{_html[8]}">🔍 Zoom +</button>
+    <button id="zoomout" title="{_html[9]}">🔍 Zoom −</button>
+    <button id="zoomreset" title="{_html[10]}">↺ Reset</button>
+    <button id="btnAutoRotate" class="active" title="{_html[11]}">{_html[12]}</button>
+    <button id="btnWheelMode" title="{_html[13]}">{_html[14]}</button>
+    <input type="text" id="nodeSearchInput" placeholder="{_html[15]}" oninput="searchNodes(this.value)">
   </div>
 
   <!-- Sky Canvas Container -->
@@ -455,57 +757,58 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
     <!-- Side Inspector Drawer / Modal -->
     <aside class="inspector-card" id="inspectorCard">
       <div class="inspector-card__header">
-        <span class="inspector-badge" id="inspBadge">Categoría</span>
-        <button class="inspector-close" onclick="closeInspector()">✕ cerrar</button>
+        <span class="inspector-badge" id="inspBadge">{_html[16]}</span>
+        <button class="inspector-close" onclick="closeInspector()">{_html[17]}</button>
       </div>
-      <div class="inspector-title" id="inspTitle">Nombre del Nodo</div>
-      <p class="inspector-desc" id="inspDesc">Descripción detallada del nodo y su rol en la investigación.</p>
+      <div class="inspector-title" id="inspTitle">{_html[18]}</div>
+      <p class="inspector-desc" id="inspDesc">{_html[19]}</p>
       
-      <!-- Extracto del Párrafo del Manuscrito -->
+      <!-- Excerpt of the manuscript paragraph -->
       <div id="inspParagraphBox" style="display: none; margin-bottom: 10px;">
-        <strong style="font-size: 11px; text-transform: uppercase; color: #cbd5e1; letter-spacing: 0.04em;">📜 Extracto del Párrafo del Manuscrito (LaTeX)</strong>
+        <strong style="font-size: 11px; text-transform: uppercase; color: #cbd5e1; letter-spacing: 0.04em;">{_html[20]}</strong>
         <div class="quote" id="inspParagraphText">—</div>
       </div>
 
-      <!-- Pregunta Retórica que Responde -->
+      <!-- Rhetorical question it answers -->
       <div class="inspector-meta-block" id="inspQuestionBox">
-        <strong>❓ Pregunta Retórica que Responde</strong>
+        <strong>{_html[21]}</strong>
         <em id="inspQuestion">—</em>
       </div>
 
-      <!-- Respuesta a la Novedad para Elsevier -->
+      <!-- Answer to the novelty -->
       <div class="inspector-meta-block">
-        <strong>🎯 Respuesta a la Novedad (Elsevier BSPC)</strong>
+        <strong>{_html[22]}</strong>
         <span id="inspNovelty">—</span>
       </div>
 
-      <!-- Métrica Cuantitativa -->
+      <!-- Quantitative metric -->
       <div class="inspector-meta-block">
-        <strong>⚡ Métrica / Hecho Cuantitativo</strong>
+        <strong>{_html[23]}</strong>
         <span id="inspMetrics">—</span>
       </div>
 
-      <!-- Sustento en la Tesis de Julián -->
+      <!-- Grounding in the thesis -->
       <div class="inspector-meta-block">
-        <strong>📖 Sustento en la Tesis de Maestría de Julián</strong>
+        <strong>{_html[24]}</strong>
         <span id="inspThesis">—</span>
       </div>
 
-      <!-- Bloques Canónicos y Ubicación -->
+      <!-- Canonical blocks and location -->
       <div class="inspector-meta-block">
-        <strong>📑 Bloques Canónicos y Ubicación</strong>
+        <strong>{_html[25]}</strong>
         <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;" id="inspLocation">—</div>
         <div class="inspector-blocks" id="inspBlocks"></div>
       </div>
 
       <button class="btn-action-jump" id="btnJumpPdf" onclick="jumpToPaperPreview()">
-        📄 Ir a esta Sección en el Visor PDF (<span id="inspPdfPage">Pág. 1</span>) ↗
+        {_html[26]} (<span id="inspPdfPage">{_html[27]}</span>) ↗
       </button>
     </aside>
   </div>
 
   <script>
     const graphData = {graph_json};
+    const L = {labels_json};
 
     let isRotating = true;
     let selectedNode = null;
@@ -633,7 +936,7 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
         controls.autoRotate = isRotating;
       }}
       const btn = document.getElementById('btnAutoRotate');
-      btn.innerHTML = isRotating ? '⏸️ Pausar giro' : '▶️ Reanudar giro';
+      btn.textContent = isRotating ? L.pause : L.resume;
       btn.classList.toggle('active', isRotating);
     }}
     document.getElementById('btnAutoRotate').addEventListener('click', toggleRotate);
@@ -641,7 +944,7 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
     function toggleWheelMode() {{
       wheelMode = (wheelMode === 'zoom') ? 'page' : 'zoom';
       const btn = document.getElementById('btnWheelMode');
-      btn.innerHTML = wheelMode === 'zoom' ? '🖱️ Rueda: Zoom 3D' : '📜 Rueda: Scroll Página';
+      btn.textContent = wheelMode === 'zoom' ? L.wheelZoom : L.wheelPage;
       btn.classList.toggle('active', wheelMode === 'page');
     }}
     document.getElementById('btnWheelMode').addEventListener('click', toggleWheelMode);
@@ -670,7 +973,7 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
       isRotating = true;
       const controls = Graph.controls();
       if (controls) controls.autoRotate = true;
-      document.getElementById('btnAutoRotate').innerHTML = '⏸️ Pausar giro';
+      document.getElementById('btnAutoRotate').textContent = L.pause;
       document.getElementById('btnAutoRotate').classList.add('active');
       activeGroup = null;
       document.querySelectorAll('.famchip').forEach(c => {{
@@ -708,7 +1011,7 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
       document.getElementById('inspDesc').textContent = node.desc;
       document.getElementById('inspMetrics').textContent = node.metrics || '—';
       document.getElementById('inspNovelty').textContent = node.novelty_claim || '—';
-      document.getElementById('inspThesis').textContent = node.thesis_ref || 'Tesis de Maestría';
+      document.getElementById('inspThesis').textContent = node.thesis_ref || L.thesis;
 
       const paraBox = document.getElementById('inspParagraphBox');
       const paraText = document.getElementById('inspParagraphText');
@@ -729,8 +1032,8 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
       }}
 
       targetPdfPage = node.pdf_page || 1;
-      document.getElementById('inspPdfPage').textContent = `Pág. ${{targetPdfPage}}`;
-      document.getElementById('inspLocation').textContent = `${{node.section_ref || 'Manuscrito'}} · Ubicación en documento: Página ${{targetPdfPage}}`;
+      document.getElementById('inspPdfPage').textContent = `${{L.pageShort}} ${{targetPdfPage}}`;
+      document.getElementById('inspLocation').textContent = `${{node.section_ref || L.manuscript}} · ${{L.location}} ${{targetPdfPage}}`;
 
       const blocksContainer = document.getElementById('inspBlocks');
       blocksContainer.innerHTML = '';
@@ -754,14 +1057,14 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
     // Build Family Legend Chips (Exact 8 Pillars matching the User Specification)
     const GROUPS_META = [
       {{ id: 'core', label: {core_label}, color: '#38bdf8' }},
-      {{ id: 'app', label: '1. Aplicaciones', color: '#0ea5e9' }},
-      {{ id: 'problem', label: '2. Problema Central', color: '#f43f5e' }},
-      {{ id: 'sota', label: '3. Ideas SOTA cercanas', color: '#fb7185' }},
-      {{ id: 'novelty', label: '4. Novedad', color: '#10b981' }},
-      {{ id: 'dataset', label: '5. Datasets Probados', color: '#a855f7' }},
-      {{ id: 'eval', label: '6. Métricas & Comparación', color: '#eab308' }},
-      {{ id: 'conclusion', label: '7. Conclusiones', color: '#06b6d4' }},
-      {{ id: 'future', label: '8. Trabajo Futuro', color: '#ec4899' }}
+      {{ id: 'app', label: L.gApp, color: '#0ea5e9' }},
+      {{ id: 'problem', label: L.gProblem, color: '#f43f5e' }},
+      {{ id: 'sota', label: L.gSota, color: '#fb7185' }},
+      {{ id: 'novelty', label: L.gNovelty, color: '#10b981' }},
+      {{ id: 'dataset', label: L.gDataset, color: '#a855f7' }},
+      {{ id: 'eval', label: L.gEval, color: '#eab308' }},
+      {{ id: 'conclusion', label: L.gConclusion, color: '#06b6d4' }},
+      {{ id: 'future', label: L.gFuture, color: '#ec4899' }}
     ];
 
     const chipsContainer = document.getElementById('famchips');
@@ -830,3 +1133,49 @@ def build_novelty_viewer_html(root_path: Path | None = None) -> str:
   </script>
 </body>
 </html>"""
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m skills._core.command_center.novelty_graph",
+        description="Build and render the 3D novelty solar constellation to .papersmith/novelty_graph.html."
+    )
+    parser.add_argument("--root", default=".", help="workspace root (default: cwd)")
+    parser.add_argument("--json", action="store_true", help="print the constellation JSON")
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).expanduser().resolve()
+    try:
+        raw_data = build_novelty_graph(root)
+        constellation = build_novelty_constellation(raw_data)
+        html_out = build_novelty_viewer_html(root)
+
+        target = root / ".papersmith" / "novelty_graph.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html_out, encoding="utf-8")
+
+        systems_count = len(constellation.get("systems", []))
+        links_count = len(constellation.get("links", []))
+
+        if args.json:
+            result = {
+                "ok": True,
+                "path": str(target.relative_to(root)),
+                "systems": systems_count,
+                "links": links_count,
+                "constellation": constellation,
+            }
+            print(json.dumps(result, ensure_ascii=False))
+        else:
+            print(f"novelty solar constellation: {systems_count} contribution systems, {links_count} semantic links -> {target.relative_to(root)}")
+        return 0
+    except Exception as exc:
+        if args.json:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
+        else:
+            print(f"novelty graph error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

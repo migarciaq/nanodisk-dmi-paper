@@ -59,7 +59,7 @@
 ---
 # Title and Keywords
 
-**Extent** title 10–13 words · keywords 4–8
+**Extent** title 10–13 words · keywords 3–5
 **Carries** no number, no percentage, no claim of superiority
 
 The title is the paper's only irrevocable claim: it is what gets cited, indexed and
@@ -111,7 +111,7 @@ Title case, with prepositions and articles in lower case.
 
 ## Keywords
 
-**Four to eight, separated by semicolons.** Lower case by default; acronyms in capitals;
+**Three to five, separated by semicolons.** Lower case by default; acronyms in capitals;
 proper nouns keep their case.
 
 **They are not a restatement of the title.** Roughly a third repeat a term the title
@@ -132,6 +132,18 @@ then the machinery.
 
 **Every keyword appears in the body.** A keyword absent from the paper is a keyword
 invented for the search engine.
+
+## Manuscript Review Format & Author Blinding
+
+### Single-Column Review Mode
+The canonical manuscript is presented and typeset in **review format, at one column** (`onecolumn`, e.g., `\documentclass[11pt,onecolumn,a4paper]{article}` with standard review margins and 1.5 line spacing). Two-column or final publisher layouts are reserved for post-acceptance venue adaptation via the `venue` skill.
+
+### Blinded Author Metadata on Initial Drafts
+In the initial drafting of the manuscript, **no author names, institutional affiliations, or contact emails are included**. All author metadata remains blinded and explicitly set as placeholders (written in English and suppressed for peer review; never a Spanish placeholder):
+```latex
+\author{Author names withheld \\ \textit{Affiliations and contact e-mails to be provided}}
+```
+Only when the entire manuscript has been drafted, compiled, and passes all verifications with the user is the operator prompted to supply author identities, affiliations, and correspondence details.
 
 ## The classification line
 
@@ -180,7 +192,9 @@ acronym appears in the abstract and the body.
 - An acronym in the title without a colon, or one the abstract does not expand.
 - A domain or place named when the work is not bound to it.
 - A hyphen where co-equal terms in a series need an en dash.
-- Fewer than 4 or more than 8 keywords, or a count the target journal does not permit.
+- Fewer than 3 or more than 5 keywords, or a count the target journal does not permit.
 - A keyword list that only repeats title terms.
 - A keyword absent from the body.
 - A missing classification line when the target journal requires one.
+- Real author names, affiliations, or contact emails populated in the initial drafting before complete manuscript verification with the user.
+- Manuscript typeset in two-column format instead of single-column review mode (`onecolumn`).
