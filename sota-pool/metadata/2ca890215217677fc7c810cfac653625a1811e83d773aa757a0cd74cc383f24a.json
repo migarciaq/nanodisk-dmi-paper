@@ -1,0 +1,32 @@
+{
+  "identifier": "10.1126/sciadv.abm7103",
+  "resolver": "openalex",
+  "metadata_digest": "2ca890215217677fc7c810cfac653625a1811e83d773aa757a0cd74cc383f24a",
+  "title": "Room-temperature skyrmion lattice in a layered magnet (Fe 0.5 Co 0.5 ) 5 GeTe 2",
+  "doi": "https://doi.org/10.1126/sciadv.abm7103",
+  "year": 2022,
+  "full_text_url": "https://doi.org/10.1126/sciadv.abm7103",
+  "authors": [
+    "Hongrui Zhang",
+    "David Raftrey",
+    "Ying\u2010Ting Chan",
+    "Yu\u2010Tsun Shao",
+    "Rui Chen",
+    "Xiang Chen",
+    "Xiaoxi Huang",
+    "Jonathan Reichanadter",
+    "Kaichen Dong",
+    "Sandhya Susarla",
+    "Lucas Caretta",
+    "Zhen Chen",
+    "Jie Yao",
+    "Peter Fischer",
+    "Jeffrey B. Neaton",
+    "Weida Wu",
+    "David Anthony Muller",
+    "R. J. Birgeneau",
+    "R. Ramesh"
+  ],
+  "venue": "Science Advances",
+  "abstract": "Novel magnetic ground states have been stabilized in two-dimensional (2D) magnets such as skyrmions, with the potential next-generation information technology. Here, we report the experimental observation of a N\u00e9el-type skyrmion lattice at room temperature in a single-phase, layered 2D magnet, specifically a 50% Co\u2013doped Fe 5 GeTe 2 (FCGT) system. The thickness-dependent magnetic domain size follows Kittel\u2019s law. The static spin textures and spin dynamics in FCGT nanoflakes were studied by Lorentz electron microscopy, variable-temperature magnetic force microscopy, micromagnetic simulations, and magnetotransport measurements. Current-induced skyrmion lattice motion was observed at room temperature, with a threshold current density, j th = 1 \u00d7 10 6 A/cm 2 . This discovery of a skyrmion lattice at room temperature in a noncentrosymmetric material opens the way for layered device applications and provides an ideal platform for studies of topological and quantum effects in 2D."
+}

@@ -1,0 +1,20 @@
+{
+  "identifier": "arxiv:1506.00271",
+  "resolver": "arxiv",
+  "metadata_digest": "8abb3c673a3433dea83ebc470e31002f6e27c1d86943bd9898c741e775a7ec86",
+  "title": "Degeneracies and fluctuations of N\u00e9\u00e8l skyrmions in confined geometries",
+  "doi": null,
+  "year": 2015,
+  "full_text_url": "https://arxiv.org/pdf/1506.00271v2",
+  "authors": [
+    "Rick Keesman",
+    "A. O. Leonov",
+    "P. van Dieten",
+    "Stefan Buhrandt",
+    "G. T. Barkema",
+    "Lars Fritz",
+    "R. A. Duine"
+  ],
+  "venue": "arXiv",
+  "abstract": "The recent discovery of tunable Dzyaloshinskii-Moriya interactions in layered magnetic materials with perpendicular magnetic anisotropy makes them promising candidates for stabilization and manipulation of skyrmions at elevated temperatures. In this article, we use Monte Carlo simulations to investigate the robustness of skyrmions in these materials against thermal fluctuations and finite-size effects. We find that in confined geometries and at finite temperatures skyrmions are present in a large part of the phase diagram. Moreover, we find that the confined geometry favors the skyrmion over the spiral phase when compared to infinitely large systems. Upon tuning the magnetic field through the skyrmion phase, the system undergoes a cascade of transitions in the magnetic structure through states of different number of skyrmions, elongated and half-skyrmions, and spiral states. We consider how quantum and thermal fluctuations lift the degeneracies that occur at these transitions, and find that states with more skyrmions are typically favored by fluctuations over states with less skyrmions. Finally, we comment on electrical detection of the various phases through the topological and anomalous Hall effects."
+}

@@ -1,0 +1,22 @@
+{
+  "identifier": "10.1038/s41467-022-28968-4",
+  "resolver": "openalex",
+  "metadata_digest": "aa6f5bd879aa1df5d5b4b192f9ce8ca4d33d54830c7ca70701440f0ee5b9f26d",
+  "title": "Reversible writing/deleting of magnetic skyrmions through hydrogen adsorption/desorption",
+  "doi": "https://doi.org/10.1038/s41467-022-28968-4",
+  "year": 2022,
+  "full_text_url": "https://www.nature.com/articles/s41467-022-28968-4.pdf",
+  "authors": [
+    "Gong Chen",
+    "Colin Ophus",
+    "Alberto Quintana",
+    "Hee Young Kwon",
+    "C. Won",
+    "Haifeng Ding",
+    "Yizheng Wu",
+    "Andreas K. Schmid",
+    "Kai Liu"
+  ],
+  "venue": "Nature Communications",
+  "abstract": "Magnetic skyrmions are topologically nontrivial spin textures with envisioned applications in energy-efficient magnetic information storage. Toggling the presence of magnetic skyrmions via writing/deleting processes is essential for spintronics applications, which usually require the application of a magnetic field, a gate voltage or an electric current. Here we demonstrate the reversible field-free writing/deleting of skyrmions at room temperature, via hydrogen chemisorption/desorption on the surface of Ni and Co films. Supported by Monte-Carlo simulations, the skyrmion creation/annihilation is attributed to the hydrogen-induced magnetic anisotropy change on ferromagnetic surfaces. We also demonstrate the role of hydrogen and oxygen on magnetic anisotropy and skyrmion deletion on other magnetic surfaces. Our results open up new possibilities for designing skyrmionic and magneto-ionic devices."
+}

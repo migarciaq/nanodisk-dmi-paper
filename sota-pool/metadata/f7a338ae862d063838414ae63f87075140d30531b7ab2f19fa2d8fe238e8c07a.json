@@ -1,0 +1,23 @@
+{
+  "identifier": "arxiv:2303.14853",
+  "resolver": "arxiv",
+  "metadata_digest": "f7a338ae862d063838414ae63f87075140d30531b7ab2f19fa2d8fe238e8c07a",
+  "title": "Homochiral antiferromagnetic merons, antimerons and bimerons realized in synthetic antiferromagnets",
+  "doi": null,
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2303.14853v1",
+  "authors": [
+    "Mona Bhukta",
+    "Takaaki Dohi",
+    "Venkata Krishna Bharadwaj",
+    "Ricardo Zarzuela",
+    "Maria-Andromachi Syskaki",
+    "Michael Foerster",
+    "Miguel Angel Ni\u00f1o",
+    "Jairo Sinova",
+    "Robert Fr\u00f6mter",
+    "Mathias Kl\u00e4ui"
+  ],
+  "venue": "arXiv",
+  "abstract": "The ever-growing demand for device miniaturization and energy efficiency in data storage and computing technology has prompted a shift towards antiferromagnetic (AFM) topological spin textures as information carriers, owing to their negligible stray fields, leading to possible high device density and potentially ultrafast dynamics. We realize, in this work, such chiral in-plane (IP) topological antiferromagnetic spin textures, namely merons, antimerons, and bimerons in synthetic antiferromagnets by concurrently engineering the effective perpendicular magnetic anisotropy, the interlayer exchange coupling, and the magnetic compensation ratio. We demonstrate by three-dimensional vector imaging of the N\u00e9el order parameter, the topology of those spin textures and reveal globally a well-defined chirality, which is a crucial requirement for controlled current-induced dynamics. Our analysis reveals that the interplay between interlayer exchange and interlayer magnetic dipolar interactions plays a key role in significantly reducing the critical strength of the Dzyaloshinskii-Moriya interaction required to stabilize topological spin textures, such as AFM merons, making synthetic antiferromagnets a promising platform for next-generation spintronics applications."
+}

@@ -1,0 +1,15 @@
+{
+  "identifier": "2512.17862",
+  "resolver": "arxiv",
+  "metadata_digest": "2bca1f3e6a76ab0a4895af7461e951d33c0d48a7f3b1f84c4bdcb050d69c6079",
+  "title": "Stability of (Active) Bilayer Skyrmions in Synthetic Antiferromagnets",
+  "doi": null,
+  "year": 2025,
+  "full_text_url": "https://arxiv.org/pdf/2512.17862v1",
+  "authors": [
+    "Rai M. Menezes",
+    "Clecio C. de Souza Silva"
+  ],
+  "venue": "arXiv",
+  "abstract": "Synthetic antiferromagnetic (SAF) skyrmions are nanoscale composite textures that exhibit high-speed, Hall-free current-driven motion and recently demonstrated self-propulsion. These remarkable properties rely on the stability of the SAF skyrmion's topological bound state, whose underlying mechanisms remain unclear. Here, using an atomistic spin model, we analyze the collapse pathways of bilayer SAF skyrmions in homochiral systems, where both ferromagnetic layers share the same Dzyaloshinskii-Moriya interaction (DMI) vectors, and in heterochiral systems, where the DMI vectors have opposite directions. We find that pair destruction occurs either by decoupling or by sequential collapse into the homogeneous antiferromagnetic state, so the activation energy is set by the smaller of these two barriers. By examining how these barriers vary with DMI strength, anisotropy, magnetic field, and interlayer exchange, we identify regimes of enhanced stability. In particular, increasing interlayer coupling strengthens homochiral skyrmions but weakens heterochiral ones, while reducing the anisotropy constant effectively stabilizes heterochiral SAF skyrmions. These results outline viable strategies to optimize SAF heterostructures for enhanced skyrmion stability in racetrack devices and emerging active skyrmionic systems."
+}

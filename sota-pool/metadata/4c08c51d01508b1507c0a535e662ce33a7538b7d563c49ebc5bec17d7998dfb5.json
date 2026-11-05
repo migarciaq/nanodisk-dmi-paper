@@ -1,0 +1,27 @@
+{
+  "identifier": "arxiv:1608.01368",
+  "resolver": "arxiv",
+  "metadata_digest": "4c08c51d01508b1507c0a535e662ce33a7538b7d563c49ebc5bec17d7998dfb5",
+  "title": "Tailoring magnetic energies to form dipole skyrmions and skyrmion lattices",
+  "doi": null,
+  "year": 2016,
+  "full_text_url": "https://arxiv.org/pdf/1608.01368v2",
+  "authors": [
+    "S. A. Montoya",
+    "S. Couture",
+    "J. J. Chess",
+    "J. C. T. Lee",
+    "N. Kent",
+    "D. Henze",
+    "S. K. Sinha",
+    "M. -Y. Im",
+    "S. D. Kevan",
+    "P. Fischer",
+    "B. J. McMorran",
+    "V. Lomakin",
+    "S. Roy",
+    "E. E. Fullerton"
+  ],
+  "venue": "arXiv",
+  "abstract": "The interesting physics and potential memory technologies resulting from topologically protected spin textures such as skyrmions, has prompted efforts to discover new material systems that can host these kind of magnetic structures. Here we use the highly tunable magnetic properties of amorphous Fe/Gd multilayer films to explore the magnetic properties that lead to dipole-stabilized skyrmions and skyrmion lattices that form from the competition of dipolar field and exchange energy. Using both real space imaging and reciprocal space scattering techniques we determined the range of material properties and magnetic fields where skyrmions form. Micromagnetic modeling closely matches our observation of small skyrmion features (~50 to 70nm) and suggests these class of skyrmions have a rich domain structure that is Bloch like in the center of the film and more N\u00e9el like towards each surface. Our results provide a pathway to engineer the formation and controllability of dipole skyrmion phases in a thin film geometry at different temperatures and magnetic fields."
+}

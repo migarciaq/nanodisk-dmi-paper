@@ -1,0 +1,15 @@
+{
+  "identifier": "arxiv:2603.11585",
+  "resolver": "arxiv",
+  "metadata_digest": "9df8c8973e6938e676fdf1fe7f38be435283ffdb50069f24932f16cee78acd04",
+  "title": "Skyrmion-Bimeron Transformation in Bilayer Chiral Magnets with Competing Magnetic Anisotropy",
+  "doi": null,
+  "year": 2026,
+  "full_text_url": "https://arxiv.org/pdf/2603.11585v1",
+  "authors": [
+    "G\u00fcl\u015fen Do\u011fan",
+    "\u00dcmit Ak\u0131nc\u0131"
+  ],
+  "venue": "arXiv",
+  "abstract": "In this work, we investigate the emergence of topological spin textures in a ferromagnetically coupled bilayer chiral magnet by means of Monte Carlo simulations of a classical spin model including exchange interaction, Dzyaloshinskii-Moriya interaction, magnetic anisotropy, and an external magnetic field. To characterize the topology of the system, we construct a scalar chirality map in the $(K/J,h/J)$ parameter space. Our results reveal several magnetic configurations, including labyrinth structures, skyrmion lattices, ferromagnetic states, and meron-antimeron crystal phases. In particular, we show that the transition from easy-axis to easy-plane anisotropy drives a continuous transformation from skyrmion textures to bimeron-type configurations. The bilayer geometry introduces an additional stabilization mechanism, where interlayer exchange coupling correlates the topological cores in the two layers and increases the energetic cost of defect collapse. These findings provide a systematic topological texture map for bilayer chiral magnets and highlight coupled magnetic layers as a promising platform for stabilizing bimeron-type spin textures in nanoscale spintronic systems."
+}

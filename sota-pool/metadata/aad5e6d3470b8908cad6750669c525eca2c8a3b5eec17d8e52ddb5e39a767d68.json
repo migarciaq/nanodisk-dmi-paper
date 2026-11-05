@@ -1,0 +1,20 @@
+{
+  "identifier": "2208.03847",
+  "resolver": "arxiv",
+  "metadata_digest": "aad5e6d3470b8908cad6750669c525eca2c8a3b5eec17d8e52ddb5e39a767d68",
+  "title": "Effect of Geometric Confinement on the Stabilization of Skyrmions",
+  "doi": null,
+  "year": 2022,
+  "full_text_url": "https://arxiv.org/pdf/2208.03847v1",
+  "authors": [
+    "H. Koibuchi",
+    "F. Kato",
+    "S. El Hog",
+    "G. Diguet",
+    "B. Ducharne",
+    "T. Uchimoto",
+    "H. T. Diep"
+  ],
+  "venue": "arXiv",
+  "abstract": "In this paper, we study the stability of skyrmions (SKYs) caused by the geometric confinement (GC) effect observed in nano-domains in recent experiments, where SKYs appear only inside the boundary and is stable at the low magnetic field region. However, the mechanism of the GC effect is unclear for skyrmions. We numerically find that this effect is not observed in the standard model, in which the Dzyaloshinskii-Moriya interaction (DMI) energy is discretized on lattice edges, while the effect is observed in a discrete model where the DMI energy is defined on lattice volume elements. In the latter model, the DMI energy on the surfaces effectively becomes very small compared with that of the inside. From this observation, we study a model with zero DMI energy on the surfaces parallel to the external magnetic field and find that SKY is significantly stabilized in the sample in the low magnetic field region."
+}

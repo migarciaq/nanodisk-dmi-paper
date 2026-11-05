@@ -1,0 +1,27 @@
+{
+  "identifier": "10.1038/s41467-021-21846-5",
+  "resolver": "openalex",
+  "metadata_digest": "6540a7fc76764a283e6386e9fefc986458c5fb9fcd904a2b4fc4007f078c096b",
+  "title": "Creation and observation of Hopfions in magnetic multilayer systems",
+  "doi": "https://doi.org/10.1038/s41467-021-21846-5",
+  "year": 2021,
+  "full_text_url": "https://www.nature.com/articles/s41467-021-21846-5.pdf",
+  "authors": [
+    "Noah Kent",
+    "Neal D. Reynolds",
+    "David Raftrey",
+    "Ian T. G. Campbell",
+    "Selven Virasawmy",
+    "Scott Dhuey",
+    "Rajesh V. Chopdekar",
+    "Aurelio Hierro Rodr\u00edguez",
+    "Andrea Sorrentino",
+    "Eva Pereiro",
+    "Salvador Ferrer",
+    "F. Hellman",
+    "Paul Sutcliffe",
+    "Peter Fischer"
+  ],
+  "venue": "Nature Communications",
+  "abstract": "Among topological solitons, magnetic skyrmions are two-dimensional particle-like objects with a continuous winding of the magnetization, and magnetic Hopfions are three-dimensional objects that can be formed from a closed loop of twisted skyrmion strings. Theoretical models suggest that magnetic Hopfions can be stabilized in frustrated or chiral magnetic systems, and target skymions can be transformed into Hopfions by adapting their perpendicular magnetic anisotropy, but their experimental verification has been elusive so far. Here, we present an experimental study of magnetic Hopfions that are created in Ir/Co/Pt multilayers shaped into nanoscale disks, known to host target skyrmions. To characterize three-dimensional spin textures that distinguish Hopfions from target skyrmions magnetic images are recorded with surface-sensitive X-ray photoemission electron microscopy and bulk-sensitive soft X-ray transmission microscopy using element-specific X-ray magnetic circular dichroism effects as magnetic contrast. These results could stimulate further investigations of Hopfions and their potential application in three-dimensional spintronics devices."
+}

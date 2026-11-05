@@ -1,0 +1,15 @@
+{
+  "identifier": "10.1103/physrevb.106.174437",
+  "resolver": "openalex",
+  "metadata_digest": "dc25bcf970824435eec3ab5e7e632af94d198ea886c7d284d14db76b1daff211",
+  "title": "Effective spin model in momentum space: Toward a systematic understanding of multiple- Q instability by momentum-resolved anisotropic exchange interactions",
+  "doi": "https://doi.org/10.1103/physrevb.106.174437",
+  "year": 2022,
+  "full_text_url": "https://arxiv.org/pdf/2202.09744",
+  "authors": [
+    "Ryota Yambe",
+    "Satoru Hayami"
+  ],
+  "venue": "Physical review. B./Physical review. B",
+  "abstract": "Multiple-$Q$ magnetic states, such as a skyrmion crystal, become a source of unusual transport phenomena and dynamics. Recent theoretical and experimental studies clarified that such multiple-$Q$ states ubiquitously appear under different crystal structures in metals and insulators. Toward a systematic understanding of the formation of the multiple-$Q$ states in various crystal systems, in this theoretical study we present a low-energy effective spin model with anisotropic exchange interactions in momentum space. We summarize symmetry rules for nonzero symmetric and antisymmetric anisotropic exchange interactions in momentum space, which are regarded as an extension of Moriya's rule. According to the rules, we construct the effective spin model for tetragonal, hexagonal, and trigonal magnets with primitive-lattice and multisublattice structures based on the symmetry of the crystal and wave vector. Furthermore, we describe the microscopic origin of the effective anisotropic exchange interactions in itinerant magnets by perturbatively analyzing a multiband periodic Anderson model with the spin-orbit coupling. We apply the effective spin model to an itinerant magnet in a $P6/mmm$ crystal, and we find various multiple-$Q$ states with a spin scalar chirality in the ground state. Our results provide a foundation of constructing effective phenomenological spin models for any crystal systems hosting the multiple-$Q$ states, which will stimulate further exploration of exotic multiple-$Q$ states in materials with the spin-orbit coupling."
+}

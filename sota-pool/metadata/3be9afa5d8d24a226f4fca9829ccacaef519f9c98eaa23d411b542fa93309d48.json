@@ -1,0 +1,15 @@
+{
+  "identifier": "arxiv:2404.09202",
+  "resolver": "arxiv",
+  "metadata_digest": "3be9afa5d8d24a226f4fca9829ccacaef519f9c98eaa23d411b542fa93309d48",
+  "title": "Anomalous magnetoentropic response of skrymion crystals",
+  "doi": null,
+  "year": 2024,
+  "full_text_url": "https://arxiv.org/pdf/2404.09202v1",
+  "authors": [
+    "Ahmed R. Saikia",
+    "Narayan Mohanta"
+  ],
+  "venue": "arXiv",
+  "abstract": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds, commonly appearing in two dimensions, \\textit{viz.}, N\u00e9el, Bloch and anti skyrmions. Using Monte Carlo calculations based on spin Hamiltonians, we obtain magnetic entropy change $\u0394S_m$ in the presence of three different types of Dzyaloshinskii-Moriya interactions responsible for these skyrmions. The phase mapping of $\u0394S_m$ using skyrmion counting number $N_{sk}$ in temperature-magnetic field plane reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $\u0394S_m$ when the system enters into the skyrmion crystal phase -- in agreement with recent experimental findings. We also find that the fractional entropy change in going from a ferromagnetic phase to the skyrmion crystal phase is much larger compared to the conventional route of paramagnetic phase to ferromagnetic phase, used for the purpose of magnetic cooling. The magnetoentropic signatures of the different types of skyrmion crystals are found to be similar. Our results indicate that the skyrmion crystals exhibit enhanced cooling efficiency and have the potential to upgrade the existing magnetic cooling methods."
+}

@@ -1,0 +1,297 @@
+{
+ "system": {
+  "id": "proposal",
+  "title": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with DMI",
+  "planets": [
+   {
+    "id": "sun",
+    "slot": "sun",
+    "orbit": 0,
+    "provenance": "stated",
+    "label": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with DMI",
+    "detail": "The proposal",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "app",
+    "slot": "topic_app",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Confined multilayer nanodisks with DMI",
+    "detail": "Application-domain framing",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "a confined disk of radius R with N exchange-coupled ferromagnetic layers",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "ai",
+    "slot": "topic_ai",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Parallel-tempering Monte Carlo of a classical Heisenberg model",
+    "detail": "Computational framing",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "Equilibrium thermodynamics is sampled with Metropolis updates combined with parallel tempering",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "prob",
+    "slot": "problem",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Finite-size crossover signatures of chiral textures",
+    "detail": "Problem faced",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "appl",
+    "slot": "application",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Qualitative comparison with multilayer nanodisk morphologies",
+    "detail": "Where it lands",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "the simulated textures reproduce qualitatively the morphologies observed in multilayer nanodisks",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "fam",
+    "slot": "family",
+    "orbit": 2,
+    "provenance": "grouped",
+    "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+    "detail": "Family",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "We measure energy, specific heat, susceptibility, topological charge and chirality for several disk radii, and apply finite-size scaling.",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "nov",
+    "slot": "novelty",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Peak splitting above D*(R, K, h)",
+    "detail": "Novelty",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "above a confinement-dependent threshold D*(R, K, h) the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "c_split",
+    "slot": "contribution",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "C_v and chi peak splitting under finite-size scaling",
+    "detail": "Contribution",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "splits into a sequence of peaks associated with chiral textures",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "c_dstar",
+    "slot": "contribution",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Confinement threshold D*(R, K, h)",
+    "detail": "Contribution",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "a confinement-dependent threshold D*(R, K, h)",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "c_multi",
+    "slot": "contribution",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "Exchange-coupled multilayer at finite T (FM vs SAF)",
+    "detail": "Contribution",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "$J_{\\mathrm{inter}} > 0$ gives ferromagnetic stacking and $J_{\\mathrm{inter}} < 0$ a synthetic antiferromagnet",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "c_method",
+    "slot": "contribution",
+    "orbit": 1,
+    "provenance": "stated",
+    "label": "GPU-accelerated parallel tempering; annealing only for ground textures",
+    "detail": "Contribution",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "accelerated on multicore CPUs and GPUs, while simulated annealing is used only to locate low-energy textures",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "res",
+    "slot": "result",
+    "orbit": 3,
+    "provenance": "stated",
+    "label": "Expected: peak sequence for helical, skyrmion and labyrinth states",
+    "detail": "Expected result (hypothesis H1)",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "(helical, skyrmion and labyrinth states)",
+     "retrieved": "2026-11-03"
+    }
+   },
+   {
+    "id": "con",
+    "slot": "conclusion",
+    "orbit": 3,
+    "provenance": "stated",
+    "label": "Thermodynamic map of chiral textures in confined multilayers",
+    "detail": "Expected conclusion",
+    "evidence": {
+     "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md",
+     "quote": "We measure energy, specific heat, susceptibility, topological charge and chirality for several disk radii",
+     "retrieved": "2026-11-03"
+    }
+   }
+  ]
+ },
+ "links": [
+  {
+   "from": "c_dstar",
+   "to_system": "s01",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from": "c_dstar",
+   "to_system": "s02",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from": "nov",
+   "to_system": "s06",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from": "nov",
+   "to_system": "s05",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from": "c_multi",
+   "to_system": "s23",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from": "c_multi",
+   "to_system": "s20",
+   "to": "nov",
+   "rel": "about"
+  },
+  {
+   "from": "c_multi",
+   "to_system": "s21",
+   "to": "nov",
+   "rel": "about"
+  },
+  {
+   "from": "c_method",
+   "to_system": "s12",
+   "to": "nov",
+   "rel": "about"
+  },
+  {
+   "from": "c_method",
+   "to_system": "s22",
+   "to": "nov",
+   "rel": "about"
+  },
+  {
+   "from": "prob",
+   "to_system": "s01",
+   "to": "prob",
+   "rel": "about"
+  },
+  {
+   "from": "appl",
+   "to_system": "s04",
+   "to": "appl",
+   "rel": "about"
+  },
+  {
+   "from": "fam",
+   "to_system": "s05",
+   "to": "fam",
+   "rel": "shares-family-with"
+  }
+ ],
+ "pillars": [
+  {
+   "id": "P1",
+   "label": "Thermodynamic signature",
+   "detail": "C_v and chi peak splitting in a finite disk",
+   "contribution": "c_split"
+  },
+  {
+   "id": "P2",
+   "label": "Confinement threshold",
+   "detail": "D*(R, K, h)",
+   "contribution": "c_dstar"
+  },
+  {
+   "id": "P3",
+   "label": "Interlayer coupling",
+   "detail": "FM vs SAF stacking at finite T",
+   "contribution": "c_multi"
+  },
+  {
+   "id": "P4",
+   "label": "Sampling method",
+   "detail": "Parallel tempering on GPU",
+   "contribution": "c_method"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Above D*(R, K, h) the single C_v and chi peak splits into a sequence of peaks associated with chiral textures.",
+   "pillar": "P1",
+   "experiments": []
+  },
+  {
+   "id": "H2",
+   "statement": "The threshold D* depends on the cubic anisotropy K and the field h.",
+   "pillar": "P2",
+   "experiments": []
+  },
+  {
+   "id": "H3",
+   "statement": "After mapping D/J to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
+   "pillar": "P2",
+   "experiments": []
+  }
+ ]
+}

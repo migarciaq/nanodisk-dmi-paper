@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1039/d2nr01300b",
+  "resolver": "openalex",
+  "metadata_digest": "b691eead58c6b7f68c498dbc7e126a6af66007e64741ac42e4a8564f53d90b2b",
+  "title": "A theory of skyrmion crystal formation",
+  "doi": "https://doi.org/10.1039/d2nr01300b",
+  "year": 2022,
+  "full_text_url": "https://pubs.rsc.org/en/content/articlepdf/2022/nr/d2nr01300b",
+  "authors": [
+    "X. C. Hu",
+    "Hai-Tao Wu",
+    "X. R. Wang"
+  ],
+  "venue": "Nanoscale",
+  "abstract": "value with the temperature explains why SkXs become metastable at low temperatures in many skyrmion systems. These findings open a new avenue for SkX manipulation and skyrmion-based applications."
+}

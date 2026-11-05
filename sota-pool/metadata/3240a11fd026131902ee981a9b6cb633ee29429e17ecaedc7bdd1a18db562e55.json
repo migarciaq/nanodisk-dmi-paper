@@ -1,0 +1,14 @@
+{
+  "identifier": "10.1063/5.0172657",
+  "resolver": "crossref",
+  "metadata_digest": "3240a11fd026131902ee981a9b6cb633ee29429e17ecaedc7bdd1a18db562e55",
+  "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
+  "doi": "10.1063/5.0172657",
+  "year": 2023,
+  "full_text_url": null,
+  "authors": [
+    "Serban Lepadatu"
+  ],
+  "venue": "Journal of Applied Physics",
+  "abstract": null
+}

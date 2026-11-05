@@ -1,0 +1,34 @@
+<!-- proposal-workspace:artifact:v1 -->
+# Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction
+
+## Research concept and central hypothesis
+
+Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction. Research concept and central hypothesis. We study a classical extended Heisenberg model on a confined disk of radius R with N exchange-coupled ferromagnetic layers, including intralayer exchange J, interlayer exchange J_inter, interfacial DMI D, uniaxial anisotropy K, Zeeman field h and temperature T. Equilibrium thermodynamics is sampled with Metropolis updates combined with parallel tempering, accelerated on multicore CPUs and GPUs, while simulated annealing is used only to locate low-energy textures. We measure energy, specific heat, susceptibility, topological charge and chirality for several disk radii, and apply finite-size scaling. We hypothesize that above a confinement-dependent threshold D*(R, K, h) the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures (helical, skyrmion and labyrinth states, and bimerons only in the easy-plane regime). We further hypothesize that, after mapping D/J to physical length scales, the simulated textures reproduce qualitatively the morphologies observed in multilayer nanodisks.
+
+## Model Hamiltonian
+
+We consider N ferromagnetic layers indexed by $l = 1, \dots, N$. Each layer is a square lattice restricted to the disk $|\mathbf{r}_i| \le R$ with open boundaries, and each site carries a classical unit spin $\mathbf{S}_i^{l}$ with $|\mathbf{S}_i^{l}| = 1$. The Hamiltonian is
+
+$$
+\mathcal{H} = -J \sum_{l=1}^{N} \sum_{\langle ij \rangle} \mathbf{S}_i^{l} \cdot \mathbf{S}_j^{l} - J_{\mathrm{inter}} \sum_{l=1}^{N-1} \sum_{i} \mathbf{S}_i^{l} \cdot \mathbf{S}_i^{l+1} + \sum_{l=1}^{N} \sum_{\langle ij \rangle} \mathbf{D}_{ij} \cdot \left( \mathbf{S}_i^{l} \times \mathbf{S}_j^{l} \right) - K \sum_{l=1}^{N} \sum_{i} \left( S_i^{l,z} \right)^{2} - h \sum_{l=1}^{N} \sum_{i} S_i^{l,z} \tag{1}
+$$
+
+where $\langle ij \rangle$ runs over intralayer nearest-neighbour pairs and the Dzyaloshinskii-Moriya vector is
+
+$$
+\mathbf{D}_{ij} = D \left( \hat{\mathbf{z}} \times \hat{\mathbf{r}}_{ij} \right) \tag{2}
+$$
+
+with $\hat{\mathbf{r}}_{ij}$ the unit vector from site $i$ to site $j$, so that $\mathbf{D}_{ij}$ lies in the layer plane, perpendicular to the bond. This form follows from inversion symmetry broken along $\hat{\mathbf{z}}$ at the layer interfaces.
+
+Assumptions:
+
+- Spins are classical unit vectors.
+- Each layer is a square lattice cut to the disk $|\mathbf{r}_i| \le R$ with open boundaries.
+- Interlayer exchange couples only vertical neighbours (the same site in adjacent layers); $J_{\mathrm{inter}} > 0$ gives ferromagnetic stacking and $J_{\mathrm{inter}} < 0$ a synthetic antiferromagnet.
+- The same $D$ acts in every layer.
+- The dipolar interaction is not simulated explicitly; its average effect is absorbed into an effective anisotropy $K$. This neglects the non-uniform demagnetizing field near the disk edge.
+
+## Position in the state of the art
+
+The placement of this proposal within the state-of-the-art constellation (families, contributions and links to the reference pool) is drawn in [research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r03.graph.html](research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r03.graph.html).

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "decided_at": "2026-11-05T04:29:23+00:00",
+  "actor": "operator",
+  "rationale": "",
+  "target_stage": null,
+  "history": [
+    {
+      "status": "iterating_experiments",
+      "decided_at": "2026-11-03T16:33:54+00:00",
+      "actor": "operator",
+      "rationale": "",
+      "target_stage": "poc_experiments"
+    },
+    {
+      "status": "iterating_proposal",
+      "decided_at": "2026-11-03T16:33:54+00:00",
+      "actor": "operator",
+      "rationale": "",
+      "target_stage": "proposal"
+    },
+    {
+      "status": "iterating_plausibility",
+      "decided_at": "2026-11-03T16:33:55+00:00",
+      "actor": "operator",
+      "rationale": "",
+      "target_stage": "plausibility"
+    },
+    {
+      "status": "approved",
+      "decided_at": "2026-11-04T21:31:31+00:00",
+      "actor": "operator",
+      "rationale": "",
+      "target_stage": "scaffolding"
+    }
+  ]
+}

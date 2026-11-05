@@ -59,3 +59,13 @@ sota-pool/*
 backup/proposals/
 backup/experiments/
 # <<< papersmith managed block ends: lines below this marker are this workspace's own, and upgrade keeps them
+
+# Version this workspace's own research content (local repository; any remote
+# must be private). Third-party reference PDFs under guidance/reference-papers/
+# stay ignored.
+!proposals/*
+!experiments/*
+!sota-pool/*
+!guidance/data-paper/*
+!.proposal-deliberation/
+!.experimental-deliberation/

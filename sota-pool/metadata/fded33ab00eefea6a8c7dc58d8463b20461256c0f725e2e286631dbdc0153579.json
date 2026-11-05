@@ -1,0 +1,24 @@
+{
+  "identifier": "10.1038/s41467-021-22976-6",
+  "resolver": "openalex",
+  "metadata_digest": "fded33ab00eefea6a8c7dc58d8463b20461256c0f725e2e286631dbdc0153579",
+  "title": "Colossal topological Hall effect at the transition between isolated and lattice-phase interfacial skyrmions",
+  "doi": "https://doi.org/10.1038/s41467-021-22976-6",
+  "year": 2021,
+  "full_text_url": "https://www.nature.com/articles/s41467-021-22976-6.pdf",
+  "authors": [
+    "M. Raju",
+    "A. P. Petrovi\u0107",
+    "A. Yagil",
+    "K. S. Denisov",
+    "N. K. Duong",
+    "B. G\u00f6bel",
+    "E. \u015ea\u015f\u0131o\u011flu",
+    "Ophir M. Auslaender",
+    "I. Mertig",
+    "Igor V. Rozhansky",
+    "C. Panagopoulos"
+  ],
+  "venue": "Nature Communications",
+  "abstract": "The topological Hall effect is used extensively to study chiral spin textures in various materials. However, the factors controlling its magnitude in technologically-relevant thin films remain uncertain. Using variable-temperature magnetotransport and real-space magnetic imaging in a series of Ir/Fe/Co/Pt heterostructures, here we report that the chiral spin fluctuations at the phase boundary between isolated skyrmions and a disordered skyrmion lattice result in a power-law enhancement of the topological Hall resistivity by up to three orders of magnitude. Our work reveals the dominant role of skyrmion stability and configuration in determining the magnitude of the topological Hall effect."
+}

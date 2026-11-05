@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1088/1367-2630/abdef9",
+  "resolver": "openalex",
+  "metadata_digest": "3994d37ee9899c4b22aa648c7780c15230284644f5ea2fddf37dcfbec5d5cbfa",
+  "title": "Nanometric skyrmion lattice from anisotropic exchange interactions in a centrosymmetric host",
+  "doi": "https://doi.org/10.1088/1367-2630/abdef9",
+  "year": 2021,
+  "full_text_url": "https://iopscience.iop.org/article/10.1088/1367-2630/abdef9/pdf",
+  "authors": [
+    "Max Hirschberger",
+    "Satoru Hayami",
+    "Y. Tokura"
+  ],
+  "venue": "New Journal of Physics",
+  "abstract": "Abstract Skyrmion formation in centrosymmetric magnets without Dzyaloshinskii\u2013Moriya interactions was originally predicted from unbiased numerical techniques. However, no attempt has yet been made, by comparison to a real material, to determine the salient interaction terms and model parameters driving spin-vortex formation. We identify a Hamiltonian with anisotropic exchange couplings, local ion anisotropy, and four-spin interactions, which is generally applicable to this class of compounds. In the representative system Gd 3 Ru 4 Al 12 , anisotropic exchange drives a fragile balance between helical, skyrmion lattice (SkL), and transverse conical (cycloidal) orders. The model is severely constrained by the experimentally observed collapse of the SkL with a small in-plane magnetic field. For the zero-field helical state, we further anticipate that spins can be easily rotated out of the spiral plane by a tilted magnetic field or applied current."
+}

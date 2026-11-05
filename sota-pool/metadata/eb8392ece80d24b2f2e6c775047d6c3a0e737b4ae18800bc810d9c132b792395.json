@@ -1,0 +1,25 @@
+{
+  "identifier": "10.1002/advs.202105452",
+  "resolver": "openalex",
+  "metadata_digest": "eb8392ece80d24b2f2e6c775047d6c3a0e737b4ae18800bc810d9c132b792395",
+  "title": "Zoology of Multiple\u2010 Q Spin Textures in a Centrosymmetric Tetragonal Magnet with Itinerant Electrons",
+  "doi": "https://doi.org/10.1002/advs.202105452",
+  "year": 2022,
+  "full_text_url": "https://doi.org/10.1002/advs.202105452",
+  "authors": [
+    "N. D. Khanh",
+    "Taro Nakajima",
+    "Satoru Hayami",
+    "Shang Gao",
+    "Yuichi Yamasaki",
+    "Hajime Sagayama",
+    "Hironori Nakao",
+    "Rina Takagi",
+    "Yukitoshi Motome",
+    "Y. Tokura",
+    "T. Arima",
+    "Shinichiro Seki"
+  ],
+  "venue": "Advanced Science",
+  "abstract": "Abstract Magnetic skyrmion is a topologically stable particle\u2010like swirling spin texture potentially suitable for high\u2010density information bit, which was first observed in noncentrosymmetric magnets with Dzyaloshinskii\u2013Moriya interaction. Recently, nanometric skyrmion has also been discovered in centrosymmetric rare\u2010earth compounds, and the identification of their skyrmion formation mechanism and further search of nontrivial spin textures are highly demanded. Here, magnetic structures in a prototypical skyrmion\u2010hosting centrosymmetric tetragonal magnet GdRu 2 Si 2 is exhaustively studied by performing the resonant X\u2010ray scattering experiments. A rich variety of double\u2010 Q magnetic structures, including the antiferroic order of meron(half\u2010skyrmion)/anti\u2010meron\u2010like textures with fractional local topological charges are identified. The observed intricate magnetic phase diagram is successfully reproduced by the theoretical framework considering the four\u2010spin interaction mediated by itinerant electrons and magnetic anisotropy. The present results will contribute to the better understanding of the novel skyrmion formation mechanism in this centrosymmetric rare\u2010earth compound, and suggest that itinerant electrons can ubiquitously host a variety of unique multiple\u2010 Q spin orders in a simple crystal lattice system."
+}

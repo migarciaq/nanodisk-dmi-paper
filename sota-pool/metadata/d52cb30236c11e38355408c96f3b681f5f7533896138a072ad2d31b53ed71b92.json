@@ -1,0 +1,17 @@
+{
+  "identifier": "arxiv:1705.07353",
+  "resolver": "arxiv",
+  "metadata_digest": "d52cb30236c11e38355408c96f3b681f5f7533896138a072ad2d31b53ed71b92",
+  "title": "Thermally Driven Topology in Chiral Magnets",
+  "doi": null,
+  "year": 2017,
+  "full_text_url": "https://arxiv.org/pdf/1705.07353v3",
+  "authors": [
+    "Wen-Tao Hou",
+    "Jie-Xiang Yu",
+    "Morgan Daly",
+    "Jiadong Zang"
+  ],
+  "venue": "arXiv",
+  "abstract": "Chiral magnets give rise to the anti-symmetric Dzyaloshinskii-Moriya (DM) interaction, which induces topological nontrivial textures such as magnetic skyrmions. The topology is characterized by integer values of the topological charge. In this work, we performed the Monte-Carlo calculation of a two-dimensional model of the chiral magnet. A surprising upturn of the topological charge is identified at high fields and high temperatures. This upturn is closely related to thermal fluctuations at the atomic scale, and is explained by a simple physical picture based on triangulation of the lattice. This emergent topology is also explained by a field-theoretic analysis using $CP^{1}$ formalism."
+}

@@ -1,0 +1,18 @@
+{
+  "identifier": "arxiv:2502.03055",
+  "resolver": "arxiv",
+  "metadata_digest": "a923cb0a1296d760de1d186d4bfd2154b78212f6616fe4815297c7bfd89df3fa",
+  "title": "Imprinting of skyrmions and bimerons in an antiferromagnet",
+  "doi": null,
+  "year": 2025,
+  "full_text_url": "https://arxiv.org/pdf/2502.03055v2",
+  "authors": [
+    "Coline Thevenard",
+    "Miina Leivisk\u00e4",
+    "Richard F. L. Evans",
+    "Daria Gusakova",
+    "Vincent Baltz"
+  ],
+  "venue": "arXiv",
+  "abstract": "Topologically protected magnetic states in condensed matter physics, particularly antiferromagnetic (AFM) skyrmions (Sks) and bimerons (Bms), offer promising prospects for terahertz dynamics and sustained current-induced motion, thanks to their compensating multiple sub-lattice structure. However, nucleating AFM Sks and Bms is challenging due to the lack of net magnetization. Previous attempts to imprint pre-defined Sks and Bms in a ferromagnet (FM) and transfer them to an AFM using interfacial exchange bias in FM/AFM heterostructures have been hindered by complex multilayers with discontinuities, polycrystallinity, or multipartite chiral AFMs. Employing atomistic spin simulations, we demonstrate the viability of texture imprinting for nucleating Sks and Bms in AFMs, using a prototypical bipartite AFM layer in a multilayer structure free from discontinuities. Such imprinting is a crucial step towards understanding the static and dynamic properties of natural antiferromagnetic textures and their unique properties."
+}

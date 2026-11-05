@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1063/5.0177864",
+  "resolver": "openalex",
+  "metadata_digest": "70730b60e53fa27d99be4c88fb0f8c59ea107527138045473f280ea468a9006f",
+  "title": "Skyrmion qubits: Challenges for future quantum computing applications",
+  "doi": "https://doi.org/10.1063/5.0177864",
+  "year": 2023,
+  "full_text_url": "http://arxiv.org/pdf/2401.03773",
+  "authors": [
+    "Christina Psaroudaki",
+    "Elias Peraticos",
+    "C. Panagopoulos"
+  ],
+  "venue": "Applied Physics Letters",
+  "abstract": "Magnetic nano-skyrmions develop quantized helicity excitations, and the quantum tunneling between nano-skyrmions possessing distinct helicities is indicative of the quantum nature of these particles. Experimental methods capable of nondestructively resolving the quantum aspects of topological spin textures, their local dynamical response, and their functionality now promise practical device architectures for quantum operations. With abilities to measure, engineer, and control matter at the atomic level, nano-skyrmions present opportunities to translate ideas into solid-state technologies. Proof-of-concept devices will offer electrical control over the helicity, opening a promising new pathway toward functionalizing collective spin states for the realization of a quantum computer based on skyrmions. This Perspective aims to discuss developments and challenges in this new research avenue in quantum magnetism and quantum information."
+}

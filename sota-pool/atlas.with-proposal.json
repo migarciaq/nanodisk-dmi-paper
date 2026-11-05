@@ -1,0 +1,3593 @@
+{
+ "systems": [
+  {
+   "id": "s01",
+   "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "Geometric confinement (GC) of skyrmions in nanodomains plays a crucial role in skyrmion stabilization.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Boundary DMI-free confinement",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Numerical study of confinement",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "Here, we numerically study the effect of GC on skyrmion stabilization",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "GC mechanism unclear",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "However, the mechanism of GC is unclear and remains controversial.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Agreement with strained Cu2OSeO3 data",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "Our simulation data are qualitatively consistent with reported experimental data on skyrmion stabilization induced by tensile strains applied to a thin plate of the chiral magnet",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Confined skyrmions and skyrmion hosts in nanostructures (simulation and imaging)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "This confinement effect decreases the magnetic field necessary for skyrmion formation",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Tensile strain adds stabilization",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "the confined skyrmions are further stabilized by tensile strains parallel to the plate",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Skyrmion phase extends to low T",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "the skyrmion phase extends to the low-temperature region",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Anisotropic bulk DMI from deformation",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2208.07527",
+      "quote": "This stabilization occurs due to the bulk anisotropic DMI coupling constant caused by lattice deformations.",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "We numerically study the stability and morphology of geometrically confined skyrmions in nanodots using Finsler geometry (FG) modeling technique.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmions stabilized in small nanodots",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "skyrmions are stabilized under a low external magnetic field",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Finsler-geometry model",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "The FG model dynamically implements anisotropies in ferromagnetic interaction, Dzyaloshinskii-Moriya interaction, and magneto-elastic coupling in response to mechanical stresses.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Surface effect of small nanodots",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "there exists a geometrically confined effect originating from the surface effect of small nanodots",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Incomplete skyrmions under tension",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "incomplete skyrmions emerge at the center of the nanodots under the tensile stress",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Confined skyrmions and skyrmion hosts in nanostructures (simulation and imaging)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "geometrically confined skyrmions in nanodots",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Radial stress reduces surface DMI",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "This surface effect is enhanced by radial stresses, which significantly reduce the surface DMI compared to the bulk DMI.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Target skyrmions under compression",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "target skyrmions are observed under the compressive stress",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Strain effects explain zero-field stability",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2404.14711",
+      "quote": "the strain-enhanced surface effect and the strain-induced interaction anisotropies suitably explain the skyrmion stability in nanodots with zero magnetic field",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Statics and dynamics of skyrmions interacting with disorder and nanostructures",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "The study of skyrmions has grown as they have been realized in topologically stable spin-textured magnetic excitations.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmion assemblies",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "magnetic skyrmions and skyrmion assemblies",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Particle-based description",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "using a particle-based approach to describe a system in which the energy scales of the skyrmion-skyrmion interactions, sample disorder, temperature, and drive magnitude compete",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Competing energy scales",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "the energy scales of the skyrmion-skyrmion interactions, sample disorder, temperature, and drive magnitude compete",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmion applications",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "of technological importance for skyrmion applications",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Confined skyrmions and skyrmion hosts in nanostructures (simulation and imaging)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "skyrmions interacting with disordered or ordered substrates",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Analogs to vortices and colloids",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "Analogs to vortices in type-II superconductors, charge density waves, and colloidal particles are presented.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Skyrmions realized in spin textures",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "have been realized in topologically stable spin-textured magnetic excitations",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Pinning matters technologically",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1103/revmodphys.94.035005",
+      "quote": "of technological importance for skyrmion applications",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Creation and observation of Hopfions in magnetic multilayer systems",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Creation and observation of Hopfions in magnetic multilayer systems",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "magnetic Hopfions are three-dimensional objects that can be formed from a closed loop of twisted skyrmion strings",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Ir/Co/Pt nanoscale disks",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "Ir/Co/Pt multilayers shaped into nanoscale disks, known to host target skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Theoretical stabilization models",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "Theoretical models suggest that magnetic Hopfions can be stabilized in frustrated or chiral magnetic systems",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Hopfions unverified experimentally",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "but their experimental verification has been elusive so far",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "3D spintronics",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "their potential application in three-dimensional spintronics devices",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Confined skyrmions and skyrmion hosts in nanostructures (simulation and imaging)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "magnetic skyrmions are two-dimensional particle-like objects with a continuous winding of the magnetization",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Experimental Hopfions in multilayer disks",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "Here, we present an experimental study of magnetic Hopfions that are created in Ir/Co/Pt multilayers shaped into nanoscale disks",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Hopfions distinguished from target skyrmions",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "To characterize three-dimensional spin textures that distinguish Hopfions from target skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Stimulates further Hopfion work",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1038/s41467-021-21846-5",
+      "quote": "These results could stimulate further investigations of Hopfions",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Formation and growth of skyrmion crystal phase in a frustrated Heisenberg antiferromagnet with Dzyaloshinskii-Moriya interaction",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Formation and growth of skyrmion crystal phase in a frustrated Heisenberg antiferromagnet with DMI",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "We study the formation and growth of a skyrmion crystal (SkX) phase in a frustrated antiferromagnetic Heisenberg model on a triangular lattice with Dzyaloshinskii-Moriya interaction (DMI)",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "T-H phase diagrams",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "We build phase diagrams in the temperature-field parameter plane, featuring first-order phase transitions and tricritical points",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Parallel tempering Monte Carlo",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "By means of a parallel tempering (PT) Monte Carlo algorithm",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Standard MC can fail at barriers",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "where the standard Monte Carlo approach may easily fail to find a stable solution",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Locating phase boundaries",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "separated by either very large (strong first-order transition) or barely detectable energy barriers",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "study their evolution with the increasing DMI strength",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Lower DMI threshold for SkX",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "is one order of magnitude smaller then previously reported",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Small DMI gives SkX",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "already relatively small DMI intensity can lead to the appearance of the SkX phase at low temperatures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "PT locates boundaries reliably",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2007.03504",
+      "quote": "We demonstrate the efficiency of PT in reliable and precise location of the phase boundaries",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Anomalous magnetoentropic response of skrymion crystals",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Anomalous magnetoentropic response of skrymion crystals",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Three DMI types",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "in the presence of three different types of Dzyaloshinskii-Moriya interactions responsible for these skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Monte Carlo on spin Hamiltonians",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "Using Monte Carlo calculations based on spin Hamiltonians, we obtain magnetic entropy change",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Precursor-phase transition",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Magnetic cooling",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "have the potential to upgrade the existing magnetic cooling methods",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "in temperature-magnetic field plane",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Larger entropy change FM to SkX",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "the fractional entropy change in going from a ferromagnetic phase to the skyrmion crystal phase is much larger compared to the conventional route of paramagnetic phase to ferromagnetic phase",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Similar signatures across types",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "The magnetoentropic signatures of the different types of skyrmion crystals are found to be similar.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Enhanced cooling efficiency",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2404.09202",
+      "quote": "Our results indicate that the skyrmion crystals exhibit enhanced cooling efficiency",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Nanometric skyrmion lattice from anisotropic exchange interactions in a centrosymmetric host",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Nanometric skyrmion lattice from anisotropic exchange interactions in a centrosymmetric host",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "We identify a Hamiltonian with anisotropic exchange couplings, local ion anisotropy, and four-spin interactions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Gd3Ru4Al12",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "In the representative system Gd 3 Ru 4 Al 12",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Unbiased numerical techniques",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "unbiased numerical techniques",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "No model fitted to a real material",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "no attempt has yet been made, by comparison to a real material, to determine the salient interaction terms and model parameters driving spin-vortex formation",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Spin rotation by tilted field or current",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "we further anticipate that spins can be easily rotated out of the spiral plane by a tilted magnetic field or applied current",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "Skyrmion formation in centrosymmetric magnets without",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Generally applicable Hamiltonian",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "which is generally applicable to this class of compounds",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Fragile helical/SkL/conical balance",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "anisotropic exchange drives a fragile balance between helical, skyrmion lattice (SkL), and transverse conical (cycloidal) orders",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Model constrained by SkL collapse",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1088/1367-2630/abdef9",
+      "quote": "The model is severely constrained by the experimentally observed collapse of the SkL with a small in-plane magnetic field",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Zoology of Multiple-Q Spin Textures in a Centrosymmetric Tetragonal Magnet with Itinerant Electrons",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Zoology of Multiple-Q Spin Textures in a Centrosymmetric Tetragonal Magnet with Itinerant Electrons",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "magnetic structures in a prototypical skyrmion",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Rare-earth centrosymmetric skyrmion hosts",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "Recently, nanometric skyrmion has also been discovered in centrosymmetric rare",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Itinerant-electron four-spin model",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "mediated by itinerant electrons and magnetic anisotropy",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmion mechanism unidentified",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "the identification of their skyrmion formation mechanism and further search of nontrivial spin textures are highly demanded",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Itinerant multiple-Q orders",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "suggest that itinerant electrons can ubiquitously host a variety of unique multiple",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "which was first observed in noncentrosymmetric magnets with Dzyaloshinskii",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Meron/anti-meron-like textures",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "with fractional local topological charges are identified",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Phase diagram reproduced",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "The observed intricate magnetic phase diagram is successfully reproduced by the theoretical framework considering the four",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Better understanding of formation mechanism",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1002/advs.202105452",
+      "quote": "The present results will contribute to the better understanding of the novel skyrmion formation mechanism in this centrosymmetric rare",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Effective spin model in momentum space: Toward a systematic understanding of multiple-Q instability by momentum-resolved anisotropic exchange interactions",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Effective spin model in momentum space",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "in this theoretical study we present a low-energy effective spin model with anisotropic exchange interactions in momentum space",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Itinerant magnet in P6/mmm",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "We apply the effective spin model to an itinerant magnet in a",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Perturbative multiband Anderson model",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "we describe the microscopic origin of the effective anisotropic exchange interactions in itinerant magnets by perturbatively analyzing a multiband periodic Anderson model with the spin-orbit coupling",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "No systematic multiple-Q picture",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "Toward a systematic understanding of the formation of the multiple-",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Exploration of exotic multiple-Q states",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "which will stimulate further exploration of exotic multiple-",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "such as a skyrmion crystal, become a source of unusual transport phenomena and dynamics",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Extension of Moriya's rule",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "which are regarded as an extension of Moriya",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Chiral multiple-Q ground states",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "states with a spin scalar chirality in the ground state",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Foundation for phenomenological models",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1103/physrevb.106.174437",
+      "quote": "Our results provide a foundation of constructing effective phenomenological spin models for any crystal systems hosting the multiple-",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Vital role of magnetocrystalline anisotropy in cubic chiral skyrmion hosts",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Vital role of magnetocrystalline anisotropy in cubic chiral skyrmion hosts",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "we quantified the cubic anisotropy in a series of CoZnMn-type cubic chiral magnets",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Tilted conical and metastable SkL states",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "like low-temperature tilted conical and skyrmion lattice (SkL) states and metastable SkLs with various lattice geometry",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Quantitative unified description",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "Similar studies on magnetic anisotropy are required for the quantitative, unified description of the known stable and metastable modulated spin textures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Anisotropy governs exotic textures",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "Magnetic anisotropy is anticipated to govern the formation of exotic spin textures reported recently in cubic chiral magnets",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Exploring novel skyrmion hosts",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "for the systematic exploration of novel ones in this large class of skyrmion hosts",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "Motivated by these findings, we quantified the cubic anisotropy",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Anisotropy character varies with Co/Mn",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "not only the magnitude but also the character of cubic anisotropy drastically varies upon changing the Co/Mn ratio",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Anisotropy enhanced at low T",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "the strength of anisotropy is highly enhanced towards low temperatures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Anisotropy correlates with texture changes",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1038/s41535-021-00365-y",
+      "quote": "We correlate these changes with temperature- and composition-induced variations of the helical modulation vectors, deformations of skyrmions, structural rearrangements of the metastable SkLs and the large enhancement of Gilbert damping.",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Imprinting of skyrmions and bimerons in an antiferromagnet",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Imprinting of skyrmions and bimerons in an antiferromagnet",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "Topologically protected magnetic states in condensed matter physics, particularly antiferromagnetic (AFM) skyrmions (Sks) and bimerons (Bms)",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Bipartite AFM layer in a multilayer",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "using a prototypical bipartite AFM layer in a multilayer structure free from discontinuities",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Atomistic spin simulation of imprinting",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "transfer them to an AFM using interfacial exchange bias in FM/AFM heterostructures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Nucleation of AFM textures is hard",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "However, nucleating AFM Sks and Bms is challenging due to the lack of net magnetization.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "THz dynamics and current-driven motion",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "offer promising prospects for terahertz dynamics and sustained current-induced motion",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Atomistic and GPU simulation tools, interfacial DMI and multilayer textures",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "Employing atomistic spin simulations",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Imprinting in a continuous bipartite AFM",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "have been hindered by complex multilayers with discontinuities, polycrystallinity, or multipartite chiral AFMs",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Imprinting viable",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "we demonstrate the viability of texture imprinting for nucleating Sks and Bms in AFMs",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Step toward AFM texture properties",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2502.03055",
+      "quote": "Such imprinting is a crucial step towards understanding the static and dynamic properties of natural antiferromagnetic textures and their unique properties.",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "In atomistic spin dynamics simulations, the time cost of constructing the space- and time-displaced pair correlation function in real space increases quadratically",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Large-scale ASD feasible",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "leading to significant computational effort",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "GEMM-based correlation function",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "The GEMM subroutine can be adopted to accelerate the calculation of the dynamical spin-spin correlation function",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "CPU cost for large systems",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "the computational cost of simulating large spin systems",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "GPU accelerators for scientific computing",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "a hardware solution widely used as an accelerator for scientific computing and deep learning",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Atomistic and GPU simulation tools, interfacial DMI and multilayer textures",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "we perform the simulation on the graphics processing unit (GPU)",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Element-wise fusion into GEMM",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "we fuse the element-wise operation into the GEMM kernel using",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "25-fold GPU speedup",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Large ASD feasible and affordable",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2308.07487",
+      "quote": "which makes the large-scale atomistic spin dynamics simulation feasible and affordable",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Measuring interfacial Dzyaloshinskii-Moriya interaction in ultrathin magnetic films",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Measuring interfacial Dzyaloshinskii-Moriya interaction in ultrathin magnetic films",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "The inclusion of antisymmetric exchange, also known as the",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "DMI at thin-film interfaces",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "associated with thin film interfaces occurring in a variety of samples",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Organized by measurement method",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "organized by measurement method",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Heisenberg exchange favors collinearity",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "In magnetically ordered systems the Heisenberg exchange interaction between neighboring spins",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmions and magnetoelectrics",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "spin-textured skyrmions, and magnetoelectric effects in multiferroic materials",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Atomistic and GPU simulation tools, interfacial DMI and multilayer textures",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "The DMI interaction is responsible for chiral magnetism",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Review of DMI measurements",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "and is the subject of this review",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "DMI promotes orthogonal spins",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "promotes an orthogonal arrangement between spins",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Focus on experiments determining DMI",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1103/revmodphys.95.015003",
+      "quote": "is focused on experiments that determine the DMI",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "Colossal topological Hall effect at the transition between isolated and lattice-phase interfacial skyrmions",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Colossal topological Hall effect at the transition between isolated and lattice-phase interfacial skyrmions",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "variable-temperature magnetotransport and real-space magnetic imaging in a series of Ir/Fe/Co/Pt heterostructures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Isolated-to-lattice skyrmion boundary",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "chiral spin fluctuations at the phase boundary between isolated skyrmions and a disordered skyrmion lattice",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "THE as a texture probe",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "The topological Hall effect is used extensively",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "THE magnitude controls uncertain",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "the factors controlling its magnitude in technologically-relevant thin films remain uncertain",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Chiral textures in materials",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "chiral spin textures in various materials",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Experimental imaging and transport of skyrmions in films, FeGe and 2D magnets",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "Ir/Fe/Co/Pt heterostructures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Power-law THE enhancement",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "result in a power-law enhancement of the topological Hall resistivity by up to three orders of magnitude",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Fluctuations at the phase boundary",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "the chiral spin fluctuations at the phase boundary",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Stability and configuration set THE",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1038/s41467-021-22976-6",
+      "quote": "Our work reveals the dominant role of skyrmion stability and configuration in determining the magnitude of the topological Hall effect.",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "Reversible writing/deleting of magnetic skyrmions through hydrogen adsorption/desorption",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Reversible writing/deleting of magnetic skyrmions through hydrogen adsorption/desorption",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "Here we demonstrate the reversible field-free writing/deleting of skyrmions at room temperature",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Hydrogen on Ni and Co films",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "via hydrogen chemisorption/desorption on the surface of Ni and Co films",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Monte-Carlo support",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "Supported by Monte-Carlo simulations",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Writing needs field, gate or current",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "which usually require the application of a magnetic field, a gate voltage or an electric current",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Information storage",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "envisioned applications in energy-efficient magnetic information storage",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Experimental imaging and transport of skyrmions in films, FeGe and 2D magnets",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "Toggling the presence of magnetic skyrmions via writing/deleting processes is essential for spintronics applications",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Anisotropy change from hydrogen",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "the skyrmion creation/annihilation is attributed to the hydrogen-induced magnetic anisotropy change on ferromagnetic surfaces",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Role of H and O on anisotropy",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "We also demonstrate the role of hydrogen and oxygen on magnetic anisotropy and skyrmion deletion on other magnetic surfaces.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Skyrmionic and magneto-ionic devices",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1038/s41467-022-28968-4",
+      "quote": "Our results open up new possibilities for designing skyrmionic and magneto-ionic devices.",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "title": "Skyrmion–antiskyrmion pair creation and annihilation in a cubic chiral magnet",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Skyrmion-antiskyrmion pair creation and annihilation in a cubic chiral magnet",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "Here we report the creation and annihilation of skyrmion",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "TEM of B20 FeGe",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "observed using transmission electron microscopy",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Topological index solitons",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "Theoretically, magnetic topological solitons with opposite values of Q",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Pair annihilation unverified",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "pair production and annihilation processes has been lacking",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Thin isotropic chiral films",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "open new perspectives for practical applications of thin films of isotropic chiral magnets",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Experimental imaging and transport of skyrmions in films, FeGe and 2D magnets",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "localized spin textures that can be distinguished by their topological index Q",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Pair creation in thin FeGe",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "in an exceptionally thin film of the cubic chiral magnet of B20-type FeGe",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Reproducible, matches micromagnetics",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "Our observations are highly reproducible and are fully consistent with micromagnetic simulations.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Platform for particle-antiparticle studies",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1038/s41567-022-01638-4",
+      "quote": "Our findings provide a new platform for the fundamental studies of particles and antiparticles based on magnetic solids",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "title": "Neel-type skyrmions and their current-induced motion in van der Waals ferromagnet-based heterostructures",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Neel-type skyrmions and their current-induced motion in van der Waals ferromagnet-based heterostructures",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "They demonstrate the capability to drive an individual skyrmion by current",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Fe3GeTe2 skyrmion lattice",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "chiral magnetic skyrmions and their lattice formation in the van der Waals ferromagnet Fe",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Engineering 2D magnets",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "to engineer magnetic two-dimensional materials",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "2D magnets for spintronics",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "with a view to using them for spintronic applications",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "2D heterostructure devices",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "in conjunction with other materials from the two-dimensional family",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Experimental imaging and transport of skyrmions in films, FeGe and 2D magnets",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "along this van der Waals heterostructure on",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "DMI at oxidized FGT interfaces",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "calculations, the study proposes the presence of Dzyaloshinskii-Moriya interaction at FGT interfaces with oxidized layers",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Authors reveal chiral skyrmions",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "Here, the authors reveal",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Interfacial DMI proposed",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1103/physrevb.103.104410",
+      "quote": "the study proposes the presence of Dzyaloshinskii-Moriya interaction at FGT interfaces with oxidized layers",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "title": "Room-temperature skyrmion lattice in a layered magnet (Fe 0.5 Co 0.5 ) 5 GeTe 2",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Room-temperature skyrmion lattice in a layered magnet (Fe 0.5 Co 0.5 ) 5 GeTe 2",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "Here, we report the experimental observation of a",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Magnetotransport on nanoflakes",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "magnetotransport measurements",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Imaging plus micromagnetics",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "The static spin textures and spin dynamics in FCGT nanoflakes were studied by Lorentz electron microscopy",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Stabilizing skyrmions in 2D magnets",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "Novel magnetic ground states have been stabilized in two-dimensional (2D) magnets such as skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Layered device applications",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "opens the way for layered device applications",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Experimental imaging and transport of skyrmions in films, FeGe and 2D magnets",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "in a single-phase, layered 2D magnet",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Platform for topological and quantum effects",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "provides an ideal platform for studies of topological and quantum effects in 2D",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Current-driven lattice motion",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "Current-induced skyrmion lattice motion was observed at room temperature, with a threshold current density, j th",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Room-temperature lattice discovered",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1126/sciadv.abm7103",
+      "quote": "This discovery of a skyrmion lattice at room temperature in a noncentrosymmetric material",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "title": "Homochiral antiferromagnetic merons, antimerons and bimerons realized in synthetic antiferromagnets",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Homochiral antiferromagnetic merons, antimerons and bimerons realized in synthetic antiferromagnets",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "We realize, in this work, such chiral in-plane (IP) topological antiferromagnetic spin textures, namely merons, antimerons, and bimerons in synthetic antiferromagnets",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "AFM textures as information carriers",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "has prompted a shift towards antiferromagnetic (AFM) topological spin textures as information carriers",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "3D vector imaging",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "three-dimensional vector imaging of the",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Miniaturization and efficiency demands",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "owing to their negligible stray fields, leading to possible high device density and potentially ultrafast dynamics",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Next-generation spintronics",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "making synthetic antiferromagnets a promising platform for next-generation spintronics applications",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Synthetic antiferromagnets and interlayer-coupled bilayer textures (merons, bimerons, SAF skyrmions)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "by concurrently engineering the effective perpendicular magnetic anisotropy, the interlayer exchange coupling, and the magnetic compensation ratio",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Well-defined global chirality",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "reveal globally a well-defined chirality, which is a crucial requirement for controlled current-induced dynamics",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Interlayer exchange and dipolar interplay",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "the interplay between interlayer exchange and interlayer magnetic dipolar interactions plays a key role",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Reduced critical DMI",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2303.14853",
+      "quote": "significantly reducing the critical strength of the Dzyaloshinskii-Moriya interaction required to stabilize topological spin textures, such as AFM merons",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "title": "Antiferro skyrmion crystal phases in a synthetic bilayer antiferromagnet under an in-plane magnetic field",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Antiferro skyrmion crystal phases in a synthetic bilayer antiferromagnet under an in-plane magnetic field",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "We theoretically propose a generation of an antiferro skyrmion crystal (AF-SkX) in a synthetic bilayer antiferromagnetic system under an external magnetic field.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Bilayer triangular lattice",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "By performing the simulated annealing for a spin model on a centrosymmetric bilayer triangular lattice",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Anisotropy, interlayer exchange and field",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "the easy-plane single-ion anisotropy, the interlayer exchange interaction, and the in-plane magnetic field",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Layer-dependent DMI instability",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "the interplay among the layer-dependent Dzyaloshinskii-Moriya interaction",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Guideline for experiments",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "Our results provide a guideline to experimentally search for the AF-SkX in bulk and layered materials",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Synthetic antiferromagnets and interlayer-coupled bilayer textures (merons, bimerons, SAF skyrmions)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "in a synthetic bilayer antiferromagnetic system under an external magnetic field",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmion and anti-skyrmion layers",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "The obtained AF-SkX consists of the skyrmion layer and anti-skyrmion layer with opposite skyrmion numbers",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Ferri-type skyrmion crystal",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "a ferri-type skyrmion crystal, where one of the layers has the skyrmion number of one and the other does not, appears when the magnitude of the magnetic field is varied",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Zero net skyrmion number",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2306.06882",
+      "quote": "which results in no skyrmion number as well as spin scalar chirality in the whole system",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "title": "Stability of (Active) Bilayer Skyrmions in Synthetic Antiferromagnets",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Stability of (Active) Bilayer Skyrmions in Synthetic Antiferromagnets",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "Synthetic antiferromagnetic (SAF) skyrmions are nanoscale composite textures that exhibit high-speed, Hall-free current-driven motion and recently demonstrated self-propulsion.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Collapse pathways of bilayer SAF skyrmions",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "analyze the collapse pathways of bilayer SAF skyrmions in homochiral systems",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Atomistic spin model",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "using an atomistic spin model",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Stability mechanisms unclear",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "whose underlying mechanisms remain unclear",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Racetrack and active skyrmionics",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "These results outline viable strategies to optimize SAF heterostructures for enhanced skyrmion stability in racetrack devices and emerging active skyrmionic systems.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Synthetic antiferromagnets and interlayer-coupled bilayer textures (merons, bimerons, SAF skyrmions)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "where both ferromagnetic layers share the same Dzyaloshinskii-Moriya interaction (DMI) vectors, and in heterochiral systems, where the DMI vectors have opposite directions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Two collapse barriers",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "pair destruction occurs either by decoupling or by sequential collapse into the homogeneous antiferromagnetic state, so the activation energy is set by the smaller of these two barriers",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Interlayer coupling effect depends on chirality",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "increasing interlayer coupling strengthens homochiral skyrmions but weakens heterochiral ones",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Lower anisotropy stabilizes heterochiral",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2512.17862",
+      "quote": "reducing the anisotropy constant effectively stabilizes heterochiral SAF skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "It is shown micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Billion-spin atomistic Monte Carlo",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "atomistic Monte Carlo simulations with up to 2 billion spins are possible, with a near-ideal performance scaling",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Multi-GPU convolution",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "A multi-GPU convolution algorithm is developed here, which relies on single-GPU FFTs executed in parallel.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Demagnetizing field bottleneck",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "implementing the long-range demagnetizing interaction is the main difficulty in achieving good performance scaling",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Any number of GPUs",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "The code developed here can be used for any number of GPUs in parallel",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Atomistic and GPU simulation tools, interfacial DMI and multilayer textures",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "allow for a larger simulation size than is possible on a single GPU",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Spin transport solver included",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "This is further improved in micromagnetic simulations which include a spin transport solver",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Speedups with 2-4 GPUs",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "speedup factors up to 1.8, 2.5, and 3.1, for 2, 3, and 4 GPUs respectively",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Scaling depends on interconnect",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2308.08447",
+      "quote": "with performance scaling strongly dependent on inter-GPU data transfer rate and connection topology",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "title": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Multilayer skyrmions for MTJ devices",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest due to their relevance to magnetic tunnel junction (MTJ) devices for memory and unconventional computing applications.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Hybrid multilayer platform",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "Here, we develop a few-repeat hybrid multilayer platform consisting of metallic",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Stability versus electrical readout",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "existing skyrmionic nanostructures built using conventional metallic or oxide multilayer nanodots are unable to concurrently fulfill the requirements of nanoscale skyrmion stability and all-electrical readout and manipulation",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Skyrmionic MTJs",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "These results provide a viable route to realize robust skyrmionic MTJs and alternative possibilities for multistate skyrmionic device concepts.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Confined skyrmions and skyrmion hosts in nanostructures (simulation and imaging)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "in moderately sized, low-anisotropy nanodots",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Coupled composite stack",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "that are coupled to evolve together as a single, composite stack",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Skyrmion multiplets from bias fields",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "skyrmion multiplets are also stabilized by small bias fields",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Size tunable by thickness and dot size",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1103/PhysRevApplied.22.024036",
+      "quote": "which are smoothly modulated by up to",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "title": "Stability of skyrmion crystal phase in antiferromagnetic triangular lattice with DMI and single-ion anisotropy",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Stability of skyrmion crystal phase in antiferromagnetic triangular lattice with DMI and single-ion anisotropy",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "We study a frustrated antiferromagnetic Heisenberg model on a triangular lattice with the Dzyaloshinskii-Moriya interaction (DMI) in the presence of an external magnetic field and a single-ion anisotropy.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "T-H phase diagrams per anisotropy",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "Phase diagrams in the temperature-field plane for both easy-axis and easy-plane anisotropy of a varying strength are constructed",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Parallel tempering Monte Carlo",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "by parallel tempering Monte Carlo simulations",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Moderate and strong DMI regimes",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "in the regimes of a moderate and strong DMI",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "SkX persistence on field quench",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "persistence of SkX upon quenching the field to zero or small finite values",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "phase diagrams featuring up to four ordered phases are identified",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "SkX window set by DMI and anisotropy",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "A skyrmion lattice (SkX) phase is found to be stabilized within some temperature and field window for sufficiently large DMI and not too strong anisotropy.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Anisotropy shifts the field window",
+     "detail": "Result",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "a small easy-plane (easy-axis) anisotropy is concluded to be beneficial by extending (shifting) the field window of the SkX appearance to lower values",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Persistence favored at low T, small DMI",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "arxiv:2105.10206",
+      "quote": "The most favorable conditions for the skyrmions persistence are confirmed at low temperatures, small DMI and small easy-plane anisotropy values.",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "title": "Anisotropic Dzyaloshinskii-Moriya Interaction and Topological Magnetism in Two-Dimensional Magnets Protected by P4m2 Crystal Symmetry",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Anisotropic DMI and Topological Magnetism in 2D Magnets Protected by P4m2 Crystal Symmetry",
+     "detail": "The paper",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "Here, we propose and demonstrate a family of 2D magnets with P 4 m 2 symmetry-protected anisotropic DMI.",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "2D vdW magnets",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "Recent discoveries of two-dimensional (2D) van der Waals (vdW) magnets has also gained a great deal of attention",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "DMI central to skyrmion formation",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "has gained a great deal of attention in the last two decades due to its critical role in formation of magnetic skyrmions",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Anisotropic DMI and AFM textures elusive",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "the investigation of anisotropic DMI and antiferromagnetic (AFM) topological spin configurations remains elusive",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Topological magnetism in 2D by symmetry",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "pave the way toward topological magnetism in 2D materials using crystal symmetry",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Atomistic and GPU simulation tools, interfacial DMI and multilayer textures",
+     "detail": "Family",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "Intensive studies have shown that isotropic DMI stabilizes ferromagnetic (FM) topological spin textures in 2D magnets or their corresponding heterostructures",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Antiskyrmion and AFM vortex textures",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "various topological spin configurations, including FM/AFM antiskyrmion and AFM vortex",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Textures emerge in the family",
+     "detail": "Result",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "emerge in this family",
+      "retrieved": "2026-10-29"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "General method for anisotropic DMI",
+     "detail": "Conclusion",
+     "evidence": {
+      "origin": "10.1021/acs.nanolett.1c04803",
+      "quote": "These results give a general method to design anisotropic DMI",
+      "retrieved": "2026-10-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "proposal",
+   "title": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with DMI",
+   "planets": [
+    {
+     "id": "sun",
+     "slot": "sun",
+     "orbit": 0,
+     "provenance": "stated",
+     "label": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with DMI",
+     "detail": "The proposal",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "app",
+     "slot": "topic_app",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Confined five-layer nanodisks with DMI",
+     "detail": "Application-domain framing",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "a confined disk of radius R made of N = 5 ferromagnetic layers",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "ai",
+     "slot": "topic_ai",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Sequential-cooling Metropolis Monte Carlo of a classical Heisenberg model",
+     "detail": "Computational framing",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "The thermodynamic response is sampled with Metropolis updates along a sequential cooling protocol from 20 K to 0.1 K",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "prob",
+     "slot": "problem",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Finite-size crossover signatures of chiral textures",
+     "detail": "Problem faced",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "appl",
+     "slot": "application",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Qualitative comparison with multilayer nanodisk morphologies",
+     "detail": "Where it lands",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "the simulated textures reproduce qualitatively the morphologies observed in multilayer nanodisks",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "fam",
+     "slot": "family",
+     "orbit": 2,
+     "provenance": "grouped",
+     "label": "Finite-temperature phase diagrams of DMI and chiral-magnet spin models (Monte Carlo)",
+     "detail": "Family",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "We measure energy, specific heat, susceptibility, topological charge and chirality for a single disk radius R = 20 lattice units.",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "nov",
+     "slot": "novelty",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Peak splitting above D*(K, h) at R = 20",
+     "detail": "Novelty",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "above a threshold D*(K, h) at fixed radius R = 20 the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "c_split",
+     "slot": "contribution",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "C_v and chi peak splitting at fixed confinement",
+     "detail": "Contribution",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "splits into a sequence of peaks associated with chiral textures",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "c_dstar",
+     "slot": "contribution",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Threshold D*(K, h) at fixed radius R = 20",
+     "detail": "Contribution",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "a threshold D*(K, h) at fixed radius R = 20",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "c_method",
+     "slot": "contribution",
+     "orbit": 1,
+     "provenance": "stated",
+     "label": "Validated GPU (JAX) vs CPU cost comparison under the same protocol",
+     "detail": "Contribution",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "it is first checked to reproduce the CPU observables within statistical error, and only then compared with the CPU implementation in wall-clock time and computational cost",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "res",
+     "slot": "result",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Expected: peak sequence for helical, skyrmion and labyrinth states",
+     "detail": "Expected result (hypothesis H1)",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "(helical, skyrmion and labyrinth states)",
+      "retrieved": "2026-11-03"
+     }
+    },
+    {
+     "id": "con",
+     "slot": "conclusion",
+     "orbit": 3,
+     "provenance": "stated",
+     "label": "Thermodynamic map of chiral textures in confined multilayers",
+     "detail": "Expected conclusion",
+     "evidence": {
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md",
+      "quote": "We measure energy, specific heat, susceptibility, topological charge and chirality",
+      "retrieved": "2026-11-03"
+     }
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from_system": "s01",
+   "from": "nov",
+   "to_system": "s01",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s02",
+   "from": "nov",
+   "to_system": "s02",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s03",
+   "from": "nov",
+   "to_system": "s03",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s04",
+   "from": "nov",
+   "to_system": "s04",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s05",
+   "from": "nov",
+   "to_system": "s05",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s06",
+   "from": "nov",
+   "to_system": "s06",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s07",
+   "from": "nov",
+   "to_system": "s07",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s08",
+   "from": "nov",
+   "to_system": "s08",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s09",
+   "from": "nov",
+   "to_system": "s09",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s10",
+   "from": "nov",
+   "to_system": "s10",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s11",
+   "from": "nov",
+   "to_system": "s11",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s12",
+   "from": "nov",
+   "to_system": "s12",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s13",
+   "from": "nov",
+   "to_system": "s13",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s14",
+   "from": "nov",
+   "to_system": "s14",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s15",
+   "from": "nov",
+   "to_system": "s15",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s16",
+   "from": "nov",
+   "to_system": "s16",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s17",
+   "from": "nov",
+   "to_system": "s17",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s18",
+   "from": "nov",
+   "to_system": "s18",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s19",
+   "from": "nov",
+   "to_system": "s19",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s20",
+   "from": "nov",
+   "to_system": "s20",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s21",
+   "from": "nov",
+   "to_system": "s21",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s22",
+   "from": "nov",
+   "to_system": "s22",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s23",
+   "from": "nov",
+   "to_system": "s23",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s24",
+   "from": "nov",
+   "to_system": "s24",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s25",
+   "from": "nov",
+   "to_system": "s25",
+   "to": "prob",
+   "rel": "addresses"
+  },
+  {
+   "from_system": "s01",
+   "from": "res",
+   "to_system": "s01",
+   "to": "nov",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s05",
+   "from": "res",
+   "to_system": "s05",
+   "to": "nov",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s12",
+   "from": "res",
+   "to_system": "s12",
+   "to": "nov",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s21",
+   "from": "res",
+   "to_system": "s21",
+   "to": "nov",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s02",
+   "from": "nov",
+   "to_system": "s01",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from_system": "s24",
+   "from": "nov",
+   "to_system": "s05",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from_system": "s08",
+   "from": "ai",
+   "to_system": "s07",
+   "to": "ai",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s01",
+   "from": "fam",
+   "to_system": "s02",
+   "to": "fam",
+   "rel": "shares-family-with"
+  },
+  {
+   "from_system": "s04",
+   "from": "fam",
+   "to_system": "s23",
+   "to": "fam",
+   "rel": "shares-family-with"
+  },
+  {
+   "from_system": "s12",
+   "from": "fam",
+   "to_system": "s22",
+   "to": "fam",
+   "rel": "shares-family-with"
+  },
+  {
+   "from_system": "s19",
+   "from": "fam",
+   "to_system": "s21",
+   "to": "fam",
+   "rel": "shares-family-with"
+  },
+  {
+   "from_system": "s17",
+   "from": "fam",
+   "to_system": "s18",
+   "to": "fam",
+   "rel": "shares-family-with"
+  },
+  {
+   "from_system": "s19",
+   "from": "con",
+   "to_system": "s05",
+   "to": "nov",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s20",
+   "from": "app",
+   "to_system": "s24",
+   "to": "app",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s21",
+   "from": "ai",
+   "to_system": "s11",
+   "to": "fam",
+   "rel": "supports"
+  },
+  {
+   "from_system": "s25",
+   "from": "app",
+   "to_system": "s17",
+   "to": "app",
+   "rel": "supports"
+  },
+  {
+   "from_system": "proposal",
+   "from": "c_dstar",
+   "to_system": "s01",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from_system": "proposal",
+   "from": "c_dstar",
+   "to_system": "s02",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from_system": "proposal",
+   "from": "nov",
+   "to_system": "s06",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from_system": "proposal",
+   "from": "nov",
+   "to_system": "s05",
+   "to": "nov",
+   "rel": "extends"
+  },
+  {
+   "from_system": "proposal",
+   "from": "c_method",
+   "to_system": "s12",
+   "to": "nov",
+   "rel": "about"
+  },
+  {
+   "from_system": "proposal",
+   "from": "c_method",
+   "to_system": "s22",
+   "to": "nov",
+   "rel": "about"
+  },
+  {
+   "from_system": "proposal",
+   "from": "prob",
+   "to_system": "s01",
+   "to": "prob",
+   "rel": "about"
+  },
+  {
+   "from_system": "proposal",
+   "from": "appl",
+   "to_system": "s04",
+   "to": "appl",
+   "rel": "about"
+  },
+  {
+   "from_system": "proposal",
+   "from": "fam",
+   "to_system": "s05",
+   "to": "fam",
+   "rel": "shares-family-with"
+  }
+ ]
+}

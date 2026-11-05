@@ -1,0 +1,26 @@
+{
+  "identifier": "10.1038/s41535-021-00365-y",
+  "resolver": "openalex",
+  "metadata_digest": "d6dd9f8cbdf0d9015be3505f39dccd821b2f38e2a6543b4aa22660ae68981a0a",
+  "title": "Vital role of magnetocrystalline anisotropy in cubic chiral skyrmion hosts",
+  "doi": "https://doi.org/10.1038/s41535-021-00365-y",
+  "year": 2021,
+  "full_text_url": "https://www.nature.com/articles/s41535-021-00365-y.pdf",
+  "authors": [
+    "M. Prei\u00dfinger",
+    "Kosuke Karube",
+    "D. Ehlers",
+    "B. Szigeti",
+    "H.\u2010A. Krug von Nidda",
+    "Jonathan Stuart White",
+    "Victor A. Ukleev",
+    "Henrik Moodysson R\u00f8nnow",
+    "Y. Tokunaga",
+    "Akiko Kikkawa",
+    "Y. Tokura",
+    "Y. Taguchi",
+    "I. K\u00e9zsm\u00e1rki"
+  ],
+  "venue": "npj Quantum Materials",
+  "abstract": "Abstract Magnetic anisotropy is anticipated to govern the formation of exotic spin textures reported recently in cubic chiral magnets, like low-temperature tilted conical and skyrmion lattice (SkL) states and metastable SkLs with various lattice geometry. Motivated by these findings, we quantified the cubic anisotropy in a series of CoZnMn-type cubic chiral magnets. We found that the strength of anisotropy is highly enhanced towards low temperatures. Moreover, not only the magnitude but also the character of cubic anisotropy drastically varies upon changing the Co/Mn ratio. We correlate these changes with temperature- and composition-induced variations of the helical modulation vectors, deformations of skyrmions, structural rearrangements of the metastable SkLs and the large enhancement of Gilbert damping. Similar studies on magnetic anisotropy are required for the quantitative, unified description of the known stable and metastable modulated spin textures and for the systematic exploration of novel ones in this large class of skyrmion hosts."
+}

@@ -1,0 +1,15 @@
+{
+  "identifier": "arxiv:1906.04518",
+  "resolver": "arxiv",
+  "metadata_digest": "dd2fd9d6846885ec713c7523258ce808b11a6c0024a76351fd52e835b825144f",
+  "title": "Computation of the dynamic critical exponent of the three-dimensional Heisenberg model",
+  "doi": null,
+  "year": 2019,
+  "full_text_url": "https://arxiv.org/pdf/1906.04518v2",
+  "authors": [
+    "A. Astillero",
+    "J. J. Ruiz-Lorenzo"
+  ],
+  "venue": "arXiv",
+  "abstract": "Working in and out of equilibrium and using state-of-the-art techniques we have computed the dynamic critical exponent of the three dimensional Heisenberg model. By computing the integrated autocorrelation time at equilibrium, for lattice sizes $L\\le 64$, we have obtained $z=2.033(5)$. In the out of equilibrium regime we have run very large lattices ($L\\le 250$) obtaining $z=2.04(2)$ from the growth of the correlation length. We compare our values with that previously computed at equilibrium with relatively small lattices ($L\\le 24$), with that provided by means a three-loops calculation using perturbation theory and with experiments. Finally we have checked previous estimates of the static critical exponents, $\u03b7$ and $\u03bd$, in the out of equilibrium regime."
+}

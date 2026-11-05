@@ -1,0 +1,20 @@
+{
+  "identifier": "10.1038/s41567-022-01638-4",
+  "resolver": "openalex",
+  "metadata_digest": "ae35168b071a3aaf70f1766cb5af08aff8c2471e3ec2726d5984de4597666bb8",
+  "title": "Skyrmion\u2013antiskyrmion pair creation and annihilation in a cubic chiral magnet",
+  "doi": "https://doi.org/10.1038/s41567-022-01638-4",
+  "year": 2022,
+  "full_text_url": "https://www.nature.com/articles/s41567-022-01638-4.pdf",
+  "authors": [
+    "Fengshan Zheng",
+    "Nikolai S. Kiselev",
+    "Luyan Yang",
+    "Vladyslav M. Kuchkin",
+    "Filipp N. Rybakov",
+    "Stefan Bl\u00fcgel",
+    "Rafal E. Dunin\u2010Borkowski"
+  ],
+  "venue": "Nature Physics",
+  "abstract": "Abstract A fundamental property of particles and antiparticles (such as electrons and positrons, respectively) is their ability to annihilate one another. A similar behaviour is predicted for magnetic solitons 1 \u2014localized spin textures that can be distinguished by their topological index Q . Theoretically, magnetic topological solitons with opposite values of Q , such as skyrmions 2 and their antiparticles (namely, antiskyrmions), are expected to be able to continuously merge and annihilate 3 . However, experimental verification of such particle\u2013antiparticle pair production and annihilation processes has been lacking. Here we report the creation and annihilation of skyrmion\u2013antiskyrmion pairs in an exceptionally thin film of the cubic chiral magnet of B20-type FeGe observed using transmission electron microscopy. Our observations are highly reproducible and are fully consistent with micromagnetic simulations. Our findings provide a new platform for the fundamental studies of particles and antiparticles based on magnetic solids and open new perspectives for practical applications of thin films of isotropic chiral magnets."
+}

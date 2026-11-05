@@ -1,0 +1,24 @@
+{
+  "identifier": "arxiv:2303.02117",
+  "resolver": "arxiv",
+  "metadata_digest": "1eb8d6a8faf2e07eb5e11b1de0d0ebc2fddf4b1d12a22e61505df422c88e2e75",
+  "title": "Room-Temperature Magnetic Skyrmions in Pt/Co/Cu Multilayers",
+  "doi": null,
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2303.02117v2",
+  "authors": [
+    "Shuyu Cheng",
+    "N\u00faria Bagu\u00e9s",
+    "Camelia M. Selcu",
+    "Jacob B. Freyermuth",
+    "Ziling Li",
+    "Binbin Wang",
+    "Shekhar Das",
+    "P. Chris Hammel",
+    "Mohit Randeria",
+    "David W. McComb",
+    "Roland K. Kawakami"
+  ],
+  "venue": "arXiv",
+  "abstract": "Magnetic skyrmions are promising for next-generation information storage and processing owing to their potential advantages in data storage density, robustness, and energy efficiency. The magnetic multilayers consisting of Pt, Co, and a third metal element $X$ provide an ideal platform to study the skyrmions due to their highly tunable magnetic properties. Here, we report the observation of room-temperature bubble-like N\u00e9el skyrmions in epitaxial Pt/Co/Cu multilayers in samples with multidomain states in zero field. The magneto-optic Kerr effect (MOKE) and superconducting quantum interference device (SQUID) magnetometry are applied to investigate the shapes of the hysteresis loops, the magnetic anisotropy, and the saturation magnetization. By tuning the Co thickness and the number of periods, we achieve perpendicular and in-plane magnetized states and multidomain states that are identified by a wasp-waisted hysteresis loop. Skyrmions are directly imaged by magnetic force microscopy (MFM) and Lorentz transmission electron microscopy (LTEM). The development of room-temperature skyrmions in Pt/Co/Cu multilayers may lead to advances in skyrmion-related research and applications."
+}
