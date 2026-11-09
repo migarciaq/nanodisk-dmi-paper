@@ -9,8 +9,9 @@ a side can be derived, publish the provenance of every side that cannot,
 report, never repair.
 
 `CHECKS` is one closed roster (contribution-list, chain, gap, artefacts,
-future-work, citations, contract-currency, figure-semantics, language);
-`language` reads a scan the caller hands in (`run(..., language=)`); `run()` is
+future-work, citations, contract-currency, figure-semantics, language,
+references); `language` reads a scan the caller hands in (`run(..., language=)`)
+and `references` the sidecar's records (`run(..., references=)`); `run()` is
 held to producing
 exactly one report object per member, in both directions
 (`ReportShapeTests`). `UNMEASURED_REASONS` is a second closed roster; every
@@ -59,6 +60,7 @@ CHECKS: tuple[str, ...] = (
     "contract-currency",
     "figure-semantics",
     "language",
+    "references",
 )
 
 #: Every reason a check's `unmeasured_reason` may carry. Closed: a check
@@ -93,6 +95,10 @@ UNMEASURED_REASONS: tuple[str, ...] = (
     # `language`'s own reason: the caller handed `run()` no language scan
     # (`cmd_verify` always does; a direct `run(evidence)` does not).
     "LANGUAGE_NOT_SCANNED",
+    # `chain`'s own reason: no block requiring the problem statement carries
+    # a role-labeled line (`Problem:` ... `Evidence:`), so there is no chain
+    # to compare -- the labeled form is optional prose, never required.
+    "CHAIN_ROLES_ABSENT",
 )
 
 #: The structural checks `run()` reports under its own `structure` key,
@@ -101,6 +107,8 @@ UNMEASURED_REASONS: tuple[str, ...] = (
 STRUCTURE_CHECKS: tuple[str, ...] = ("back-matter-order", "own-paragraph", "appendix-length")
 
 _VERDICTS = ("pass", "fail", "unmeasured")
+#: Restated from `paper_bib.REFERENCE_STATUSES`: this module imports only `re`.
+_REFERENCE_STATUSES = ("resolved", "not_found", "unreachable")
 
 # The same citation vocabulary as `paper_bib.CITE_COMMANDS` (#81). This module
 # may import nothing beyond its allowlist, so the tuple is restated here and
@@ -250,6 +258,14 @@ def check_contribution_list(evidence, *, optional_block_ids: frozenset = frozens
     (`Requirement: Declared-Name Literal Presence Limit`) — both are
     reported, either alone flips the verdict to `fail`.
 
+    Only a block that **enumerates** the contributions is held to the list:
+    one whose bytes name at least one declared contribution literally. A
+    block that requires the fact but names none of them (a title, an
+    abstract's background, a related-work synthesis) only reads it, and is
+    listed under `reading_blocks` instead of failing. A block naming some
+    but not all of them still fails, and so does a paper in which no block
+    enumerates the list at all.
+
     `optional_block_ids`: see `_optional_block_absence_reason`. Checked
     before `BLOCK_NOT_DECLARED` — a block absent because the paper never
     took that optional branch is a more precise explanation than "not
@@ -273,6 +289,8 @@ def check_contribution_list(evidence, *, optional_block_ids: frozenset = frozens
     per_block_order = {}
     mismatched = []
     absent_from_bytes = []
+    enumerating = []
+    reading = []
     for block_id in block_ids:
         body = evidence.block_bodies.get(block_id, b"")
         order = _first_occurrence_order(body, list(declared))
@@ -281,18 +299,23 @@ def check_contribution_list(evidence, *, optional_block_ids: frozenset = frozens
             "name": f"{block_id}:first-occurrence-order", "source": "derived",
             "origin": "main.tex block bytes",
         })
+        if not order:
+            reading.append(block_id)
+            continue
+        enumerating.append(block_id)
         for name in declared:
             if name not in order:
                 absent_from_bytes.append({"block": block_id, "name": name})
         if order != list(declared):
             mismatched.append(block_id)
 
-    verdict = "fail" if (mismatched or absent_from_bytes) else "pass"
+    verdict = "fail" if (mismatched or absent_from_bytes or not enumerating) else "pass"
     return _entry(
         "contribution-list", classification="mechanical", verdict=verdict, sides=sides,
         evidence={
             "declared": list(declared), "per_block_order": per_block_order,
             "mismatched_blocks": mismatched, "absent_from_bytes": absent_from_bytes,
+            "enumerating_blocks": enumerating, "reading_blocks": reading,
         },
         limits=["ORDER_FROM_FIRST_OCCURRENCE"], unmeasured_reason=None,
     )
@@ -309,6 +332,11 @@ def check_chain(evidence, *, optional_block_ids: frozenset = frozenset()) -> dic
     the declared contribution set (set closure against coupling 1's own
     declared list).
 
+    The role-labeled form is optional prose: when no block requiring the
+    fact carries any of the five labels, there is no chain to read and the
+    check reports `unmeasured` with `CHAIN_ROLES_ABSENT` rather than failing
+    every link. One label anywhere is enough to hold the whole chain to it.
+
     `optional_block_ids`: see `_optional_block_absence_reason`.
     """
     block_ids, reason = evidence.blocks_by_fact.get("problem-statement", ((), "SECTION_CONTRACTS_UNREADABLE"))
@@ -324,6 +352,10 @@ def check_chain(evidence, *, optional_block_ids: frozenset = frozenset()) -> dic
     if undeclared or not links:
         return _unmeasured("chain", "mechanical", "BLOCK_NOT_DECLARED",
                             evidence={"undeclared_blocks": undeclared})
+
+    if not any(any(_parse_chain_roles(evidence.block_bodies.get(block_id, b"")).values())
+               for block_id in block_ids):
+        return _unmeasured("chain", "mechanical", "CHAIN_ROLES_ABSENT")
 
     declared_contributions = set(evidence.record.get("facts", {}).get("contributions") or [])
     sides = [{"name": "chain.links", "source": "declared", "origin": "couplings.json"}]
@@ -736,6 +768,44 @@ def check_language(evidence, *, optional_block_ids: frozenset = frozenset(),
     )
 
 
+def check_references(evidence, *, optional_block_ids: frozenset = frozenset(),
+                     references: dict | None = None) -> dict:
+    """Coverage of `paper/.paper-writing/references.json`: every cited key has
+    a record. `references` is that file's `{cite_key: record}`, read one level
+    up in `cmd_verify` for the reason `check_language` gives; absent means no
+    record at all. A key `resolve --references` could not resolve still has a
+    record, so it passes with a note in `limits`: offline work is never
+    blocked, and an abstract is never required.
+
+    `optional_block_ids` is accepted, unused, only for call-uniformity.
+    """
+    records = references or {}
+    cited = sorted(_cite_keys(evidence.main_tex_bytes))
+    statuses = {key: records[key].get("status") for key in cited if isinstance(records.get(key), dict)}
+    missing = [key for key in cited if statuses.get(key) not in _REFERENCE_STATUSES]
+    not_found = [key for key in cited if statuses.get(key) == "not_found"]
+    unreachable = [key for key in cited if statuses.get(key) == "unreachable"]
+    without_abstract = [key for key in cited if statuses.get(key) == "resolved"
+                        and not records[key].get("abstract")]
+    unresolved = len(not_found) + len(unreachable)
+    return _entry(
+        "references", classification="mechanical", verdict="fail" if missing else "pass",
+        sides=[
+            {"name": "cite-keys", "source": "derived", "origin": "main.tex \\cite{...}"},
+            {"name": "reference-records", "source": "derived",
+             "origin": ".paper-writing/references.json, written by resolve --references"},
+        ],
+        evidence={"cited": cited, "missing": missing, "not_found": not_found,
+                  "unreachable": unreachable, "without_abstract": without_abstract},
+        limits=[line for line in (
+            f"{len(missing)} cited key(s) have no reference record: run `resolve --references`" if missing else "",
+            f"{unresolved} cited key(s) have a record but no resolved metadata" if unresolved else "",
+            f"{len(without_abstract)} resolved key(s) have no abstract at their source" if without_abstract else "",
+        ) if line],
+        unmeasured_reason=None,
+    )
+
+
 #: Blocks that open a paragraph of their own: the future-work block closes the
 #: conclusions as their last paragraph, and every declaration is a paragraph.
 #: Their markers are comments, so a block that follows another with no blank
@@ -863,11 +933,13 @@ _CHECK_FUNCTIONS = {
     "contract-currency": check_contract_currency,
     "figure-semantics": check_figure_semantics,
     "language": check_language,
+    "references": check_references,
 }
 assert set(_CHECK_FUNCTIONS) == set(CHECKS), "every CHECKS member needs exactly one function, and the reverse"
 
 
-def run(evidence, *, optional_block_ids: frozenset = frozenset(), language: dict | None = None) -> dict:
+def run(evidence, *, optional_block_ids: frozenset = frozenset(), language: dict | None = None,
+        references: dict | None = None) -> dict:
     """Assemble the full report: one object per `CHECKS` member, in both
     directions (`ReportShapeTests`). `holds + fails + unmeasured ==
     len(CHECKS)` always; `unmeasured` is never counted in `holds` — held by
@@ -885,11 +957,13 @@ def run(evidence, *, optional_block_ids: frozenset = frozenset(), language: dict
 
     `language`: `paper_language.scan` over `main.tex`, handed only to
     `check_language` (spec S4); `None` reports that check `unmeasured`.
+
+    `references`: the sidecar's `{cite_key: record}`, handed only to
+    `check_references`; `None` is a paper with no sidecar.
     """
+    inputs = {"language": {"language": language}, "references": {"references": references}}
     entries = [
-        check_language(evidence, optional_block_ids=optional_block_ids, language=language)
-        if check == "language"
-        else _CHECK_FUNCTIONS[check](evidence, optional_block_ids=optional_block_ids)
+        _CHECK_FUNCTIONS[check](evidence, optional_block_ids=optional_block_ids, **inputs.get(check, {}))
         for check in CHECKS
     ]
     holds = sum(1 for entry in entries if entry["verdict"] == "pass")

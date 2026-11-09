@@ -2,7 +2,9 @@
  * novelty-panel.js: Novelty & Findings Assessment Panel and Decision Gate.
  *
  * Renders the 4 core subsections:
- *   1. Hypothesis vs Empirical Evidence matrix (tests, metrics, verdicts).
+ *   1. Hypothesis vs Empirical Evidence matrix (tests, metrics, verdicts), followed by
+ *      the paper-reviewer's contribution type for the findings, with the
+ *      button that launches that judge (a stage's approval waits for it).
  *   2. Novelty Assessment & Scientific Sobriety vs SOTA (claims, limits, unsupported findings).
  *   3. Scientific Rigor & Reviewer Defense Audit checklist.
  *   4. Novelty Decision Gate with interactive action buttons (Approve, Iterate).
@@ -96,10 +98,70 @@
     }
   }
 
-  async function sendGateDecision(action) {
-    const notesEl = document.getElementById('noveltyGateNotes');
+  // What the judge's buttons type into the agent terminal (agent input stays
+  // English). A stage's approval stays locked while one of its products owes it.
+  const JUDGE_SKILLS = {
+    poc: ['/proposal-implementation', 'proof-of-concept'],
+    full: ['/experimental-implementation', 'full-experiment'],
+  };
+  const JUDGE_RECORD = 'to the paper-reviewer agent in its findings mode, write its contribution_type '
+    + 'into Results/discussion.json and re-run discussion_cli.py check.';
+  function judgeCommand(stage) {
+    const [skill, name] = JUDGE_SKILLS[stage];
+    return judgeOwed(stage).length
+      ? `${skill} Run the judge-reviewer now: hand each ${name} discussion that is complete apart from a missing or invalid contribution_type ${JUDGE_RECORD} Leave drafts untouched.`
+      : `${skill} Run the judge-reviewer again: hand every complete ${name} discussion ${JUDGE_RECORD}`;
+  }
+  const JUDGE_LABELS = {
+    poc: { launch: 'novelty.judge.launchPoc', again: 'novelty.judge.againPoc' },
+    full: { launch: 'novelty.judge.launchFull', again: 'novelty.judge.againFull' },
+  };
+  let judgeState = {};
+  let experimentCitationsOwed = [];
+
+  function judgeOwed(stage) {
+    const owed = (judgeState[stage] || {}).owed;
+    return Array.isArray(owed) ? owed : [];
+  }
+
+  function launchNoveltyJudge(stage) {
+    if (!JUDGE_SKILLS[stage] || !(Number((judgeState[stage] || {}).complete) > 0)) return;
+    if (typeof window.sendToCli === 'function') window.sendToCli(judgeCommand(stage), false, { kind: 'slash' });
+  }
+
+  // One button per stage with a complete discussion, on the card its verdict
+  // lands on; without any, one disabled button saying what it waits for.
+  function judgeActions() {
+    const stages = ['poc', 'full'].filter((stage) => Number((judgeState[stage] || {}).complete) > 0);
+    if (!stages.length) {
+      return `<p class="model-step__reason">🔒 ${esc(t('novelty.judge.needsDiscussion'))}</p>
+        <button type="button" class="btn btn--sm" data-novelty-judge="none" disabled aria-disabled="true">${esc(t('novelty.judge.launchPoc'))}</button>`;
+    }
+    return stages.map((stage) => {
+      const owed = judgeOwed(stage);
+      const note = owed.length
+        ? `<p style="font-size:0.85rem; color:var(--warn); margin:0.5rem 0 0.35rem;">${esc(t('novelty.judge.owed').replace('{products}', owed.join(', ')))}</p>` : '';
+      return `${note}<button type="button" class="btn ${owed.length ? 'btn--primary ' : ''}btn--sm" data-novelty-judge="${stage}" onclick="window.launchNoveltyJudge('${stage}')">${esc(t(owed.length ? JUDGE_LABELS[stage].launch : JUDGE_LABELS[stage].again))}</button>`;
+    }).join(' ');
+  }
+
+  function approvalLock(stage) {
+    const keys = [];
+    if (judgeOwed(stage).length) keys.push('novelty.judge.approvalLocked');
+    if (stage === 'poc' && experimentCitationsOwed.length) keys.push('novelty.citations.approvalLocked');
+    return keys.length
+      ? { attr: ' disabled aria-disabled="true"',
+          note: keys.map((key) => `<p class="model-step__reason">🔒 ${esc(t(key))}</p>`).join('') }
+      : { attr: '', note: '' };
+  }
+
+  // `stage` "poc" records the proof-of-concept verification (G-EXP-POC) from
+  // its own card; without it, the full-stage novelty gate.
+  async function sendGateDecision(action, stage) {
+    const poc = stage === 'poc';
+    const notesEl = document.getElementById(poc ? 'noveltyPocNotes' : 'noveltyGateNotes');
     const notes = notesEl ? notesEl.value.trim() : '';
-    const statusEl = document.getElementById('noveltyGateActionStatus');
+    const statusEl = document.getElementById(poc ? 'noveltyPocActionStatus' : 'noveltyGateActionStatus');
     if (statusEl) {
       statusEl.textContent = 'Recording decision…';
       statusEl.style.color = 'var(--text-muted)';
@@ -109,7 +171,7 @@
       const res = await fetch('/api/novelty/decision', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, notes, actor: 'operator' }),
+        body: JSON.stringify({ action, notes, actor: 'operator', stage: poc ? 'poc' : 'full' }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -132,10 +194,59 @@
     }
   }
 
+  // The five contribution types and their catalogue keys.
+  const CONTRIBUTION_TYPE_KEYS = {
+    'General': 'contribution.type.General',
+    'Theory': 'contribution.type.Theory',
+    'Use-Inspired': 'contribution.type.Use-Inspired',
+    'Concept & Feasibility': 'contribution.type.Concept & Feasibility',
+    'Negative Results': 'contribution.type.Negative Results',
+  };
+
+  // Literal catalogue keys per PoC decision state (never a composed key).
+  const POC_STATE_KEYS = {
+    approved: 'novelty.poc.state.approved',
+    iterating: 'novelty.poc.state.iterating',
+    pending: 'novelty.poc.state.pending',
+  };
+
+  // Before the full experiments: the operator verifies a proof of concept
+  // whose discussion is complete (its results and the hypotheses it
+  // contrasted, listed below) and approves it or asks for another iteration.
+  function pocVerificationCard(data) {
+    const verification = data.poc_verification || {};
+    if (!(Number(verification.discussed) > 0)) return '';
+    const decision = verification.decision || {};
+    const state = POC_STATE_KEYS[decision.status] ? decision.status : 'pending';
+    const tone = state === 'approved' ? 'ok' : (state === 'iterating' ? 'info' : 'warn');
+    const pocHypotheses = (data.hypotheses || []).filter((h) => h && h.stage === 'poc');
+    return `
+      <section data-fold="novelty:poc" data-fold-title="novelty.poc.title" data-fold-open id="noveltyPocVerify" class="panel" style="border: 2px solid var(--${state === 'approved' ? 'ok' : 'accent'}); margin-bottom: 1.5rem; background: var(--surface);">
+        <div class="panel__header">
+          <div class="panel__title" style="font-size:1.05rem; font-weight:700; color:var(--text);">🧪 ${esc(t('novelty.poc.title', 'Verify the proof of concept'))}</div>
+          <span class="badge badge--${tone}">${esc(t(POC_STATE_KEYS[state]))}</span>
+        </div>
+        <div style="padding: 1rem 0;">
+          <p style="font-size:0.9rem; line-height:1.5; margin-bottom:0.75rem;">${esc(t('novelty.poc.desc'))}</p>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">${esc(t('novelty.poc.count'))} ${esc(String(verification.discussed))} · ${esc(t('novelty.poc.hypotheses'))} ${esc(String(pocHypotheses.length))}</p>
+          ${decision.rationale ? `<p style="font-size:0.85rem; margin-bottom:0.75rem;"><strong>${esc(t('novelty.gate.current_rationale', 'Current rationale:'))}</strong> ${esc(decision.rationale)}</p>` : ''}
+          <textarea id="noveltyPocNotes" rows="2" class="form-control" style="width:100%; font-size:0.85rem; padding:0.5rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:4px; margin-bottom:0.6rem;" placeholder="${esc(t('novelty.poc.notes_placeholder'))}"></textarea>
+          ${approvalLock('poc').note}
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <button type="button" class="btn btn--primary"${approvalLock('poc').attr} onclick="window.sendNoveltyDecision('approve', 'poc')">✓ ${esc(t('novelty.poc.approve'))}</button>
+            <button type="button" class="btn" onclick="window.sendNoveltyDecision('iterate', 'poc')">🔄 ${esc(t('novelty.poc.iterate'))}</button>
+            <span id="noveltyPocActionStatus" style="font-size:0.85rem; font-weight:600; margin-left:auto;"></span>
+          </div>
+        </div>
+      </section>`;
+  }
+
   function renderNoveltyPanel(data) {
     const root = document.getElementById('noveltyRoot');
     if (!root) return;
 
+    judgeState = data.judge || {};
+    experimentCitationsOwed = Array.isArray(data.experiment_citations_owed) ? data.experiment_citations_owed : [];
     const gate = data.gate || {};
     const status = gate.status || 'pending';
     const statusBadge = GATE_STATUS_BADGES[status] || `<span class="badge">${esc(status)}</span>`;
@@ -159,11 +270,13 @@
       </div>
     `;
 
+    html += pocVerificationCard(data);
+
     // ----------------------------------------------------
     // SUBSECTION 4: DECISION GATE CARD (Highlighted at top)
     // ----------------------------------------------------
     html += `
-      <section class="panel" style="border: 2px solid ${status === 'approved' ? 'var(--ok)' : 'var(--accent)'}; margin-bottom: 1.5rem; background: var(--surface);">
+      <section data-fold="novelty:gate" data-fold-title="novelty.gate.title" data-fold-open class="panel" style="border: 2px solid ${status === 'approved' ? 'var(--ok)' : 'var(--accent)'}; margin-bottom: 1.5rem; background: var(--surface);">
         <div class="panel__header">
           <div class="panel__title" style="font-size:1.05rem; font-weight:700; color:var(--text);">
             🚪 ${t('novelty.gate.title', 'Novelty Decision Gate')}
@@ -190,8 +303,9 @@
             <textarea id="noveltyGateNotes" rows="2" class="form-control" style="width:100%; font-family:var(--font-sans); font-size:0.85rem; padding:0.5rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:4px;" placeholder="${t('novelty.gate.notes_placeholder', 'Describe empirical justification, reasons for approval, or iteration guidelines…')}"></textarea>
           </div>
 
+          ${approvalLock('full').note}
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
-            <button type="button" class="btn btn--primary" onclick="window.sendNoveltyDecision('approve')" style="background:var(--ok); border-color:var(--ok); color:#fff; font-weight:700;">
+            <button type="button" class="btn btn--primary"${approvalLock('full').attr} onclick="window.sendNoveltyDecision('approve')" style="background:var(--ok); border-color:var(--ok); color:#fff; font-weight:700;">
               ✓ ${t('novelty.actions.approve', 'Approve Novelty & Proceed to Writing')}
             </button>
             <button type="button" class="btn" onclick="window.sendNoveltyDecision('iterate_experiments')">
@@ -217,7 +331,7 @@
     // ----------------------------------------------------
     const hypotheses = data.hypotheses || [];
     html += `
-      <section class="panel" style="margin-bottom: 1.5rem;">
+      <section data-fold="novelty:hypotheses" data-fold-title="novelty.hypotheses.title" class="panel" style="margin-bottom: 1.5rem;">
         <div class="panel__header">
           <div class="panel__title">
             1. ${t('novelty.hypotheses.title', 'Hypotheses vs. Empirical Evidence')}
@@ -273,6 +387,25 @@
       </section>
     `;
 
+    // contribution type the paper-reviewer read from the checked findings
+    const ct = data.contribution_type;
+    html += `
+      <section data-fold="novelty:contribution" data-fold-title="contribution.title" data-fold-open id="noveltyContributionType" class="panel" style="margin-bottom: 1.5rem;">
+        <div class="panel__header">
+          <div class="panel__title">${esc(t('contribution.title', 'contribution type'))}</div>
+          ${ct && ct.product ? `<span class="panel__meta">${esc(ct.product)} · ${esc(ct.stage)}</span>` : ''}
+        </div>
+        ${ct && CONTRIBUTION_TYPE_KEYS[ct.type] ? `
+          <div style="margin-top:0.75rem; font-size:0.9rem; line-height:1.5;">
+            <span class="badge">${esc(t(CONTRIBUTION_TYPE_KEYS[ct.type], ct.type))}</span>
+            <p style="margin-top:0.5rem;"><strong>${esc(t('contribution.why', 'Why:'))}</strong> ${esc(ct.why)}</p>
+            ${window.ContributionAffinity ? window.ContributionAffinity.html(ct) : ''}
+          </div>` : `
+          <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted);">${esc(t('contribution.owed', 'paper-reviewer').replace('{artifact}', 'Results/discussion.json'))}</p>`}
+        <div style="margin-top:0.6rem;">${judgeActions()}</div>
+      </section>
+    `;
+
     // ----------------------------------------------------
     // SUBSECTION 2: NOVELTY & SCIENTIFIC SOBRIETY VS SOTA
     // ----------------------------------------------------
@@ -280,7 +413,7 @@
     const noveltyClaims = data.novelty_claims || [];
     const sobrietyItems = sobrietyListItems(data);
     html += `
-      <section class="panel" style="margin-bottom: 1.5rem;">
+      <section data-fold="novelty:sota" data-fold-title="novelty.sota.title" class="panel" style="margin-bottom: 1.5rem;">
         <div class="panel__header">
           <div class="panel__title">
             2. ${t('novelty.sota.title', 'Novelty Assessment & Scientific Sobriety vs. SOTA')}
@@ -288,7 +421,7 @@
           <span class="panel__meta">${sota.candidates_count || 0} ${t('novelty.sota.candidates_meta', 'candidates in SOTA pool')}</span>
         </div>
         <div style="padding: 0.75rem 0;">
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem; margin-bottom:1rem;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:1rem; margin-bottom:1rem;">
             <div style="background:var(--surface); border:1px solid var(--border); padding:1rem; border-radius:6px;">
               <div style="font-weight:700; color:var(--accent); margin-bottom:0.5rem;">🌟 ${t('novelty.sota.core_claim', 'Core Novelty Claims')}</div>
               ${noveltyClaims.length > 0 ? noveltyClaims.map(nc => `
@@ -319,7 +452,7 @@
     // ----------------------------------------------------
     const rigor = data.rigor_audit || [];
     html += `
-      <section class="panel" style="margin-bottom: 1.5rem;">
+      <section data-fold="novelty:rigor" data-fold-title="novelty.rigor.title" class="panel" style="margin-bottom: 1.5rem;">
         <div class="panel__header">
           <div class="panel__title">
             3. ${t('novelty.rigor.title', 'Scientific Rigor & Reviewer Defense Audit')}
@@ -327,7 +460,7 @@
           <span class="panel__meta">${t('novelty.rigor.meta', 'Adversarial defense')}</span>
         </div>
         <div style="padding: 0.75rem 0;">
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:0.75rem;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:0.75rem;">
             ${rigor.map(r => `
               <div style="background:var(--surface); border:1px solid ${r.passed ? 'var(--ok)' : 'var(--warn)'}; padding:0.85rem; border-radius:6px;">
                 <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
@@ -362,11 +495,13 @@
     }
 
     root.innerHTML = html;
+    if (window.SectionFolds) window.SectionFolds.wrap(root);
   }
 
   // Export to window
   window.refreshNoveltyPanel = fetchNoveltyOverview;
   window.sendNoveltyDecision = sendGateDecision;
+  window.launchNoveltyJudge = launchNoveltyJudge;
   window.NoveltyPanel = {
     fetch: fetchNoveltyOverview,
     sendDecision: sendGateDecision,

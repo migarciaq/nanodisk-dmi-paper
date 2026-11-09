@@ -1,0 +1,321 @@
+{
+  "edges": [
+    {
+      "from": "pillar:P1",
+      "rel": "predicts",
+      "to": "hypothesis:H1"
+    },
+    {
+      "from": "pillar:P2",
+      "rel": "predicts",
+      "to": "hypothesis:H2"
+    },
+    {
+      "from": "pillar:P2",
+      "rel": "predicts",
+      "to": "hypothesis:H3"
+    },
+    {
+      "from": "pillar:P4",
+      "rel": "predicts",
+      "to": "hypothesis:H4"
+    },
+    {
+      "from": "topic",
+      "rel": "frames",
+      "to": "problem"
+    },
+    {
+      "from": "problem",
+      "rel": "decomposes_into",
+      "to": "pillar:P1"
+    },
+    {
+      "from": "problem",
+      "rel": "decomposes_into",
+      "to": "pillar:P2"
+    },
+    {
+      "from": "problem",
+      "rel": "decomposes_into",
+      "to": "pillar:P4"
+    }
+  ],
+  "generated_from": {
+    ".papersmith/model_spec.json": "7d7c4202af70afab25d3af3abe624b820025d38ed4c02d98216c086c4ee8cdad",
+    "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v01.md": "47f68c8312d2b9606ceb269ca64ccc07ccff0d59e3b2b3de8e28648d6c477e10",
+    "papersmith.yaml": "1c51f69ca649b0cfff521f1a7bf644ecd6f6f04ecefca45611ffd06f2bb0bee5",
+    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md": "8d4be23087951363046e8137479125b9c5a24209e3bf12de3c9a6db2fa07e273",
+    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json": "e89356e1ae35f085c47eb7b2a6eb90da5acf9d610c118ebb2614eaaee00bd280",
+    "sota-pool/atlas.json": "2e9f037e91f40b7be86d817e4b14ea9aafe8ba4aaea4d0d306dcb674d2b8a677",
+    "sota-pool/candidates.json": "570096f8237d64d2f4620ee8bd7494a5d41c6c4db015be7d0b2396a29e0f8430"
+  },
+  "nodes": [
+    {
+      "detail": "Confined five-layer nanodisks with DMI; Sequential-cooling Metropolis Monte Carlo of a classical Heisenberg model",
+      "id": "topic",
+      "label": "Magnetic phase transitions in confined nanodisks with Dzyaloshinskii-Moriya interaction",
+      "paper_blocks": [],
+      "source": {
+        "locator": "topic",
+        "path": "papersmith.yaml"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "topic"
+    },
+    {
+      "detail": "Problem faced",
+      "id": "problem",
+      "label": "Finite-size crossover signatures of chiral textures",
+      "paper_blocks": [],
+      "source": {
+        "locator": "planet prob (slot problem)",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "problem"
+    },
+    {
+      "contribution": "c_split",
+      "detail": "C_v and chi peak splitting at fixed radius R = 20",
+      "id": "pillar:P1",
+      "label": "Thermodynamic signature",
+      "paper_blocks": [],
+      "source": {
+        "locator": "pillars[0]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "pillar"
+    },
+    {
+      "contribution": "c_dstar",
+      "detail": "D*(K, h) at R = 20",
+      "id": "pillar:P2",
+      "label": "Confinement threshold",
+      "paper_blocks": [],
+      "source": {
+        "locator": "pillars[1]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "pillar"
+    },
+    {
+      "contribution": "c_method",
+      "detail": "GPU (JAX) vs CPU under the identical cooling protocol, after an equivalence check",
+      "id": "pillar:P4",
+      "label": "Computational cost",
+      "paper_blocks": [],
+      "source": {
+        "locator": "pillars[2]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "pillar"
+    },
+    {
+      "detail": "Above D*(K, h) at R = 20 the single C_v and chi peak splits into a sequence of peaks associated with chiral textures.",
+      "id": "hypothesis:H1",
+      "label": "Above D*(K, h) at R = 20 the single C_v and chi peak splits into a sequence of peaks associated with chiral textures.",
+      "paper_blocks": [],
+      "pillar": "P1",
+      "source": {
+        "locator": "hypotheses[0]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "The threshold D* depends on the cubic anisotropy K and the field h.",
+      "id": "hypothesis:H2",
+      "label": "The threshold D* depends on the cubic anisotropy K and the field h.",
+      "paper_blocks": [],
+      "pillar": "P2",
+      "source": {
+        "locator": "hypotheses[1]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "After mapping D/J to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
+      "id": "hypothesis:H3",
+      "label": "After mapping D/J to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
+      "paper_blocks": [],
+      "pillar": "P2",
+      "source": {
+        "locator": "hypotheses[2]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "The GPU implementation reproduces the CPU observables within statistical error under the identical protocol.",
+      "id": "hypothesis:H4",
+      "label": "The GPU implementation reproduces the CPU observables within statistical error under the identical protocol.",
+      "paper_blocks": [],
+      "pillar": "P4",
+      "source": {
+        "locator": "hypotheses[3]",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "",
+      "id": "sota:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "paper-writing (citations in paper/main.tex) over the plausibility atlas",
+        "reason": "the manuscript cites no reference yet",
+        "state": "missing"
+      },
+      "type": "sota"
+    },
+    {
+      "detail": "",
+      "id": "base_concept:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "paper-writing (materials-and-methods.mm-borrowed-machinery)",
+        "reason": "no displayed equation in materials-and-methods.mm-borrowed-machinery (paper/main.tex does not exist yet)",
+        "state": "missing"
+      },
+      "type": "base_concept"
+    },
+    {
+      "concept_kind": "equation",
+      "detail": "\\mathcal{H} = -J \\sum_{l=1}^{N} \\sum_{\\langle ij \\rangle} \\mathbf{S}_i^{l} \\cdot \\mathbf{S}_j^{l} - J \\sum_{l=1}^{N-1} \\sum_{i} \\mathbf{S}_i^{l} \\cdot \\mathbf{S}_i^{l+1} + \\sum_{l=1}^{N} \\sum_{\\langle ij \\rangle} \\mathbf{D}_{ij} \\cdot \\left( \\mathbf{S}_i^{l} \\times \\mathbf{S}_j^{l} \\right) + K \\sum_{(i,l) \\in \\mathcal{V}_{\\mathrm{bulk}}} \\left[ \\left( S_i^{l,x} S_i^{l,y} \\right)^{2} + \\left( S_i^{l,y} S_i^{l,z} \\right)^{2} + \\left( S_i^{l,z} S_i^{l,x} \\right)^{2} \\right] - h \\sum_{l=1}^{N} \\sum_{i} S_i^{l,z}",
+      "id": "novelty_concept:proposal-1",
+      "label": "(1) Model Hamiltonian",
+      "paper_blocks": [],
+      "source": {
+        "locator": "\\tag{1}",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "equation",
+      "detail": "\\mathbf{D}_{ij} = D \\left( \\hat{\\mathbf{z}} \\times \\hat{\\mathbf{r}}_{ij} \\right)",
+      "id": "novelty_concept:proposal-2",
+      "label": "(2) Model Hamiltonian",
+      "paper_blocks": [],
+      "source": {
+        "locator": "\\tag{2}",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "detail": "",
+      "id": "experiment:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "experimental-deliberation (experiments/experiments-*-vNN.md)",
+        "reason": "no experiments protocol and no fact experimental-design",
+        "state": "missing"
+      },
+      "type": "experiment"
+    },
+    {
+      "detail": "",
+      "id": "finding:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "proposal-implementation / experimental-implementation (Results/discussion.json)",
+        "reason": "no Results/discussion.json with hypotheses yet",
+        "state": "missing"
+      },
+      "type": "finding"
+    },
+    {
+      "detail": "",
+      "id": "conclusion:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "paper-writing (conclusions.concl-block-*)",
+        "reason": "no conclusions.concl-block-* written and no discussion summary (paper/main.tex does not exist yet)",
+        "state": "missing"
+      },
+      "type": "conclusion"
+    }
+  ],
+  "schema": "papersmith.manuscript-graph/v1",
+  "summary": {
+    "counts": {
+      "base_concept": 0,
+      "conclusion": 0,
+      "experiment": 0,
+      "finding": 0,
+      "hypothesis": 4,
+      "novelty_concept": 2,
+      "pillar": 3,
+      "problem": 1,
+      "sota": 0,
+      "topic": 1
+    },
+    "edges": 8,
+    "missing": [
+      "sota",
+      "base_concept",
+      "experiment",
+      "finding",
+      "conclusion"
+    ]
+  }
+}

@@ -28,7 +28,9 @@ MAX_BYTES = 2 * 1024 * 1024
 MAX_EQUATIONS = 40
 TEXT_MAX = 600
 
-_REVISION = re.compile(r"^research-concept-.+-r(\d+)\.md$")
+#: A managed revision, with or without a slug: research-concept-r44.md and
+#: research-concept-eeg-r07.md both are, as Phase 4 reads them.
+_REVISION = re.compile(r"^research-concept-(?:.+-)?r(\d+)\.md$")
 _TAG = re.compile(r"\\tag\{([^{}]*)\}")
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _FENCE = re.compile(r"^(```|~~~)")
@@ -96,13 +98,26 @@ def _paragraph_after(lines: list[str], start: int) -> str:
 
 
 def equations_from_markdown(text: str) -> list[dict[str, Any]]:
-    """Every closed ``$$`` display block, in order, with its context."""
+    """The first ``MAX_EQUATIONS`` closed ``$$`` display blocks, in order, with
+    their context."""
+    return [equation for equation, _ in _display_equations(text)][:MAX_EQUATIONS]
+
+
+def tagged_equation_count(text: str) -> int:
+    """How many closed ``$$`` display blocks carry an explicit ``\\tag{N}``:
+    the proposal's canonical numbered equations (Phase 4's mathematics step),
+    up to ``MAX_EQUATIONS`` of them; untagged blocks never use up that cap."""
+    return sum(1 for _, tagged in _display_equations(text) if tagged)
+
+
+def _display_equations(text: str) -> list[tuple[dict[str, Any], bool]]:
     lines = text.splitlines()
     heading = ""
-    found: list[dict[str, Any]] = []
+    found: list[tuple[dict[str, Any], bool]] = []
     index = 0
     fence: str | None = None
-    while index < len(lines) and len(found) < MAX_EQUATIONS:
+    tagged = 0
+    while index < len(lines) and tagged < MAX_EQUATIONS:
         line = lines[index].strip()
         fence_match = _FENCE.match(line)
         if fence_match and (fence is None or fence_match.group(1) == fence):
@@ -126,14 +141,15 @@ def equations_from_markdown(text: str) -> list[dict[str, Any]]:
         tag_match = _TAG.search(body)
         latex = _TAG.sub("", body).strip()
         if latex:
-            found.append({
+            found.append(({
                 "id": f"eq-{len(found) + 1}",
                 "tag": tag_match.group(1).strip() if tag_match else str(len(found) + 1),
                 "heading": heading,
                 "latex": latex,
                 "connection": _first_sentence(_paragraph_after(lines, end + 1)),
                 "variables": [],
-            })
+            }, tag_match is not None))
+            tagged += tag_match is not None
         index = end + 1
     return found
 
@@ -195,6 +211,14 @@ def equations_from_spec(spec: dict[str, Any]) -> list[dict[str, Any]]:
     return found
 
 
+def _central_problem(novelty: dict[str, Any]) -> str:
+    """The problem tree's central problem, the proposal's one problem text."""
+    tree = novelty.get("problem_tree") if isinstance(novelty.get("problem_tree"), dict) else {}
+    central = tree.get("central") if isinstance(tree.get("central"), dict) else {}
+    text = central.get("text")
+    return text.strip()[:TEXT_MAX] if isinstance(text, str) else ""
+
+
 def _novelty_from_spec(spec: dict[str, Any], fallback_title: str) -> dict[str, Any]:
     novelty = spec.get("novelty") if isinstance(spec.get("novelty"), dict) else {}
     pillars = [p for p in novelty.get("pillars") or [] if isinstance(p, dict)]
@@ -202,7 +226,7 @@ def _novelty_from_spec(spec: dict[str, Any], fallback_title: str) -> dict[str, A
         "central_idea": str(spec.get("title") or fallback_title)[:TEXT_MAX],
         "novelty": str(pillars[0].get("name") or "")[:TEXT_MAX] if pillars else "",
         "novelty_detail": str(pillars[0].get("summary") or "")[:TEXT_MAX] if pillars else "",
-        "problem": _first_sentence(novelty.get("problem_statement") or ""),
+        "problem": _central_problem(novelty) or _first_sentence(novelty.get("problem_statement") or ""),
         "problem_detail": "",
         "contributions": [str(p.get("name") or "")[:TEXT_MAX] for p in pillars[1:] if p.get("name")],
     }
@@ -233,6 +257,11 @@ def build(root: Path | str) -> dict[str, Any]:
             sky = None
         equations = equations_from_markdown(text)
         novelty = _novelty_from_sky(sky, title)
+        current = model_spec.get_model_specification(root)
+        spec_novelty = current.get("novelty") if isinstance(current, dict) else None
+        central = _central_problem(spec_novelty) if isinstance(spec_novelty, dict) else ""
+        if central:
+            novelty = {**novelty, "problem": central, "problem_detail": ""}
         source = f"proposal:{proposal.relative_to(root).as_posix()}"
         lema = novelty["novelty_detail"] or novelty["novelty"] or topic
     else:
@@ -262,4 +291,4 @@ def build(root: Path | str) -> dict[str, Any]:
     }
 
 
-__all__ = ["build", "equations_from_markdown", "equations_from_spec"]
+__all__ = ["build", "equations_from_markdown", "equations_from_spec", "tagged_equation_count"]

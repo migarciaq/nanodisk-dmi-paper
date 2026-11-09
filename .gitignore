@@ -69,3 +69,6 @@ backup/experiments/
 !guidance/data-paper/*
 !.proposal-deliberation/
 !.experimental-deliberation/
+
+# Operator drafts kept out of guidance/ (not ingested, not versioned)
+drafts/

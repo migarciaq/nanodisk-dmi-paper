@@ -40,7 +40,7 @@ from typing import Any, AsyncIterator, Callable
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 
-from . import agents_view, ai_history, banco_suggest, ai_transcripts, atlas, atlas_build, atlas_manuscript, decisions, experiments_tutor, experiments_view, math_view, phase_actions, terminal, tutor, history, paper_preview, novelty_graph, model_spec, manuscript_graph
+from . import agents_view, ai_archive, ai_history, banco_suggest, ai_transcripts, atlas, atlas_build, atlas_manuscript, atlas_coverage, atlas_reference, decisions, experiments_tutor, experiments_view, math_view, phase_actions, phase_steps, terminal, tutor, history, paper_preview, novelty_graph, model_spec, manuscript_graph, paper_explorer
 from . import doctor_view, localize, toolchain
 from .health_inspector import get_wiring_health
 from .state_extractor import get_workspace_state, memo_by_file
@@ -160,6 +160,25 @@ def export_static(root: Path, destination: Path) -> int:
             return 2
     shutil.copytree(source, destination, dirs_exist_ok=True)
     print(f"smith ui: exported {source} -> {destination}")
+    return 0
+
+
+def export_snapshot_cli(root: Path, destination: Path, languages: str, *, ai_history: bool = True) -> int:
+    """Write the read-only snapshot (static_export.py) and report its counts."""
+    from . import static_export
+
+    langs = tuple(part.strip() for part in str(languages or "").split(",") if part.strip())
+    try:
+        result = static_export.export_snapshot(root, destination, languages=langs, ai_history=ai_history)
+    except static_export.SnapshotError as exc:
+        print(f"smith ui: {exc}", file=sys.stderr)
+        return 2
+    print(f"smith ui: snapshot of {result['workspace']} -> {result['out']}: "
+          f"{result['routes']} answers in {result['files']} files, {result['bytes']} bytes; "
+          f"excluded {', '.join(result['excluded'])}")
+    if result["missing"]:
+        print(f"smith ui: {len(result['missing'])} answers were errors or absent: "
+              + ", ".join(result["missing"][:10]) + (" ..." if len(result["missing"]) > 10 else ""))
     return 0
 
 
@@ -529,6 +548,26 @@ def _phase5_evidence(root: Path) -> dict[str, Any]:
     return out
 
 
+def _poc_gate_status(p5: dict[str, Any], poc_decision: str) -> str:
+    """G-EXP-POC, the proof-of-concept verification: ``PASS`` once a proof of
+    concept closes with a complete discussion and the operator approved it
+    (the ``poc`` record of ``.papersmith/novelty_gate.json``), ``ACTIVE`` while
+    such a proof of concept awaits that decision, else ``PENDING``."""
+    if p5.get("poc_discussed", 0) > 0:
+        return "PASS" if poc_decision == "approved" else "ACTIVE"
+    return "PENDING"
+
+
+def _poc_flow(root: Path) -> dict[str, Any]:
+    """The Experiments tab's stepper: proof of concept → verification → full."""
+    p5 = _phase5_evidence(root)
+    decision = (_novelty_gate().read_gate(root).get("poc") or {}).get("status", "pending")
+    cited = phase_steps.citation_state(root)["stages"]["experiments"]
+    return {"poc": p5["poc"], "poc_discussed": p5["poc_discussed"], "poc_decision": decision,
+            "gate": _poc_gate_status(p5, decision),
+            "citations": {"ideas": cited["ideas"], "cited": cited["cited"], "owed": len(cited["owed"])}}
+
+
 def _run_audit(root: Path) -> dict[str, Any] | None:
     """Run `smith audit --check-drift` on the workspace with this
     interpreter and record its verdict in `.papersmith/audit.json`.
@@ -781,6 +820,81 @@ def _manuscript_qa_module():
             sys.modules.pop(name, None)
             raise
     return module
+
+
+#: How many passages the style-and-redundancy panel lists.
+STYLE_PANEL_FINDINGS = 12
+
+
+def _panel_score(style_score: float, flow_score: float) -> int:
+    """0 (clear) to 100 (needs revision): the mean of the style and flow
+    scores, both 0-1. A writing-quality reading, never an AI-detection one."""
+    return round(100 * (float(style_score) + float(flow_score)) / 2)
+
+
+def _contract_sections(root: Path) -> list:
+    """`[(section title, [block ids])]` in contract order, read from each
+    `sections/NN-*.md` header's `"id"` entries."""
+    out = []
+    for path in sorted((Path(root) / "sections").glob("[0-9][0-9]-*.md")):
+        head = path.read_text(encoding="utf-8", errors="replace").split("\n# ", 1)[0]
+        ids = re.findall(r'"id"\s*:\s*"([A-Za-z0-9._-]+)"', head)
+        title = path.stem.split("-", 1)[1].replace("-", " ").capitalize()
+        out.append((title, [i.split(".")[-1] for i in ids]))
+    return out
+
+
+def _style_redundancy_panel(root, mod, style, flow, blocks, block_findings) -> dict:
+    """What the PDF viewer's style-and-redundancy panel draws: the 0-100
+    score and its band, a per-section breakdown and the passages that raise
+    the score most, each naming its block and section."""
+    score = _panel_score(style["style_score"], flow["flow_score"])
+    verdict = next(name for bound, name, _ in mod._STYLE_VERDICTS if score / 100 <= bound)
+    section_of = {}
+    sections = []
+    for title, ids in _contract_sections(root):
+        by_suffix = {key.split(".")[-1]: key for key in blocks}
+        present = [by_suffix[b] for b in ids if b in by_suffix]
+        for b in present:
+            section_of[b] = title
+        if present:
+            scores = [_panel_score(blocks[b]["style_score"], blocks[b]["flow_score"]) for b in present]
+            sections.append({"section": title, "blocks": present,
+                             "score": round(sum(scores) / len(scores))})
+    findings = []
+    rank = {"near_duplicate": 0, "repeated_phrase": 0, "synthesis_repeat": 0, "robotic_template": 1}
+    for b_id, flow_found, phrasing, sentences in block_findings:
+        for item in flow_found:
+            findings.append((rank.get(item.get("category"), 2), {
+                "block": b_id, "section": section_of.get(b_id, ""),
+                "category": item.get("category", ""), "span": str(item.get("span", "")),
+                "sentence": sentences.get(item.get("sentence"), "")}))
+        for item in phrasing:
+            span = item.get("target") or ""
+            if span:
+                findings.append((3, {"block": b_id, "section": section_of.get(b_id, ""),
+                                     "category": "overused_phrasing", "span": str(span),
+                                     "sentence": str(item.get("context", "")).strip(". ")}))
+    findings.sort(key=lambda pair: pair[0])
+    # Round-robin over blocks, most severe first, so one block cannot fill
+    # the whole list.
+    picked, seen = [], {}
+    for _, finding in findings:
+        if seen.get(finding["block"], 0) < 2:
+            picked.append(finding)
+            seen[finding["block"]] = seen.get(finding["block"], 0) + 1
+    for _, finding in findings:
+        if finding not in picked:
+            picked.append(finding)
+    return {
+        "score": score,
+        "score_verdict": verdict,
+        "flow_score": flow["flow_score"],
+        "redundancy_count": len(flow.get("redundancy", {}).get("findings", []))
+        if isinstance(flow.get("redundancy"), dict) else 0,
+        "sections": sections,
+        "findings": picked[:STYLE_PANEL_FINDINGS],
+    }
 
 
 def _ai_metrics_module():
@@ -1192,6 +1306,14 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
     @app.get("/api/status")
     def api_status_adapter() -> JSONResponse:
+        # The dashboard polls this route, so conversations reach the archive
+        # without the AI History tab being opened.
+        ai_archive.sync_in_background(root_path)
+        return status_payload()
+
+    def status_payload() -> JSONResponse:
+        """What ``/api/status`` answers, without the archive sync its route
+        starts, so a read-only caller (``smith doctor``) writes nothing."""
         import re
         from datetime import datetime, timezone
 
@@ -1295,30 +1417,68 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         else:
             fase3_status, fase3_prog, fase3_det = "PENDING", 0.0, "No reference articles in guidance/"
 
-        # Phase 4
-        if has_deliberated_prop:
+        # Phase 4: a published revision and its five steps in order (the
+        # problem and its pillars, the hypotheses, the mathematics, the SOTA
+        # citations, the judge-reviewer), each read from its own evidence on disk (phase_steps).
+        p4_steps = phase_steps.proposal_steps(root_path)
+        p4_step = {step["id"]: step for step in p4_steps}
+        p4_passed = sum(1 for step in p4_steps if step["status"] == "PASS")
+        if has_deliberated_prop and p4_passed == len(p4_steps):
             fase4_status, fase4_prog, fase4_det = "PASS", 1.0, f"Proposal deliberated ({active_prop})"
-        elif prop_files:
-            fase4_status, fase4_prog, fase4_det = "ACTIVE", 0.5, f"Draft in progress ({prop_files[0]})"
+        elif has_deliberated_prop:
+            fase4_status, fase4_prog = "ACTIVE", round((1 + p4_passed) / (1 + len(p4_steps)), 3)
+            fase4_det = (f"Revision {active_prop} published; steps passed: {p4_passed} of {len(p4_steps)}"
+                         " (problem and pillars, hypotheses, mathematics, SOTA citations, judge-reviewer)")
+        elif prop_files or any(step["started"] for step in p4_steps):
+            fase4_status = "ACTIVE"
+            fase4_prog = round(p4_passed / (1 + len(p4_steps)), 3)
+            fase4_det = (f"Draft in progress ({prop_files[0]})" if prop_files
+                         else f"No published revision yet; steps passed: {p4_passed} of {len(p4_steps)}"
+                              " (problem and pillars, hypotheses, mathematics, SOTA citations, judge-reviewer)")
         else:
             fase4_status, fase4_prog, fase4_det = "PENDING", 0.0, "No proposal in proposals/"
+        p4_published = "PASS" if has_deliberated_prop else ("ACTIVE" if prop_files else "PENDING")
+        p4_sub = {key: phase_steps.sub_phase_status(step) for key, step in p4_step.items()}
 
-        # Phase 5: a published protocol revision, a proof of concept and a full
-        # experiment that each close with a complete Results/discussion.json;
-        # never a file name or a bare Results/ folder.
-        p5_done = [p5["revisions"] > 0, p5["poc_discussed"] > 0, p5["full_discussed"] > 0]
+        # Phase 5: a published protocol revision, a proof of concept with a
+        # complete Results/discussion.json, the operator's verification of that
+        # proof of concept (G-EXP-POC) and a full experiment with its own
+        # complete discussion; never a file name or a bare Results/ folder. The
+        # phase never passes over an unverified proof of concept, so no later
+        # phase unlocks over one, nor while an experiment of the latest protocol
+        # owes its SOTA citations; a protocol with no experiments owes none.
+        poc_decision = (_novelty_gate().read_gate(root_path).get("poc") or {}).get("status", "pending")
+        g_exp_poc_status = _poc_gate_status(p5, poc_decision)
+        p5_cited = phase_steps.citation_state(root_path)["stages"]["experiments"]
+        p5_citations_status = "ACTIVE" if p5_cited["owed"] else "PASS"
+        p5_done = [p5["revisions"] > 0, p5["poc_discussed"] > 0, g_exp_poc_status == "PASS",
+                   p5["full_discussed"] > 0]
+        if p5_cited["ideas"]:
+            p5_done.append(not p5_cited["owed"])
         fase5_det = (f"Protocol published: {'yes' if p5_done[0] else 'no'}"
                      f" · PoC with a complete discussion: {p5['poc_discussed']} of {p5['poc']}"
+                     f" · PoC verified (G-EXP-POC): {'yes' if p5_done[2] else 'no'}"
                      f" · full experiments with a complete discussion: {p5['full_discussed']} of {p5['full']}")
+        if p5_cited["ideas"]:
+            fase5_det += f" · experiments with SOTA citations: {p5_cited['cited']} of {p5_cited['ideas']}"
         if all(p5_done):
             fase5_status, fase5_prog = "PASS", 1.0
         elif any(p5_done) or p5["files"] or p5["poc"] or p5["full"]:
-            fase5_status, fase5_prog = "ACTIVE", round(sum(p5_done) / 3, 3)
+            fase5_status, fase5_prog = "ACTIVE", round(sum(p5_done) / len(p5_done), 3)
         else:
             fase5_status, fase5_prog = "PENDING", 0.0
 
         def _p5(done: bool, started: bool = False) -> str:
             return "PASS" if done else ("ACTIVE" if started else "PENDING")
+
+        # The full experiments start only after the operator verified the
+        # proof of concept (G-EXP-POC); until then their sub-phase is locked.
+        full_detail = (f"/experimental-implementation (experiments-build): a folder with Experimental_AGREED.md, Results/ and a complete Results/discussion.json (hypothesis verdicts backed by tests, novelty, qualitative analysis): {p5['full_discussed']} of {p5['full']}; check with `{DISCUSSION_CLI} check --product <path>`")
+        if g_exp_poc_status == "PASS":
+            full_status = _p5(p5["full_discussed"] > 0, p5["full"] > 0)
+        else:
+            full_status = "LOCKED"
+            full_detail = f"Locked until the proof of concept is verified (G-EXP-POC). {full_detail}"
 
         p5_protocol = _p5(p5["revisions"] > 0, p5["files"] > 0)
 
@@ -1363,17 +1523,16 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "The last audit failed: check .papersmith/audit.json"
                 if _audit_verdict(root_path) is False else "Cross-cutting audit pending")
 
+        # Each card's agent, skills and command come from phase_actions.attach,
+        # the one place that knows what a phase really runs.
         fases = [
             {
                 "id": "Fase 1",
                 "stage_id": "harness",
                 "name": "Phase 1: Environment Setup & Harness",
                 "gate": "G-HARNESS",
-                "agent": "ecosystem-orchestrator",
                 "desc": "Workspace structure, harness projections (.claude, .opencode, .pi, .agents), the micromamba environment and runtime validation.",
                 "tools": ["read", "bash"],
-                "skills": ["harness-setup", "workspace-verifier"],
-                "cli_command": "smith init --harness-only",
                 "outputs": [".papersmith/", "papersmith.yaml", "pyproject.toml"],
                 "status": fase1_status,
                 "progress": 1.0 if fase1_status == "PASS" else 0.0,
@@ -1390,11 +1549,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "plausibility",
                 "name": "Phase 2: Plausibility & 3D SOTA Atlas",
                 "gate": "G-SOTA",
-                "agent": "sota-scout & sota-grapher & novelty-screener",
                 "desc": "SOTA exploration, plausibility validation and compilation of the 3D atlas of candidates and the conceptual constellation. Without a clear idea, the optional thematic help turns 3 to 5 keywords into a proposed idea from the Banco LIA, which the operator edits, approves and launches.",
                 "tools": ["read", "write", "mcp"],
-                "skills": ["sota-scout", "semantic-scholar", "pubmed-search"],
-                "cli_command": "smith run --stage plausibility",
                 "outputs": ["sota-pool/atlas.json", "sota-pool/atlas.html", "sota-pool/candidates.json"],
                 "status": fase2_status,
                 "progress": fase2_prog,
@@ -1411,11 +1567,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "ingestion",
                 "name": "Phase 3: Reference & Literature Ingestion",
                 "gate": "G-INGEST",
-                "agent": "paper-ingestion",
                 "desc": "Markdown ingestion of reference articles, BibTeX normalization of the bibliography and extraction of base inputs.",
                 "tools": ["read", "write", "marker"],
-                "skills": ["paper-ingestion", "pdf-extractor", "bibtex-parser"],
-                "cli_command": "smith ingest guidance/reference-papers/",
                 "outputs": ["guidance/reference-papers/", "paper/refs.bib", "paper/Figures/"],
                 "status": fase3_status,
                 "progress": fase3_prog,
@@ -1432,22 +1585,22 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "proposal",
                 "name": "Phase 4: Proposal Deliberation & Conceptual Model",
                 "gate": "G-PROP",
-                "agent": "deliberation-publish & mathematical-tutor",
                 "desc": "Formal scientific deliberation of the proposal (rNN), novelty definition, and discussion of the concept map and the mathematics with the Socratic tutor.",
                 "tools": ["read", "write", "deliberate"],
-                "skills": ["proposal-deliberation", "peer-review-simulator"],
-                "cli_command": "smith deliberate proposals/",
                 "outputs": ["proposals/"],
                 "status": fase4_status,
                 "progress": fase4_prog,
                 "detail": fase4_det,
+                "steps": p4_steps,
                 "subfases": [
-                    {"id": "4.1", "name": "Stage bound: Delimitation & Locus", "status": fase4_status, "detail": "Problem definition and anchoring of the conceptual locus"},
-                    {"id": "4.2", "name": "Stage deliberated: Novelty & Consensus", "status": fase4_status, "detail": "Discussion of hypotheses and innovation pillars"},
-                    {"id": "4.3", "name": "Stage composed: Basic Mathematical Model", "status": fase4_status, "detail": "Mathematical formalization and key equations"},
-                    {"id": "4.4", "name": "Stage published: Publication & Cryptographic Receipt", "status": fase4_status, "detail": "Revision sealed with a SHA-256 hash"},
-                    {"id": "4.5", "name": "Concept map discussion", "status": fase4_status, "detail": "Pillars, hypotheses and layers of the concept (Concept Map tab)"},
-                    {"id": "4.6", "name": "Mathematics and Socratic tutor", "status": fase4_status, "detail": "Equations in LaTeX, the novelty card and a tutor with hand-drawn images (math-tutor)"}
+                    {"id": "4.1", "name": "Step 1: Problem and pillars", "status": p4_sub["problem_pillars"], "detail": "The central problem and at least one pillar, in .papersmith/model_spec.json or the revision's .sky.json overlay"},
+                    {"id": "4.2", "name": "Step 2: Hypotheses", "status": p4_sub["hypotheses"], "detail": "The hypotheses each pillar predicts; locked until step 1 passes"},
+                    {"id": "4.3", "name": "Step 3: Mathematics", "status": p4_sub["mathematics"], "detail": "At least one $$ … \\tag{N} $$ block in the latest revision; locked until step 2 passes"},
+                    {"id": "4.4", "name": "Stage published: Publication & Cryptographic Receipt", "status": p4_published, "detail": "Revision sealed with a SHA-256 hash"},
+                    {"id": "4.5", "name": "Concept map discussion", "status": p4_sub["hypotheses"], "detail": "Pillars, hypotheses and layers of the concept (Concept Map tab)"},
+                    {"id": "4.6", "name": "Mathematics and Socratic tutor", "status": p4_sub["mathematics"], "detail": "Equations in LaTeX, the novelty card and a tutor with hand-drawn images (math-tutor)"},
+                    {"id": "4.7", "name": "Step 4: SOTA citations", "status": p4_sub["sota_citations"], "detail": "Every pillar, hypothesis, concept-map layer and numbered equation is justified by 2 to 5 references of the SOTA pool in .papersmith/citations.json; locked until step 3 passes"},
+                    {"id": "4.8", "name": "Step 5: judge-reviewer", "status": p4_sub["judge_review"], "detail": "The paper-reviewer classifies the proposal's contribution type (contribution_type in .papersmith/model_spec.json); Phase 5 stays locked until it does."}
                 ]
             },
             {
@@ -1455,11 +1608,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "poc_experiments",
                 "name": f"Phase 5: {phase_actions.PHASE_LABELS['poc_experiments']}",
                 "gate": "G-EXP-POC",
-                "agent": phase_actions.ACTIONS["poc_experiments"]["agent"],
-                "desc": "Experimental protocol deliberation, toy set, replication of the comparison methods, proof of concept, time estimation, optional hyperparameter search, full experiments, code review, remote rehearsal and an operator-authorized launch, locally or on a remote service (CLI or MCP).",
+                "desc": "Experimental protocol deliberation, toy set, replication of the comparison methods, proof of concept, the operator's verification of the proof of concept (G-EXP-POC), time estimation, optional hyperparameter search, full experiments, code review, remote rehearsal and an operator-authorized launch, locally or on a remote service (CLI or MCP).",
                 "tools": ["read", "write", "validate"],
-                "skills": ["experimental-deliberation", "datasets", "proposal-implementation", "experimental-implementation"],
-                "cli_command": "/experimental-deliberation <texto>",
                 "outputs": ["experiments/", "datasets/registry.json", "implementations/"],
                 "status": fase5_status,
                 "progress": fase5_prog,
@@ -1473,11 +1623,13 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                     {"id": "5.6", "name": "Data: always a toy set, plus the official dataset", "status": _p5(p5["toy"], p5["registry"]), "detail": "/datasets synth|search|license|qc|prepare|publish with dataset-scout and dataset-curator; passes with a toy set in datasets/registry.json; private publishing only with the operator's consent"},
                     {"id": "5.7", "name": "Replication of comparison methods", "status": _p5(p5["replications"] > 0), "detail": f"/proposal-implementation → paper-replicator: the published code first, adopted and audited; when there is none, a reimplementation ({p5['replications']} REPLICATION.md)"},
                     {"id": "5.8", "name": "Proof of concept", "status": _p5(p5["poc_discussed"] > 0, p5["poc"] > 0), "detail": f"/proposal-implementation (implementation-build): a folder with AGREED.md, Results/ and a complete Results/discussion.json (hypothesis verdicts, tests, novelty, qualitative analysis): {p5['poc_discussed']} of {p5['poc']}; check with `{DISCUSSION_CLI} check --product <path>`"},
-                    {"id": "5.9", "name": "Estimate the time and choose where to run", "status": _p5(p5["timing"] > 0), "detail": "Before the pilot and again before the full run: a short timing probe (one epoch of one fold per arm) in Results/timing.json; the Experiments tab estimates the PoC and the full run (±20%) and lists the local and remote options"},
-                    {"id": "5.10", "name": "Hyperparameter search (Optuna, optional)", "status": _p5(p5["hpo"] > 0), "detail": f"Only when the deliberation judged it worthwhile: /hyperparameter-search plan|report|status, nested inside each outer fold, the same budget per arm, a declared importance evaluator; contours and importances in Results/hpo/ ({p5['hpo']} product(s) with studies)"},
-                    {"id": "5.11", "name": "Full experiments", "status": _p5(p5["full_discussed"] > 0, p5["full"] > 0), "detail": f"/experimental-implementation (experiments-build): a folder with Experimental_AGREED.md, Results/ and a complete Results/discussion.json (hypothesis verdicts backed by tests, novelty, qualitative analysis): {p5['full_discussed']} of {p5['full']}; check with `{DISCUSSION_CLI} check --product <path>`"},
-                    {"id": "5.12", "name": "Code review (experiments-reviewer) before the rehearsal", "status": _p5(p5["reviewed"] > 0, p5["review_reports"] > 0), "detail": f"Code quality, optimization, GPU use and declared statistical tests; it reads Results/reviewer_report.json (status resolved, or every blocker resolved): {p5['reviewed']} resolved of {p5['review_reports']} report(s)"},
-                    {"id": "5.13", "name": "Remote rehearsal and launch authorization (operator)", "status": _p5(p5["launched"] > 0, p5["jobs"] > 0 or p5["smokes"] > 0), "detail": f"Only for remote runs (local runs directly). /kaggle-accounts validate and smith team add --attest (one account per person and service); then generate-job → submit --smoke → fetch --smoke and smoke record → readiness → gate (operator) → submit → status / poll → fetch. Passed rehearsals: {p5['rehearsals_passed']}; ledgers with submissions: {p5['launched']}"}
+                    {"id": "5.9", "name": "Proof-of-concept verification (G-EXP-POC, operator)", "status": g_exp_poc_status, "detail": "The operator verifies the proof of concept's results and contrasted hypotheses once its discussion is complete: the Novelty tab's verification card, or smith novelty approve --gate poc (iterate --gate poc sends it back); the full experiments stay locked until then"},
+                    {"id": "5.10", "name": "Estimate the time and choose where to run", "status": _p5(p5["timing"] > 0), "detail": "Before the pilot and again before the full run: a short timing probe (one epoch of one fold per arm) in Results/timing.json; the Experiments tab estimates the PoC and the full run (±20%) and lists the local and remote options"},
+                    {"id": "5.11", "name": "Hyperparameter search (Optuna, optional)", "status": _p5(p5["hpo"] > 0), "detail": f"Only when the deliberation judged it worthwhile: /hyperparameter-search plan|report|status, nested inside each outer fold, the same budget per arm, a declared importance evaluator; contours and importances in Results/hpo/ ({p5['hpo']} product(s) with studies)"},
+                    {"id": "5.12", "name": "Full experiments", "status": full_status, "detail": full_detail},
+                    {"id": "5.13", "name": "Code review (experiments-reviewer) before the rehearsal", "status": _p5(p5["reviewed"] > 0, p5["review_reports"] > 0), "detail": f"Code quality, optimization, GPU use and declared statistical tests; it reads Results/reviewer_report.json (status resolved, or every blocker resolved): {p5['reviewed']} resolved of {p5['review_reports']} report(s)"},
+                    {"id": "5.14", "name": "Remote rehearsal and launch authorization (operator)", "status": _p5(p5["launched"] > 0, p5["jobs"] > 0 or p5["smokes"] > 0), "detail": f"Only for remote runs (local runs directly). /kaggle-accounts validate and smith team add --attest (one account per person and service); then generate-job → submit --smoke → fetch --smoke and smoke record → readiness → gate (operator) → submit → status / poll → fetch. Passed rehearsals: {p5['rehearsals_passed']}; ledgers with submissions: {p5['launched']}"},
+                    {"id": "5.15", "name": "SOTA citations of the experiments", "status": _p5(p5_cited["ideas"] > 0 and not p5_cited["owed"], p5_cited["cited"] > 0), "detail": f"Every experiment of the latest protocol is justified by 2 to 5 references of the SOTA pool in .papersmith/citations.json; the implementation actions and G-EXP-POC wait for them ({p5_cited['cited']} of {p5_cited['ideas']} cited)"}
                 ]
             },
             {
@@ -1485,11 +1637,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "scaffolding",
                 "name": "Phase 6: Manuscript Scaffolding & Contracts",
                 "gate": "G-SCAFFOLD",
-                "agent": "contract-auditor",
                 "desc": "Scaffolding of paper/main.tex with canonical blocks and section contracts under the journal's document class.",
                 "tools": ["read", "write"],
-                "skills": ["scaffold-generator", "latex-contract-indexer"],
-                "cli_command": "smith implement scaffold",
                 "outputs": ["paper/main.tex", "paper/refs.bib", "sections/*.md"],
                 "status": fase6_status,
                 "progress": fase6_prog,
@@ -1506,11 +1655,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "declarations",
                 "name": "Phase 7: Operational Declarations & Co-authorship",
                 "gate": "G-DECLARATIONS",
-                "agent": "declarations-recorder",
                 "desc": "Recording of the operational declarations: CRediT authorship, funding, open repository and ethical considerations.",
                 "tools": ["read", "write"],
-                "skills": ["credit-taxonomy", "ethics-compliance"],
-                "cli_command": "smith implement declarations",
                 "outputs": ["paper/main.tex (declarations)"],
                 "status": fase7_status,
                 "progress": fase7_prog,
@@ -1527,11 +1673,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "writing",
                 "name": "Phase 8: Technical Writing & Transposition",
                 "gate": "G-WRITING",
-                "agent": "redactor & style-sampler & insumos-observer",
                 "desc": "Technical writing, in waves, of the manuscript's canonical blocks from the experimental data.",
                 "tools": ["read", "write", "substitute"],
-                "skills": ["technical-writing", "facts-coupler", "style-shield"],
-                "cli_command": "python3 scripts/build_manuscript.py",
                 "outputs": ["paper/main.tex", "sections/*.md"],
                 "status": fase8_status,
                 "progress": fase8_prog,
@@ -1549,11 +1692,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "figures",
                 "name": "Phase 9: Technical Diagrams & Grounding",
                 "gate": "G-FIGURES",
-                "agent": "diagram-author & figure-auditor",
                 "desc": "Architecture diagrams, vector figures, schemes and grounding in the text.",
                 "tools": ["read", "write", "latexmk"],
-                "skills": ["vector-graphics", "sips-optimizer", "figure-grounding"],
-                "cli_command": "smith audit --figures",
                 "outputs": ["paper/Figures/"],
                 "status": fase9_status,
                 "progress": fase9_prog,
@@ -1570,11 +1710,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "paper",
                 "name": "Phase 10: Compilation & PDF Manuscript",
                 "gate": "G-PDF",
-                "agent": "latex-compiler",
                 "desc": "Compilation of the LaTeX manuscript to PDF with editorial layout, BibTeX reference checks and an interactive viewer.",
                 "tools": ["read", "bash"],
-                "skills": ["pdflatex-engine", "bibtex-linker", "pdfjs-viewer"],
-                "cli_command": "cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex main.tex",
                 "outputs": ["paper/main.pdf"],
                 "status": fase10_status,
                 "progress": fase10_prog,
@@ -1592,11 +1729,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "audit",
                 "name": "Phase 11: Cross-cutting Audit & Gates",
                 "gate": "G-AUDIT",
-                "agent": "audit-report",
                 "desc": "Strict verification of the framework's 4 gates: readiness, fact coupling, style shielding and figures.",
                 "tools": ["read", "bash"],
-                "skills": ["cross-auditor", "gate-checker", "hash-verifier"],
-                "cli_command": "smith audit",
                 "outputs": [".papersmith/audit.json"],
                 "status": fase11_status,
                 "progress": fase11_prog,
@@ -1613,7 +1747,26 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         for phase in fases:
             for sub in phase.get("subfases") or []:
                 sub.setdefault("desc", sub.get("detail", ""))
-        phase_actions.attach(fases, root_path)
+        gate_mod = _novelty_gate()
+        nov_gate_data = gate_mod.read_gate(root_path)
+        nov_status = nov_gate_data.get("status", "pending")
+        g_nov_status = (
+            "PASS"
+            if nov_status == "approved"
+            else (
+                "ACTIVE"
+                if fase5_status == "PASS" and nov_status == "pending"
+                else (
+                    "ACTIVE"
+                    if nov_status.startswith("iterating_")
+                    else "PENDING"
+                )
+            )
+        )
+
+        phase_actions.attach(fases, root_path,
+                             gates={"G-EXP-POC": g_exp_poc_status, "G-NOVELTY": g_nov_status,
+                                    phase_actions.CITATIONS_GATE: p5_citations_status})
 
         artifacts = []
         for p in (root_path / "proposals").glob("*.md"):
@@ -1814,29 +1967,12 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "cross_relations": sec_meta.get("cross_relations", "Cross traceability with the rest of the manuscript.")
             })
 
-        gate_mod = _novelty_gate()
-        nov_gate_data = gate_mod.read_gate(root_path)
-        nov_status = nov_gate_data.get("status", "pending")
-        g_nov_status = (
-            "PASS"
-            if nov_status == "approved"
-            else (
-                "ACTIVE"
-                if fase5_status == "PASS" and nov_status == "pending"
-                else (
-                    "ACTIVE"
-                    if nov_status.startswith("iterating_")
-                    else "PENDING"
-                )
-            )
-        )
-
         gates_list = [
             {
                 "id": "G-EXP-POC",
-                "name": "Proof-of-Concept & Experimental Design Gate",
-                "status": "PASS" if fase5_status == "PASS" else ("ACTIVE" if fase5_status == "ACTIVE" else "PENDING"),
-                "criteria": "Empirical validation and experimental design: test reproducibility, baseline specification and quantitative success criteria; hypothesis verdicts backed by hypothesis tests, novelty justification, qualitative or interpretability analysis where it applies and a summarized discussion per stage.",
+                "name": "Proof-of-Concept Verification Gate",
+                "status": g_exp_poc_status,
+                "criteria": "Empirical validation and experimental design: test reproducibility, baseline specification and quantitative success criteria; hypothesis verdicts backed by hypothesis tests, novelty justification, qualitative or interpretability analysis where it applies and a summarized discussion per stage. It passes when a proof of concept closes with a complete discussion and the operator verified its results and contrasted hypotheses (smith novelty approve --gate poc, or the Novelty tab); the full experiments start only after it.",
                 "reviewer": "experiments-reviewer",
                 "phase": "Fase 5"
             },
@@ -1846,7 +1982,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "status": g_nov_status,
                 "criteria": "Scientific novelty assessment and empirical evidence support: hypothesis contrast vs SOTA, reviewer defense audit, and explicit operator authorization before manuscript scaffolding and drafting.",
                 "reviewer": "novelty-screener & operator",
-                "phase": "Fase 5.5 (Novedad)"
+                "phase": "Fase 5"
             },
             {
                 "id": "G1",
@@ -1954,6 +2090,9 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             "proposals": {"count": len(prop_files), "files": prop_files},
             "state": state
         })
+
+    # Read-only callers (doctor_view) take the status without the archive sync.
+    app.state.status_payload = status_payload
 
     @app.get("/api/artifact")
     def api_artifact(path: str = "", file: str = "") -> Response:
@@ -2159,6 +2298,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         # The experiments tab: protocol, products, convergence, figures,
         # tables, significance and remote runs (read-only, bounded, contained).
         view = experiments_view.get_experiments_view(root_path)
+        view["flow"] = _poc_flow(root_path)
         workspace_version = _framework_version(root_path)
         view["dashboard"] = {"startedVersion": started_version,
                              "workspaceVersion": workspace_version,
@@ -2188,6 +2328,18 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             str(payload.get("kind", "")),
             audit_override=override if isinstance(override, str) else None)
         return JSONResponse(body, status_code=status)
+
+    @app.get("/api/model/steps")
+    def api_model_steps() -> JSONResponse:
+        # Phase 4's ordered steps (problem and pillars, hypotheses,
+        # mathematics, SOTA citations, judge-reviewer), each read from its own
+        # evidence on disk.
+        return JSONResponse({"steps": phase_steps.proposal_steps(root_path)}, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/citations")
+    def api_citations() -> JSONResponse:
+        # Each idea's SOTA citations and what each stage owes (read-only).
+        return JSONResponse(phase_steps.citation_state(root_path), headers=dict(_PAPER_HEADERS))
 
     @app.get("/api/model")
     def api_model() -> JSONResponse:
@@ -2348,20 +2500,27 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 )
                 blocks_data = {}
                 all_blocks_text = []
+                block_findings = []
                 mod = _ai_metrics_module()
                 for match in pattern.finditer(content):
                     b_id = match.group("id")
                     b_text = match.group("body").strip()
                     if b_text:
                         b_res = mod.analyze_style(b_text)
+                        b_flow = mod.analyze_flow(b_text)
                         blocks_data[b_id] = {
                             "style_score": b_res["style_score"],
                             "style_verdict": b_res["style_verdict"],
+                            "flow_score": b_flow["flow_score"],
                             "cliches": b_res.get("overused_phrasing", {}).get("total_count", 0),
                             # Deprecated aliases, removed in the next release.
                             "composite_score": b_res["style_score"],
                             "risk": b_res.get("verdict", "low"),
                         }
+                        units, _ = mod._flow_units(b_text)
+                        block_findings.append((b_id, b_flow.get("findings", []),
+                                               b_res.get("overused_phrasing", {}).get("findings", []),
+                                               {u["index"]: u["prose"] for u in units}))
                         all_blocks_text.append(b_text)
 
                 full_text = "\n\n".join(all_blocks_text)
@@ -2378,9 +2537,13 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                         "blocks": {},
                     })
                 manuscript_res = mod.analyze_style(full_text)
+                manuscript_flow = mod.analyze_flow(full_text)
+                panel = _style_redundancy_panel(root_path, mod, manuscript_res, manuscript_flow,
+                                                blocks_data, block_findings)
                 return JSONResponse({
                     "ok": True,
                     "scope": "manuscript",
+                    **panel,
                     "blocks_analyzed": len(blocks_data),
                     "style_score": manuscript_res["style_score"],
                     "style_verdict": manuscript_res["style_verdict"],
@@ -2581,6 +2744,20 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         # `verify`, a successful compile, or `smith atlas cited`.
         return JSONResponse(atlas_manuscript.read_layer(root_path), headers=dict(_PAPER_HEADERS))
 
+    @app.get("/api/atlas/coverage")
+    def api_atlas_coverage() -> JSONResponse:
+        # Read-only: the references the proposal and the manuscript cite that
+        # the constellation does not draw (atlas_coverage.py).
+        return JSONResponse(atlas_coverage.coverage(root_path), headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/atlas/reference")
+    def api_atlas_reference(id: str = "") -> JSONResponse:
+        # Read-only: one cited reference's pool record and its constellation
+        # system (topic, problem, novelty...), for the citation buttons.
+        if not id.strip():
+            return JSONResponse({"error": "id is required"}, status_code=400)
+        return JSONResponse(atlas_reference.reference(root_path, id), headers=dict(_PAPER_HEADERS))
+
     @app.post("/api/atlas/manuscript/build")
     def api_atlas_manuscript_build(request: Request) -> JSONResponse:
         # Writes only sota-pool/atlas.manuscript.json (never atlas.json).
@@ -2601,6 +2778,12 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         # changed since it was written. Written by `bib build`, `verify`, a
         # successful compile, `smith atlas summary` or the build route below.
         return JSONResponse(manuscript_graph.read_graph(root_path), headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/atlas/cited-papers")
+    def api_atlas_cited_papers() -> JSONResponse:
+        # Read-only: every paper the manuscript cites, joined live from
+        # main.tex, refs.bib, the SOTA pool, evidence and citations.json.
+        return JSONResponse(paper_explorer.cited_papers(root_path), headers=dict(_PAPER_HEADERS))
 
     @app.get("/api/atlas/manuscript-graph/view")
     def api_atlas_manuscript_graph_view(lang: str = "en") -> Response:
@@ -3560,8 +3743,12 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         action = str(payload.get("action", "") or "")
         notes = str(payload.get("notes", "") or "")
         actor = str(payload.get("actor", "operator") or "operator")
+        # "poc" records the proof-of-concept verification (G-EXP-POC); "full",
+        # the default, the novelty gate before writing.
+        stage = str(payload.get("stage", "full") or "full")
         try:
-            record = _novelty_gate().record_decision(root_path, action, rationale=notes, actor=actor)
+            record = _novelty_gate().record_decision(root_path, action, rationale=notes, actor=actor,
+                                                     stage=stage)
             return JSONResponse({"ok": True, "action": action, "gate": record},
                                 headers=dict(_PAPER_HEADERS))
         except _novelty_gate().NoveltyRefusal as ref:
@@ -3583,14 +3770,25 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
     @app.get("/api/ai-history")
     def api_ai_history() -> JSONResponse:
-        # The AI History pane: each phase's gate, colour and timeline,
-        # read-only from decisions, revisions and this workspace's transcripts.
+        # The AI History pane: each phase's gate, colour and timeline, from
+        # decisions, revisions and this workspace's transcripts. It first brings
+        # the archive up to date, so what a harness later deletes is not lost.
+        ai_archive.sync_in_background(root_path)
         try:
             phases = json.loads(bytes(api_status_adapter().body)).get("fases") or []
         except Exception:  # noqa: BLE001 - the pane still answers without phases
             phases = []
         return JSONResponse(ai_history.build_ai_history(root_path, phases),
                             headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/ai-history/session")
+    def api_ai_history_session(ref: str = "") -> JSONResponse:
+        # A whole conversation, in full, from the workspace's archive.
+        turns = ai_archive.session(Path(root_path), ref)
+        if turns is None:
+            return JSONResponse({"detail": "No archived session has that reference."}, status_code=404,
+                                headers=dict(_PAPER_HEADERS))
+        return JSONResponse({"ref": ref, "turns": turns}, headers=dict(_PAPER_HEADERS))
 
     @app.get("/api/events")
     async def api_events(request: Request) -> StreamingResponse:
@@ -3780,6 +3978,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--health-ttl", type=float, default=DEFAULT_HEALTH_TTL_SECONDS)
     parser.add_argument("--export-static", metavar="<dir>", default=None,
                         help="copy the dashboard build to <dir> and exit")
+    parser.add_argument("--export-snapshot", metavar="<dir>", default=None,
+                        help="write a static, read-only snapshot of this workspace's dashboard "
+                             "(for GitHub Pages) to <dir> and exit")
+    parser.add_argument("--snapshot-lang", default="en,es", metavar="en,es",
+                        help="languages of the snapshot's answers (default: en,es)")
+    parser.add_argument("--ai-history", action=argparse.BooleanOptionalAction, default=True,
+                        help="include the AI History tab and its conversations in the snapshot, "
+                             "with credentials, addresses and the workspace's people masked "
+                             "(default: on)")
     parser.add_argument("--allowed-host", action="append", default=[], metavar="HOST:PORT",
                         help="extra Host header to accept (repeatable); "
                              "for `npm run dev` use --allowed-host localhost:5173")
@@ -3867,6 +4074,9 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(args.root).expanduser().resolve()
     if args.export_static:
         return export_static(root, Path(args.export_static))
+    if args.export_snapshot:
+        return export_snapshot_cli(root, Path(args.export_snapshot), args.snapshot_lang,
+                                   ai_history=args.ai_history)
     if not is_loopback_bind(args.host) and not args.allow_unauthenticated_network:
         parser.error(
             f"--host {args.host} is not a loopback address, and the dashboard has no "

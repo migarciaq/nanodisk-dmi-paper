@@ -62,7 +62,7 @@ operator decides whether to accept it.
 | Stretch | Delegated to | Begins after | Ends at | Measure this before delegating |
 | --- | --- | --- | --- | --- |
 | Publish | this skill delegates to the `deliberation-publish` agent | the operator accepted the change | the successor published and current | the acceptance itself — the one precondition here that no command reports, because nothing measures `deliberated`. The orchestrator holds it or the stretch does not begin |
-| Pre-acceptance review (advisory) | this skill delegates to the `paper-reviewer` agent, in its proposal mode | a revision `proposals/research-concept-<slug>-rNN.md` exists and the operator asked for a review | a NeurIPS-form review of the revision on the operator's screen, before acceptance | that the revision file exists and is not empty, and whether `sota-pool/candidates.json` exists. The review never closes `deliberated`: only the operator's acceptance does |
+| Pre-acceptance review (advisory) | this skill delegates to the `paper-reviewer` agent, in its proposal mode | a revision `proposals/research-concept-<slug>-rNN.md` exists and the operator asked for a review | a main-track-form review of the revision on the operator's screen, before acceptance | that the revision file exists and is not empty, and whether `sota-pool/candidates.json` exists. The review never closes `deliberated`: only the operator's acceptance does |
 
 **The deliberation itself is never delegated**, and the north above says why:
 nothing measures it, so an agent that could close that stage would be approving
@@ -168,6 +168,27 @@ it invents — every planet and link in that file is a claim about which SOTA
 papers this proposal takes from and why, and that claim belongs to the
 deliberation, not to the stretch that publishes it.
 
+## The order the dashboard enforces
+
+Build the proposal in one order: **the central problem and its pillars first,
+then the hypotheses each pillar predicts, then the mathematics.** The
+dashboard's Concept Map tab shows these three steps and locks each one until
+the one before it exists on disk:
+
+1. **Problem and pillars**: `novelty.problem_statement` and at least one
+   `novelty.pillars` entry in `.papersmith/model_spec.json` (or a `problem`
+   planet and a `pillars` list in the latest revision's `.sky.json`).
+2. **Hypotheses**: at least one `novelty.hypotheses` entry (or the overlay's
+   `hypotheses` list).
+3. **Mathematics**: at least one `$$ … \tag{N} $$` display block in the latest
+   revision `proposals/research-concept-<slug>-rNN.md`.
+
+Each step's "Generate & deliberate" button types `/proposal-deliberation`
+with that step's instruction into the agent terminal (the mathematics step
+also offers `/math-tutor`). Phase 4 passes only with a published revision and
+the three steps. When asked for a later step while an earlier one is missing,
+say which one is missing and deliberate that one first.
+
 ## The concept map: `.papersmith/model_spec.json`
 
 The dashboard's Concept Map & Model tab, the math panel's novelty card and the
@@ -191,12 +212,18 @@ and asks for this rewrite.
   "trl": "Phase 4 complete (proposal r02)",
   "executive_summary": "<two or three sentences>",
   "novelty": {
-    "problem_statement": "<the problem and the gap>",
-    "pillars": [{"id": "pillar-1", "name": "...", "badge": "...", "color": "#38bdf8",
+    "problem_statement": "<the central problem of the tree>",
+    "problem_tree": {
+      "central": {"text": "<negative state: qualifier + measurable variable + population or context>"},
+      "causes": [{"id": "DC1", "text": "<direct cause, a negative condition>"}],
+      "effects": [{"id": "EF1", "text": "<consequence of the problem>", "caused_by": ["DC1"]}]
+    },
+    "pillars": [{"id": "C1", "name": "...", "badge": "...", "color": "#38bdf8",
                  "summary": "...", "details": "..."}],
-    "hypotheses": [{"id": "H1", "title": "...", "statement": "...",
+    "hypotheses": [{"id": "H1", "title": "...", "statement": "...", "pillars": ["C1"],
                      "status": "...", "evidence": "..."}]
   },
+  "contribution_type": {"type": "Theory", "why": "<one to three sentences>"},
   "conceptual_map": {
     "layers": [{"name": "Layer 1: ...", "color": "#38bdf8", "tag": "...",
                  "description": "...", "nodes": [{"name": "...", "desc": "..."}]}]
@@ -207,6 +234,92 @@ and asks for this rewrite.
 Every prose field may carry `$…$` math. Take each pillar, hypothesis and layer
 from the accepted revision and the deliberation, verbatim in meaning; never
 invent one the revision does not argue.
+
+**The two concept trees.** The panel draws the problem as a tree and relates the
+pillars to the hypotheses in a second one. Every statement of both trees and every
+citation reason is technical English whatever language the conversation uses:
+`citations_cli.py check` refuses Spanish. Each statement is short: the central
+problem fits in four lines of 100 characters (400), and every cause, effect, pillar
+name or summary and hypothesis title or statement in three (300); `check` refuses a
+longer one.
+
+- The central problem is the main visible effect, neither a root cause nor a
+  distant consequence: a negative state written as a negative qualifier, a
+  measurable variable and a population or context, such as "Degraded
+  subject-level balanced accuracy of shallow quantum encoders in pediatric EEG".
+- There are 2 to 3 direct causes, ids `DC1` to `DC3`, each with an immediate
+  relation to the problem and written in the negative. Test each one: if the
+  cause holds, does the problem follow?
+- No statement opens with "Lack of", "Absence of", "No", "Need for", "Requires",
+  "There is no" or "To <verb>": those name a missing solution, not a condition.
+- Effects hang from the central problem and name the causes behind them in
+  `caused_by`; every cause reaches an effect. An effect is never the solution.
+- At least 2 pillars, and every hypothesis names its `pillars`, so every pillar
+  reaches a hypothesis.
+
+`problem_statement` repeats the central text, the one problem of the proposal.
+
+**References of the trees.** The citation keys `problem:central`, `cause:DC1`,
+`pillar:C1` and `hypothesis:H1` take 2 to 5 Q1 or Q2 journal articles at most 4
+years old. Run `python skills/_core/results/citations_cli.py rank --root .` after
+the pool changes: a reference without an SJR quartile does not count, and neither
+do conference papers. A preprint counts only when an author belongs to a lab of
+`ACCEPTED_LABS` in `skills/_core/results/citations.py`: Google, Google DeepMind,
+OpenAI, Anthropic, Microsoft, Meta, NVIDIA, Apple, IBM, Amazon, Allen Institute for
+AI, Xanadu, Quantinuum or IonQ. `rank` finds it in OpenAlex. Where OpenAlex lacks the
+affiliation, ask the operator: only they run `citations_cli.py lab --id <id> --lab
+<name> --evidence <url>`, never you. Prefer the published journal version. When the
+pool lacks them, hand the tree's statements to `sota-scout` for its journal pass.
+Foundational references stay citable on layers, equations and experiments.
+
+**`contribution_type` is the paper-reviewer's, never yours.** Once the
+hypotheses are discussed and the mathematics and the possible novelty are
+proposed, hand the revision to the `paper-reviewer` agent in its proposal mode
+(or run that stretch inline, as above) and copy its returned
+`contribution_type` object verbatim: `type` is one of `General`, `Theory`,
+`Use-Inspired`, `Concept & Feasibility`, `Negative Results`; `why` is one to
+three sentences, at most 600 characters, naming what decides it; `affinity` scores
+each of the five types from 0 to 100 with a reason of at most 300 characters, the
+chosen type on top. The Concept
+Map & Model tab shows it right after the hypotheses; a missing or malformed
+object shows as not classified yet. Re-classify whenever an accepted revision
+changes a hypothesis, an equation or the claimed novelty. This is Phase 4's
+last step: the dashboard's "Launch the judge-reviewer" button asks for it, and
+Phase 5 stays locked until the type is recorded.
+
+### The SOTA citations: `.papersmith/citations.json`
+
+**Every idea of the proposal is justified by 2 to 5 references of the SOTA
+pool.** This is Phase 4's fourth step, before the judge, so the judge reads
+justified ideas; the dashboard's "Justify with SOTA citations" button asks for
+it. This skill owns the file, written in English and refreshed after each
+accepted revision:
+
+```json
+{"schema": 1, "ideas": {
+  "pillar:pillar-1": [{"id": "<pool identifier>", "why": "<how this reference supports the idea>",
+                       "quote": "<the span of its abstract that holds the idea, verbatim>"}],
+  "hypothesis:H1": [], "layer:<layer name>": [], "equation:1": []}}
+```
+
+The key is the idea's kind and its `id` (its position, `P1` or `H1`, when it has
+none), the layer's name, or the equation's `\tag{N}` in the latest revision.
+Each idea has 2 to 5 entries with distinct ids; each `id` is a
+`candidates[].identifier` of `sota-pool/candidates.json`, and a reference outside
+the pool does not count: name it for `/plausibility` instead of citing it. `why`
+says, in at most 300 characters, how that reference supports that idea, and
+never claims more than the reference's abstract or ingested text states.
+`quote` copies, verbatim (whitespace aside), 20 to 300 characters of that
+reference's `abstract` in the pool that hold the idea; the check refuses a
+quote the abstract does not contain, a citation without one, and a reference
+whose pool record has no abstract. A quote starts and ends on word boundaries. A reference whose abstract holds no span for
+the idea does not support it: cite another one. `citations_cli.py routes --root
+.` lists, per pool reference, the ideas it is cited for with their quotes, and
+the references no idea cites. Keys of ideas that no longer exist are ignored. After writing
+it, run `python skills/_core/results/citations_cli.py check --root .`, which
+prints what is owed and exits non-zero until every idea is cited. Then run `smith atlas coverage .`: a cited reference the SOTA constellation does not draw (a journal pass can add one to the pool after the constellation was drawn) goes to the `sota-grapher` agent, which appends its system to `sota-pool/atlas.json` and rebuilds with `smith atlas build .`. Experiments
+live in the same file and belong to `/experimental-deliberation`; the check also
+lists them.
 
 ### The novelty graph: `.papersmith/novelty_graph.json`
 

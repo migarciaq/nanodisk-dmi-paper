@@ -13,7 +13,7 @@ it — before a single byte reaches disk.
 
 ## What this skill ships today
 
-Twenty-nine verbs, wired into one front door (`scripts/paper_cli.py`):
+Thirty-one verbs, wired into one front door (`scripts/paper_cli.py`):
 `scaffold`, `status`, `open`, `substitute` (the block-substitution engine),
 `contract`, `readiness`, `order` (the section contract reader —
 `the-contract-is-data-not-code`), `phases` (the read-only "what can I write
@@ -65,6 +65,9 @@ Crossref and arXiv, behind a `papersmith.yaml` role the operator can empty.
 Every other verb remains exactly as offline as before; `resolve` refuses by
 name (`RESOLVER_UNREACHABLE`, `DISCOVERY_UNAVAILABLE`, `RESOLVER_ROLE_EMPTY`)
 rather than silently returning an empty result.
+`resolve --references` is the one exception to that refusal: it records an
+unreachable key as `unreachable` in its sidecar, so offline work carries on, and
+only an emptied role refuses.
 
 **Not shipped yet, on purpose.** Deriving a writing order and substituting a
 block by id are two capabilities that exist side by side and are not yet
@@ -116,19 +119,36 @@ During the initial drafting and refinement of the manuscript, **no author names,
 ```
 Only when the complete manuscript passes all verification gates with the user is the operator prompted to provide the author identities, affiliations, and correspondence details.
 
+### Revealed Author Metadata
+When the operator lifts the blinding, the `title-and-keywords.title` block replaces the placeholder with this template, and only this one:
+```latex
+\author{%
+\begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
+\centering
+First Author$^{1}$, Second Author$^{1,2}$, and Third Author$^{3,*}$\\[1ex]
+\small
+$^{1}$Departamento de Sistemas e Inform\'{a}tica, Universidad de Caldas, Manizales 170004, Colombia\\
+$^{2}$Departamento de Electr\'{o}nica y Automatizaci\'{o}n, Universidad Aut\'{o}noma de Manizales, Manizales 170001, Colombia\\
+$^{3}$AI-Lab, Signal Processing and Recognition Group, Universidad Nacional de Colombia, Sede Manizales, Manizales 170003, Colombia\\[1ex]
+E-mails: \texttt{first.author@ucaldas.edu.co}, \texttt{second.author@ucaldas.edu.co}, \texttt{third.author@unal.edu.co}\\
+$^{*}$Corresponding author: \texttt{third.author@unal.edu.co}
+\end{minipage}}
+```
+`article` sets `\author` in a centred `c` column that never wraps, so an affiliation or e-mail list written as a bare `\\` line wider than the text block runs into the margin (an `Overfull \hbox` in `main.log`). The `minipage` of width `\textwidth-2\tabcolsep` turns the header back into wrapping text. Keep one author line with superscript affiliation indices, one affiliation per line in `\small`, then the e-mails and the corresponding author. Separate lines with `\\`, never `\par` or a blank line: `\author` is not a long command, and a paragraph break inside it aborts the preamble. Verify that `main.log` has no `Overfull \hbox` at the `\maketitle` line before reporting the header done.
+
 ### Seven-Paragraph Introduction Structure
 The Introduction has exactly seven paragraphs; the full contract, with the extent of each one, is `sections/06-introduction.md`:
 1. **Paragraph 1 (Application Context):** General context of the application domain and motivating phenomenon.
 2. **Paragraph 2 (AI Context & Problem Statement):** Context of AI techniques in said application, concluding with 2 to 3 sentences explicitly declaring the problem and its causes (drawn from the conceptual map, model panel, and pillars; strictly running text, no bullet items, no bold text, no numbered questions).
 3. **Paragraph 3 (State of the Art, first families):** The first methodological families, with their principal methods, strengths, and issues/limitations.
-4. **Paragraph 4 (State of the Art, remaining families and joint gap):** The remaining families in the same form, closing on the joint gap. Paragraphs 3 and 4 together present 3 to 5 families.
+4. **Paragraph 4 (State of the Art, remaining families and joint gap):** The remaining families in the same form, closing on the joint gap. Paragraphs 3 and 4 together present 3 to 7 families.
 5. **Paragraph 5 (Proposal & Contributions):** Proposal presentation, introduced once in the paper's one voice (*this work introduces* by default, *we propose* when the paper chose first person), ending in a colon and followed by its main contributions in 3 to 4 short items; the list continues the paragraph. The count is inherited from the methods section: a proposal outside 3 to 4 contributions is fixed there, never by padding or trimming the list.
 6. **Paragraph 6 (Evaluation, Results & Impact):** Summary of experiments conducted, comparison methods and criteria, most important empirical results obtained, and potential impact.
 7. **Paragraph 7 (Roadmap/Agenda):** Agenda of the paper (`The remainder of this paper is organized as follows: ...`).
 
 ### Related Work Structure and Citation Density
 1. **Opening Context Paragraph:** First paragraph establishes the overarching context of problems and methods studied, framing the families introduced in the Introduction.
-2. **Subsections per Family:** Each of the 3 to 5 families has its own dedicated subsection (`\subsection{...}`).
+2. **Subsections per Family:** Each of the 3 to 7 families has its own dedicated subsection (`\subsection{...}`).
 3. **Three-part internal structure (2 to 3 paragraphs per subsection):** Foundations (fundamentos), Main methods (métodos principales), and Main challenges/issues (principales desafíos).
 4. **Citation volume per family:** Each family subsection must cite between 5 to 10 distinct alternative works.
 5. **Reference Horizon:** Between the Introduction and Related Work, the bibliography must collectively cite between 30 and 40 references.
@@ -137,7 +157,7 @@ The Introduction has exactly seven paragraphs; the full contract, with the exten
 ## When a delegated agent cannot be spawned
 
 Each stretch this skill delegates is defined in full by its own agent file:
-`.claude/agents/contract-auditor.md`, `.claude/agents/diagram-author.md`,
+`.claude/agents/ai-auditor.md`, `.claude/agents/contract-auditor.md`, `.claude/agents/diagram-author.md`,
 `.claude/agents/figure-auditor.md`, `.claude/agents/figure-visual-reviewer.md`,
 `.claude/agents/insumos-observer.md`,
 `.claude/agents/paper-reviewer.md`, `.claude/agents/redactor.md`, `.claude/agents/section-grounding-auditor.md`,
@@ -151,7 +171,7 @@ stretch: an act that would need a tool outside that list is a stop, not a
 workaround. Say in the reply that the stretch ran inline and why the agent
 could not be spawned.
 
-An auditor run inline (`contract-auditor`, `section-grounding-auditor`,
+An auditor run inline (`ai-auditor`, `contract-auditor`, `section-grounding-auditor`,
 `figure-auditor`, `figure-visual-reviewer`, `paper-reviewer`, `venue-adapter`) is not independent of the session that drafted what it
 judges. The verbs still reconcile its account against the real bytes, but say
 in the reply that the audit was not separated from the draft.
@@ -724,6 +744,30 @@ by its own digest.
 | --- | --- | --- |
 | `resolve --identifier <id> --resolver {openalex,crossref,arxiv} [--role <role>] [--paper <dir> \| --cache-dir <dir>]` | Resolves one identifier's metadata through one named connector and caches it: under `<paper>/.paper-writing/metadata/` by default, or as `<dir>/<metadata_digest>.json` with `--cache-dir` | `PAPER_OUTSIDE_REPOSITORY`, `PAPERSMITH_CONFIG_UNREADABLE`, `UNKNOWN_ROLE`, `DISCOVERY_UNAVAILABLE`, `RESOLVER_ROLE_EMPTY`, `RESOLVER_UNREACHABLE`, `IDENTIFIER_UNRESOLVED` |
 
+| `resolve --references [--force] [--role <role>] [--paper <dir>]` | Resolves every key `main.tex` cites, or every `refs.bib` entry when the manuscript's citation commands are not ones `bib` reads, into `paper/.paper-writing/references.json`; prints how many were `resolved`, `not_found`, `unreachable`, `reused` and `with_abstract` | `PAPER_OUTSIDE_REPOSITORY`, `PAPER_ABSENT`, `PAPERSMITH_CONFIG_UNREADABLE`, `UNKNOWN_ROLE`, `RESOLVER_ROLE_EMPTY` |
+
+**`resolve --references` keeps what the paper cites beside `refs.bib`.** Run it
+after the citations change, because `bib build` rewrites `refs.bib` and carries
+no abstract. Then run `smith atlas coverage .`: a cited key the SOTA
+constellation draws only as a placeholder (no system of its own) goes to the
+`sota-scout` agent, which adds it to `sota-pool/candidates.json` with the
+abstract `resolve --references` stored, and to the `sota-grapher` agent, which
+draws it. A key's DOI asks OpenAlex first, since Crossref never returns an
+abstract, then Crossref; an arXiv id asks arXiv; and while no abstract was found,
+an OpenAlex title search is accepted only on an exact normalized title (a near
+title is `not_found`). Each record is `{status, resolver, identifier, title,
+abstract, year, venue, link, digest, retrieved}`, with `status` one of `resolved`,
+`not_found` or `unreachable`, and the keys are sorted. A rerun reuses `resolved`
+records and asks again for the rest; `--force` asks again for all of them, and a
+failure never replaces a `resolved` record. Requests pause between each other, and
+after three consecutive unreachable keys the rest are recorded without asking. An
+identifier in the bib is trusted as it stands: only a title search compares titles.
+That title search confirms a paper the manuscript already cites, and never
+discovers one: finding new papers stays with the agent's MCP.
+The dashboard's cited-papers view reads the sidecar last, after the bib and the
+SOTA pool, and `verify`'s `references` check reads it. The manuscript graph does
+not, so it changes no layer's staleness.
+
 **`--cache-dir` is for callers that are not writing a paper.** `bib` and
 `full_text` look a resolution up only under `paper/.paper-writing/metadata/`,
 so paper-writing's own calls pass nothing. The plausibility agents borrow
@@ -753,7 +797,7 @@ cached resolved metadata — never appended, never hand-typed:
 
 | Verb | What it does | Refuses |
 | --- | --- | --- |
-| `bib build [--guidance <dir>]` | Rebuilds `refs.bib` from the cached, resolved AND ingested evidence records of the keys `main.tex` cites; a key dropped from the text leaves the bibliography while its records stay in the append-only store; checks both `\cite{}`/entry directions | `ENTRY_UNSOURCED`, `ENTRY_NOT_INGESTED`, `CITE_WITHOUT_ENTRY` |
+| `bib build [--guidance <dir>]` | Rebuilds `refs.bib` from the cached, resolved AND ingested evidence records of the keys `main.tex` cites; a key dropped from the text leaves the bibliography while its records stay in the append-only store; checks both `\cite{}`/entry directions; a cited entry already in `refs.bib` with no evidence record refuses `ENTRY_UNSOURCED` before writing, leaving the file byte for byte | `ENTRY_UNSOURCED`, `ENTRY_NOT_INGESTED`, `CITE_WITHOUT_ENTRY` |
 | `bib refresh --cite-key <key> --metadata-digest <digest> [--resolver <r>] [--guidance <dir>]` | Relinks the record `bib build` reads for `<key>` to fresher cached metadata of the same work: appends one copy changing only `resolver` and `metadata_digest` | `ENTRY_UNSOURCED`, `ENTRY_NOT_INGESTED` |
 
 **The SOTA atlas follows the citations.** When the workspace holding
@@ -1666,7 +1710,8 @@ span printing between 0.70 and 0.90 x the manuscript body size (`paper/main.tex`
 class option, 10 pt without one) once the figure is scaled to its declared
 inclusion width — the manifest's optional `widthFraction` (the
 `width=<f>\textwidth` its `\includegraphics` uses, 1.0 by default) and
-`textWidthPt` (the A4 article width for the body size by default); and no
+`textWidthPt` (by default the width `paper/main.tex`'s `geometry` margins
+leave, else the A4 article width for the body size); and no
 background canvas or content margin wider than 4 pt. A failing audit is a
 repairable `failure` like any other: it spends one attempt, returns the
 `audit` and one diagnostic per finding, and leaves the PDF in scratch
@@ -1787,9 +1832,9 @@ the orchestrator's own discipline to hold, not a structural guarantee —
 treat any action that would have needed a scoped-out tool as a stop, not a
 workaround.
 
-**Reviewing the whole paper as a NeurIPS reviewer delegates to the `paper-reviewer` agent.**
+**Reviewing the whole paper as a main-track reviewer delegates to the `paper-reviewer` agent.**
 Once every section is written and `paper/main.tex` compiles, it fills the
-NeurIPS 2026 main-track review form — summary, contribution type, strengths
+main-track review form — summary, contribution type, strengths
 and weaknesses, the four 1-4 ratings, questions, limitations, overall,
 confidence, ethics and formatting — and backs pertinence, novelty, coherence,
 and adjusted novelty concordance (ensuring the problem, title, abstract, and introduction
@@ -1841,7 +1886,17 @@ never repairs anything it finds — `skill-audit`'s own shape, reused here.
 | Verb | What it does | Refuses |
 | --- | --- | --- |
 | `couplings --file <path\|->` | Validates a JSON couplings record's shape and writes it WHOLE, atomically, to `paper/couplings.json` — never merged with what was there before | `COUPLINGS_INPUT_UNREADABLE`, `COUPLINGS_RECORD_MALFORMED` |
-| `verify [--sections <dir>]` | Read-only report: `contribution-list`, `chain`, `gap`, `artefacts`, `future-work`, `citations`, `contract-currency`, `figure-semantics`, `language`; plus, under its own `structure` key, `back-matter-order` (every declaration block above the `\bibliography` line, appendices below it; `unmeasured` `NO_BIBLIOGRAPHY` when there is none), `own-paragraph` (the future-work block and every declaration open a paragraph of their own, never running into the block before them; `write` and `humanize --apply` open those bodies on a blank line) and `appendix-length` (an appendix whose estimated printed extent is one page or less fails, naming `materials-and-methods` or `experimental-setup` as where its content belongs), which `clean` also requires to pass | `DECLARATION_RECORD_ABSENT` |
+| `verify [--sections <dir>]` | Read-only report: `contribution-list`, `chain`, `gap`, `artefacts`, `future-work`, `citations`, `contract-currency`, `figure-semantics`, `language`, `references` (every cited key has a record in `.paper-writing/references.json`; a missing record fails, while `not_found` and `unreachable` pass with a note in `limits`, so an abstract is never required); plus, under its own `structure` key, `back-matter-order` (every declaration block above the `\bibliography` line, appendices below it; `unmeasured` `NO_BIBLIOGRAPHY` when there is none), `own-paragraph` (the future-work block and every declaration open a paragraph of their own, never running into the block before them; `write` and `humanize --apply` open those bodies on a blank line) and `appendix-length` (an appendix whose estimated printed extent is one page or less fails, naming `materials-and-methods` or `experimental-setup` as where its content belongs), which `clean` also requires to pass | `DECLARATION_RECORD_ABSENT` |
+
+**`contribution-list` holds only the blocks that enumerate.** A block that
+requires the contributions fact and names at least one declared contribution
+literally must name all of them in the declared order; a block that names
+none of them (a title, an abstract's background, a related-work synthesis)
+only reads the fact and is listed under `reading_blocks`. No enumerating
+block at all is a `fail`. **`chain` needs its role labels:** when no block
+requiring the problem statement carries a `Problem:` ... `Evidence:` line,
+it reports `unmeasured`, reason `CHAIN_ROLES_ABSENT`, instead of failing a
+paper written in plain prose.
 
 **Three values, never two.** Every check's own `verdict` is `pass`, `fail`
 or `unmeasured` — `unmeasured` is never folded into `pass`. Two new modules

@@ -56,14 +56,27 @@ def _command(command: str, label: str, desc: str) -> dict[str, Any]:
     return {"kind": "command", "command": command, "label": label, "desc": desc}
 
 
+def _requires(action: dict[str, Any], *gates: str) -> dict[str, Any]:
+    """An action that stays locked until every gate passes; ``attach`` sets its
+    ``locked`` flag from their status, names the first one still open in
+    ``requires``, and the drawer disables it."""
+    return {**action, "requires": gates[0], "requires_all": list(gates)}
+
+
 def _redirect(label: str, tab: str, desc: str, section: str = "") -> dict[str, Any]:
     return {"kind": "redirect", "label": label, "tab": tab, "section": section, "desc": desc}
 
+
+#: Not an operator gate: it passes once every experiment of the latest protocol
+#: carries its SOTA citations (``results/citations.py``), and holds the actions
+#: that implement them.
+CITATIONS_GATE = "G-SOTA-CITATIONS"
 
 _WRITING_GUIDE = [
     "Name a block or an action: open the paper/ tree, see which writing phase is unlocked, or write a block.",
     "A block is written on its own: the agent never touches another byte of paper/main.tex.",
     "Every claim needs a source that holds it (resolve); without a source, nothing is written.",
+    "refs.bib comes from bib build; after citations change, run resolve --references to store each paper's abstract.",
     "Write in the paper's language; the register and style come from the declarations.",
 ]
 
@@ -89,7 +102,7 @@ ACTIONS: dict[str, dict[str, Any]] = {
         "actions": [
             _prompt("/plausibility", "Explore the plausibility of the idea", [
                 "Write the idea in at least two sentences: the problem and what you propose (otherwise the agent refuses to search).",
-                "The agent gathers ~25 SOTA references by their abstracts, in 3 to 5 families, and draws the constellation (atlas.html).",
+                "The agent gathers ~25 SOTA references by their abstracts, in 3 to 7 families, and draws the constellation (atlas.html).",
                 "Then it splits the hypothesis into claims and grades each one (novel / known / tension / contradicted) with verbatim quotes.",
                 "Nothing is ingested or filed: the report awaits your acceptance before the top 5 move on to ingestion.",
                 "You can adjust the idea and ask for a new screening; every pass is a new report.",
@@ -123,6 +136,7 @@ ACTIONS: dict[str, dict[str, Any]] = {
                 "Ask for the first version, a change to the current proposal or a revision operation (rNN).",
                 "The agent is a tutor: it discusses before deciding and applies no change without your approval.",
                 "The mathematics goes in $$ … \\tag{N} $$ blocks; the novelty is placed inside the SOTA sky.",
+                "The central problem, every direct cause, pillar, hypothesis, layer and numbered equation is justified by 2 to 5 references of the SOTA pool in .papersmith/citations.json; the problem, causes, pillars and hypotheses take Q1 or Q2 journal articles at most 4 years old.",
                 "The domain guides in guidance/paper-guide/ load on their own.",
             ], "E.g.: let us discuss whether hypothesis H2 still stands against the Smith 2024 reference."),
             _redirect("Discuss the concept map", "modelo",
@@ -142,6 +156,7 @@ ACTIONS: dict[str, dict[str, Any]] = {
             _prompt("/experimental-deliberation", "Deliberate the experimental design", [
                 "The question that governs every turn: what experiment would test this claim of the proposal?",
                 "Every experiment declares the claim it tests, its metric and its SOTA baseline.",
+                "Every experiment is justified by 2 to 5 references of the SOTA pool in .papersmith/citations.json; the implementation stays locked until then.",
                 "Ask for the first version, a change or a revision operation; nothing is applied without your approval.",
             ], "E.g.: design the experiment that tests claim C1 against the strongest SOTA baseline."),
             _prompt("/datasets", "Data: always a toy set, plus the official dataset", [
@@ -150,17 +165,19 @@ ACTIONS: dict[str, dict[str, Any]] = {
                 "dataset-curator measures the quality (qc) and writes one official subject-wise preparation that the PoC and the experiments read.",
                 "publish uploads a private dataset only with your explicit consent; making it public asks for a separate consent.",
             ], "E.g.: synth an 8-subject toy set and look for an official dataset for the task.", optional=True),
-            _prompt("/proposal-implementation", "Replication of comparison methods", [
+            _requires(_prompt("/proposal-implementation", "Replication of comparison methods", [
                 "The paper-replicator agent replicates every baseline or comparison paper ingested in guidance/.",
+                "It stays locked until every experiment of the latest protocol carries its 2 to 5 SOTA citations (G-SOTA-CITATIONS).",
                 "It first looks for the paper's published code: when it exists, it adopts it pinned to a commit with its license and audits that it matches the paper and is implemented correctly.",
                 "When there is no published code, it reimplements the method from the ingested Markdown; every hyperparameter cites its section or equation.",
                 "It ends with REPLICATION.md, invariant tests and a short run on the toy set; it never launches a remote run.",
-            ], "E.g.: replicate the guidance/smith-2024 baseline in ../my-poc", optional=True),
-            _prompt("/proposal-implementation", "Implement the proof of concept", [
+            ], "E.g.: replicate the guidance/smith-2024 baseline in ../my-poc", optional=True), CITATIONS_GATE),
+            _requires(_prompt("/proposal-implementation", "Implement the proof of concept", [
                 "Turns the latest proposal into Python against a target repository, or verifies an existing implementation.",
+                "It stays locked until every experiment of the latest protocol carries its 2 to 5 SOTA citations (G-SOTA-CITATIONS).",
                 "Give the target repository and whether it is a first pass or a later one.",
                 "It is done when Results/discussion.json is complete: hypothesis verdicts backed by tests, novelty and qualitative analysis (python skills/_core/results/discussion_cli.py scaffold|check --product <path>).",
-            ], "E.g.: implement the PoC of proposal r03 in ../my-poc", optional=True),
+            ], "E.g.: implement the PoC of proposal r03 in ../my-poc", optional=True), CITATIONS_GATE),
             _redirect("Estimate the time and choose where to run", "experiments",
                       "Before the pilot and again before the full run: a short timing probe (one epoch of "
                       "one fold per arm) in Results/timing.json; the Experiments tab estimates the PoC and "
@@ -174,12 +191,14 @@ ACTIONS: dict[str, dict[str, Any]] = {
                 "report writes the contours and importances the Experiments tab shows.",
                 "It runs remotely like the full run, and only the operator launches it.",
             ], "E.g.: plan for the hybrid and linear arms with 40 trials and fANOVA as the evaluator.", optional=True),
-            _prompt("/experimental-implementation", "Implement and measure the experiments", [
+            _requires(_prompt("/experimental-implementation", "Implement and measure the experiments", [
                 "Turns the current experimental protocol into Python and runs its declared measurements.",
                 "Give the target repository; the verification compares against the protocol and the proposal.",
                 "It is done when Results/discussion.json is complete (python skills/_core/results/discussion_cli.py scaffold|check --product <path>); the full run needs a hypothesis test behind every verdict.",
                 "Before any remote rehearsal, experiments-reviewer reviews the code (quality, optimization, GPU use and statistical tests) and hands in its report.",
-            ], "E.g.: implement E1 and E2 and report the metrics.", optional=True),
+                "It starts only after the proof of concept is verified (G-EXP-POC): a complete PoC discussion and the operator's approval in the Novelty tab or with smith novelty approve --gate poc.",
+                "It also waits for the 2 to 5 SOTA citations of every experiment of the latest protocol (G-SOTA-CITATIONS).",
+            ], "E.g.: implement E1 and E2 and report the metrics.", optional=True), "G-EXP-POC", CITATIONS_GATE),
             _prompt("/experiment-diagrams", "Diagrams of the PoC and of the experiments", [
                 "When the PoC is approved (AGREED.md) it draws the poc diagram; when the full experiments are approved (Experimental_AGREED.md), the experiments diagram.",
                 "Each one is a TikZ figure (PDF and PNG) in <product>/diagrams/; the \"Generate diagram\" button of the Experiments tab also produces it.",
@@ -299,13 +318,14 @@ def stage_for(phase_id: str) -> str | None:
 
 
 def primary_command(stage: str) -> str:
-    """The text the drawer shows as the phase's command."""
+    """The text the drawer shows as the phase's command: its first slash
+    command or ``smith`` subcommand, or ``""`` when only a panel runs it."""
     for action in ACTIONS.get(stage, {}).get("actions", []):
         if action["kind"] == "prompt":
             return f"{action['slash']} <text>" if not action["optional"] else action["slash"]
         if action["kind"] == "command":
             return action["command"]
-    return "Compile from the dashboard (pdflatex + bibtex)" if stage == "paper" else ""
+    return ""
 
 
 # The files that show a phase's work, as (label, glob) pairs relative to the
@@ -334,6 +354,9 @@ EVIDENCE: dict[str, tuple[tuple[str, str], ...]] = {
 #: Phases that need nothing before them: the harness starts everything and the
 #: audit is transversal. Every other phase needs the one before it.
 UNGATED = frozenset({"harness", "audit"})
+#: A phase that also waits for an operator gate, on top of the previous phase:
+#: writing starts only after the novelty decision.
+PHASE_GATES = {"scaffolding": "G-NOVELTY"}
 MAX_MATCHES = 500
 
 
@@ -363,27 +386,44 @@ def evidence(root: Path, stage: str) -> list[dict[str, Any]]:
     return items
 
 
-def attach(fases: list[dict[str, Any]], root: Path | None = None) -> list[dict[str, Any]]:
+def attach(fases: list[dict[str, Any]], root: Path | None = None,
+           gates: dict[str, str] | None = None) -> list[dict[str, Any]]:
     """Add each phase's actions, real skills, command, evidence and lock to
-    the status view."""
+    the status view. An action that ``requires`` gates is ``locked`` until
+    each one's status in ``gates`` is ``PASS``."""
+    gates = gates or {}
     previous: dict[str, Any] | None = None
     for phase in fases:
         stage = phase.get("stage_id", "")
         entry = ACTIONS.get(stage)
         if entry:
             phase["actions"] = copy.deepcopy(entry["actions"])
+            for action in phase["actions"]:
+                needed = action.pop("requires_all", None)
+                if needed:
+                    open_gates = [gate for gate in needed if gates.get(gate) != "PASS"]
+                    action["locked"] = bool(open_gates)
+                    action["requires"] = open_gates[0] if open_gates else needed[0]
             phase["skills"] = list(entry["skills"])
             phase["agent"] = entry["agent"]
-            phase["cli_command"] = primary_command(stage)
+            command = primary_command(stage)
+            if command:
+                phase["cli_command"] = command
+            else:
+                # No slash command or smith subcommand runs this phase (the PDF
+                # compiles from its panel), so the card names none.
+                phase.pop("cli_command", None)
         if root is not None:
             phase["evidence"] = evidence(root, stage)
         gated = stage not in UNGATED and previous is not None
         blocked = gated and previous.get("status") != "PASS"
-        phase["unlocked"] = not blocked
-        phase["blocked_by"] = previous.get("id") if blocked else None
+        gate = PHASE_GATES.get(stage)
+        gate_blocked = gated and not blocked and gate is not None and gates.get(gate) != "PASS"
+        phase["unlocked"] = not (blocked or gate_blocked)
+        phase["blocked_by"] = previous.get("id") if blocked else (gate if gate_blocked else None)
         if stage != "audit":
             previous = phase
     return fases
 
 
-__all__ = ["ACTIONS", "EVIDENCE", "STAGES", "UNGATED", "attach", "evidence", "primary_command", "stage_for"]
+__all__ = ["ACTIONS", "CITATIONS_GATE", "EVIDENCE", "PHASE_GATES", "STAGES", "UNGATED", "attach", "evidence", "primary_command", "stage_for"]

@@ -1,6 +1,6 @@
 ---
 name: sota-scout
-description: "One stretch: scout a stated research idea across the open literature — at most 25 resolved references with verbatim abstracts, each in exactly one primary family, 3 to 5 families per pool, and a provisional plausibility note — as sota-pool/candidates.json. Ends at the pool; ingests nothing, grades nothing as final, files nothing into guidance/."
+description: "One stretch: scout a stated research idea across the open literature — at most 25 resolved references with verbatim abstracts, each in exactly one primary family, 3 to 7 families per pool, and a provisional plausibility note — as sota-pool/candidates.json. Ends at the pool; ingests nothing, grades nothing as final, files nothing into guidance/."
 tools: Read, Glob, Grep, WebSearch, WebFetch, Write, Bash
 ---
 
@@ -27,6 +27,12 @@ stretch's own end and nothing more.
 
 ## How you work
 
+**Journal pass.** When `proposal-deliberation` hands you the statements of its
+concept trees, run one more bounded pass over the same steps, with its own
+budget of 10 searches and 25 resolutions: only peer-reviewed journal articles of
+the last 4 years, each with a DOI, added to the existing pool. For a preprint
+already in the pool, look for its published journal version.
+
 In this order, and inside these budgets:
 
 1. **Discovery (identifiers, not verdicts).** Turn the idea into candidate
@@ -50,7 +56,7 @@ In this order, and inside these budgets:
    broken; `RESOLVER_UNREACHABLE`, `IDENTIFIER_UNRESOLVED`) rather than
    working around them.
 3. **Families.** Assign each resolved candidate exactly one primary family,
-   from what the abstracts state — 3 to 5 families for the whole pool. A
+   from what the abstracts state — 3 to 7 families for the whole pool. A
    family the abstracts name carries `provenance: stated`; one you grouped
    carries `provenance: grouped`. A paper belongs to one group; families
    are neighborhoods of systems, not labels sprayed over every paper.
@@ -65,6 +71,13 @@ You have no `Write` beyond the pool file and no `Edit` outside it: the only
 paths this stretch may create or touch are under `sota-pool/`. The only
 shell command besides the `resolve` invocation above is the checker's own
 (when you hand work onward, never to judge your own pool).
+
+**Extending the pool.** When `smith atlas coverage .` lists a reference the
+manuscript or the proposal cites that the constellation lacks and the pool does
+not hold, append it to `sota-pool/candidates.json` with its resolved abstract,
+through the same `resolve` command, under one existing family, keeping every
+existing candidate as it is. Appended references do not count toward the
+initial 25; the `sota-grapher` agent then draws their systems.
 
 ## When something refuses
 

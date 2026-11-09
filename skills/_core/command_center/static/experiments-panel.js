@@ -30,6 +30,18 @@
  * side. The significance table gains Hypothesis and Experiment columns when
  * any row carries them. Every value is escaped before insertion.
  *
+ * Each experiment of the protocol shows its SOTA citations (citations.js).
+ *
+ * Above the PoC and full groups, the stepper the server derives in view.flow: SOTA
+ * citations → proof of concept → verification → full experiment. "SOTA citations"
+ * types `/experimental-deliberation …` into the agent terminal
+ * (window.sendToCli), disabled until the protocol has experiments; "Proof of
+ * concept" types `/proposal-implementation …`, disabled with its reason while an
+ * experiment owes citations, "Verify" opens the Novelty tab where the operator
+ * approves the PoC, and "Full experiment" types `/experimental-implementation …`,
+ * disabled with its reason until the citations are complete and the PoC
+ * verification gate (G-EXP-POC) passes.
+ *
  * Public surface (window): refreshExperimentsPanel(), ExperimentsPanel.render(view),
  * ExperimentsPanel.discussion(product), ExperimentsPanel.stageComparison(view).
  */
@@ -44,6 +56,33 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[c]);
   const empty = (text) => `<p class="exp-empty">${esc(text)}</p>`;
+  // Machine identities survive translated labels and changing product order.
+  const disclosure = (...identity) => `data-exp-disclosure="${esc(JSON.stringify(identity))}"`;
+
+  // Each section of the tab folds, and the operator's choice survives a reload.
+  const FOLDS_KEY = 'papersmith.expFolds';
+  function storedFolds() {
+    try {
+      const value = JSON.parse(window.localStorage.getItem(FOLDS_KEY) || '{}');
+      return value && typeof value === 'object' ? value : {};
+    } catch (_) {
+      return {};
+    }
+  }
+  function rememberFold(name, open) {
+    const folds = storedFolds();
+    folds[name] = open;
+    try { window.localStorage.setItem(FOLDS_KEY, JSON.stringify(folds)); } catch (_) { /* this page only */ }
+  }
+  function fold(name, title, body, open) {
+    if (!body) return '';
+    const saved = storedFolds()[name];
+    const shown = typeof saved === 'boolean' ? saved : open;
+    return `<details class="exp-fold" ${disclosure('section', name)} data-exp-fold="${esc(name)}"${shown ? ' open' : ''}>
+        <summary class="exp-fold__summary"><span class="exp-fold__title">${esc(title)}</span></summary>
+        <div class="exp-fold__body">${body}</div>
+      </details>`;
+  }
   const artifactUrl = (path) => `/api/artifact?path=${encodeURIComponent(path)}`;
   const PALETTE = ['#38bdf8', '#f59e0b', '#10b981', '#ef4444', '#a78bfa', '#f472b6', '#14b8a6', '#eab308',
     '#60a5fa', '#fb923c', '#4ade80', '#f87171'];
@@ -228,7 +267,7 @@
         <td>${esc(h.complete ?? '—')} / ${esc(h.pruned ?? '—')}${h.failed ? ` <small>${esc(t('exp.hpo.failed', { n: h.failed }))}</small>` : ''}${h.nTrials ? ` <small>${esc(t('exp.hpo.ofTrials', { n: h.nTrials }))}</small>` : ''}</td>
         <td>${best}</td><td>${params}</td></tr>`;
     }).join('');
-    const details = list.map((h) => `<details class="exp-hpo-study"><summary><code>${esc(h.study)}</code> · ${esc(h.file)}</summary>
+    const details = list.map((h) => `<details class="exp-hpo-study" ${disclosure('hpo', product.path, h.study, h.file)}><summary><code>${esc(h.study)}</code> · ${esc(h.file)}</summary>
       ${importanceBars(h.importance)}${h.importanceCheck ? importanceBars(h.importanceCheck) : ''}
       ${hpoFigures(h)}</details>`).join('');
     return `<h4 class="exp-h4">${esc(t('exp.hpo.title'))}</h4>
@@ -252,7 +291,7 @@
         ${e.worker ? `· ${esc(e.worker)}` : ''} ${e.ts ? `· <small>${esc(e.ts)}</small>` : ''}
         ${e.reason ? `<div class="exp-reason">${esc(e.reason)}</div>` : ''}</li>`;
     }).join('');
-    return `${chips}<details class="exp-runs"><summary>${esc(t('exp.latestRuns', { n: r.count }))}</summary><ul>${latest}</ul></details>`;
+    return `${chips}<details class="exp-runs" ${disclosure('runs', product.path)}><summary>${esc(t('exp.latestRuns', { n: r.count }))}</summary><ul>${latest}</ul></details>`;
   }
 
   // Remote runs per worker (S6): each worker's lanes -- entrypoint and
@@ -275,7 +314,7 @@
           <td><small>${units}</small></td><td><code>${esc(lane.submission_id)}</code></td><td><small>${esc(lane.ts)}</small></td></tr>`;
       }).join('') + more;
     }).join('');
-    return `<details class="exp-runs exp-workers"><summary>${esc(t('exp.workers', { n: workers.length }))}</summary>
+    return `<details class="exp-runs exp-workers" ${disclosure('workers', product.path)}><summary>${esc(t('exp.workers', { n: workers.length }))}</summary>
       <div class="table-responsive"><table class="table exp-table">
       <thead><tr><th>${esc(t('exp.workers.worker'))}</th><th>Entrypoint / slot</th><th>${esc(t('exp.col.state'))}</th><th>${esc(t('exp.workers.units'))}</th><th>${esc(t('exp.workers.submission'))}</th><th>${esc(t('exp.workers.updated'))}</th></tr></thead>
       <tbody>${body}</tbody></table></div></details>`;
@@ -631,17 +670,20 @@
         <div class="exp-chips">${runs(p)}</div>
       </header>
       ${discussion(p)}
-      ${remoteWorkers(p)}
       ${executionMonitor(p)}
       ${diagrams(p)}
-      ${reviewerAudit(p)}
-      ${pinned.length ? `<h4 class="exp-h4">${esc(t('exp.pinned'))}</h4><div class="exp-gallery">${pinned.map(artifact).join('')}</div>` : ''}
-      <h4 class="exp-h4">${esc(t('exp.convergence'))}</h4>${convergence(p)}
-      ${figures.length ? `<h4 class="exp-h4">${esc(t('exp.figures'))}</h4><div class="exp-gallery">${figures.map(artifact).join('')}</div>` : ''}
-      ${hpo(p)}
-      ${tables(p)}
-      ${significance(p)}
-      ${warnings.length ? `<details class="exp-warnings"><summary>${esc(t('exp.readWarnings', { n: warnings.length }))}</summary><ul>${warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}
+      <details class="exp-detail" ${disclosure('detail', p.path)}>
+        <summary class="exp-detail__summary">${esc(t('exp.detail'))}</summary>
+        ${remoteWorkers(p)}
+        ${reviewerAudit(p)}
+        ${pinned.length ? `<h4 class="exp-h4">${esc(t('exp.pinned'))}</h4><div class="exp-gallery">${pinned.map(artifact).join('')}</div>` : ''}
+        <h4 class="exp-h4">${esc(t('exp.convergence'))}</h4>${convergence(p)}
+        ${figures.length ? `<h4 class="exp-h4">${esc(t('exp.figures'))}</h4><div class="exp-gallery">${figures.map(artifact).join('')}</div>` : ''}
+        ${hpo(p)}
+        ${tables(p)}
+        ${significance(p)}
+        ${warnings.length ? `<details class="exp-warnings"><summary>${esc(t('exp.readWarnings', { n: warnings.length }))}</summary><ul>${warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}
+      </details>
     </article>`;
   }
 
@@ -662,11 +704,12 @@
     const exps = (proto.experiments || []).map((e) => {
       const reports = (e.expected_reports || []).map((r) => `<div class="exp-file">${esc(r.title)} <span class="badge badge--warn">${esc(t('exp.diagram.state.absent'))}</span></div>${table(r.headers || [], r.rows || [], { pending: true })}`).join('')
         || empty(t('exp.noReport'));
-      return `<details class="exp-protocol-item">
-        <summary><strong>${esc(e.id)}</strong> ${esc(e.title)} ${e.priority ? `<span class="badge badge--info">${esc(e.priority)}</span>` : ''}</summary>
+      return `<details class="exp-protocol-item" ${disclosure('protocol', e.id)}>
+        <summary><strong>${esc(e.id)}</strong> ${esc(e.title)} ${e.priority ? `<span class="badge badge--info">${esc(e.priority)}</span>` : ''} ${window.Citations ? window.Citations.mark(`experiment:${e.id}`) : ''}</summary>
         ${e.hypothesis ? `<p><strong>${esc(t('exp.hypothesis'))}</strong> ${esc(e.hypothesis)}</p>` : ''}
         ${e.success_criterion ? `<p><strong>${esc(t('exp.successCriterion'))}</strong> ${esc(e.success_criterion)}</p>` : ''}
         ${e.cost ? `<p><strong>${esc(t('exp.estimatedCost'))}</strong> ${esc(e.cost)}</p>` : ''}
+        ${window.Citations ? window.Citations.block(`experiment:${e.id}`) : ''}
         ${reports}
       </details>`;
     }).join('');
@@ -1005,6 +1048,76 @@
       <tbody>${rows}</tbody></table></div>${searches}</section>`;
   }
 
+  // ---------------------------------------------------------------- flow
+  // What each step's button types into the agent terminal (agent input stays English).
+  const FLOW_COMMANDS = {
+    cite: '/experimental-deliberation Justify the protocol with SOTA citations now: in .papersmith/citations.json, '
+      + 'give every experiment of the latest protocol 2 to 5 references of sota-pool/candidates.json, each with the '
+      + 'reason it supports the experiment and a verbatim quote of its abstract that holds it, and fix what `python skills/_core/results/citations_cli.py check --root .` '
+      + 'still reports for them.',
+    poc: '/proposal-implementation Implement the proof of concept of the latest proposal revision on the toy set '
+      + 'and close it with a complete Results/discussion.json (hypothesis verdicts, tests, novelty).',
+    full: '/experimental-implementation Implement and measure the full experiments of the current protocol; '
+      + 'the proof of concept is verified (G-EXP-POC).',
+  };
+  const FLOW_STATE_KEYS = { done: 'exp.flow.state.done', next: 'exp.flow.state.next', locked: 'exp.flow.state.locked' };
+
+  const flowCitations = (f) => {
+    const c = f.citations || {};
+    return { ideas: Number(c.ideas) || 0, owed: Number(c.owed) || 0 };
+  };
+
+  function flowSteps(flow) {
+    const f = flow || {};
+    const discussed = Number(f.poc_discussed) > 0;
+    const verified = f.gate === 'PASS';
+    const cited = flowCitations(f);
+    const owed = cited.owed > 0;
+    const steps = [
+      { id: 'cite', title: 'exp.flow.cite', body: 'exp.flow.citeBody', button: 'exp.flow.citeButton',
+        state: cited.ideas ? (owed ? 'next' : 'done') : 'locked', locked: !cited.ideas, reason: 'exp.flow.requiresProtocol' },
+      { id: 'poc', title: 'exp.flow.poc', body: 'exp.flow.pocBody', button: 'exp.flow.pocButton',
+        state: owed ? 'locked' : (discussed ? 'done' : 'next'), locked: owed, reason: 'exp.flow.requiresCitations' },
+      { id: 'verify', title: 'exp.flow.verify', body: 'exp.flow.verifyBody', button: 'exp.flow.verifyButton',
+        state: verified ? 'done' : (discussed ? 'next' : 'locked'), locked: !discussed, reason: 'exp.flow.requiresDiscussion' },
+      { id: 'full', title: 'exp.flow.full', body: 'exp.flow.fullBody', button: 'exp.flow.fullButton',
+        state: verified && !owed ? 'next' : 'locked', locked: !verified || owed,
+        reason: verified ? 'exp.flow.requiresCitations' : 'exp.flow.requiresPoc' },
+    ];
+    const cards = steps.map((step, i) => {
+      const tone = step.state === 'done' ? 'ok' : (step.state === 'locked' ? 'warn' : 'info');
+      const off = step.locked ? ' disabled aria-disabled="true"' : '';
+      return `<div class="model-step model-step--${step.state === 'done' ? 'pass' : (step.locked ? 'locked' : 'active')}">
+          <div class="model-step__head"><strong>${i + 1}. ${esc(t(step.title))}</strong>
+            <span class="badge badge--${tone}">${esc(t(FLOW_STATE_KEYS[step.state]))}</span></div>
+          <p class="model-step__evidence">${esc(t(step.body))}</p>
+          ${step.locked ? `<p class="model-step__reason">🔒 ${esc(t(step.reason))}</p>` : ''}
+          <div class="model-step__actions"><button type="button" class="btn btn--primary btn--sm" data-exp-step="${step.id}"${off}>${esc(t(step.button))}</button></div>
+        </div>`;
+    }).join('');
+    const next = steps.find((step) => step.state === 'next');
+    const hint = next ? `<span class="badge badge--info exp-next">${esc(t('exp.flow.nextAction', { step: t(next.title) }))}</span>` : '';
+    return `<section class="panel exp-flow-steps"><div class="exp-flow-steps__head"><h3 class="panel__title">${esc(t('exp.flow.title'))}</h3>${hint}</div>
+        <p class="exp-intro">${esc(t('exp.flow.intro', { done: Number(f.poc_discussed) || 0, total: Number(f.poc) || 0 }))}</p>
+        <div class="model-steps__row">${cards}</div></section>`;
+  }
+
+  function runFlowStep(id) {
+    const f = (lastView && lastView.flow) || {};
+    const cited = flowCitations(f);
+    if (id === 'cite') {
+      if (cited.ideas && typeof window.sendToCli === 'function') window.sendToCli(FLOW_COMMANDS.cite, false, { kind: 'slash' });
+    } else if (id === 'poc') {
+      if (!cited.owed && typeof window.sendToCli === 'function') window.sendToCli(FLOW_COMMANDS.poc, false, { kind: 'slash' });
+    } else if (id === 'verify') {
+      if (Number(f.poc_discussed) > 0 && typeof window.navigateTab === 'function') window.navigateTab('novelty');
+    } else if (id === 'full') {
+      if (f.gate === 'PASS' && !cited.owed && typeof window.sendToCli === 'function') {
+        window.sendToCli(FLOW_COMMANDS.full, false, { kind: 'slash' });
+      }
+    }
+  }
+
   // ---------------------------------------------------------------- page
   function render(view) {
     const v = view || {};
@@ -1012,8 +1125,10 @@
     const poc = products.filter((p) => p.kind === 'poc');
     const full = products.filter((p) => p.kind === 'full');
     const other = products.filter((p) => p.kind !== 'poc' && p.kind !== 'full');
-    return [
-      attention(v),
+    lastView = v;
+    // The order of the flow: what to do next and what blocks a launch, then the
+    // plan, the runs and their comparison; the infrastructure waits at the end.
+    const infrastructure = [
       mcpActivation(v.remote_mcp),
       colabActivation(v.remote_colab),
       remoteServices(v.remote_services),
@@ -1021,19 +1136,34 @@
       runOptions(v.run_options),
       team(v.remote_services && v.remote_services.team),
       help(v.remote_accounts),
-      datasets(v.datasets),
-      group(t('exp.group.poc'), t('exp.group.pocIntro'), poc, t('exp.group.pocEmpty')),
-      group(t('exp.group.full'), t('exp.group.fullIntro'), full, t('exp.group.fullEmpty')),
-      stageComparison(v),
-      other.length ? group(t('exp.group.other'), t('exp.group.otherIntro'), other, '') : '',
-      protocol(v.protocol),
+    ].join('');
+    return [
+      flowSteps(v.flow),
+      attention(v),
+      fold('protocol', t('exp.protocol'), protocol(v.protocol), true),
+      fold('datasets', t('exp.ds.title'), datasets(v.datasets), false),
+      fold('poc', t('exp.group.poc'), group(t('exp.group.poc'), t('exp.group.pocIntro'), poc, t('exp.group.pocEmpty')), true),
+      fold('full', t('exp.group.full'), group(t('exp.group.full'), t('exp.group.fullIntro'), full, t('exp.group.fullEmpty')), false),
+      fold('comparison', t('exp.disc.compare.title'), stageComparison(v), false),
+      other.length ? fold('other', t('exp.group.other'), group(t('exp.group.other'), t('exp.group.otherIntro'), other, ''), false) : '',
+      fold('infrastructure', t('exp.fold.infrastructure'), infrastructure, false),
     ].join('');
   }
 
   function paint() {
     const host = typeof document !== 'undefined' && document.getElementById
       ? document.getElementById('experimentsRoot') : null;
-    if (host && lastView) host.innerHTML = render(lastView);
+    if (host && lastView) {
+      // Refresh, tab return, language change and chart repaint all replace this
+      // subtree. Capture both open and closed state before replacing its nodes.
+      const selector = 'details[data-exp-disclosure]';
+      const state = new Map(Array.from(host.querySelectorAll(selector),
+        (item) => [item.dataset.expDisclosure, item.open]));
+      host.innerHTML = render(lastView);
+      host.querySelectorAll(selector).forEach((item) => {
+        if (state.has(item.dataset.expDisclosure)) item.open = state.get(item.dataset.expDisclosure);
+      });
+    }
   }
 
   async function refreshExperimentsPanel() {
@@ -1044,14 +1174,33 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       lastView = await response.json();
       paint();
+      if (window.Citations) window.Citations.load();
     } catch (err) {
       host.innerHTML = empty(t('exp.readFailed', { error: err.message }));
     }
   }
 
   if (typeof document !== 'undefined' && document.addEventListener) {
+    // A folded section remembers whether the operator opened it, the tutor's too.
+    document.addEventListener('toggle', (event) => {
+      const item = event.target;
+      if (item && item.dataset && item.dataset.expFold) rememberFold(item.dataset.expFold, item.open);
+    }, true);
+    document.addEventListener('DOMContentLoaded', () => {
+      const tutor = document.getElementById('xtutorFold');
+      const saved = storedFolds().tutor;
+      if (tutor && typeof saved === 'boolean') tutor.open = saved;
+    });
     document.addEventListener('click', (event) => {
       const closest = (sel) => (event.target && event.target.closest ? event.target.closest(sel) : null);
+      // A link to a section inside a fold opens every fold around it first.
+      const jump = closest('a[href^="#exp-"]');
+      if (jump && document.getElementById) {
+        const target = document.getElementById(jump.getAttribute('href').slice(1));
+        for (let node = target; node; node = node.parentElement) {
+          if (node.tagName === 'DETAILS') node.open = true;
+        }
+      }
       const cli = closest('[data-exp-cli]');
       if (cli) {
         if (typeof window.sendToCli === 'function') {
@@ -1064,6 +1213,8 @@
         return;
       }
       if (closest('[data-exp-refresh]')) { refreshExperimentsPanel(); return; }
+      const step = closest('[data-exp-step]');
+      if (step) { runFlowStep(step.getAttribute('data-exp-step')); return; }
       const validate = closest('[data-diagram-validate]');
       if (validate) { validateDiagram(validate); return; }
       const button = closest('[data-exp-log]');
@@ -1079,6 +1230,7 @@
     document.addEventListener('languagechange', () => { if (lastView) refreshExperimentsPanel(); });
   }
 
+  if (window.Citations) window.Citations.onChange(paint);
   window.refreshExperimentsPanel = refreshExperimentsPanel;
   window.ExperimentsPanel = { render, mcpActivation, colabActivation, remoteServices, localEnvironment, runOptions, team, datasets, discussion, stageComparison };
 })();

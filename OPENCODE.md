@@ -1,7 +1,7 @@
 # Computational Study of Magnetic Phase Transitions in Nanodisk with Dzyaloshinskii-Moriya Interaction — OpenCode Entrypoint
 
 Generated from the canonical `.claude/` agent definitions by `papersmith`
-0.58.1. Read the workspace configuration and the relevant skill before
+0.68.1. Read the workspace configuration and the relevant skill before
 changing research artifacts.
 
 ## Canonical context
@@ -35,11 +35,11 @@ changing research artifacts.
 - `novelty-screener` — One stretch of the plausibility flow: discuss the stated hypothesis against the scout pool's abstracts, grade each claim's novelty and conceptual plausibility with quoted evidence — every grade provisional until ingestion — rank the top 5 references for the later ingestion stage, and close with one plausibility paragraph on where the proposal stands. Ends at the report; publishes nothing, writes nothing, ingests nothing, and deliberates nothing.
 - `paper-ingestion` — Turn a paper into the form it can actually be used in — equations as LaTeX, tables as tables, figures as files — and arrive at a document a person can read and a later session can cite, which a PDF is not. Stages: filed, extracted, readable. Nothing here is a person's decision: ingestion asks nobody.
 - `paper-replicator` — One stretch of proposal-implementation, the `fidelity` stage for a referenced method (a comparison or baseline paper): first search for the paper's published code; when it exists, adopt it pinned to a commit and audit that it corresponds to the paper and is implemented correctly, and only when it does not, reimplement the method from the paper's ingested Markdown (and the cited papers it depends on, when ingested). Either way it ends at code inside the target repository's layout, a REPLICATION.md correspondence table, invariant tests and a toy-set smoke run. Search, then audit or plan, analyze, code, verify. Never invents a result, never claims fidelity it did not test, and never launches a remote run — it ends by reporting what it wrote and measured.
-- `paper-reviewer` — Reviews the assembled paper the way a NeurIPS 2026 main-track reviewer would: fills every field of the official review form (summary, contribution type, strengths and weaknesses on quality, clarity, significance and originality, the four 1-4 ratings, 3-5 actionable questions, limitations, overall 1-6, confidence 1-5, ethics flag, formatting concerns), backs each originality, pertinence and coherence judgement with a quoted passage from the paper and from the workspace's own SOTA pool or ingested references, and audits adjusted novelty concordance between problem, title, abstract, introduction and verified empirical findings. Ends at the review report the operator reads before revising; never edits the paper, never submits it, and never claims a lack of novelty without naming the reference that holds the idea.
+- `paper-reviewer` — Reviews the assembled paper the way a main-track reviewer of a top machine-learning conference would: fills every field of the official review form (summary, contribution type, strengths and weaknesses on quality, clarity, significance and originality, the four 1-4 ratings, 3-5 actionable questions, limitations, overall 1-6, confidence 1-5, ethics flag, formatting concerns), backs each originality, pertinence and coherence judgement with a quoted passage from the paper and from the workspace's own SOTA pool or ingested references, and audits adjusted novelty concordance between problem, title, abstract, introduction and verified empirical findings. Ends at the review report the operator reads before revising; never edits the paper, never submits it, and never claims a lack of novelty without naming the reference that holds the idea.
 - `redactor` — Drafts one contract block's LaTeX from exactly five inputs — the contract's own prose (verbatim), the block's evidence set, its mode, its style set (empty is valid), and its own bound source sections (empty is valid) — and hands back a binding map beside the draft, naming every sentence's source. Never invoked by any code path; `write` judges what you return, it never calls you.
 - `section-grounding-auditor` — Reads a transposition block's own bound source section, verbatim, and judges each subject sentence's support against it, returning supported/unsupported/undecidable per sentence with a quoted span for every supported. Never invoked by any code path; write re-derives both the subject sentences and the section bytes independently and reconciles your account against them, it never trusts either from you.
 - `sota-grapher` — One stretch: map the scout pool to its solar-system constellation — one system per paper grouped by family, at most 20 planets each, links running between planets of different systems — as sota-pool/atlas.json plus the single sota-pool/atlas.html, and drive the skill's own checker and renderer until both run green. Ends at the HTML plus the green runs; judges truth never, repairs nothing outside sota-pool/.
-- `sota-scout` — One stretch: scout a stated research idea across the open literature — at most 25 resolved references with verbatim abstracts, each in exactly one primary family, 3 to 5 families per pool, and a provisional plausibility note — as sota-pool/candidates.json. Ends at the pool; ingests nothing, grades nothing as final, files nothing into guidance/.
+- `sota-scout` — One stretch: scout a stated research idea across the open literature — at most 25 resolved references with verbatim abstracts, each in exactly one primary family, 3 to 7 families per pool, and a provisional plausibility note — as sota-pool/candidates.json. Ends at the pool; ingests nothing, grades nothing as final, files nothing into guidance/.
 - `style-sampler` — Resolves the equivalent block, whole, from each guidance/ folder the registry classes style-reference — and returns it verbatim, never excerpted. What you return becomes R, the only material any later overlap check may compare a styled draft against.
 - `venue-adapter` — Reads a chosen journal's author guidelines and document template and measures the manuscript against them: writes the venue's requirements (each one a quoted passage and the url it came from), alerts on sections that must be adjusted, sections the venue needs and smith lacks, and every inconsistency between smith's base template and the venue's, and proposes an adjustment plan only when one is prudent, iterating it with the operator until the operator approves its exact text. Ends at an approved plan (or an audit that needs none) and a built paper/venues/<slug>/main.tex; never changes a word of the paper, never invents a requirement, and never submits.
 
@@ -91,19 +91,67 @@ skill refuses when its input is missing.
    turns the accepted top 5 into Markdown under `guidance/`, with equations
    as LaTeX.
 4. **Proposal deliberation**: `/proposal-deliberation` keeps managed revisions
-   `proposals/research-concept-<slug>-rNN.md`. Mathematics goes in
-   `$$ … \tag{N} $$` display blocks.
+   `proposals/research-concept-<slug>-rNN.md` (or slugless
+   `research-concept-rNN.md`), built in this order: the
+   central problem and its pillars, then the hypotheses each pillar predicts,
+   then the mathematics in `$$ … \tag{N} $$` display blocks. Each step stays
+   locked until the one before it exists on disk; the dashboard's
+   Mapa Conceptual & Modelo tab shows the three steps with a "Generar y
+   deliberar" button that types the step's `/proposal-deliberation` into the
+   agent.
    - **Concept map and mathematics**: before implementing a revision, discuss
-     its pillars, hypotheses and concept layers (dashboard: Mapa Conceptual &
-     Modelo) and its equations with `/math-tutor`, the Socratic tutor that
-     also reads hand-written pages.
+     its pillars, hypotheses and concept layers and its equations with
+     `/math-tutor`, the Socratic tutor that also reads hand-written pages.
+   - **Concept trees**: `novelty.problem_tree` in
+     `.papersmith/model_spec.json` holds the central problem, its 2 to 3
+     direct causes and their effects; at least 2 pillars each reach a
+     hypothesis through its `pillars` field. Every statement and citation
+     reason is in English; the central problem fits in 400
+     characters, every other statement in 300. The central problem and the
+     causes state a negative condition, never "Lack of", "No", "Need for",
+     "Requires" or an infinitive. The problem, each cause, each pillar and
+     each hypothesis cite Q1 or Q2 journal articles at most 4 years old,
+     checked against `sota-pool/journal-ranks.json`, which `python
+     skills/_core/results/citations_cli.py rank --root .` writes from the SJR
+     table. A preprint also counts when an author belongs to an accepted lab,
+     found in OpenAlex or confirmed by the operator with `citations_cli.py lab`.
+     The fourth step stays open until both trees hold.
+   - **SOTA citations**: every pillar, hypothesis, concept-map layer and
+     numbered equation is justified by 2 to 5 references of
+     `sota-pool/candidates.json`, each with its reason and a verbatim quote of its abstract that holds the idea, in
+     `.papersmith/citations.json`, and shown beside the idea. This is the
+     phase's fourth step, launched from its button in the stepper; `python
+     skills/_core/results/citations_cli.py check --root .` says what is owed. The quote is 20 to 300 characters of the pool record's
+     abstract, verbatim and starting and ending on word boundaries, so a
+     reference without an abstract cannot be cited; `python
+     skills/_core/results/citations_cli.py routes --root .` prints each
+     reference with the ideas it is cited for and their quotes. Each reference the ideas cite must also be drawn in the SOTA constellation: `smith atlas coverage .` lists the ones it is not.
+   - **Contribution type**: once the hypotheses are discussed and the
+     mathematics and the novelty proposed, the `paper-reviewer` agent
+     classifies the proposal's contribution type
+     (`contribution_type` in `.papersmith/model_spec.json`), shown right after
+     the hypotheses. This judge-reviewer is the phase's fifth step: the
+     "Lanzar el juez-revisor" button, on that card and in the stepper, launches
+     it, and Phase 5 stays locked until it records a type.
 5. **Proof of concept and experiments**, in this order:
    `/experimental-deliberation` writes the protocol in `experiments/`; a toy
    set (`/datasets synth`); replication of the comparison methods;
-   the proof of concept (`/proposal-implementation`); a timing estimate;
-   an optional hyperparameter search (`/hyperparameter-search`);
-   the full experiments (`/experimental-implementation`); the code review
-   (`experiments-reviewer`); the remote rehearsal; and the operator's launch.
+   the proof of concept (`/proposal-implementation`), done when its
+   `Results/discussion.json` is complete; the operator's verification of
+   that proof of concept (G-EXP-POC: its results and contrasted hypotheses,
+   in the Novedad & Hallazgos tab or with `smith novelty approve --gate
+   poc`); a timing estimate; an optional hyperparameter search
+   (`/hyperparameter-search`); the full experiments
+   (`/experimental-implementation`), locked until G-EXP-POC passes; the code
+   review (`experiments-reviewer`); the remote rehearsal; and the operator's
+   launch. The Experimentos tab steps through SOTA citations → proof of
+   concept → verify → full experiment with one button each.
+   - **Experiment citations**: every experiment of the latest protocol carries
+     its 2 to 5 SOTA citations in `.papersmith/citations.json`, launched from
+     the Experimentos tab. Until then `/proposal-implementation` and
+     `/experimental-implementation` stay locked and G-EXP-POC refuses its
+     approval (`SOTA_CITATIONS_OWED`). Then `smith atlas coverage .` lists the
+     cited references the SOTA constellation does not draw yet.
    - **Data**: `/datasets synth|search|license|qc|prepare|publish` gives both
      stages a seeded toy set always and one official dataset (agents
      `dataset-scout`, `dataset-curator`): license checked, quality measured,
@@ -142,24 +190,43 @@ skill refuses when its input is missing.
      upper bounds, baselines and their implementation) from the protocol,
      the approvals, the code and the results; it never invents a number, and
      a change of decision goes back to `/experimental-deliberation`.
-   - **Remote runs**: one account per person and service
-     (`smith team add … --attest`), `/kaggle-accounts validate`, then
+   - **Remote runs**: accounts associated with distinct emails
+     (`smith team add … [--email <email>] --attest`), `/kaggle-accounts validate`, then
      `/remote-execution`: generate-job → submit --smoke → fetch --smoke /
      smoke record → readiness → gate → submit → status / poll → fetch.
-   Only the operator authorizes a launch.
+   - **Findings and novelty**: once a stage's discussion is complete, the
+     `paper-reviewer` agent classifies the contribution type of its
+     findings (`contribution_type` in `Results/discussion.json`). The
+     Novedad & Hallazgos tab launches that judge from a button on its
+     contribution-type card, and G-EXP-POC and G-NOVELTY refuse their approval
+     (`JUDGE_REVIEW_OWED`) while a complete discussion of that stage has no
+     type. The tab contrasts the hypothesis verdicts with the SOTA
+     pool and the operator records `G-NOVELTY` (`smith novelty approve` or
+     `iterate`) before the paper is written.
+   Only the operator authorizes a launch. The phase passes only with a
+   published protocol with every experiment cited, a proof of concept
+   discussed and verified, and a full
+   experiment discussed.
 6. **Scaffolding**: `/paper-writing` opens the `paper/` tree and its section
    contracts.
 7. **Declarations**: `/paper-writing mark …` records each decision of the
    paper (authorship, funding, data and code, ethics, language, style).
 8. **Writing**: `/paper-writing` writes one named block at a time. Every
-   claim needs a source that holds it (`resolve`).
+   claim needs a source that holds it (`resolve`). `refs.bib` comes from
+   `bib build`, never from hand edits. After the citations change, run
+   `resolve --references`: it stores each cited paper's metadata and abstract
+   in `paper/.paper-writing/references.json`, and `verify` fails while a cited
+   key has no record there. A paper it cannot resolve, offline included, keeps
+   a record and passes with a note. Then `smith atlas coverage .` lists the cited papers the SOTA constellation draws only as placeholders: their abstracts go to the pool (`sota-scout`) and their systems to the constellation (`sota-grapher`).
 9. **Figures**: `/figure-review <figure id>` checks a compiled
    `paper/Figures/<id>.pdf`.
 10. **Paper**: compile `paper/main.tex` to `paper/main.pdf` (dashboard:
-    the PDF preview tab).
+    the PDF preview tab, whose style and redundancy panel scores each
+    section from 0 to 100).
 11. **Audit** (transversal): `smith audit .` and `/skill-audit <subject>`.
     Audits report; they never repair.
 
 The human gates are plausibility acceptance, proposal and experimental
-acceptance, and launch authorization. An agent never passes a gate on the
-operator's behalf.
+acceptance, the proof-of-concept verification (G-EXP-POC), the novelty
+decision (G-NOVELTY) and launch authorization. An agent never passes a gate
+on the operator's behalf.

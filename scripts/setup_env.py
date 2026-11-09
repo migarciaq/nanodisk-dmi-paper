@@ -127,6 +127,10 @@ CONDA_BASE_PACKAGES = [
     "uvicorn",
     "watchfiles",
     "pydantic",
+    # The client behind `fastapi.testclient`, which the dashboard's static
+    # snapshot export (`smith ui --publish-pages`) uses; starlette 1.x refuses
+    # without it, and `smith ui`'s backend probe now asks for it.
+    "httpx2",
 ]
 
 # The micromamba release `install` bootstraps, and the SHA-256 of each
@@ -368,6 +372,16 @@ def cmd_install(args: argparse.Namespace) -> int:
     if pip_packages:
         run(mm, ["run", "-n", args.name, "python", "-m", "pip", "install", *pip_packages],
             mamba_env())
+
+    # The environment keeps its files; the downloaded tarballs and the index
+    # cache only weigh on the workspace's disk once it is built. The extracted
+    # packages stay, so the environment can be built again offline, and a
+    # cleanup that fails never fails an environment that is already built.
+    try:
+        run(mm, ["clean", "--tarballs", "--index-cache", "--locks", "--yes"], mamba_env())
+    except subprocess.CalledProcessError as exc:
+        print(f"[setup] could not clean the package downloads (exit {exc.returncode}); "
+              "the environment is built and usable")
 
     print("\n[setup] done. Activate or run through the environment:")
     print(f"  micromamba run -n {args.name} python skills/paper-ingestion/scripts/extract_pdf.py --list")

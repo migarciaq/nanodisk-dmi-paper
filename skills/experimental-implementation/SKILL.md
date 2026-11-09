@@ -221,6 +221,22 @@ The panel classifies a product folder by its checklist holder: one holding
 `Experimental_AGREED.md` is a full experiment (this skill), and one holding
 only `AGREED.md` is a proof of concept (`proposal-implementation`).
 
+## The full run waits for the verified proof of concept
+
+The full experiments start only after the operator verifies the proof of
+concept: a PoC product (`AGREED.md`) closes with a complete
+`Results/discussion.json`, and the operator approves its results and the
+hypotheses it contrasted in the dashboard's Novelty tab ("Verify the proof of
+concept") or with `smith novelty approve --gate poc` (an iteration is
+`smith novelty iterate --gate poc`). That decision is the `poc` record of
+`.papersmith/novelty_gate.json`; the approval refuses
+`POC_DISCUSSION_INCOMPLETE` until a PoC discussion is complete. Until it is
+approved, the gate G-EXP-POC is not passed, sub-phase 5.11 shows as locked and
+the dashboard disables this skill's action and the Experiments tab's "Full
+experiment" button. When invoked before that, say so and point the operator to
+the verification instead of starting the full run. Only the operator records
+that decision; an agent never approves it on the operator's behalf.
+
 ## The objective flow
 
 **Why this skill was invoked, and where it has to arrive.** Declared here and in
@@ -560,6 +576,8 @@ python skills/_core/results/discussion_cli.py status   --product implementations
 3. **At the full stage, every decided hypothesis cites a `significance:<comparison>`** row from `Results/significance*.json`: a `supported`, `partially_supported` or `not_supported` verdict with no test behind it is an error, not a warning. Give the significance rows their `hypothesis` and `experiment` keys so the panel can link them.
 4. **Repeat `check` until the status is `complete`.** `invalid` lists errors to fix (a verdict outside the enum, evidence that does not exist, a `significance:` that matches no row); `draft` means valid with a hypothesis or the novelty still `pending`. Fix the file, never the check.
 5. **Declare the two new outputs** in the benchmark's `records` (`Results/discussion.json`, `Results/qualitative`), or `verify` reports them under `undeclaredRecords`.
+6. **Classify the findings** (the judge-reviewer; the G-NOVELTY approval refuses
+   `JUDGE_REVIEW_OWED` without it)**:** the paper-reviewer's **`contribution_type`**: once `check` reports `complete`, hand the product's `Results/discussion.json` to the `paper-reviewer` agent in its findings mode (or run that stretch inline from `.claude/agents/paper-reviewer.md` when it cannot be spawned), copy the `contribution_type` object it returns (`{"type": <General | Theory | Use-Inspired | Concept & Feasibility | Negative Results>, "why": <at most 600 characters>, "affinity": {<each of the five types>: {"score": <integer 0-100>, "why": <at most 300 characters>}}}`) verbatim into the discussion's top level, and run `check` again; an unknown type, an empty `why`, or an affinity that misses a type, leaves 0-100 or does not put the chosen type on top is `invalid`. The Novelty & Findings tab shows it right after the hypotheses matrix. Never pick the type yourself.
 
 ## Entry command
 
