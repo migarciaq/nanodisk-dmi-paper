@@ -1,0 +1,206 @@
+{
+  "title": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction",
+  "target_journal": "unspecified",
+  "authors": "No author assigned",
+  "trl": "Phase 4 complete (proposal r08)",
+  "executive_summary": "A classical extended Heisenberg model on a confined disk of radius $R = 20$ made of $N = 5$ exchange-coupled ferromagnetic layers, with interfacial DMI $D$, cubic anisotropy $K$ and Zeeman field $h$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. The proposal predicts that above a threshold $D^*(K, h)$ the single specific-heat and susceptibility peak splits into a sequence of peaks tied to chiral textures, and compares a validated JAX GPU implementation with the CPU one in cost.",
+  "novelty": {
+    "problem_statement": "Unassigned specific-heat and susceptibility peak structure of finite-temperature chiral crossovers in confined multilayer nanodisks with interfacial Dzyaloshinskii-Moriya interaction",
+    "pillars": [
+      {
+        "id": "P1",
+        "name": "Thermodynamic signature",
+        "badge": "P1",
+        "color": "#38bdf8",
+        "summary": "$C_v$ and $\\chi$ peak splitting at fixed radius $R = 20$.",
+        "details": "Above $D^*(K, h)$ the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures (helical, skyrmion and labyrinth states)."
+      },
+      {
+        "id": "P2",
+        "name": "Confinement threshold",
+        "badge": "P2",
+        "color": "#a78bfa",
+        "summary": "The threshold $D^*(K, h)$ at $R = 20$.",
+        "details": "The DMI threshold for peak splitting is mapped against cubic anisotropy $K$ and field $h$ at a single disk radius, so finite-size effects are not separated from confinement."
+      },
+      {
+        "id": "P4",
+        "name": "Computational cost",
+        "badge": "P4",
+        "color": "#34d399",
+        "summary": "GPU (JAX) vs CPU under the identical cooling protocol, after an equivalence check.",
+        "details": "The JAX implementation (checkerboard sublattice updates, batched replicas, parameter sets across GPUs) is first checked to reproduce the CPU observables within statistical error, then compared in wall-clock time and cost versus number of runs and spins, with each implementation's numerical precision reported."
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "H1",
+        "title": "Peak splitting above $D^*$",
+        "statement": "Above $D^*(K, h)$ at $R = 20$ the single $C_v$ and $\\chi$ peak splits into a sequence of peaks associated with chiral textures.",
+        "status": "Proposed (pillar P1); untested",
+        "evidence": "Proposal r08, research concept and central hypothesis.",
+        "pillars": [
+          "P1"
+        ]
+      },
+      {
+        "id": "H2",
+        "title": "Dependence of $D^*$ on $K$ and $h$",
+        "statement": "The threshold $D^*$ depends on the cubic anisotropy $K$ and the field $h$.",
+        "status": "Proposed (pillar P2); untested",
+        "evidence": "Proposal r08, overlay hypotheses.",
+        "pillars": [
+          "P2"
+        ]
+      },
+      {
+        "id": "H3",
+        "title": "Qualitative morphology agreement",
+        "statement": "After mapping $D/J$ to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
+        "status": "Proposed (pillar P2); untested",
+        "evidence": "Proposal r08, research concept and central hypothesis.",
+        "pillars": [
+          "P2"
+        ]
+      },
+      {
+        "id": "H4",
+        "title": "GPU-CPU equivalence",
+        "statement": "The GPU implementation reproduces the CPU observables within statistical error under the identical protocol.",
+        "status": "Proposed (pillar P4); untested",
+        "evidence": "Proposal r08, research concept and central hypothesis.",
+        "pillars": [
+          "P4"
+        ]
+      }
+    ],
+    "problem_tree": {
+      "central": {
+        "text": "Unassigned specific-heat and susceptibility peak structure of finite-temperature chiral crossovers in confined multilayer nanodisks with interfacial Dzyaloshinskii-Moriya interaction"
+      },
+      "causes": [
+        {
+          "id": "DC1",
+          "text": "Finite-temperature studies of DMI chiral phases mostly treat bulk or periodic films, so edge and confinement effects on the crossover peaks of nanodisks stay uncharacterized."
+        },
+        {
+          "id": "DC2",
+          "text": "The dependence of the chiral-texture threshold on cubic anisotropy and applied field remains unmapped in exchange-coupled multilayer stacks."
+        },
+        {
+          "id": "DC3",
+          "text": "Many-replica Metropolis cooling on CPUs is too costly to resolve fine temperature steps across many runs and parameter sets."
+        }
+      ],
+      "effects": [
+        {
+          "id": "EF1",
+          "text": "Ambiguous identification of helical, skyrmion and labyrinth regimes from thermodynamic measurements on nanodisks.",
+          "caused_by": [
+            "DC1",
+            "DC2"
+          ]
+        },
+        {
+          "id": "EF2",
+          "text": "Coarse phase diagrams in D, K and h for designing nanodisk skyrmion devices.",
+          "caused_by": [
+            "DC2",
+            "DC3"
+          ]
+        },
+        {
+          "id": "EF3",
+          "text": "Limited statistical averaging and parameter coverage in atomistic finite-temperature simulations.",
+          "caused_by": [
+            "DC3"
+          ]
+        }
+      ]
+    }
+  },
+  "contribution_type": {
+    "type": "Use-Inspired",
+    "why": "H1 predicts that above D*(K,h) at R=20 the single specific-heat and susceptibility peak splits into a sequence of peaks tied to chiral textures. H3 predicts that the simulated textures reproduce the morphologies seen in multilayer nanodisks. Eq. (1) is the standard Heisenberg+DMI+cubic-K Hamiltonian, and the JAX GPU Monte Carlo is an existing implementation. The contribution is a design built for a physical use case (confined multilayer nanodisks), not a new ML method or theory."
+  },
+  "conceptual_map": {
+    "layers": [
+      {
+        "name": "Layer 1: Model",
+        "color": "#38bdf8",
+        "tag": "Hamiltonian",
+        "description": "Classical extended Heisenberg model on $N = 5$ square-lattice layers cut to a disk of radius $R = 20$ with open boundaries.",
+        "nodes": [
+          {
+            "name": "Exchange $J$",
+            "desc": "Nearest-neighbour exchange within and between layers (vertical neighbours), $J = 1$ meV."
+          },
+          {
+            "name": "Interfacial DMI $D$",
+            "desc": "$\\mathbf{D}_{ij} = D(\\hat{\\mathbf{z}} \\times \\hat{\\mathbf{r}}_{ij})$, equal in every layer."
+          },
+          {
+            "name": "Cubic anisotropy $K$",
+            "desc": "Acts on bulk sites only; surface sites carry none."
+          },
+          {
+            "name": "Zeeman field $h$",
+            "desc": "External field coupling to every spin."
+          }
+        ]
+      },
+      {
+        "name": "Layer 2: Protocol",
+        "color": "#a78bfa",
+        "tag": "Monte Carlo",
+        "description": "Sequential-cooling Metropolis sampling; low-temperature textures are selected by the protocol, not equilibrium ground states.",
+        "nodes": [
+          {
+            "name": "Cooling schedule",
+            "desc": "20 K to 0.1 K in steps of 0.1 K."
+          },
+          {
+            "name": "Sweeps",
+            "desc": "20,000 sweeps per temperature, first 10,000 discarded."
+          },
+          {
+            "name": "Runs",
+            "desc": "Averages over 100 runs from independent random initial states."
+          }
+        ]
+      },
+      {
+        "name": "Layer 3: Observables",
+        "color": "#f59e0b",
+        "tag": "Measurements",
+        "description": "Thermodynamic and topological observables at a single radius $R = 20$.",
+        "nodes": [
+          {
+            "name": "Energy, $C_v$, $\\chi$",
+            "desc": "Peak structure tests H1 and H2."
+          },
+          {
+            "name": "Topological charge and chirality",
+            "desc": "Identify helical, skyrmion and labyrinth textures."
+          }
+        ]
+      },
+      {
+        "name": "Layer 4: Implementation",
+        "color": "#34d399",
+        "tag": "CPU / GPU",
+        "description": "CPU reference results and a JAX GPU implementation of the same Hamiltonian and protocol.",
+        "nodes": [
+          {
+            "name": "CPU implementation",
+            "desc": "Produces the reported results."
+          },
+          {
+            "name": "JAX GPU implementation",
+            "desc": "Checkerboard updates, batched replicas; validated against CPU (H4) before the cost comparison."
+          }
+        ]
+      }
+    ]
+  }
+}

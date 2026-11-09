@@ -1,0 +1,22 @@
+{
+  "identifier": "arxiv:1904.06954",
+  "resolver": "arxiv",
+  "metadata_digest": "6f344897fc336c72d521cf464998d6236e583f87dd84a95c57b0da19b5f6704c",
+  "title": "Comparison of first-principles methods to extract magnetic parameters in ultra-thin films: Co/Pt(111)",
+  "doi": null,
+  "year": 2019,
+  "full_text_url": "https://arxiv.org/pdf/1904.06954v1",
+  "authors": [
+    "Bernd Zimmermann",
+    "Gustav Bihlmayer",
+    "Marie B\u00f6ttcher",
+    "Mohammed Bouhassoune",
+    "Samir Lounis",
+    "Jairo Sinova",
+    "Stefan Heinze",
+    "Stefan Bl\u00fcgel",
+    "Bertrand Dup\u00e9"
+  ],
+  "venue": "arXiv",
+  "abstract": "We compare three distinct computational approaches based on first-principles calculations within density functional theory to explore the magnetic exchange and the Dzyaloshinskii-Moriya interactions (DMI) of a Co monolayer on Pt(111), namely (i) the method of infinitesimal rotations of magnetic moments based on the Korringa-Kohn-Rostoker (KKR) Green function method, (ii) the generalized Bloch theorem applied to spiraling magnetic structures and (iii) supercell calculations with non-collinear magnetic moments, the latter two being based on the full-potential linearized augmented plane wave (FLAPW) method. In particular, we show that the magnetic interaction parameters entering micromagnetic models describing the long-wavelength deviations from the ferromagnetic state might be different from those calculated for fast rotating magnetic structures, as they are obtained by using (necessarily rather small) supercell or large spin-spiral wave-vectors. In the micromagnetic limit, which we motivate to use by an analysis of the Fourier components of the domain-wall profile, we obtain consistent results for the spin stiffness and DMI spiralization using methods (i) and (ii). The calculated spin stiffness and Curie temperature determined by subsequent Monte Carlo simulations are considerably higher than estimated from the bulk properties of Co, a consequence of a significantly increased nearest-neighbor exchange interaction in the Co-monolayer (+50%). The calculated results are carefully compared with the literature."
+}

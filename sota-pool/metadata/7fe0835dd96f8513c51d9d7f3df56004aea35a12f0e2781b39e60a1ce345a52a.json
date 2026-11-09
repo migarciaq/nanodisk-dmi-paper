@@ -1,0 +1,16 @@
+{
+  "identifier": "arxiv:1304.2407",
+  "resolver": "arxiv",
+  "metadata_digest": "7fe0835dd96f8513c51d9d7f3df56004aea35a12f0e2781b39e60a1ce345a52a",
+  "title": "Specific heat of the skyrmion lattice phase and field-induced tricritical point in MnSi",
+  "doi": null,
+  "year": 2013,
+  "full_text_url": "https://arxiv.org/pdf/1304.2407v1",
+  "authors": [
+    "Andreas Bauer",
+    "Markus Garst",
+    "Christian Pfleiderer"
+  ],
+  "venue": "arXiv",
+  "abstract": "We report high-precision measurements of the temperature and magnetic field dependence of the specific heat, C(T,H), across the magnetic phase diagram of MnSi. Clear anomalies establish the skyrmion lattice unambiguously as a thermodynamic phase. The evolution of the specific heat anomalies, the field dependence of the entropy released at the phase transitions, and the temperature versus field dependence of crossover lines provide striking evidence of a tricritical point at an internal magnetic field of 340mT and temperature of 28.5K. The existence of this tricritical point represents strong support of a helimagnetic Brazovskii transition, i.e., a fluctuation-induced first order transition at H = 0."
+}

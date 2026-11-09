@@ -1,0 +1,15 @@
+{
+  "identifier": "10.1038/s41524-022-00785-9",
+  "resolver": "openalex",
+  "metadata_digest": "8fb0c7bef0d7a85e55f176e8e039857bd2f300849a0d30394cd49ef3b14bc320",
+  "title": "Electric-field driven stability control of skyrmions in an ultrathin transition-metal film",
+  "doi": "https://doi.org/10.1038/s41524-022-00785-9",
+  "year": 2022,
+  "full_text_url": "https://www.nature.com/articles/s41524-022-00785-9.pdf",
+  "authors": [
+    "Souvik Paul",
+    "Stefan G. Heinze"
+  ],
+  "venue": "npj Computational Materials",
+  "abstract": "Abstract To realize future spintronic applications with magnetic skyrmions\u2014topologically nontrivial swirling spin structures\u2014it is essential to achieve efficient writing and deleting capabilities of these quasi-particles. Electric-field assisted nucleation and annihilation is a promising route, however, the understanding of the underlying microscopic mechanisms is still limited. Here, we show how the stability of individual magnetic skyrmions in an ultrathin transition-metal film can be controlled via external electric fields. We demonstrate based on density functional theory that it is important to consider the changes of all interactions with electric field, i.e., the pair-wise exchange, the Dzyaloshinskii\u2013Moriya interaction, the magnetocrystalline anisotropy energy, and the higher-order exchange interactions. The energy barriers for electric-field assisted skyrmion writing and deleting obtained via atomistic spin simulations vary by up to a factor of three more than the variations of the interactions calculated from first-principles. This surprising effect originates from the electric-field dependent size of metastable skyrmions at a fixed magnetic field. The large changes in lifetimes allow the possibility of electric-field assisted thermally activated writing and deleting of skyrmions."
+}

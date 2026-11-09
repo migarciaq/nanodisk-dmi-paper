@@ -1,0 +1,14 @@
+{
+  "identifier": "arxiv:2106.11286",
+  "resolver": "arxiv",
+  "metadata_digest": "14a68ea0aa570c669d170d549cd220db894e27f622ce2cf3afbeaf23ff2a37dc",
+  "title": "GPU-accelerated Monte Carlo simulations of anisotropic Heisenberg ferromagnets",
+  "doi": null,
+  "year": 2021,
+  "full_text_url": "https://arxiv.org/pdf/2106.11286v1",
+  "authors": [
+    "Michalis Charilaou"
+  ],
+  "venue": "arXiv",
+  "abstract": "The Monte Carlo method is a powerful technique for computing thermodynamic magnetic states of otherwise unsolvable spin Hamiltonians, but the method becomes computationally prohibitive with increasing number of spins and the simulation of real materials and nanostructures is cumbersome. This paper presents the acceleration of Monte Carlo simulations of the three-dimensional anisotropic Heisenberg model on Graphics-Processing Units (GPU). The GPU implementation of the method presented here provides an acceleration of two orders of magnitude over conventional implementations and enables the simulation of large systems, with any crystal lattice, containing up to $10^8$ spins on a single GPU. This offers the possibility to simulate complex structures and devices that are hundreds of nanometers in size in order to compute their magnetic state at finite temperature with atomistic resolution."
+}

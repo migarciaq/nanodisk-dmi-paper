@@ -1,0 +1,23 @@
+{
+  "identifier": "10.1103/physrevapplied.18.024062",
+  "resolver": "openalex",
+  "metadata_digest": "81a2e86bbf1bd837c9168b29d1bfb29fdae6ccbca7736ed0d420bb8291083c9f",
+  "title": "Temperature-Gradient-Driven Magnetic Skyrmion Motion",
+  "doi": "https://doi.org/10.1103/physrevapplied.18.024062",
+  "year": 2022,
+  "full_text_url": "https://arxiv.org/pdf/2205.04385",
+  "authors": [
+    "Eleonora Raimondo",
+    "El\u00edas Saugar",
+    "Joseph Barker",
+    "Davi R. Rodrigues",
+    "Anna Giordano",
+    "Mario Carpentieri",
+    "Wanjun Jiang",
+    "O. Chubykalo\u2010Fesenko",
+    "Riccardo Tomasello",
+    "Giovanni Finocchio"
+  ],
+  "venue": "Physical Review Applied",
+  "abstract": "The static and dynamic properties of skyrmions have recently received increased attention due to the potential application of skyrmions as information carriers and for unconventional computing. While the current-driven dynamics has been explored deeply, both theoretically and experimentally, the theory of temperature gradient-induced dynamics---skyrmion caloritronics---is still at its early stages of development. Here, we move the topic forward by identifying the role of entropic torques due to the temperature dependence of magnetic parameters. Our results show that skyrmions move towards higher temperatures in single-layer ferromagnets with interfacial Dzyaloshinski-Moriya interactions, whereas, in multilayers, they move to lower temperatures. We analytically and numerically demonstrate that the opposite behaviors are due to different scaling relations of the material parameters as well as a non-negligible magnetostatic field gradient in multilayers. We also find a spatially dependent skyrmion Hall angle in multilayers hosting hybrid skyrmions due to variations of the thickness-dependent chirality as the skyrmion moves along the temperature gradient."
+}

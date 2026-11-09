@@ -1,0 +1,20 @@
+{
+  "identifier": "2107.02953",
+  "resolver": "arxiv",
+  "metadata_digest": "1cfc2ce8e97f95e75f450d12b7981a3a826144727663c6e5f3b4dda8a379d337",
+  "title": "Magnetoentropic mapping and computational modeling of cycloids and skyrmions in the lacunar spinels GaV$_4$S$_8$ and GaV$_4$Se$_8$",
+  "doi": null,
+  "year": 2021,
+  "full_text_url": "https://arxiv.org/pdf/2107.02953v1",
+  "authors": [
+    "Julia L. Zuo",
+    "Daniil Kitchaev",
+    "Emily C. Schueller",
+    "Joshua D. Bocarsly",
+    "Ram Seshadri",
+    "Anton Van der Ven",
+    "Stephen D. Wilson"
+  ],
+  "venue": "arXiv",
+  "abstract": "We report the feasibility of using magnetoentropic mapping for the rapid identification of magnetic cycloid and skyrmion phases in uniaxial systems, based on the GaV4S8 and GaV4Se8 model skyrmion hosts with easy-axis and easy-plane anisotropies respectively. We show that these measurements can be interpreted with the help of a simple numerical model for the spin Hamiltonian to yield unambiguous assignments for both single phase regions and phase boundaries. In the two lacunar spinel chemistries, we obtain excellent agreement between the measured magnetoentropic features and a minimal spin Hamiltonian built on Heisenberg exchange, single-ion anisotropy, and anisotropic Dzyaloshinskii-Moriya interactions. In particular, we identify characteristic high-entropy behavior in the cycloid phase that serves as a precursor to the formation of skyrmions at elevated temperatures and is a readily-measurable signature of this phase transition. Our results demonstrate that rapid magnetoentropic mapping guided by numerical modeling is an effective means of understanding the complex magnetic phase diagrams innate to skyrmion hosts. One notable exception is the observation of an anomalous, low-temperature high-entropy state in the easy-plane system GaV$_4$Se$_8$, which is not captured in the numerical model. Possible origins of this state are discussed."
+}

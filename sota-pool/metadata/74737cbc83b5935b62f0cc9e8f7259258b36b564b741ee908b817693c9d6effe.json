@@ -1,0 +1,27 @@
+{
+  "identifier": "10.1038/s41467-026-73775-w",
+  "resolver": "openalex",
+  "metadata_digest": "74737cbc83b5935b62f0cc9e8f7259258b36b564b741ee908b817693c9d6effe",
+  "title": "High temperature N\u00e9el skyrmions in simple ferromagnets",
+  "doi": "https://doi.org/10.1038/s41467-026-73775-w",
+  "year": 2026,
+  "full_text_url": "https://www.nature.com/articles/s41467-026-73775-w_reference.pdf",
+  "authors": [
+    "Peng Wang",
+    "Rana Saha",
+    "Holger L. Meyerheim",
+    "Gu Ke",
+    "Hakan Deniz",
+    "David Eilmsteiner",
+    "Andrea Migliorini",
+    "Banabir Pal",
+    "Juan Rubio\u2010Zuazo",
+    "Eugenia Sebastiani-Tofano",
+    "Ilya Kostanovski",
+    "Abhay K. Srivastava",
+    "A. Ernst",
+    "S. Parkin"
+  ],
+  "venue": "Nature Communications",
+  "abstract": "A wide variety of chiral non-collinear spin textures have been discovered and have unique properties that make them highly interesting for technological applications. However, many of these are found in complex materials and only in a narrow window of temperature. Here, we show the formation of N\u00e9el-type skyrmions in thin layers of simple ferromagnetic alloys, namely Co-Al and Co-Ni-Al, over a wide range of temperature up to ~773 K, by imposing a strain gradient perpendicular to the sample plane via epitaxy with an Ir-Al underlayer. The N\u00e9el skyrmions are directly observed using Lorentz transmission electron microscopy in freestanding membranes at high temperatures and the strain gradient is directly measured from x-ray diffraction asymmetric peak profiles. Our concept allows for simple centrosymmetric ferromagnets with high magnetic ordering temperatures to exhibit skyrmions at temperatures well above room temperature, thereby, bringing closer skyrmionic electronics."
+}

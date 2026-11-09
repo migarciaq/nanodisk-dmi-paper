@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1103/PhysRevB.93.020404",
+  "resolver": "openalex",
+  "metadata_digest": "d036ea0e2ce1c9fd2e05b85af3973fb0be38ab7b22bda14f171fee1e3a5a362a",
+  "title": "Skyrmions in chiral magnets with Rashba and Dresselhaus spin-orbit coupling",
+  "doi": "https://doi.org/10.1103/physrevb.93.020404",
+  "year": 2016,
+  "full_text_url": "https://arxiv.org/pdf/1509.07508",
+  "authors": [
+    "James R. Rowland",
+    "Sumilan Banerjee",
+    "Mohit Randeria"
+  ],
+  "venue": "Physical review. B./Physical review. B",
+  "abstract": "Skyrmions are topological spin textures of interest for fundamental science and applications. Previous theoretical studies have usually focused on chiral magnets with broken bulk inversion symmetry, with skyrmions stabilized by easy-axis anisotropy. We investigate here systems that break surface inversion (mirror symmetry) in addition to bulk inversion. This leads to two distinct Dzyaloshinskii-Moriya (DM) terms with strengths ${D}_{\\ensuremath{\\perp}}$, arising from Rashba spin-orbit coupling (SOC), and ${D}_{\\ensuremath{\\parallel}}$ from Dresselhaus SOC. We show that skyrmions become progressively more stable with increasing ${D}_{\\ensuremath{\\perp}}/{D}_{\\ensuremath{\\parallel}}$ and extend into the regime of easy-plane anisotropy. We find that the spin texture and topological charge density of skyrmions develops a nontrivial spatial structure with quantized topological charge in a unit cell given by a Chern number. Our results give a design principle for tuning Rashba SOC and anisotropy to stabilize skyrmions in thin films, surfaces, interfaces, and bulk magnetic materials that break mirror symmetry."
+}

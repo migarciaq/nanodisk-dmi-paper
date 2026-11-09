@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1088/1674-1056/ad766f",
+  "resolver": "openalex",
+  "metadata_digest": "a4aa60130c04d023376027b8969d76b8d26d9746998fbb1b8bf26f341176172c",
+  "title": "MicroMagnetic.jl: A Julia package for micromagnetic and atomistic simulations with GPU support",
+  "doi": "https://doi.org/10.1088/1674-1056/ad766f",
+  "year": 2024,
+  "full_text_url": "https://arxiv.org/pdf/2406.16064",
+  "authors": [
+    "Weiwei \u4f1f\u4f1f Wang \u738b",
+    "Boyao Lyu",
+    "Lingyao \u4ee4\u5c27 Kong \u5b54",
+    "Hans Fangohr",
+    "Haifeng Du"
+  ],
+  "venue": "Chinese Physics B",
+  "abstract": "Abstract MicroMagnetic.jl is an open-source Julia package for micromagnetic and atomistic simulations. Using the features of the Julia programming language, MicroMagnetic.jl supports CPU and various GPU platforms, including NVIDIA, AMD, Intel, and Apple GPUs. Moreover, MicroMagnetic.jl supports Monte Carlo simulations for atomistic models and implements the nudged-elastic-band method for energy barrier computations. With built-in support for double and single precision modes and a design allowing easy extensibility to add new features, MicroMagnetic.jl provides a versatile toolset for researchers in micromagnetics and atomistic simulations."
+}

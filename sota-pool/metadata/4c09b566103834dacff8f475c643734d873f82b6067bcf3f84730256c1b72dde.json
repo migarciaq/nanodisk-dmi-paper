@@ -1,0 +1,18 @@
+{
+  "identifier": "arxiv:1510.04812",
+  "resolver": "arxiv",
+  "metadata_digest": "4c09b566103834dacff8f475c643734d873f82b6067bcf3f84730256c1b72dde",
+  "title": "Complex magnetic phase diagram and skyrmion lifetime in an ultrathin film from atomistic simulations",
+  "doi": null,
+  "year": 2015,
+  "full_text_url": "https://arxiv.org/pdf/1510.04812v2",
+  "authors": [
+    "Levente R\u00f3zsa",
+    "Eszter Simon",
+    "Kriszti\u00e1n Palot\u00e1s",
+    "L\u00e1szl\u00f3 Udvardi",
+    "L\u00e1szl\u00f3 Szunyogh"
+  ],
+  "venue": "arXiv",
+  "abstract": "We determined the magnetic B-T phase diagram of PdFe bilayer on Ir(111) surface by performing Monte Carlo and spin dynamics simulations based on an effective classical spin model. The parameters of the spin model were determined by ab initio methods. At low temperatures we found three types of ordered phases, while at higher temperatures, below the completely disordered paramagnetic phase, a large region of the phase diagram is associated with a fluctuation-disordered phase. Within the applied model, this state is characterized by the presence of skyrmions with finite lifetime. According to the simulations, this lifetime follows the Arrhenius law as a function of temperature."
+}

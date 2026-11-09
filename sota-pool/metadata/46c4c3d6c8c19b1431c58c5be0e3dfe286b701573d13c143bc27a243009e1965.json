@@ -1,0 +1,17 @@
+{
+  "identifier": "10.1103/physrevlett.130.106703",
+  "resolver": "openalex",
+  "metadata_digest": "46c4c3d6c8c19b1431c58c5be0e3dfe286b701573d13c143bc27a243009e1965",
+  "title": "Skyrmion Fluid and Bimeron Glass Protected by a Chiral Spin Liquid on a Kagome Lattice",
+  "doi": "https://doi.org/10.1103/physrevlett.130.106703",
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2202.06993",
+  "authors": [
+    "H. D. Rosales",
+    "F. A. G\u00f3mez Albarrac\u00edn",
+    "Pierre Pujol",
+    "Ludovic D. C. Jaubert"
+  ],
+  "venue": "Physical Review Letters",
+  "abstract": "Skyrmions are of interest both from a fundamental and technological point of view, due to their potential to act as information carriers. But one challenge concerns their manipulation, especially at high temperature where thermal fluctuations eventually disintegrate them. Here we study the competition between skyrmions and a chiral spin liquid, using the latter as an entropic buffer to impose a quasivacuum of skyrmions. As a result, the temperature becomes a knob to tune the skyrmion density from a dense liquid to a diluted gas, protecting the integrity of each skyrmion from paramagnetic disintegration. With this additional knob in hand, we find at high field a topological spin glass made of zero- and one-dimensional topological defects (respectively skyrmions and bimerons)."
+}

@@ -1,0 +1,15 @@
+{
+  "identifier": "arxiv:1107.5463",
+  "resolver": "arxiv",
+  "metadata_digest": "24a1da3f34717295f3262a16e87532d39b7df86300610543b17b472ea13db8dd",
+  "title": "GPU accelerated Monte Carlo simulations of lattice spin models",
+  "doi": null,
+  "year": 2011,
+  "full_text_url": "https://arxiv.org/pdf/1107.5463v1",
+  "authors": [
+    "Martin Weigel",
+    "Taras Yavors'kii"
+  ],
+  "venue": "arXiv",
+  "abstract": "We consider Monte Carlo simulations of classical spin models of statistical mechanics using the massively parallel architecture provided by graphics processing units (GPUs). We discuss simulations of models with discrete and continuous variables, and using an array of algorithms ranging from single-spin flip Metropolis updates over cluster algorithms to multicanonical and Wang-Landau techniques to judge the scope and limitations of GPU accelerated computation in this field. For most simulations discussed, we find significant speed-ups by two to three orders of magnitude as compared to single-threaded CPU implementations."
+}
