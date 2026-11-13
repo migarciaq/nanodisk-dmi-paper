@@ -6,14 +6,21 @@ is on ``PATH``. The browser receives the PTY output over Server-Sent Events and
 sends keystrokes, resizes and closes over POST/DELETE (the installed uvicorn
 has no WebSocket library, and this keeps it that way).
 
-SECURITY: a session is a shell with the user's privileges. The server only
-offers it on a loopback bind (see ``server.terminal_allowed``), the Host
-allow-list already stops DNS rebinding, and :func:`guard` refuses any request a
-page from another origin could send: a ``Sec-Fetch-Site`` other than
-same-origin, an ``Origin`` that is not this server, and, for state-changing
-calls, a missing ``X-Papersmith-Terminal: 1`` header or a non-JSON body. A
-custom header and a JSON content type both force a CORS preflight that this
-server never approves, so a cross-origin page cannot open or drive a session.
+SECURITY: a session is a shell with the user's privileges. The server offers
+it on a loopback bind, and on any other bind only when the operator opts in
+with ``smith ui --network-terminal`` (see ``server.terminal_allowed``). Either
+way a browser must first present the login secret once, in the login URL the
+server prints, and gets in exchange a session secret held as an HttpOnly,
+SameSite=Strict cookie that every terminal route checks
+(:meth:`TerminalManager.authorized`). The Host allow-list stops DNS rebinding,
+and :func:`guard` refuses any request a page from another origin could send: a
+``Sec-Fetch-Site`` other than same-origin, an ``Origin`` that is not this
+server, and, for state-changing calls, a missing ``X-Papersmith-Terminal: 1``
+header or a non-JSON body. A custom header and a JSON content type both force
+a CORS preflight that this server never approves, so a cross-origin page cannot
+open or drive a session. On a network bind a state-changing call must also
+carry ``Origin``: browsers send no ``Sec-Fetch-Site`` over plain HTTP to a
+network address, so the origin is the check that remains.
 """
 
 from __future__ import annotations
@@ -25,6 +32,7 @@ import os
 import platform
 import re
 import secrets
+import shlex
 import shutil
 import stat
 import signal
@@ -189,6 +197,22 @@ def remote_mcp_status(root: Path) -> dict[str, Any]:
             "token_page": "https://www.kaggle.com/settings", "environment": remote_mcp_environment()}
 
 
+#: Ai2's Asta MCP server (the Semantic Scholar corpus), registered by `init`
+#: and `upgrade` for the agents' discovery (`papersmith.generators`; a test
+#: holds the two names equal). Its key is the per-user one the API keys panel
+#: stores and `session_env` exports; nothing here reads it.
+ASTA_MCP_SERVER = "asta"
+
+
+def asta_mcp_status(root: Path) -> dict[str, Any]:
+    """Which workspace MCP files register the Asta server. Reads no key."""
+    try:
+        registered = registered_mcp_files(root, ASTA_MCP_SERVER)
+    except Exception:  # noqa: BLE001 - the panel still renders
+        registered = []
+    return {"server": ASTA_MCP_SERVER, "registered": registered, "register": "smith upgrade"}
+
+
 #: The second remote GPU service. Its official MCP (`googlecolab/colab-mcp`)
 #: is interactive: it drives a notebook the person keeps open in a browser.
 #: Headless runs go through the official `colab` CLI, installed with the exact
@@ -223,6 +247,99 @@ def colab_mcp_status(root: Path) -> dict[str, Any]:
 
 class TerminalError(Exception):
     """A request the terminal refuses (unknown agent, session cap, bad size)."""
+
+
+# --------------------------------------------------------------------------
+# secrets
+# --------------------------------------------------------------------------
+#: An operator's login secret (``smith ui --terminal-token-file``): 32 to 256
+#: characters of the URL's unreserved set, so it travels in the login URL with
+#: no escaping. A generated one (``secrets.token_urlsafe(32)``) has 43.
+LOGIN_TOKEN_MIN_CHARS = 32
+LOGIN_TOKEN_MAX_CHARS = 256
+_LOGIN_TOKEN_RE = re.compile(r"[A-Za-z0-9._~-]+")
+#: Largest token file read; a secret is far shorter.
+LOGIN_TOKEN_FILE_BYTES = 4096
+
+
+class LoginTokenError(ValueError):
+    """Why a login secret, or the file that should hold one, cannot be used.
+
+    The message names the rule or the file, never the secret.
+    """
+
+
+def valid_login_token(value: Any) -> bool:
+    return (isinstance(value, str)
+            and LOGIN_TOKEN_MIN_CHARS <= len(value) <= LOGIN_TOKEN_MAX_CHARS
+            and _LOGIN_TOKEN_RE.fullmatch(value) is not None)
+
+
+def read_login_token(path: Path) -> str:
+    """The login secret stored in ``path``, or :class:`LoginTokenError`.
+
+    The rule of the per-user API keys (``skills/_core/api_keys.py``): a
+    regular file, not a symlink, that this user owns and nobody else may read
+    or write (mode ``0600``), in a directory that is not a symlink. The checks
+    run again on the open descriptor, so a file swapped in between is caught.
+    """
+    path = Path(path)
+    posix = os.name != "nt"
+    try:
+        info = path.lstat()
+    except OSError as error:
+        raise LoginTokenError(f"cannot read {path}: {error.strerror or error}") from None
+    problem = _token_file_problem(info, posix)
+    if problem is None and posix and path.parent.is_symlink():
+        problem = "insecure: its directory is a symlink"
+    if problem is not None:
+        raise LoginTokenError(f"{path} is {problem}")
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    except OSError as error:
+        raise LoginTokenError(f"cannot read {path}: {error.strerror or error}") from None
+    try:
+        problem = _token_file_problem(os.fstat(fd), posix)
+        if problem is not None:
+            raise LoginTokenError(f"{path} is {problem}")
+        raw = os.read(fd, LOGIN_TOKEN_FILE_BYTES + 1)
+    except OSError as error:
+        raise LoginTokenError(f"cannot read {path}: {error.strerror or error}") from None
+    finally:
+        os.close(fd)
+    try:
+        value = raw.decode("ascii").strip() if len(raw) <= LOGIN_TOKEN_FILE_BYTES else ""
+    except UnicodeDecodeError:
+        value = ""
+    if not valid_login_token(value):
+        raise LoginTokenError(
+            f"{path} must hold one secret of {LOGIN_TOKEN_MIN_CHARS} to {LOGIN_TOKEN_MAX_CHARS} "
+            "characters from A-Z a-z 0-9 . _ ~ - (for example the output of "
+            "`python -c 'import secrets; print(secrets.token_urlsafe(32))'`)")
+    return value
+
+
+def _token_file_problem(info: os.stat_result, posix: bool) -> str | None:
+    if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):
+        return "insecure: not a regular file"
+    if posix:
+        if hasattr(os, "getuid") and info.st_uid != os.getuid():
+            return "insecure: owned by another user"
+        if stat.S_IMODE(info.st_mode) & 0o077:
+            return f"insecure: mode {stat.S_IMODE(info.st_mode):04o}, expected 0600"
+    return None
+
+
+def _same_secret(presented: Any, expected: str) -> bool:
+    """Constant-time comparison. A missing, non-string or non-encodable value
+    is simply a wrong one, never an error."""
+    if not isinstance(presented, str) or not presented or not expected:
+        return False
+    try:
+        given = presented.encode("utf-8")
+    except UnicodeEncodeError:  # a lone surrogate from a malformed query
+        return False
+    return hmac.compare_digest(given, expected.encode("utf-8"))
 
 
 #: Where agent CLIs usually live when the server's PATH (a GUI launch, a
@@ -335,17 +452,56 @@ def _app_installed(name: str) -> bool:
                for base in (Path("/Applications"), Path.home() / "Applications"))
 
 
+#: Terminal emulators probed on PATH outside macOS, in preference order.
+LINUX_TERMINALS = ("ghostty", "wezterm", "gnome-terminal", "konsole", "x-terminal-emulator")
+
+
+def _preferred_terminal() -> tuple[str | None, str]:
+    """The terminal to launch and the label ``missing`` reports when none is found.
+
+    macOS probes installed applications plus PATH (Ghostty, WezTerm); every
+    other platform probes PATH only, in :data:`LINUX_TERMINALS` order.
+    """
+    if sys.platform == "darwin":
+        ghostty = bool(find_executable("ghostty") or _app_installed("Ghostty"))
+        wezterm = bool(find_executable("wezterm") or _app_installed("WezTerm"))
+        return ("ghostty" if ghostty else ("wezterm" if wezterm else None)), "ghostty"
+    found = {name for name in LINUX_TERMINALS if find_executable(name)}
+    for name in LINUX_TERMINALS:
+        if name in found:
+            return name, "terminal emulator"
+    return None, "terminal emulator"
+
+
+def _linux_launch_argv(terminal_name: str, cwd: str, command: str) -> list[str] | None:
+    if terminal_name == "ghostty":
+        return ["ghostty", f"--working-directory={cwd}", "-e", command]
+    if terminal_name == "wezterm":
+        return ["wezterm", "start", "--cwd", cwd, command]
+    if terminal_name == "gnome-terminal":
+        return ["gnome-terminal", f"--working-directory={cwd}", "--", command]
+    if terminal_name == "konsole":
+        return ["konsole", "--workdir", cwd, "-e", command]
+    if terminal_name == "x-terminal-emulator":
+        # The Debian alternative has no working-directory flag; run the agent
+        # through a shell that cds first, so a path with spaces still lands.
+        return ["x-terminal-emulator", "-e", "/bin/sh", "-c",
+                f"cd {shlex.quote(cwd)} && exec {shlex.quote(command)}"]
+    return None
+
+
 def detect_tools(root: Path) -> dict[str, Any]:
     herdr = find_executable("herdr")
     server_running = bool(herdr and _herdr_running_text(herdr))
-    ghostty = bool(find_executable("ghostty") or _app_installed("Ghostty"))
-    wezterm = bool(find_executable("wezterm") or _app_installed("WezTerm"))
-    preferred = "ghostty" if ghostty else ("wezterm" if wezterm else None)
-    missing = ([] if herdr else ["herdr"]) + ([] if preferred else ["ghostty"])
+    preferred, missing_terminal = _preferred_terminal()
+    missing = ([] if herdr else ["herdr"]) + ([] if preferred else [missing_terminal])
     return {"ready": bool(herdr and preferred), "preferred_terminal": preferred,
             "missing": missing, "monitored_path": str(Path(root).resolve()),
             "herdr": {"installed": bool(herdr), "path": herdr, "server_running": server_running},
-            "ghostty": {"installed": ghostty}, "wezterm": {"installed": wezterm}}
+            "ghostty": {"installed": bool(find_executable("ghostty") or
+                                          sys.platform == "darwin" and _app_installed("Ghostty"))},
+            "wezterm": {"installed": bool(find_executable("wezterm") or
+                                           sys.platform == "darwin" and _app_installed("WezTerm"))}}
 
 
 def _herdr_running_text(herdr: str) -> bool:
@@ -357,26 +513,37 @@ def _herdr_running_text(herdr: str) -> bool:
 
 
 def launch_external(root: Path) -> dict[str, Any]:
-    """Open herdr on this project in Ghostty (preferred) or WezTerm."""
+    """Open herdr on this project in an external terminal (Ghostty preferred).
+
+    macOS launches through ``open``; Linux and other POSIX platforms start the
+    preferred emulator directly (see :data:`LINUX_TERMINALS`).
+    """
     tools = detect_tools(root)
     if not tools["ready"]:
         return {"ok": False, "error": "missing_tools", "missing": tools["missing"]}
     cwd = str(Path(root).resolve())
     ensure_herdr_workspace(root)
     herdr = tools["herdr"]["path"]
+    preferred = tools["preferred_terminal"]
     try:
-        if tools["preferred_terminal"] == "ghostty":
-            subprocess.run(["open", "-na", "Ghostty", "--args", f"--working-directory={cwd}",
-                            "-e", herdr], capture_output=True, timeout=5.0)
-        else:
-            wezterm = find_executable("wezterm")
-            if wezterm:
-                subprocess.Popen([wezterm, "start", "--cwd", cwd, herdr], start_new_session=True)
+        if sys.platform == "darwin":
+            if preferred == "ghostty":
+                subprocess.run(["open", "-na", "Ghostty", "--args", f"--working-directory={cwd}",
+                                "-e", herdr], capture_output=True, timeout=5.0)
             else:
-                subprocess.run(["open", "-a", "WezTerm"], capture_output=True, timeout=5.0)
+                wezterm = find_executable("wezterm")
+                if wezterm:
+                    subprocess.Popen([wezterm, "start", "--cwd", cwd, herdr], start_new_session=True)
+                else:
+                    subprocess.run(["open", "-a", "WezTerm"], capture_output=True, timeout=5.0)
+        else:
+            argv = _linux_launch_argv(preferred, cwd, herdr)
+            if argv is None:
+                return {"ok": False, "error": f"unsupported terminal: {preferred}"}
+            subprocess.Popen(argv, start_new_session=True)
     except (OSError, subprocess.TimeoutExpired) as error:
         return {"ok": False, "error": str(error)}
-    return {"ok": True, "terminal": tools["preferred_terminal"], "cwd": cwd}
+    return {"ok": True, "terminal": preferred, "cwd": cwd}
 
 
 @dataclass
@@ -389,6 +556,9 @@ class Session:
     buffer: bytearray = field(default_factory=bytearray)
     base: int = 0  # absolute offset of buffer[0]
     alive: bool = True
+    #: The PTY size, read by the Agents Office's screen model (office.Screen).
+    cols: int = 100
+    rows: int = 30
     # (loop, asyncio.Event) pairs of the output streams waiting on this session.
     waiters: set = field(default_factory=set)
 
@@ -447,26 +617,68 @@ def session_env(agent_id: str, root: Path) -> dict[str, str]:
         token = read_remote_mcp_token()
         if token:
             env[REMOTE_MCP_TOKEN_ENV] = token
+    # The literature connectors' keys (Asta, OpenAlex) the operator stored in
+    # the Doctor tab or with `smith keys set`: the harnesses' MCP entries and
+    # the skill scripts read them from the environment. An export still wins.
+    try:
+        from .keys_view import session_additions
+    except ImportError:  # loaded outside its package: no keys to add
+        return env
+    env.update(session_additions(env))
     return env
 
 
 class TerminalManager:
-    def __init__(self, root: Path, agents: dict[str, Agent] | None = None) -> None:
+    def __init__(self, root: Path, agents: dict[str, Agent] | None = None, *,
+                 login_token: str | None = None) -> None:
         self.root = Path(root)
         self.agents_by_id = dict(agents) if agents is not None else default_agents()
         self._sessions: dict[str, Session] = {}
         self._lock = threading.Lock()
-        #: Per-server secret: the browser receives it once, through the login
-        #: URL the server prints and opens, and then only as an HttpOnly cookie.
+        if login_token is not None and not valid_login_token(login_token):
+            raise LoginTokenError("the login secret does not follow the rule of a token file")
+        #: The login secret: the operator's (``--terminal-token-file``) or one
+        #: of this server's own. A browser presents it once, in the login URL
+        #: the server prints (and opens, on a loopback bind), and receives
+        #: :attr:`token` in exchange.
+        self.login_token = login_token or secrets.token_urlsafe(32)
+        #: The session secret the browser then holds as an HttpOnly cookie,
+        #: new at every server start. It is never the login secret, so an
+        #: operator's long-lived secret is neither stored in a browser nor sent
+        #: with every request, and a cookie dies with its server.
         self.token = secrets.token_urlsafe(32)
 
     def authorized(self, presented: str | None) -> bool:
-        return bool(presented) and hmac.compare_digest(presented, self.token)
+        """Whether ``presented`` (the terminal cookie) is this server's session secret."""
+        return _same_secret(presented, self.token)
+
+    def accepts_login(self, presented: str | None) -> bool:
+        """Whether ``presented`` (the login URL's ``token``) is the login secret."""
+        return _same_secret(presented, self.login_token)
 
     # -- queries ---------------------------------------------------------
     def agents(self) -> list[dict[str, Any]]:
         return [{"id": a.id, "label": a.label, "desc": a.desc, "available": a.available()}
                 for a in self.agents_by_id.values()]
+
+    def session_facts(self) -> list[dict[str, Any]]:
+        """Read-only facts for the Agents Office (office.py): one entry per
+        session with its agent, liveness and a decoded output tail that
+        office.py scans for Engram interactions. Nothing here writes to,
+        interrupts or closes anything."""
+        from . import office  # sibling module; imported lazily to keep terminal importable standalone
+
+        facts: list[dict[str, Any]] = []
+        with self._lock:
+            sessions = list(self._sessions.items())
+        for sid, session in sessions:
+            with session.lock:
+                raw = bytes(session.buffer[-office.MEMORY_SCAN_BYTES:])
+                end = session.base + len(session.buffer)
+            facts.append({"id": sid, "agent": session.agent, "alive": session.alive,
+                          "tail": raw.decode("utf-8", "replace"), "raw": raw, "end": end,
+                          "cols": session.cols, "rows": session.rows})
+        return facts
 
     def count(self) -> int:
         with self._lock:
@@ -529,7 +741,7 @@ class TerminalManager:
                 raise TerminalError(f"could not start {agent.argv[0]}: {error}") from error
             finally:
                 os.close(slave)
-            session = Session(uuid.uuid4().hex, agent.id, process, master)
+            session = Session(uuid.uuid4().hex, agent.id, process, master, cols=cols, rows=rows)
             self._sessions[session.id] = session
         threading.Thread(target=self._pump, args=(session,), daemon=True,
                          name=f"terminal-{session.id[:8]}").start()
@@ -571,6 +783,7 @@ class TerminalManager:
         session = self.get(sid)
         cols, rows = _clamp(cols, rows)
         _set_size(session.fd, cols, rows)
+        session.cols, session.rows = cols, rows
         try:
             os.killpg(session.process.pid, signal.SIGWINCH)
         except OSError:
@@ -623,8 +836,13 @@ class TerminalManager:
 # --------------------------------------------------------------------------
 # request guard
 # --------------------------------------------------------------------------
-def guard(headers: Any, *, mutating: bool) -> str | None:
-    """The reason to refuse this request, or ``None`` when it is same-origin."""
+def guard(headers: Any, *, mutating: bool, require_origin: bool = False) -> str | None:
+    """The reason to refuse this request, or ``None`` when it is same-origin.
+
+    With ``require_origin`` (a terminal served on a network bind) a
+    state-changing request must also carry ``Origin``, which browsers send on
+    every POST, PUT and DELETE.
+    """
     site = headers.get("sec-fetch-site")
     if site is not None and site not in ("same-origin", "none"):
         return "cross-site request"
@@ -633,6 +851,8 @@ def guard(headers: Any, *, mutating: bool) -> str | None:
     if origin is not None and (urlsplit(origin).netloc.lower() != host or not host):
         return "foreign origin"
     if mutating:
+        if require_origin and origin is None:
+            return "missing Origin header"
         if headers.get("x-papersmith-terminal") != "1":
             return "missing X-Papersmith-Terminal header"
         content_type = (headers.get("content-type") or "").split(";")[0].strip().lower()
@@ -642,4 +862,5 @@ def guard(headers: Any, *, mutating: bool) -> str | None:
 
 
 __all__ = ["Agent", "Session", "TerminalError", "TerminalManager", "guard",
-           "default_agents", "MAX_SESSIONS", "SHELL_QUICK"]
+           "default_agents", "MAX_SESSIONS", "SHELL_QUICK", "LoginTokenError",
+           "read_login_token", "valid_login_token"]

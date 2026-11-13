@@ -1,6 +1,6 @@
 # Computational Study of Magnetic Phase Transitions in Nanodisk with Dzyaloshinskii-Moriya Interaction — Claude Code Entrypoint
 
-This standalone paper workspace is managed by `papersmith` 0.68.1.
+This standalone paper workspace is managed by `papersmith` 0.74.0.
 
 ## Canonical context
 

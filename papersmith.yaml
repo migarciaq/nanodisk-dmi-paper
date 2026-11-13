@@ -109,8 +109,10 @@ paper_ingestion:
 paper_writing:
   contact: ""
   roles:
-    discovery: []
+    discovery:
+      - asta
     resolution:
+      - asta
       - openalex
       - crossref
       - arxiv

@@ -13,33 +13,37 @@
   <link rel="stylesheet" href="./vendor/xterm.css">
   <script src="./vendor/xterm.js"></script>
   <script src="./vendor/xterm-addon-fit.js"></script>
-  <script src="./i18n/en.js?v=0.68.1"></script>
-  <script src="./i18n/es.js?v=0.68.1"></script>
-  <script src="./i18n.js?v=0.68.1"></script>
-<script src="./snapshot.js?v=0.68.1"></script>
-  <script src="./text-size.js?v=0.68.1"></script>
-  <script src="./section-folds.js?v=0.68.1"></script>
-  <script src="./cli-console.js?v=0.68.1"></script>
+  <script src="./i18n/en.js?v=0.74.0"></script>
+  <script src="./i18n/es.js?v=0.74.0"></script>
+  <script src="./i18n.js?v=0.74.0"></script>
+<script src="./snapshot.js?v=0.74.0"></script>
+  <script src="./text-size.js?v=0.74.0"></script>
+  <script src="./section-folds.js?v=0.74.0"></script>
+  <script src="./cli-console.js?v=0.74.0"></script>
   <link rel="stylesheet" href="./vendor/katex/katex.min.css">
   <script src="./vendor/katex/katex.min.js"></script>
-  <script src="./citations.js?v=0.68.1"></script>
-  <script src="./atlas-reference.js?v=0.68.1"></script>
-  <script src="./math-panel.js?v=0.68.1"></script>
-  <script src="./contribution-affinity.js?v=0.68.1"></script>
-  <script src="./model-panel.js?v=0.68.1"></script>
-  <script src="./experiments-panel.js?v=0.68.1"></script>
-  <script src="./experiments-tutor.js?v=0.68.1"></script>
-  <script src="./novelty-panel.js?v=0.68.1"></script>
-  <script src="./agents-panel.js?v=0.68.1"></script>
-  <script src="./doctor-panel.js?v=0.68.1"></script>
-  <script src="./journals-panel.js?v=0.68.1"></script>
-  <script src="./ai-history-panel.js?v=0.68.1"></script>
-  <script src="./phase-console.js?v=0.68.1"></script>
-  <script src="./phase-run.js?v=0.68.1"></script>
-  <script src="./atlas-manuscript-panel.js?v=0.68.1"></script>
-  <script src="./manuscript-graph-panel.js?v=0.68.1"></script>
-  <script src="./paper-explorer-panel.js?v=0.68.1"></script>
-  <script src="./manuscript-qa-panel.js?v=0.68.1"></script>
+  <script src="./citations.js?v=0.74.0"></script>
+  <script src="./atlas-reference.js?v=0.74.0"></script>
+  <script src="./math-panel.js?v=0.74.0"></script>
+  <script src="./contribution-affinity.js?v=0.74.0"></script>
+  <script src="./model-panel.js?v=0.74.0"></script>
+  <script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="./office3d.js?v=0.74.0"></script>
+  <script src="./office-panel.js?v=0.74.0"></script>
+  <script src="./experiments-panel.js?v=0.74.0"></script>
+  <script src="./experiments-tutor.js?v=0.74.0"></script>
+  <script src="./novelty-panel.js?v=0.74.0"></script>
+  <script src="./agents-panel.js?v=0.74.0"></script>
+  <script src="./doctor-panel.js?v=0.74.0"></script>
+  <script src="./keys-panel.js?v=0.74.0"></script>
+  <script src="./journals-panel.js?v=0.74.0"></script>
+  <script src="./ai-history-panel.js?v=0.74.0"></script>
+  <script src="./phase-console.js?v=0.74.0"></script>
+  <script src="./phase-run.js?v=0.74.0"></script>
+  <script src="./atlas-manuscript-panel.js?v=0.74.0"></script>
+  <script src="./manuscript-graph-panel.js?v=0.74.0"></script>
+  <script src="./paper-explorer-panel.js?v=0.74.0"></script>
+  <script src="./manuscript-qa-panel.js?v=0.74.0"></script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -2912,6 +2916,25 @@
     .doctor-group th { background: var(--surface-2); color: var(--text); cursor: default; text-transform: uppercase;
       font-size: 0.72rem; letter-spacing: 0.04em; }
     .doctor-detail { color: var(--text-muted); word-break: break-word; }
+    .keys-provider { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; margin-bottom: 0.75rem; }
+    .keys-provider__head { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .keys-provider__role, .keys-license { color: var(--text-muted); margin: 0.35rem 0; }
+    .keys-form { display: flex; flex-direction: column; gap: 0.4rem; }
+    .keys-form input { max-width: 32rem; font-family: var(--font-mono, monospace); }
+    .keys-form__buttons { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+    .keys-result { min-height: 1.2em; margin-top: 0.35rem; }
+    .keys-result--ok { color: var(--ok, #3fb950); } .keys-result--bad { color: var(--bad, #f85149); }
+    .keys-result--warn { color: var(--warn, #d29922); }
+    .keys-outside code { display: block; white-space: pre-wrap; word-break: break-all; margin-top: 0.3rem; }
+    .keys-prompt { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; margin: 0.4rem 0;
+      padding: 0.45rem 0.6rem; border: 1px dashed var(--border); border-radius: 6px; }
+    .keys-prompt[hidden] { display: none; }
+    /* How the reference connectors work, shown in the phase boxes that call
+       them (phase-console.js) and in the journals panel (journals-panel.js). */
+    .refs-note { margin: 0.4rem 0; padding: 0.5rem 0.6rem; border: 1px solid var(--border-subtle);
+      border-radius: 6px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+    .refs-note a { color: var(--accent); }
+    .refs-note code { font-size: 0.78rem; }
     .badge--absent { background: transparent; color: var(--text-dim); border-color: var(--border); }
     /* Journals and venue panel of the PDF Preview tab (journals-panel.js) */
     .journals-details { margin-bottom: 0.65rem; border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -3043,6 +3066,95 @@
       .pdf-workspace-layout { flex-direction: column; }
       .pdf-control-panel { width: 100%; max-width: 100%; }
     }
+  
+  .office-card { background: #111827; border: 1px solid #374151; border-radius: 10px;
+    padding: 10px 12px; font: 13px/1.5 system-ui, sans-serif; color: #e5e7eb;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4); position: relative; }
+  .office-card h4 { margin: 0 0 6px; font-size: 14px; }
+  .office-card p { margin: 2px 0; }
+  .office-card__close { position: absolute; top: 6px; right: 8px; background: none; border: 0;
+    color: #9ca3af; cursor: pointer; font-size: 14px; padding: 0; }
+  .office-card__status { font-size: 11px; font-weight: 400; margin-left: 6px; }
+  .office-card__status--working { color: #34d399; }
+  .office-card__status--available { color: #9ca3af; }
+  .office-card__status--saving { color: #d5e987; }
+  .office-card__status--loading { color: #74b9a9; }
+  .office-card__status--absent { color: #6b7280; }
+  .office-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+  .office-stage { position: relative; width: 100%; height: min(76vh, 760px); background: #e8eee6; overflow: hidden; }
+  /* HTML tags over the 3D canvas: sized in rem, so the text-size control scales them. */
+  .office-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .office-tag { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+    font-family: system-ui, sans-serif; color: #253c37; will-change: transform; }
+  .office-tag[data-mode="hidden"] { display: none; }
+  .office-tag__card { background: #fcfaf3f2; border: 1px solid #254e4226; border-radius: 0.6rem; padding: 0.2rem 0.55rem;
+    box-shadow: 0 2px 8px #1f2d2926; text-align: center; white-space: nowrap; pointer-events: auto; cursor: pointer; }
+  .office-tag__card b { display: block; font-size: 0.86rem; font-weight: 700; line-height: 1.25; }
+  .office-tag__card span { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.74rem; line-height: 1.3; color: #3c5650; }
+  .office-tag__card i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #c9c3b4; display: inline-block; }
+  .office-tag[data-state="working"] .office-tag__card i { background: #2f8a6e; box-shadow: 0 0 0 3px #2f8a6e33; }
+  .office-tag[data-state="saving"] .office-tag__card i { background: #a9c447; box-shadow: 0 0 0 3px #a9c44740; }
+  .office-tag[data-state="loading"] .office-tag__card i { background: #4fa592; box-shadow: 0 0 0 3px #4fa59240; }
+  .office-tag[data-state="absent"] .office-tag__card i { background: #8b8f8c; }
+  .office-tag[data-state="working"] .office-tag__card { border-color: #2f8a6e80; }
+  .office-tag[data-state="saving"] .office-tag__card, .office-tag[data-state="loading"] .office-tag__card { border-color: #7d6bb080; }
+  .office-tag[data-mode="name"] .office-tag__card { padding: 0.1rem 0.45rem; opacity: 0.86; }
+  .office-tag[data-mode="name"] .office-tag__card b { font-size: 0.74rem; font-weight: 600; }
+  .office-tag[data-mode="name"] .office-tag__card span { display: none; }
+  .office-tag--selected .office-tag__card { border-color: #275849; box-shadow: 0 0 0 2px #d5e987, 0 2px 8px #1f2d2933; }
+  .office-tag--engram .office-tag__card { background: #f1eafbf2; border-color: #7d6bb066; cursor: default; }
+  .office-tag--engram .office-tag__card i { background: #b79ce0; }
+  .office-tag--zone { transform-origin: left bottom; }
+  .office-tag--zone .office-tag__card { background: var(--zone, #9aa39c); color: #fff; border: 0; padding: 0.12rem 0.55rem;
+    cursor: default; pointer-events: none; box-shadow: none; }
+  .office-tag--zone .office-tag__card b { font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .office-tag--zone .office-tag__card span { display: none; }
+  .office-tag__bubble { display: none; background: #253c37; color: #fcfaf3; border-radius: 0.7rem; padding: 0.25rem 0.6rem;
+    font-size: 0.8rem; font-weight: 600; white-space: nowrap; position: relative; box-shadow: 0 3px 10px #1f2d2940; }
+  .office-tag__bubble::after { content: ''; position: absolute; left: 50%; bottom: -0.3rem; margin-left: -0.3rem;
+    border: 0.3rem solid transparent; border-bottom: 0; border-top-color: inherit; border-top-color: #253c37; }
+  .office-tag__bubble[data-kind="done"] { background: #2f8a6e; }
+  .office-tag__bubble[data-kind="done"]::after { border-top-color: #2f8a6e; }
+  .office-tag__bubble[data-kind="save"] { background: #6f8a1f; }
+  .office-tag__bubble[data-kind="save"]::after { border-top-color: #6f8a1f; }
+  .office-tag__bubble[data-kind="load"] { background: #2f7f6e; }
+  .office-tag__bubble[data-kind="load"]::after { border-top-color: #2f7f6e; }
+  .office-tag__bubble[data-kind="use"] { background: #6b4aa8; }
+  .office-tag__bubble[data-kind="use"]::after { border-top-color: #6b4aa8; }
+  .office-tag--talking .office-tag__bubble { display: block; animation: office-pop 0.25s ease-out; }
+  @keyframes office-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .office-controls { margin-left: auto; display: flex; gap: 6px; pointer-events: auto; }
+  .office-controls__btn { background: #fcfaf3e6; color: #253c37; border: 1px solid #254e4233; border-radius: 8px;
+    padding: 0.25rem 0.7rem; font: 600 0.78rem system-ui, sans-serif; cursor: pointer; }
+  .office-controls__btn[aria-pressed="true"] { background: #275849; color: #fcfaf3; }
+  .office-events { position: absolute; left: 12px; bottom: 12px; max-width: min(420px, 60%); background: #fcfaf3eb;
+    border: 1px solid #254e4222; border-radius: 10px; padding: 0.4rem 0.7rem; font: 0.78rem/1.45 system-ui, sans-serif;
+    color: #253c37; box-shadow: 0 4px 14px #1f2d291f; }
+  .office-events h5 { margin: 0 0 0.2rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6f69; }
+  .office-events ol { list-style: none; margin: 0; padding: 0; }
+  .office-events p { margin: 0; color: #5b6f69; }
+  .office-event time { font-variant-numeric: tabular-nums; color: #5b6f69; margin-right: 0.3rem; }
+  .office-event--dispatch span::before { content: '▶ '; color: #2f8a6e; }
+  .office-event--done span::before { content: '✓ '; color: #2f8a6e; }
+  .office-event--save span::before { content: '↑ '; color: #6f8a1f; }
+  .office-event--load span::before { content: '↓ '; color: #2f7f6e; }
+  .office-event--use span::before, .office-event--online span::before, .office-event--offline span::before { content: '• '; color: #6b4aa8; }
+  .office-hud { position: absolute; left: 12px; top: 10px; right: 12px; pointer-events: none;
+    display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center;
+    font: 0.8rem/1.4 system-ui, sans-serif; color: #253c37; }
+  .office-hud__status { background: #fcfaf3e6; border-radius: 8px; padding: 4px 10px; font-weight: 600; }
+  .office-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+  .office-legend__item { background: #fcfaf3e6; border-radius: 8px; padding: 3px 8px; display: inline-flex; gap: 5px; align-items: center; }
+  .office-legend__item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .office-legend__item--working i { background: #275849; }
+  .office-legend__item--saving i { background: #b6cb5a; }
+  .office-legend__item--loading i { background: #74b9a9; }
+  .office-legend__item--available i { background: #c9c3b4; }
+  .office-legend__item--engram i { background: #b79ce0; }
+  .office-card-host { position: absolute; z-index: 20; max-width: 300px; left: 12px; top: 48px; }
+  .office-card-host .office-card { max-height: 46vh; overflow: auto; }
+  .office-card__open { margin-top: 6px; background: #1d4ed8; color: #fff; border: 0;
+    border-radius: 6px; padding: 4px 10px; cursor: pointer; font: 12px system-ui, sans-serif; }
   </style>
 </head>
 <body>
@@ -3098,6 +3210,7 @@
     <button class="tab-nav__btn" onclick="navigateTab('modelo')" data-i18n="nav.model">🧠 Concept Map &amp; Model</button>
     <button class="tab-nav__btn" onclick="navigateTab('experiments')" data-i18n="nav.experiments">🧪 Experiments</button>
     <button class="tab-nav__btn" onclick="navigateTab('novelty')" data-i18n="nav.novelty">✨ Novelty &amp; Findings</button>
+    <button class="tab-nav__btn" onclick="navigateTab('office')" data-i18n="nav.office">🏢 Agents Office</button>
     <button class="tab-nav__btn" onclick="navigateTab('sections')" data-i18n="nav.sections">Paper Sections</button>
     <button class="tab-nav__btn" onclick="navigateTab('atlas')" data-i18n="nav.atlas">Graph Atlas</button>
     <button class="tab-nav__btn" onclick="navigateTab('preview')" data-i18n="nav.preview">PDF Preview</button>
@@ -3910,6 +4023,14 @@
 
     <!-- SMITH DOCTOR: project health (GET /api/doctor, doctor-panel.js) -->
     <div id="pane-doctor" class="tab-pane">
+      <!-- API KEYS: Asta and OpenAlex, per user (GET/PUT/DELETE /api/terminal/keys, keys-panel.js) -->
+      <div class="panel" id="keysCard">
+        <div class="panel__header">
+          <div class="panel__title" data-i18n="keys.title">API keys: Asta and OpenAlex</div>
+          <span class="panel__meta" data-i18n-html="keys.metaHtml">Kept per user outside every workspace, same store as <code>smith keys</code></span>
+        </div>
+        <div id="keysPanel" data-i18n="keys.loading">Loading API keys…</div>
+      </div>
       <div class="panel">
         <div class="panel__header">
           <div class="panel__title" data-i18n="doctor.title">Smith Doctor: project health</div>
@@ -3961,6 +4082,23 @@
         </div>
       </div>
     </div>
+  <!-- TAB: AGENTS OFFICE -->
+  <div id="pane-office" class="tab-pane">
+    <div class="office-wrap">
+      <div id="officeStage" class="office-stage"></div>
+      <div class="office-hud">
+        <div id="officeStatus" class="office-hud__status" role="status" data-i18n="office.loading">Measuring the office…</div>
+        <div id="officeLegend" class="office-legend"></div>
+        <div class="office-controls">
+          <button type="button" id="officeFollow" class="office-controls__btn" aria-pressed="true" data-i18n="office.follow">Follow activity</button>
+          <button type="button" id="officeFit" class="office-controls__btn" data-i18n="office.fitAll">Fit all</button>
+        </div>
+      </div>
+      <aside id="officeEvents" class="office-events" aria-live="polite"></aside>
+      <div id="officeCardHost" class="office-card-host"></div>
+    </div>
+  </div>
+
   </main>
 
   <!-- Detail Drawer Modal -->
@@ -4172,6 +4310,7 @@
       else window.hideManuscriptGraph?.();
       if (tabId === 'doctor') {
         window.refreshDoctorPanel?.();
+        window.refreshKeysPanel?.();
       }
       if (tabId === 'historia') {
         window.refreshAiHistoryPanel?.();

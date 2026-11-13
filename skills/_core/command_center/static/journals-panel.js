@@ -72,9 +72,10 @@
     'review-time-unknown': () => t('journals.flag.reviewTimeUnknown'),
     'quartile-unknown': () => t('journals.flag.quartileUnknown'),
   };
-  const SOURCES = ['auto', 'openalex', 'crossref'];
+  const SOURCES = ['auto', 'asta', 'openalex', 'crossref'];
   const SOURCE_LABEL = {
     auto: () => t('journals.form.source.auto'),
+    asta: () => 'Asta (Ai2)',
     openalex: () => 'OpenAlex',
     crossref: () => 'Crossref',
   };
@@ -379,7 +380,7 @@
 
   const SERVICE_NAME = {
     openalex: 'OpenAlex', crossref: 'Crossref', pubmed: 'PubMed', europepmc: 'Europe PMC', doaj: 'DOAJ',
-    semanticscholar: 'Semantic Scholar',
+    semanticscholar: 'Semantic Scholar', asta: 'Asta (Ai2)',
   };
   const providerName = (name) => {
     if (name === 'sjr') return 'SJR';
@@ -408,7 +409,8 @@
     if (info.used !== true) return '';
     const reason = oneLine(info.reason) || oneLine(info.code) || '—';
     return `<div class="journals-msg journals-msg--warn" role="status"><div>${esc(t('journals.fallback', { reason }))}</div>`
-      + `<div>${esc(t('journals.key.guidance'))}</div></div>`;
+      + `<div>${esc(t('journals.key.guidance'))}</div>`
+      + '<div class="keys-prompt" data-keys-prompt="openalex" hidden></div></div>';
   }
 
   // Journals the quartile filter dropped for lacking one, and how to get them back.

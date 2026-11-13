@@ -357,6 +357,7 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "DISCOVERY_UNAVAILABLE": WORK_STATE,
     "RESOLVER_ROLE_EMPTY": WORK_STATE,
     "RESOLVER_UNREACHABLE": WORK_STATE,
+    "RESOLVER_REFUSED": WORK_STATE,
     "IDENTIFIER_UNRESOLVED": WORK_STATE,
     # --- the-pdf-arrives-or-the-operator-is-told: fills the full-text role
     # (paper_full_text.py) -- `RESOLVER_ROLE_EMPTY`/`RESOLVER_UNREACHABLE`/
@@ -605,6 +606,8 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "VENUE_SLUG_INVALID": INVOCATION_DEFECT,
     "VENUE_EXISTS": WORK_STATE,
     "VENUE_ABSENT": WORK_STATE,
+    "VENUE_CATALOG_INVALID": WORK_STATE,
+    "VENUE_CATALOG_UNKNOWN": INVOCATION_DEFECT,
     "SELECT_MODE_REQUIRED": INVOCATION_DEFECT,
     "SELECT_MODE_CONFLICT": INVOCATION_DEFECT,
     "ISSN_INVALID": INVOCATION_DEFECT,
@@ -1582,14 +1585,21 @@ def cmd_resolve(args: argparse.Namespace) -> dict:
     else:
         paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
     config = paper_resolve.load_config()
-    result = paper_resolve.resolve_identifier(
-        args.identifier, resolver=args.resolver, role=args.role, config=config,
-    )
+    attempts = None
+    if args.resolver == paper_resolve.AUTO:
+        # The role's active connectors in its own order: the first whole record
+        # with an abstract, else the first that found the work. Only that one
+        # record is cached.
+        result, attempts = paper_resolve.resolve_chain(args.identifier, role=args.role, config=config)
+    else:
+        result = paper_resolve.resolve_identifier(
+            args.identifier, resolver=args.resolver, role=args.role, config=config,
+        )
     if paper_dir is None:
         paper_resolve.cache_metadata_in(cache_dir, result)
     else:
         paper_resolve.cache_metadata(paper_dir, result)
-    return result
+    return result if attempts is None else {**result, "attempts": attempts}
 
 
 def cmd_full_text(args: argparse.Namespace) -> dict:
@@ -3108,6 +3118,8 @@ def cmd_venue(args: argparse.Namespace) -> dict:
         return paper_venue.build(paper_dir, args.slug)
     if verb == "status":
         return paper_venue.status(paper_dir, args.slug)
+    if verb == "catalog":
+        return paper_venue.catalog(getattr(args, "slug", None))
     return paper_venue.list_venues(paper_dir)
 
 
@@ -3774,7 +3786,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_resolve = sub.add_parser(
         "resolve",
-        help="resolve one identifier's metadata through a named connector, keyless",
+        help="resolve one identifier's metadata through a named connector (or `auto`: the role's "
+             "connectors in order), keyless by default",
     )
     resolve_cache = p_resolve.add_mutually_exclusive_group()
     resolve_cache.add_argument(
@@ -3789,8 +3802,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_resolve.add_argument("--identifier", default=None, help="DOI or arXiv id to resolve")
     p_resolve.add_argument(
-        "--resolver", default=None, choices=paper_resolve.RESOLVERS,
-        help="which connector to resolve through",
+        "--resolver", default=None, choices=(*paper_resolve.RESOLVERS, paper_resolve.AUTO),
+        help="which connector to resolve through; `auto` asks the role's connectors in its order "
+             "(a keyed one only with its key) and keeps the first whole record with an abstract",
     )
     p_resolve.add_argument(
         "--references", action="store_true",
@@ -4158,6 +4172,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_venue_acquire = _venue_verb("acquire", "record the document class: TeX Live by name, or a publisher template")
     p_venue_acquire.add_argument("--texlive", default=None, help="a class TeX Live carries (resolved with kpsewhich)")
     p_venue_acquire.add_argument("--file", default=None, help="a .zip/.cls/.sty/.bst/.tex downloaded by the operator")
+
+    p_venue_catalog = _venue_verb("catalog", "read-only venue catalog: every shipped venue entry, "
+                                               "or one venue's facts plus its acquire command (with --slug)",
+                                  slug=False)
+    p_venue_catalog.add_argument("--slug", default=None,
+                                 help="one venue's facts; omit for the whole catalog")
     p_venue_acquire.add_argument("--url", default=None, help="where --file came from (http or https)")
 
     p_venue_diff = _venue_verb("diff", "audit smith's contracts and manuscript against the requirements; writes audit.json")

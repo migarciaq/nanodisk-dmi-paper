@@ -40,10 +40,12 @@ is this stretch's own end and nothing more.
 
 Only the pool's abstracts count: `sota-pool/candidates.json`, each entry
 with its verbatim abstract, source, and retrieval date. A title without an
-abstract is not evidence. There are no ingested papers at this stage, and
-that is by design — **every grade below is provisional until ingestion**,
-and the report says so on every grade, not once in a preamble a reader
-could miss.
+abstract is not evidence. Nor is a connector's own text: a summary a model
+wrote (Asta's `tldr`) or a passage a search picked (`snippet_search`) never
+grades a claim and is never quoted. There are no ingested papers at this
+stage, and that is by design — **every grade below is provisional until
+ingestion**, and the report says so on every grade, not once in a preamble a
+reader could miss.
 
 ## How to grade
 
@@ -79,13 +81,15 @@ abstracts bear most directly on the graded claims. Confirm each one's
 metadata through the borrowed front door — the one shell command this
 stretch may invoke:
 `python skills/paper-writing/scripts/paper_cli.py resolve
---identifier <id> --resolver {openalex,crossref,arxiv} --role resolution
+--identifier <id> --resolver auto --role resolution
 --cache-dir sota-pool/metadata`.
 Its cache lands in `sota-pool/metadata/`, beside the pool, never under
 `paper/`. Report identifier, resolver, title, year, venue, and whether its own
-`full_text_url` names a reachable PDF. Quote refusals
-(`RESOLVER_ROLE_EMPTY`, `RESOLVER_UNREACHABLE`, `IDENTIFIER_UNRESOLVED`)
-rather than working around them. Ranking is not filing: the PDFs stay where
+`full_text_url` names a reachable PDF; a record Ai2's Asta answered names no
+`full_text_url` (Asta is never a full-text connector), so for those ask the same
+command once more naming the OpenAlex or arXiv connector. Quote refusals
+(`RESOLVER_ROLE_EMPTY`, `RESOLVER_UNREACHABLE`, `RESOLVER_REFUSED`,
+`IDENTIFIER_UNRESOLVED`) rather than working around them. Ranking is not filing: the PDFs stay where
 they are until the ingestion stage runs.
 
 ## When something refuses
