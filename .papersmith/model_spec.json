@@ -2,7 +2,7 @@
   "title": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction",
   "target_journal": "unspecified",
   "authors": "No author assigned",
-  "trl": "Phase 4 complete (proposal r09)",
+  "trl": "Phase 4 complete (proposal r10)",
   "executive_summary": "A classical extended Heisenberg model on a confined disk of radius $R = 20$ made of $N = 5$ exchange-coupled ferromagnetic layers, with interfacial DMI $D$, cubic anisotropy $K$ and Zeeman field $h$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. The proposal predicts that above a threshold $D^*(K, h)$ the single specific-heat and susceptibility peak splits into a sequence of peaks tied to chiral textures, and compares a validated JAX GPU implementation with the CPU one in cost.",
   "novelty": {
     "problem_statement": "Unassigned specific-heat and susceptibility peak structure of finite-temperature chiral crossovers in confined multilayer nanodisks with interfacial Dzyaloshinskii-Moriya interaction",
