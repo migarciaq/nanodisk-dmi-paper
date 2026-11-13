@@ -1,374 +1,391 @@
 {
- "schema": 1,
- "ideas": {
-  "problem:central": [
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Numerical study of confinement in small thin plates; shows boundary effects reshape chiral textures, but does not study thermodynamic peaks of multilayer disks.",
-    "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
-   },
-   {
-    "id": "10.1016/j.commatsci.2024.113137",
-    "why": "Nanodot Monte Carlo study showing surface/confinement effects on skyrmions; adjacent: no specific-heat or susceptibility peaks.",
-    "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
-   },
-   {
-    "id": "10.1103/PhysRevB.110.134430",
-    "why": "Monte Carlo finds a weak first-order transition in the skyrmion precursor phase; bulk 2D, not confined disks, so adjacent.",
-    "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
-   },
-   {
-    "id": "10.1103/PhysRevApplied.22.024036",
-    "why": "Experimental multilayer nanodots with size-dependent skyrmion states; confirms the confined multilayer system, not its thermodynamic peaks.",
-    "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
-   }
-  ],
-  "cause:DC1": [
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Treats confinement of chiral textures in nanodomains; supports that edges matter, while peak structure is not addressed.",
-    "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
-   },
-   {
-    "id": "10.1016/j.commatsci.2024.113137",
-    "why": "Shows a surface effect in small nanodots altering skyrmion stability; adjacent to crossover peaks.",
-    "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
-   },
-   {
-    "id": "10.1103/PhysRevApplied.22.024036",
-    "why": "Shows dot size modulates skyrmion states in multilayer nanodots, supporting that confinement matters.",
-    "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
-   }
-  ],
-  "cause:DC2": [
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Maps B and DMI parameter space with thermal Monte Carlo, but on a kagome lattice; adjacent to the unmapped K and h dependence.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   },
-   {
-    "id": "10.1103/physrevb.105.014414",
-    "why": "Studies interlayer exchange effects on skyrmions in multilayers; adjacent for K and h dependence.",
-    "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
-   },
-   {
-    "id": "10.1002/advs.202105452",
-    "why": "Anisotropy shapes a phase diagram in a centrosymmetric magnet; adjacent, not a DMI multilayer disk.",
-    "quote": "observed intricate magnetic phase diagram is successfully reproduced by the theoretical framework considering the four‐spin interaction mediated by itinerant electrons and magnetic anisotropy"
-   }
-  ],
-  "cause:DC3": [
-   {
-    "id": "10.1016/j.jocs.2024.102357",
-    "why": "GPU gives up to 25-fold speedup over multi-core CPUs for spin simulations, supporting CPU cost as a bottleneck.",
-    "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
-   },
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "GPU Metropolis Monte Carlo with annealing for magnetic nanodots; supports the cost of CPU Metropolis cooling.",
-    "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
-   },
-   {
-    "id": "10.1063/5.0172657",
-    "why": "Multi-GPU atomistic simulations reduce time; supports CPU limits.",
-    "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
-   }
-  ],
-  "pillar:P1": [
-   {
-    "id": "10.1103/PhysRevB.110.134430",
-    "why": "Monte Carlo reveals a weak first-order transition in the precursor phase; adjacent: bulk skyrmion crystals, not peak splitting in confined disks.",
-    "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
-   },
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Thermal Monte Carlo of DMI textures; adjacent, not a confined multilayer disk.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   },
-   {
-    "id": "10.1088/1361-648x/ae8496",
-    "why": "Monte Carlo study of specific heat versus DMI strength in a 2D model; adjacent, no confinement or multilayers.",
-    "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
-   }
-  ],
-  "pillar:P2": [
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Confinement lowers the field needed for chiral texture formation; supports that a confinement threshold exists.",
-    "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
-   },
-   {
-    "id": "10.1016/j.commatsci.2024.113137",
-    "why": "Surface effect in nanodots stabilizes skyrmions at low field; adjacent for a threshold in D.",
-    "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
-   },
-   {
-    "id": "10.1103/PhysRevApplied.22.024036",
-    "why": "Multilayer nanodot skyrmion states depend on dot size; adjacent: experimental, not a D* threshold.",
-    "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
-   }
-  ],
-  "pillar:P4": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "Reports GPU Monte Carlo with annealing of nanodots without altering the physics; supports GPU cost gains.",
-    "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
-   },
-   {
-    "id": "10.1016/j.jocs.2024.102357",
-    "why": "Reports GPU speedups over multi-core CPUs for spin simulations.",
-    "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
-   },
-   {
-    "id": "10.1063/5.0172657",
-    "why": "Multi-GPU speedups for atomistic spin simulations.",
-    "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
-   }
-  ],
-  "hypothesis:H1": [
-   {
-    "id": "10.1103/PhysRevB.110.134430",
-    "why": "Weak first-order transition in the skyrmion precursor phase; adjacent: no direct measurement of peak splitting in confined disks.",
-    "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
-   },
-   {
-    "id": "10.1088/1361-648x/ae8496",
-    "why": "Specific-heat tracking against DMI strength in a 2D model; adjacent, not a splitting in disks.",
-    "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
-   },
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Thermal fluctuation Monte Carlo of DMI phases; adjacent, no confined multilayers.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   }
-  ],
-  "hypothesis:H2": [
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Explores field and DMI parameter space with thermal Monte Carlo, supporting parameter dependence; anisotropy not covered.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   },
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Confinement lowers the field needed for skyrmions, supporting field dependence of the threshold.",
-    "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
-   },
-   {
-    "id": "10.1103/physrevb.105.014414",
-    "why": "Interlayer exchange affects multilayer skyrmion stability; adjacent for K and h.",
-    "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
-   }
-  ],
-  "hypothesis:H3": [
-   {
-    "id": "10.1103/PhysRevApplied.22.024036",
-    "why": "Observes target skyrmions and size-modulated states in multilayer nanodots, which H3 compares with simulations.",
-    "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
-   },
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Simulations qualitatively consistent with experimental data, the same type of comparison.",
-    "quote": "Our simulation data are qualitatively consistent with reported experimental data on skyrmion stabilization induced by tensile strains applied to a thin plate of the chiral magnet"
-   },
-   {
-    "id": "10.1016/j.commatsci.2024.113137",
-    "why": "Simulated nanodot textures explain observed skyrmion morphologies; a related precedent for qualitative comparison.",
-    "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
-   }
-  ],
-  "hypothesis:H4": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "GPU Monte Carlo with annealing does not alter the physics; supports equivalence, but is not a CPU-GPU statistical test.",
-    "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
-   },
-   {
-    "id": "10.1016/j.jocs.2024.102357",
-    "why": "Compares GPU with CPU speedups, but not statistical equivalence of observables.",
-    "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
-   },
-   {
-    "id": "10.1063/5.0172657",
-    "why": "Reports multi-GPU scaling; supports the cost side, not equivalence.",
-    "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
-   }
-  ],
-  "layer:Layer 1: Model": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "Same Hamiltonian terms as the proposal: exchange, DMI, anisotropy and Zeeman field.",
-    "quote": "extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshinskii–Moriya interaction, magnetocrystalline anisotropy, and the Zeeman field"
-   },
-   {
-    "id": "10.1103/physrevb.110.104430",
-    "why": "Atomistic Monte Carlo of multilayer stacks supports the layered atomistic model.",
-    "quote": "systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations"
-   },
-   {
-    "id": "10.1103/revmodphys.95.015003",
-    "why": "Review establishing DMI as the origin of chiral magnetism.",
-    "quote": "The DMI interaction is responsible for chiral magnetism, spin-textured skyrmions, and magnetoelectric effects in multiferroic materials"
-   }
-  ],
-  "layer:Layer 2: Protocol": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "Metropolis-Hastings with simulated annealing in GPU Monte Carlo; same protocol family.",
-    "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
-   },
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Large-scale thermal Monte Carlo of DMI phases.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   },
-   {
-    "id": "10.1103/physrevb.110.104430",
-    "why": "Atomistic Monte Carlo of multilayer skyrmions.",
-    "quote": "systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations"
-   }
-  ],
-  "layer:Layer 3: Observables": [
-   {
-    "id": "10.1103/PhysRevB.110.134430",
-    "why": "Monte Carlo maps skyrmion counting number in the temperature-field plane; adjacent for the topological charge.",
-    "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
-   },
-   {
-    "id": "10.1088/1361-648x/ae8496",
-    "why": "Documents energy and specific heat against temperature and DMI strength; adjacent for C_v.",
-    "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
-   }
-  ],
-  "layer:Layer 4: Implementation": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "GPU Metropolis Monte Carlo for nanodot Hamiltonians.",
-    "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
-   },
-   {
-    "id": "10.1016/j.jocs.2024.102357",
-    "why": "GPU speedups over CPUs.",
-    "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
-   },
-   {
-    "id": "10.1063/5.0172657",
-    "why": "Multi-GPU atomistic simulation.",
-    "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
-   }
-  ],
-  "equation:1": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "The same exchange, DMI, anisotropy and Zeeman terms.",
-    "quote": "extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshinskii–Moriya interaction, magnetocrystalline anisotropy, and the Zeeman field"
-   },
-   {
-    "id": "10.1103/physrevb.110.104430",
-    "why": "Atomistic multilayer Monte Carlo model with exchange between layers.",
-    "quote": "systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations"
-   },
-   {
-    "id": "10.1103/physrevb.105.014414",
-    "why": "Interlayer exchange coupling in multilayers.",
-    "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
-   }
-  ],
-  "equation:2": [
-   {
-    "id": "10.1103/revmodphys.95.015003",
-    "why": "Review of DMI as antisymmetric exchange; supports the interfacial vector form.",
-    "quote": "The inclusion of antisymmetric exchange, also known as the Dzyaloshinskii--Moriya interaction (DMI), promotes an orthogonal arrangement between spins"
-   },
-   {
-    "id": "10.1126/sciadv.ade6836",
-    "why": "Interfacial DMI in a broken inversion symmetry system.",
-    "quote": "investigate an unconventional electric field effect on interfacial DMI, skyrmion helicity, and skyrmion dynamics in a system with broken inversion symmetry"
-   }
-  ],
-  "experiment:E1": [
-   {
-    "id": "10.1103/PhysRevB.110.134430",
-    "why": "Weak first-order transition in the precursor phase; adjacent to peak splitting.",
-    "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
-   },
-   {
-    "id": "10.1088/1361-648x/ae8496",
-    "why": "Specific heat versus DMI strength.",
-    "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
-   },
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Thermal Monte Carlo of DMI phases.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   }
-  ],
-  "experiment:E2": [
-   {
-    "id": "10.1103/physrevb.109.064426",
-    "why": "Scans field and DMI parameter space.",
-    "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
-   },
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Confinement lowers the field needed.",
-    "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
-   },
-   {
-    "id": "10.1103/physrevb.105.014414",
-    "why": "Interlayer exchange dependence.",
-    "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
-   }
-  ],
-  "experiment:E3": [
-   {
-    "id": "10.1103/PhysRevB.110.134430",
-    "why": "Phase mapping with skyrmion counting number; supports topological-charge texture assignment.",
-    "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
-   },
-   {
-    "id": "10.1038/s41467-025-58529-4",
-    "why": "Topological charge characterizes textures.",
-    "quote": "Magnetic skyrmionic structures, including magnetic skyrmions and antiskyrmions, are characterized by swirling spin textures with non-trivial topologies"
-   },
-   {
-    "id": "10.1103/PhysRevApplied.22.024036",
-    "why": "Multilayer nanodots with target skyrmions.",
-    "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
-   }
-  ],
-  "experiment:E4": [
-   {
-    "id": "10.1016/j.matdes.2026.116816",
-    "why": "GPU Monte Carlo without altering the physics.",
-    "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
-   },
-   {
-    "id": "10.1016/j.jocs.2024.102357",
-    "why": "GPU speedups over CPU.",
-    "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
-   },
-   {
-    "id": "10.1063/5.0172657",
-    "why": "Multi-GPU speedups.",
-    "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
-   }
-  ],
-  "experiment:E5": [
-   {
-    "id": "10.1103/PhysRevApplied.22.024036",
-    "why": "Imaged multilayer nanodots as comparison.",
-    "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
-   },
-   {
-    "id": "10.1016/j.jmmm.2023.170819",
-    "why": "Simulations qualitatively consistent with experimental data, the same type of comparison.",
-    "quote": "Our simulation data are qualitatively consistent with reported experimental data on skyrmion stabilization induced by tensile strains applied to a thin plate of the chiral magnet"
-   },
-   {
-    "id": "10.1016/j.commatsci.2024.113137",
-    "why": "Simulated morphologies explain observed ones.",
-    "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
-   }
-  ]
- }
+  "schema": 1,
+  "ideas": {
+    "problem:central": [
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Numerical study of confinement in small thin plates; shows boundary effects reshape chiral textures, but does not study thermodynamic peaks of multilayer disks.",
+        "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+      },
+      {
+        "id": "10.1016/j.commatsci.2024.113137",
+        "why": "Nanodot Monte Carlo study showing surface/confinement effects on skyrmions; adjacent: no specific-heat or susceptibility peaks.",
+        "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
+      },
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Monte Carlo finds a weak first-order transition in the skyrmion precursor phase; bulk 2D, not confined disks, so adjacent.",
+        "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
+      },
+      {
+        "id": "10.1103/PhysRevApplied.22.024036",
+        "why": "Experimental multilayer nanodots with size-dependent skyrmion states; confirms the confined multilayer system, not its thermodynamic peaks.",
+        "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
+      }
+    ],
+    "cause:DC1": [
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Treats confinement of chiral textures in nanodomains; supports that edges matter, while peak structure is not addressed.",
+        "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+      },
+      {
+        "id": "10.1016/j.commatsci.2024.113137",
+        "why": "Shows a surface effect in small nanodots altering skyrmion stability; adjacent to crossover peaks.",
+        "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
+      },
+      {
+        "id": "10.1103/PhysRevApplied.22.024036",
+        "why": "Shows dot size modulates skyrmion states in multilayer nanodots, supporting that confinement matters.",
+        "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
+      }
+    ],
+    "cause:DC2": [
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Maps B and DMI parameter space with thermal Monte Carlo, but on a kagome lattice; adjacent to the unmapped K and h dependence.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      },
+      {
+        "id": "10.1103/physrevb.105.014414",
+        "why": "Studies interlayer exchange effects on skyrmions in multilayers; adjacent for K and h dependence.",
+        "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
+      },
+      {
+        "id": "10.1002/advs.202105452",
+        "why": "Anisotropy shapes a phase diagram in a centrosymmetric magnet; adjacent, not a DMI multilayer disk.",
+        "quote": "observed intricate magnetic phase diagram is successfully reproduced by the theoretical framework considering the four‐spin interaction mediated by itinerant electrons and magnetic anisotropy"
+      }
+    ],
+    "cause:DC3": [
+      {
+        "id": "10.1016/j.jocs.2024.102357",
+        "why": "GPU gives up to 25-fold speedup over multi-core CPUs for spin simulations, supporting CPU cost as a bottleneck.",
+        "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
+      },
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "GPU Metropolis Monte Carlo with annealing for magnetic nanodots; supports the cost of CPU Metropolis cooling.",
+        "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
+      },
+      {
+        "id": "10.1063/5.0172657",
+        "why": "Multi-GPU atomistic simulations reduce time; supports CPU limits.",
+        "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
+      }
+    ],
+    "pillar:P1": [
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Monte Carlo reveals a weak first-order transition in the precursor phase; adjacent: bulk skyrmion crystals, not peak splitting in confined disks.",
+        "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
+      },
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Thermal Monte Carlo of DMI textures; adjacent, not a confined multilayer disk.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      },
+      {
+        "id": "10.1088/1361-648x/ae8496",
+        "why": "Monte Carlo study of specific heat versus DMI strength in a 2D model; adjacent, no confinement or multilayers.",
+        "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
+      }
+    ],
+    "pillar:P2": [
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Confinement lowers the field needed for chiral texture formation; supports that a confinement threshold exists.",
+        "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+      },
+      {
+        "id": "10.1016/j.commatsci.2024.113137",
+        "why": "Surface effect in nanodots stabilizes skyrmions at low field; adjacent for a threshold in D.",
+        "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
+      },
+      {
+        "id": "10.1103/PhysRevApplied.22.024036",
+        "why": "Multilayer nanodot skyrmion states depend on dot size; adjacent: experimental, not a D* threshold.",
+        "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
+      }
+    ],
+    "pillar:P4": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "Reports GPU Monte Carlo with annealing of nanodots without altering the physics; supports GPU cost gains.",
+        "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
+      },
+      {
+        "id": "10.1016/j.jocs.2024.102357",
+        "why": "Reports GPU speedups over multi-core CPUs for spin simulations.",
+        "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
+      },
+      {
+        "id": "10.1063/5.0172657",
+        "why": "Multi-GPU speedups for atomistic spin simulations.",
+        "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
+      }
+    ],
+    "hypothesis:H1": [
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Weak first-order transition in the skyrmion precursor phase; adjacent: no direct measurement of peak splitting in confined disks.",
+        "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
+      },
+      {
+        "id": "10.1088/1361-648x/ae8496",
+        "why": "Specific-heat tracking against DMI strength in a 2D model; adjacent, not a splitting in disks.",
+        "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
+      },
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Thermal fluctuation Monte Carlo of DMI phases; adjacent, no confined multilayers.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      }
+    ],
+    "hypothesis:H2": [
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Explores field and DMI parameter space with thermal Monte Carlo, supporting parameter dependence; anisotropy not covered.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      },
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Confinement lowers the field needed for skyrmions, supporting field dependence of the threshold.",
+        "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+      },
+      {
+        "id": "10.1103/physrevb.105.014414",
+        "why": "Interlayer exchange affects multilayer skyrmion stability; adjacent for K and h.",
+        "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
+      }
+    ],
+    "hypothesis:H3": [
+      {
+        "id": "10.1103/PhysRevApplied.22.024036",
+        "why": "Observes target skyrmions and size-modulated states in multilayer nanodots, which H3 compares with simulations.",
+        "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
+      },
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Simulations qualitatively consistent with experimental data, the same type of comparison.",
+        "quote": "Our simulation data are qualitatively consistent with reported experimental data on skyrmion stabilization induced by tensile strains applied to a thin plate of the chiral magnet"
+      },
+      {
+        "id": "10.1016/j.commatsci.2024.113137",
+        "why": "Simulated nanodot textures explain observed skyrmion morphologies; a related precedent for qualitative comparison.",
+        "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
+      }
+    ],
+    "hypothesis:H4": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "GPU Monte Carlo with annealing does not alter the physics; supports equivalence, but is not a CPU-GPU statistical test.",
+        "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
+      },
+      {
+        "id": "10.1016/j.jocs.2024.102357",
+        "why": "Compares GPU with CPU speedups, but not statistical equivalence of observables.",
+        "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
+      },
+      {
+        "id": "10.1063/5.0172657",
+        "why": "Reports multi-GPU scaling; supports the cost side, not equivalence.",
+        "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
+      }
+    ],
+    "layer:Layer 1: Model": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "Same Hamiltonian terms as the proposal: exchange, DMI, anisotropy and Zeeman field.",
+        "quote": "extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshinskii–Moriya interaction, magnetocrystalline anisotropy, and the Zeeman field"
+      },
+      {
+        "id": "10.1103/physrevb.110.104430",
+        "why": "Atomistic Monte Carlo of multilayer stacks supports the layered atomistic model.",
+        "quote": "systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations"
+      },
+      {
+        "id": "10.1103/revmodphys.95.015003",
+        "why": "Review establishing DMI as the origin of chiral magnetism.",
+        "quote": "The DMI interaction is responsible for chiral magnetism, spin-textured skyrmions, and magnetoelectric effects in multiferroic materials"
+      }
+    ],
+    "layer:Layer 2: Protocol": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "Metropolis-Hastings with simulated annealing in GPU Monte Carlo; same protocol family.",
+        "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
+      },
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Large-scale thermal Monte Carlo of DMI phases.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      },
+      {
+        "id": "10.1103/physrevb.110.104430",
+        "why": "Atomistic Monte Carlo of multilayer skyrmions.",
+        "quote": "systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations"
+      }
+    ],
+    "layer:Layer 3: Observables": [
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Monte Carlo maps skyrmion counting number in the temperature-field plane; adjacent for the topological charge.",
+        "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
+      },
+      {
+        "id": "10.1088/1361-648x/ae8496",
+        "why": "Documents energy and specific heat against temperature and DMI strength; adjacent for C_v.",
+        "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
+      }
+    ],
+    "layer:Layer 4: Implementation": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "GPU Metropolis Monte Carlo for nanodot Hamiltonians.",
+        "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
+      },
+      {
+        "id": "10.1016/j.jocs.2024.102357",
+        "why": "GPU speedups over CPUs.",
+        "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
+      },
+      {
+        "id": "10.1063/5.0172657",
+        "why": "Multi-GPU atomistic simulation.",
+        "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
+      }
+    ],
+    "equation:1": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "The same exchange, DMI, anisotropy and Zeeman terms.",
+        "quote": "extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshinskii–Moriya interaction, magnetocrystalline anisotropy, and the Zeeman field"
+      },
+      {
+        "id": "10.1103/physrevb.110.104430",
+        "why": "Atomistic multilayer Monte Carlo model with exchange between layers.",
+        "quote": "systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations"
+      },
+      {
+        "id": "10.1103/physrevb.105.014414",
+        "why": "Interlayer exchange coupling in multilayers.",
+        "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
+      }
+    ],
+    "equation:2": [
+      {
+        "id": "10.1038/s41567-022-01638-4",
+        "why": "B20-type FeGe is a cubic chiral magnet, the class whose bulk DMI has the DM vector along the bond, the form of Eq. 2 evaluated by the CPU code.",
+        "quote": "an exceptionally thin film of the cubic chiral magnet of B20-type FeGe observed using transmission electron microscopy"
+      },
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Monte Carlo study of a confined chiral-magnet plate using a bulk DMI coupling, the same class of lattice model and DMI form as Eq. 2.",
+        "quote": "This stabilization occurs due to the bulk anisotropic DMI coupling constant caused by lattice deformations"
+      },
+      {
+        "id": "10.1103/revmodphys.95.015003",
+        "why": "Review of DMI as antisymmetric exchange promoting orthogonal spin arrangements, the general term that Eq. 2 specifies.",
+        "quote": "The inclusion of antisymmetric exchange, also known as the Dzyaloshinskii--Moriya interaction (DMI), promotes an orthogonal arrangement between spins"
+      }
+    ],
+    "experiment:E1": [
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Weak first-order transition in the precursor phase; adjacent to peak splitting.",
+        "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
+      },
+      {
+        "id": "10.1088/1361-648x/ae8496",
+        "why": "Specific heat versus DMI strength.",
+        "quote": "we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength"
+      },
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Thermal Monte Carlo of DMI phases.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      }
+    ],
+    "experiment:E2": [
+      {
+        "id": "10.1103/physrevb.109.064426",
+        "why": "Scans field and DMI parameter space.",
+        "quote": "We then study the effect of thermal fluctuations thanks to large-scale Monte Carlo simulations and explore the entire parameter space with a magnetic field $B$, in-plane ${D}^{xy}$, and out-of-plane $D{}^{z}$ Dzyaloshinskii-Moriya interactions"
+      },
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Confinement lowers the field needed.",
+        "quote": "zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+      },
+      {
+        "id": "10.1103/physrevb.105.014414",
+        "why": "Interlayer exchange dependence.",
+        "quote": "rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling"
+      }
+    ],
+    "experiment:E3": [
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Phase mapping with skyrmion counting number; supports topological-charge texture assignment.",
+        "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $ΔS_m$ when the system enters into the skyrmion crystal phase"
+      },
+      {
+        "id": "10.1038/s41467-025-58529-4",
+        "why": "Topological charge characterizes textures.",
+        "quote": "Magnetic skyrmionic structures, including magnetic skyrmions and antiskyrmions, are characterized by swirling spin textures with non-trivial topologies"
+      },
+      {
+        "id": "10.1103/PhysRevApplied.22.024036",
+        "why": "Multilayer nanodots with target skyrmions.",
+        "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
+      }
+    ],
+    "experiment:E4": [
+      {
+        "id": "10.1016/j.matdes.2026.116816",
+        "why": "GPU Monte Carlo without altering the physics.",
+        "quote": "a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis–Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics"
+      },
+      {
+        "id": "10.1016/j.jocs.2024.102357",
+        "why": "GPU speedups over CPU.",
+        "quote": "We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both"
+      },
+      {
+        "id": "10.1063/5.0172657",
+        "why": "Multi-GPU speedups.",
+        "quote": "micromagnetic and atomistic spin dynamics simulations can use multiple GPUs in order to reduce computation time, but also to allow for a larger simulation size than is possible on a single GPU"
+      }
+    ],
+    "experiment:E5": [
+      {
+        "id": "10.1103/PhysRevApplied.22.024036",
+        "why": "Imaged multilayer nanodots as comparison.",
+        "quote": "Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes"
+      },
+      {
+        "id": "10.1016/j.jmmm.2023.170819",
+        "why": "Simulations qualitatively consistent with experimental data, the same type of comparison.",
+        "quote": "Our simulation data are qualitatively consistent with reported experimental data on skyrmion stabilization induced by tensile strains applied to a thin plate of the chiral magnet"
+      },
+      {
+        "id": "10.1016/j.commatsci.2024.113137",
+        "why": "Simulated morphologies explain observed ones.",
+        "quote": "Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field"
+      }
+    ],
+    "equation:3": [
+      {
+        "id": "10.1103/PhysRevB.110.134430",
+        "why": "Monte Carlo spin-Hamiltonian study of Neel and Bloch skyrmions, the two texture types that Eq. 3 relates; the equivalence itself is derived in the proposal, not in this reference.",
+        "quote": "Néel, Bloch and anti skyrmions. Using Monte Carlo calculations based on spin Hamiltonians"
+      },
+      {
+        "id": "10.1126/sciadv.ade6836",
+        "why": "Links interfacial DMI to skyrmion helicity, the only attribute that differs between the two forms related by Eq. 3.",
+        "quote": "investigate an unconventional electric field effect on interfacial DMI, skyrmion helicity, and skyrmion dynamics in a system with broken inversion symmetry"
+      }
+    ]
+  }
 }

@@ -2,7 +2,7 @@
   "title": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction",
   "target_journal": "unspecified",
   "authors": "No author assigned",
-  "trl": "Phase 4 complete (proposal r08)",
+  "trl": "Phase 4 complete (proposal r09)",
   "executive_summary": "A classical extended Heisenberg model on a confined disk of radius $R = 20$ made of $N = 5$ exchange-coupled ferromagnetic layers, with interfacial DMI $D$, cubic anisotropy $K$ and Zeeman field $h$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. The proposal predicts that above a threshold $D^*(K, h)$ the single specific-heat and susceptibility peak splits into a sequence of peaks tied to chiral textures, and compares a validated JAX GPU implementation with the CPU one in cost.",
   "novelty": {
     "problem_statement": "Unassigned specific-heat and susceptibility peak structure of finite-temperature chiral crossovers in confined multilayer nanodisks with interfacial Dzyaloshinskii-Moriya interaction",
@@ -121,7 +121,34 @@
   },
   "contribution_type": {
     "type": "Use-Inspired",
-    "why": "H1 predicts that above D*(K,h) at R=20 the single specific-heat and susceptibility peak splits into a sequence of peaks tied to chiral textures. H3 predicts that the simulated textures reproduce the morphologies seen in multilayer nanodisks. Eq. (1) is the standard Heisenberg+DMI+cubic-K Hamiltonian, and the JAX GPU Monte Carlo is an existing implementation. The contribution is a design built for a physical use case (confined multilayer nanodisks), not a new ML method or theory."
+    "why": "The r09 change is a correctness fix tied to a physical use case: Eq. 2 now matches the bulk-type DMI evaluated by the CPU code, and Eq. 3 is a short exact rotation identity (pi/2 about z) linking it to the interfacial form, not a new theorem. H1 (peak splitting above D*(K,h) at R=20) and H3 (textures match multilayer nanodisk morphologies) target confined multilayer nanodisks with standard Heisenberg+DMI+cubic-K physics, so the type stays Use-Inspired.",
+    "affinity": [
+      {
+        "type": "Use-Inspired",
+        "score": 82,
+        "reason": "Real physical use case (confined 5-layer DMI nanodisks); design fits it via CPU/JAX Monte Carlo and a stored cooling protocol; H3 ties to observed morphologies. Domain terms need explaining for an ML reader."
+      },
+      {
+        "type": "General",
+        "score": 40,
+        "reason": "Fits the generic criteria of method, experiments and comparison (CPU vs JAX GPU), but no new ML method or broad benchmark is proposed."
+      },
+      {
+        "type": "Concept & Feasibility",
+        "score": 38,
+        "reason": "Single radius R=20 and a protocol-selected texture set make it partly exploratory, but the claims are scoped to a concrete system rather than a new approach to a problem."
+      },
+      {
+        "type": "Theory",
+        "score": 22,
+        "reason": "Eq. 3 is an exact equivalence proved in a few lines, but it is a consistency check on the Hamiltonian, not a new proof technique or theorem."
+      },
+      {
+        "type": "Negative Results",
+        "score": 5,
+        "reason": "No hypothesis is reported unsupported; the proposal predicts a positive splitting and texture match, with no deeper negative analysis."
+      }
+    ]
   },
   "conceptual_map": {
     "layers": [
