@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1016/j.matdes.2026.116816",
+  "resolver": "openalex",
+  "metadata_digest": "f6e55367be3d9385032d4d7d8889eb71125d035584b68492d68035d085263e5d",
+  "title": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+  "doi": "https://doi.org/10.1016/j.matdes.2026.116816",
+  "year": 2026,
+  "full_text_url": "https://doi.org/10.1016/j.matdes.2026.116816",
+  "authors": [
+    "Juan Sebasti\u00e1n M\u00e9ndez-Rond\u00f3n",
+    "Mar\u00eda Isabel Garc\u00eda-Quimbayo",
+    "Andr\u00e9s Marino \u00c1lvarez-Meza",
+    "Jorge Montes-Monsalve",
+    "J.D. Agudelo-Giraldo"
+  ],
+  "venue": "Materials & Design",
+  "abstract": "Magnetic nanodots host topological spin textures whose stability is dictated by an extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshinskii\u2013Moriya interaction, magnetocrystalline anisotropy, and the Zeeman field. Inferring these atomistic parameters from two-dimensional magnetization images underpins the design of functional magnetic materials, yet it remains an ill-posed inverse problem: under certain external conditions and transient states, configurations relax into noisy, weakly discriminative textures that render the dataset ill-conditioned. Deep-learning estimators act as opaque black boxes and rely on slow atomistic simulations. We propose an explainable regression methodology whose novelty lies in data generation and interpretability: a matrix decomposition of the extended Hamiltonian enables GPU-accelerated Metropolis\u2013Hastings Monte Carlo with simulated annealing, accelerating computation without altering the underlying physics, while Regression Activation Maps (RAMs), a novel error-based attribution metric, turn the network into a traceable gray-box model. Trained on several configurations, convolutional and Vision Transformer regressors reliably recover the physical parameters from simulated nanodot images, while the higher-order exchange constants remain bounded by the intrinsic identifiability limits of the s z projection. Comparing both families through their attention maps and accuracy-versus-size trade-off, RAMs isolate the chiral domain walls and skyrmion cores driving predictions."
+}
