@@ -66,11 +66,23 @@ the operator deletes by hand, per the operator's own ruling); and `venue`
 journal under `paper/venues/<slug>/`: `select`, `requirements`, `acquire`,
 `diff`, `plan`, `approve`, `build`, `status`, `list`; `paper_venue.py` does
 every real read and write, and never writes `paper/main.tex` or `sections/`
--- text changes the plan calls for go through `write`, after `approve`). Left
+-- text changes the plan calls for go through `write`, after `approve`); and
+`translate` (from `manuscript-translation-es` -- the Spanish translation of
+the finished English paper under `paper/translations/<lang>/`: `plan`,
+`store`, `build`, `audit`, `status`; `paper_translate.py` does every real
+read and write and never writes `paper/main.tex`). Left
 extensible on purpose; nothing here assumes it is the last verb this file
 will ever grow.
 """
 from __future__ import annotations
+
+import sys as _floor_sys
+if _floor_sys.version_info < (3, 11):  # the package floor (pyproject requires-python >=3.11)
+    _floor_sys.stdout.write('{"ok": false, "error": "PYTHON_VERSION_UNSUPPORTED", "message": "this skill needs '
+                            'Python 3.11+; the running interpreter is %d.%d. Run it with the workspace '
+                            'environment (.micromamba/envs/papersmith/bin/python) or the smith interpreter."}\n'
+                            % _floor_sys.version_info[:2])
+    raise SystemExit(2)
 
 import argparse
 import hashlib
@@ -117,7 +129,13 @@ import paper_venue  # noqa: E402 -- journal-finder, S9-S11: the `venue` verb gro
 import paper_separation  # noqa: E402 -- the-whole-cut-is-argued-before-any-section-is-claimed, U1: the pure claimable-section/score-cut core; wired to the `separate` verb in U2 (`compute_separation`/`cmd_separate` below); raises no `Refused` of its own
 import paper_ai_metrics  # noqa: E402 -- closing-sections-and-manuscript-graphs S4: writing-quality metrics (cadence, overused phrasing, lexical diversity) and F5 invariant checks; never an AI-detection score
 import paper_language  # noqa: E402 -- manuscript-polish-0-54 S4: the English-only manuscript scan `write` refuses on and `verify`'s `language` check reports; raises no `Refused` of its own
+import paper_style_es  # noqa: E402,F401 -- manuscript-translation-es T1: the Spanish readability index and the EN->ES fidelity check `translate` runs; raises no `Refused` of its own
+import paper_translate  # noqa: E402 -- manuscript-translation-es T2: the `translate` verb group (plan, store, build, audit, status) under paper/translations/<lang>/; never writes paper/main.tex
 import paper_place  # noqa: E402 -- figure-and-table-quality T2 (S2-S4): the print-quality gate `place` runs before copying a measured figure (text layer, background, margins, in-figure title, printed font floor)
+import paper_review  # noqa: E402 -- the final judge's rounds, read by the dashboard's panel
+import paper_reorder  # noqa: E402 -- daprosero-backlog S6.4 (#184 item 4): `reorder` moves canonical back-matter blocks into the order `verify`'s back-matter-order check expects
+import paper_frame  # noqa: E402 -- paper-frame-venue-front-matter S2: `skeleton --frame` writes the canonical document frame around the blocks; `write` reuses its heading check (`DRAFT_SECTION_HEADING`)
+import paper_coherence  # noqa: E402 -- daprosero-backlog T5: `verify`'s caption and coherence checks; imported for the roster derivation and ModuleCompletenessTests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_core" / "implementation"))
 from impl_refusals import Refused  # noqa: E402
@@ -128,29 +146,20 @@ from impl_refusals import Refused  # noqa: E402
 #: bare relative name.
 CLI_PATH = Path(__file__).resolve()
 
-#: The floor this skill's own scripts need, MEASURED rather than picked:
-#: every one of the 31 shipped `paper_*.py` modules (and the shared
-#: `impl_refusals.py` under `_core/implementation/`) opens with `from
-#: __future__ import annotations` (PEP 563, 3.7+) -- the highest-versioned
-#: feature any of them uses. Scanned for and found nowhere in this skill's
-#: own scripts: the walrus operator, `match`/`case`, a PEP 604 `X | Y`
-#: outside an annotation, the dict-union `|` operator, `str.removeprefix`/
-#: `removesuffix`, `pathlib.Path.is_relative_to`. A future change that adds
-#: any of those moves this number; nothing here should be read as a
-#: forecast of what this skill will always need. This is the same
-#: `SKILL_PYTHON_FLOOR` shape `implementation_engine.py` already carries
-#: for its own layout templates, applied here to this skill's own
-#: interpreter instead of a target's.
-SKILL_PYTHON_FLOOR: tuple[int, int] = (3, 7)
+#: The floor this skill's scripts are run under: the package's own
+#: (`pyproject.toml` requires-python >=3.11, #184 item 5). The module-level
+#: guard at the top of this file refuses an older interpreter before any
+#: import; `_require_supported_python` repeats the comparison inside `main`
+#: so it stays provable with a patched `sys.version_info`.
+SKILL_PYTHON_FLOOR: tuple[int, int] = (3, 11)
 
 
 def _require_supported_python() -> None:
     """Refuses by name instead of a bare traceback naming a module the
     caller never asked about -- exactly the gap this skill shipped with no
-    declared floor at all until now. A pre-3.7 interpreter cannot even
-    PARSE this file to reach this call (`from __future__ import
-    annotations` is itself the 3.7+ syntax feature that makes every other
-    module's annotations safe to write), so this comparison can only ever
+    declared floor at all until now. An interpreter below the floor is
+    already stopped by the module-level guard at the top of this file,
+    before any import, so this comparison can only ever
     be exercised by an interpreter capable enough to load the file but
     told, at runtime, that it is older (`PythonFloorGuardTests`,
     `tests/test_paper_writing.py` -- there is no other way to prove the
@@ -206,6 +215,9 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "BLOCK_ID_MALFORMED": INVOCATION_DEFECT,
     # --- marker grammar --------------------------------------------------
     "MARKER_MALFORMED": WORK_STATE,
+    # --- #185: `--expect-digest` on substitute, humanize --apply and write:
+    # the block's recorded digest moved since the caller read it ----------
+    "BLOCK_CHANGED_SINCE_READ": WORK_STATE,
     "BLOCK_DUPLICATED": WORK_STATE,
     "BLOCK_UNPAIRED": WORK_STATE,
     "BLOCK_NESTED": WORK_STATE,
@@ -401,6 +413,12 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "EVIDENCE_ID_UNKNOWN": WORK_STATE,
     "FACT_NOT_LICENSED": WORK_STATE,
     "STRUCTURAL_CARRIES_CLAIM": WORK_STATE,
+    # `declaration:<id>` (paper_bindings.py): licensing, recorded value,
+    # verbatim presence, and no token outside the value.
+    "DECLARATION_NOT_LICENSED": WORK_STATE,
+    "DECLARATION_UNDECLARED": WORK_STATE,
+    "DECLARATION_VALUE_ABSENT": WORK_STATE,
+    "DECLARATION_CARRIES_CLAIM": WORK_STATE,
     "MODE_VIOLATION": WORK_STATE,
     # --- the contract audit: verbatim Disqualifiers, verdict reconciliation
     # (paper_audit.py; WU1) ------------------------------------------------
@@ -565,6 +583,9 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "SEPARATION_SECTION_OVERLAP": WORK_STATE,
     "SEPARATION_SECTION_ORPHANED": WORK_STATE,
     "SEPARATION_NOTATION_GAP": WORK_STATE,
+    # A `"shares": true` assignment names a section no non-sharing
+    # assignment of the same cut claims -- a share never covers a section.
+    "SEPARATION_SHARE_UNCLAIMED": WORK_STATE,
     # --- the-whole-cut-is-argued-before-any-section-is-claimed, U3/U4: round
     # persistence (`paper_declarations.record_separation_round`/`read_
     # separation_rounds`, a fourth `declarations`-region record kind) and the
@@ -632,6 +653,24 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "PLAN_HASH_MISMATCH": INVOCATION_DEFECT,
     "STATEMENT_EMPTY": INVOCATION_DEFECT,
     "PLAN_NOT_APPROVED": WORK_STATE,
+    "TITLE_BLOCK_UNPARSEABLE": WORK_STATE,
+    "HIGHLIGHTS_UNPARSEABLE": WORK_STATE,
+    # --- manuscript-translation-es: the `translate` verb group
+    # (paper_translate.py). `PAPER_ABSENT`, `BLOCK_ABSENT`,
+    # `BLOCK_HAND_EDITED`, `BLOCK_ID_MALFORMED`, `CONTENT_CARRIES_MARKER`,
+    # `TARGET_UNREADABLE` and the marker codes are reused verbatim ----------
+    "TRANSLATION_LANGUAGE_UNSUPPORTED": INVOCATION_DEFECT,
+    "TRANSLATION_NO_BLOCKS": WORK_STATE,
+    "TRANSLATION_SOURCE_PLACEHOLDER": WORK_STATE,
+    "TRANSLATION_SOURCE_INCOMPLETE": WORK_STATE,
+    "TRANSLATION_NOT_PLANNED": WORK_STATE,
+    "TRANSLATION_EMPTY": INVOCATION_DEFECT,
+    "TRANSLATION_PLACEHOLDER_TEXT": INVOCATION_DEFECT,
+    "TRANSLATION_NOT_SPANISH": INVOCATION_DEFECT,
+    "TRANSLATION_FIDELITY": INVOCATION_DEFECT,
+    "TRANSLATION_INCOMPLETE": WORK_STATE,
+    "TRANSLATION_NOTHING_STORED": WORK_STATE,
+    "TRANSLATION_FRAGMENT_UNKNOWN": WORK_STATE,
     # --- writing-quality audit and style revision (ai_audit, humanize) ----
     "TARGET_REQUIRED": INVOCATION_DEFECT,
     "TARGET_UNREADABLE": INVOCATION_DEFECT,
@@ -640,6 +679,25 @@ REFUSAL_CLASSIFICATION: dict[str, str] = {
     "BLOCK_UNKNOWN": WORK_STATE,
     "F5_INVARIANT_VIOLATION": WORK_STATE,
     "TARGET_SCORE_UNMET": WORK_STATE,
+    # --- the final judge's rounds (review, paper_review.py) ---------------
+    "REVIEW_INPUT_UNREADABLE": INVOCATION_DEFECT,
+    "REVIEW_ROUND_INVALID": INVOCATION_DEFECT,
+    "REVIEW_ITEM_UNKNOWN": INVOCATION_DEFECT,
+    "REVIEW_ITEMS_MISSING": INVOCATION_DEFECT,
+    "REVIEW_FILE_INVALID": WORK_STATE,
+    # A round whose rubric does not serve the workspace's paper line is the
+    # caller's error; a line no rubric serves is the workspace's state.
+    "RUBRIC_KIND_MISMATCH": INVOCATION_DEFECT,
+    "RUBRIC_LINE_UNKNOWN": WORK_STATE,
+    # --- reorder (paper_reorder.py): no single place to move a block to ---
+    "REORDER_LAYOUT_AMBIGUOUS": WORK_STATE,
+    # --- paper-frame-venue-front-matter S2: `skeleton --frame` writes the
+    # canonical document frame (paper_frame.py), and `write` refuses a body
+    # draft carrying a section heading (paper_write.py) ---------------------
+    "FRAME_OUTSIDE_TEXT": WORK_STATE,
+    "FRAME_BLOCK_CARRIES_HEADING": WORK_STATE,
+    "FRAME_BLOCK_UNDECLARED": WORK_STATE,
+    "DRAFT_SECTION_HEADING": WORK_STATE,
 }
 
 
@@ -683,10 +741,15 @@ def cmd_substitute(args: argparse.Namespace) -> dict:
             "--body and --adopt were given together; --adopt takes no body.",
         )
     contract = Path(args.contract) if args.contract else None
+    expected = getattr(args, "expect_digest", None)
     if args.adopt:
-        return paper_block.substitute(paper_dir, args.block, adopt=True, contract=contract)
+        return paper_block.substitute(
+            paper_dir, args.block, adopt=True, contract=contract, expected_digest=expected,
+        )
     raw = sys.stdin.buffer.read() if args.body == "-" else Path(args.body).read_bytes()
-    return paper_block.substitute(paper_dir, args.block, new_body=raw, contract=contract)
+    return paper_block.substitute(
+        paper_dir, args.block, new_body=raw, contract=contract, expected_digest=expected,
+    )
 
 
 def cmd_contract(args: argparse.Namespace) -> dict:
@@ -822,7 +885,23 @@ def compute_readiness_report(
         supposed = sorted((flag_facts | flag_declarations) - (declared_facts | declared_declarations))
         if supposed:
             result["supposed"] = supposed
+        # #184 item 7: a fixed fact whose source changed since it was
+        # declared -- a warning, never a refusal.
+        stale_facts, unmeasured = _stale_facts(paper_dir)
+        if stale_facts:
+            result["stale_facts"] = stale_facts
+        if unmeasured:
+            result["stale_facts_unmeasured"] = unmeasured
     return result
+
+
+def _stale_facts(paper_dir: Path) -> tuple[dict, str | None]:
+    """`read_stale_facts`, advisory all the way down: a source that cannot be
+    digested reports why instead of failing `readiness` or `phases`."""
+    try:
+        return paper_declarations.read_stale_facts(paper_dir), None
+    except (OSError, ValueError) as exc:
+        return {}, f"stale facts could not be measured ({type(exc).__name__}: {exc})"
 
 
 def cmd_readiness(args: argparse.Namespace) -> dict:
@@ -870,6 +949,7 @@ def _skeleton_excluded_ids(corpus, *, related_work: bool, dataset_in: str) -> se
 
 def build_skeleton(
     paper_dir: Path, sections_dir: Path, *, related_work: str | None, dataset_in: str | None,
+    frame: bool = False,
 ) -> dict:
     """`skeleton`'s own logic, taking `paper_dir`/`sections_dir` directly —
     the same separation `compute_phases`/`compute_readiness_report` keep
@@ -892,8 +972,18 @@ def build_skeleton(
     refuses `SKELETON_ALREADY_DECIDED` (work-state) naming both what disk
     already records and what was requested. Already-opened ids are skipped
     — idempotent, never re-opened, never re-asked.
+
+    `frame` (`--frame`, `odd/tasks/paper-frame-venue-front-matter.md` S2)
+    then writes the canonical document frame around the blocks
+    (`paper_frame.frame_paper`), the one explicit writer of bytes outside
+    the blocks; without it this function writes through `open_block` alone,
+    exactly as before. On a paper that already has blocks, `--frame` without
+    the two answers opens nothing and only frames: the decisions are already
+    on disk. A paper with no block still needs both answers.
     """
     if related_work is None or dataset_in is None:
+        if frame and paper_block.read_status(paper_dir)["blocks"]:
+            return {"opened": [], "frame": paper_frame.frame_paper(paper_dir, sections_dir)}
         missing = [
             flag for flag, value in (
                 ("--related-work", related_work), ("--dataset-in", dataset_in),
@@ -943,6 +1033,9 @@ def build_skeleton(
         opened_ids.add(qualified_id)
         opened.append(qualified_id)
 
+    if frame:
+        return {"relatedWork": related_work_flag, "datasetPlacement": requested_placement,
+                "opened": opened, "frame": paper_frame.frame_paper(paper_dir, sections_dir)}
     return {
         "relatedWork": related_work_flag,
         "datasetPlacement": requested_placement,
@@ -955,6 +1048,7 @@ def cmd_skeleton(args: argparse.Namespace) -> dict:
     sections_dir = paper_contract.resolve_sections_dir(args.sections)
     return build_skeleton(
         paper_dir, sections_dir, related_work=args.related_work, dataset_in=args.dataset_in,
+        frame=bool(getattr(args, "frame", False)),
     )
 
 
@@ -1086,10 +1180,13 @@ def cmd_mark(args: argparse.Namespace) -> dict:
 #: `_read_separation_proposal`'s own closed key-set grammar (design.md,
 #: Interfaces / Contracts) -- the marker's own closed-grammar discipline,
 #: reused: `lineage`/`assignments` required, `concedes_to_round` optional,
-#: nothing else admitted.
+#: nothing else admitted. An assignment carries `block`/`fact`/`sections`
+#: and, optionally, `shares` (a boolean): `true` names sections the block is
+#: grounded against WITHOUT claiming them (see `compute_separation`).
 _SEPARATION_TOP_KEYS = frozenset({"lineage", "assignments", "concedes_to_round"})
 _SEPARATION_REQUIRED_TOP_KEYS = frozenset({"lineage", "assignments"})
 _SEPARATION_ASSIGNMENT_KEYS = frozenset({"block", "fact", "sections"})
+_SEPARATION_ASSIGNMENT_OPTIONAL_KEYS = frozenset({"shares"})
 
 
 def _read_separation_proposal(proposal_path: Path) -> dict:
@@ -1109,7 +1206,8 @@ def _read_separation_proposal(proposal_path: Path) -> dict:
     once this function returns cleanly.
 
     Returns `{"lineage": str, "assignments": [{"block", "fact",
-    "sections": tuple}, ...], "concedes_to_round": int|None, "root":
+    "sections": tuple[, "shares": True]}, ...], "concedes_to_round":
+    int|None, "root":
     paper_declarations.SourceRoot}` -- `root` is derived here, once, so no
     later stage re-derives it from the raw facts a second time.
     """
@@ -1163,11 +1261,16 @@ def _read_separation_proposal(proposal_path: Path) -> dict:
     seen_pairs = set()
     fact_ids = []
     for entry in raw_assignments:
-        if not isinstance(entry, dict) or set(entry) != _SEPARATION_ASSIGNMENT_KEYS:
+        if (
+            not isinstance(entry, dict)
+            or not _SEPARATION_ASSIGNMENT_KEYS <= set(entry)
+            or set(entry) - _SEPARATION_ASSIGNMENT_KEYS - _SEPARATION_ASSIGNMENT_OPTIONAL_KEYS
+        ):
             raise Refused(
                 "SEPARATION_REPORT_UNREADABLE",
                 f"{proposal_path}: each assignment must carry exactly "
-                f"{sorted(_SEPARATION_ASSIGNMENT_KEYS)}, got {entry!r}",
+                f"{sorted(_SEPARATION_ASSIGNMENT_KEYS)}, plus optionally "
+                f"{sorted(_SEPARATION_ASSIGNMENT_OPTIONAL_KEYS)}, got {entry!r}",
             )
         block, fact, sections = entry["block"], entry["fact"], entry["sections"]
         if not isinstance(block, str) or not block:
@@ -1194,9 +1297,20 @@ def _read_separation_proposal(proposal_path: Path) -> dict:
                 "SEPARATION_REPORT_UNREADABLE",
                 f"{proposal_path}: duplicate assignment for (block, fact) = {pair!r}",
             )
+        shares = entry.get("shares", False)
+        if not isinstance(shares, bool):
+            raise Refused(
+                "SEPARATION_REPORT_UNREADABLE",
+                f"{proposal_path}: 'shares' must be a boolean, got {shares!r}",
+            )
         seen_pairs.add(pair)
         fact_ids.append(fact)
-        assignments.append({"block": block, "fact": fact, "sections": tuple(sections)})
+        assignment = {"block": block, "fact": fact, "sections": tuple(sections)}
+        if shares:
+            # `"shares": false` is the plain claim, spelled out: it is stored
+            # and replayed exactly as an assignment without the key.
+            assignment["shares"] = True
+        assignments.append(assignment)
 
     root = _resolve_separation_root(proposal_path, fact_ids)
     return {
@@ -1295,7 +1409,12 @@ def _claims_by_block(assignments, corpus) -> tuple:
     coverage. Shared between the current cut's own scoring and the
     concession check's recompute of a PRIOR round's assignments
     (`_check_separation_concession` below), so both go through the
-    identical anchoring rule rather than two copies that could drift."""
+    identical anchoring rule rather than two copies that could drift.
+
+    A sharing assignment (`"shares": true`) is anchored the same way, so an
+    unanchored one is still reported, but it claims nothing: it is left out
+    of the map `score_cut` reads, so it clears no orphan and causes no
+    overlap or gap."""
     claims_by_block: dict = {}
     unanchored = []
     for entry in assignments:
@@ -1303,6 +1422,8 @@ def _claims_by_block(assignments, corpus) -> tuple:
         record = corpus.blocks.get(block)
         if record is None or fact not in record.requires_facts:
             unanchored.append({"block": block, "fact": fact})
+            continue
+        if entry.get("shares"):
             continue
         claims_by_block.setdefault(block, [])
         claims_by_block[block].extend(entry["sections"])
@@ -1403,10 +1524,10 @@ def compute_separation(
             f"{root.name!r} is not document-rooted; lineage {lineage!r} has no document to "
             f"measure a cut against ({(status or {}).get('reason')})",
         )
-    revision_path, counts, outline = paper_graph.resolve_section_index(
+    revision_path, _counts, outline = paper_graph.resolve_section_index(
         corpus.source_roots, root, lineage,
     )
-    claimable = paper_separation.claimable_sections(outline)
+    claimable = _named_claimable_sections(outline)
     if claimable["state"] == "unmeasured":
         raise Refused(
             "SEPARATION_SECTION_UNCLAIMABLE",
@@ -1417,17 +1538,19 @@ def compute_separation(
     for entry in assignments:
         block = entry["block"]
         for title in entry["sections"]:
-            count = counts.get(title, 0)
+            count = len(paper_graph.match_section_title(outline, title))
             if count == 0:
                 raise Refused(
                     "SECTION_NOT_IN_SOURCE",
                     f"{block}: section {title!r} is not a heading in the resolved revision "
-                    f"(lineage {lineage!r})",
+                    f"(lineage {lineage!r})"
+                    + paper_graph.section_not_in_source_detail(outline, title),
                 )
             if count > 1:
                 raise Refused(
                     "SECTION_TITLE_AMBIGUOUS",
-                    f"{block}: section {title!r} matches {count} headings (lineage {lineage!r})",
+                    f"{block}: section {title!r} matches {count} headings (lineage {lineage!r})"
+                    + paper_graph.section_title_ambiguous_detail(revision_path, outline, title),
                 )
             if title not in claimable_titles:
                 raise Refused(
@@ -1435,6 +1558,7 @@ def compute_separation(
                     f"{block}: section {title!r} is not in the claimable set "
                     f"{claimable['titles']!r}",
                 )
+    _check_shared_sections_claimed(assignments)
 
     claims_by_block, unanchored = _claims_by_block(assignments, corpus)
     result = paper_separation.score_cut(claimable["titles"], claims_by_block)
@@ -1457,6 +1581,51 @@ def compute_separation(
     _raise_separation_refusal(result, recorded_round["id"])
 
 
+def _check_shared_sections_claimed(assignments) -> None:
+    """A sharing assignment (`"shares": true`) grounds its block against
+    sections ANOTHER block of the same cut expands -- an abstract compresses
+    what the set-up transposes -- so every section it names must be claimed
+    by a non-sharing assignment of this cut. Refuses
+    `SEPARATION_SHARE_UNCLAIMED` naming every shared title no claim names,
+    before anything is scored or recorded: a share never covers a section,
+    and one sharing assignment never licenses another's title."""
+    claimed = {
+        title for entry in assignments if not entry.get("shares") for title in entry["sections"]
+    }
+    unclaimed = [
+        f"{entry['block']}/{entry['fact']}: {title!r}"
+        for entry in assignments if entry.get("shares")
+        for title in entry["sections"] if title not in claimed
+    ]
+    if unclaimed:
+        raise Refused(
+            "SEPARATION_SHARE_UNCLAIMED",
+            "a sharing assignment names section(s) no non-sharing assignment of this cut "
+            f"claims: {'; '.join(unclaimed)} -- claim each in a non-sharing assignment, or "
+            "drop it from the share",
+        )
+
+
+def _named_claimable_sections(outline: dict) -> dict:
+    """`paper_separation.claimable_sections`, with every claimable heading
+    under the one name `paper_graph.match_section_title` resolves to it
+    (`paper_graph.section_name`): its title alone, or `<title>#<n>` when
+    two or more headings carry that title. Scoring is by name, so two
+    claimable headings sharing a title were one name counted twice and no
+    cut could ever claim either; under their own names each is claimed,
+    orphaned, overlapped or gapped on its own. A document repeating no
+    title yields exactly the tuple it yielded before."""
+    claimable = paper_separation.claimable_sections(outline)
+    if claimable["state"] != "measured":
+        return claimable
+    remaining = paper_separation._eliminate_root_spans(outline["headings"])
+    headings = sorted(
+        (heading for heading in remaining if heading["level"] == claimable["level"]),
+        key=lambda heading: heading["byte_start"],
+    )
+    return {**claimable, "titles": tuple(paper_graph.section_name(outline, h) for h in headings)}
+
+
 def cmd_separate(args: argparse.Namespace) -> dict:
     paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
     sections_dir = paper_contract.resolve_sections_dir(args.sections)
@@ -1467,7 +1636,8 @@ def cmd_separate(args: argparse.Namespace) -> dict:
 def compute_observation(
     report_path: Path, *,
     proposals_dir: Path | None = None, experiments_dir: Path | None = None,
-    implementation_dir: Path | None = None,
+    implementation_dir: Path | None = None, protocol_dir: Path | None = None,
+    flow_path: Path | None = None,
 ) -> dict:
     """`observe`'s own logic, taking already-resolved paths directly — the
     same separation `compute_plan`/`compute_readiness_report`/`build_
@@ -1505,12 +1675,17 @@ def compute_observation(
     paper_declarations.validate_observation_report(report)
 
     measured = {}
+    structured_roots = {r.name for r in paper_declarations.FACT_SOURCE_ROOT.values()
+                        if r.kind is paper_declarations.SourceRootKind.STRUCTURED}
     for name, root in (
         ("proposals", proposals_dir), ("experiments", experiments_dir),
         ("implementation", implementation_dir),
+        (paper_declarations.FACT_SOURCE_ROOT["protocol"].name, protocol_dir),
+        (paper_declarations.FACT_SOURCE_ROOT["participant-flow"].name, flow_path),
     ):
         if root is not None:
-            measured[name] = paper_declarations.source_available(root)
+            measured[name] = paper_declarations.source_available(
+                root, structured=name in structured_roots)
 
     disagreements = paper_declarations.reconcile_observation_report(report, measured)
     if disagreements:
@@ -1531,7 +1706,7 @@ def compute_observation(
 def cmd_observe(args: argparse.Namespace) -> dict:
     """`observe`: the CLI front door for `compute_observation` — resolves
     `--report` (required) and `--proposals`/`--experiments`/
-    `--implementation` (each optional, none defaulted) against the real
+    `--implementation`/`--protocol`/`--flow` (each optional, none defaulted) against the real
     repository root before delegating.
 
     None of the three roots defaults to this repository's own top-level
@@ -1548,9 +1723,11 @@ def cmd_observe(args: argparse.Namespace) -> dict:
     proposals_dir = _resolve_repo_path(args.proposals) if args.proposals else None
     experiments_dir = _resolve_repo_path(args.experiments) if args.experiments else None
     implementation_dir = _resolve_repo_path(args.implementation) if args.implementation else None
+    protocol_dir = _resolve_repo_path(args.protocol) if getattr(args, "protocol", None) else None
+    flow_path = _resolve_repo_path(args.flow) if getattr(args, "flow", None) else None
     return compute_observation(
         report_path, proposals_dir=proposals_dir, experiments_dir=experiments_dir,
-        implementation_dir=implementation_dir,
+        implementation_dir=implementation_dir, protocol_dir=protocol_dir, flow_path=flow_path,
     )
 
 
@@ -1825,6 +2002,7 @@ def cmd_validate(args: argparse.Namespace) -> dict:
 
 def _compute_provenance_report(
     main_tex_bytes: bytes, status: dict, declarations_body: dict, corpus: "paper_graph.Corpus | None",
+    sections_dir: Path | None = None,
 ) -> list:
     """The `current`/`drifted`/`unprovenanced` per-block state, extracted
     from `compute_plan` (`the-phases-are-derived-not-remembered`, tasks.md
@@ -1865,7 +2043,14 @@ def _compute_provenance_report(
         if entry is None:
             report.append({"block": block_id, "state": "unprovenanced"})
             continue
-        digest_drifted = paper_provenance.drift(main_tex_bytes, block_id, Path(entry["contract"]))
+        # A recorded path from another machine is relocated into this
+        # workspace's sections/; a contract found nowhere cannot be shown
+        # current, so it reads as drifted rather than crashing the report.
+        contract_path = paper_provenance.locate_contract(entry["contract"], sections_dir)
+        digest_drifted = (
+            True if contract_path is None
+            else paper_provenance.drift(main_tex_bytes, block_id, contract_path)
+        )
         generation_drifted = stale_since_generation.get(block_id, 0) > entry.get("generation", 0)
         report.append({
             "block": block_id,
@@ -1945,7 +2130,9 @@ def compute_plan(paper_dir: Path, *, guidance_dir: Path, sections_dir: Path | No
 
     status = paper_block.status(main_tex_bytes)
     corpus = paper_graph.assemble_corpus(sections_dir) if sections_dir is not None else None
-    provenance_report = _compute_provenance_report(main_tex_bytes, status, declarations_body, corpus)
+    provenance_report = _compute_provenance_report(
+        main_tex_bytes, status, declarations_body, corpus, sections_dir,
+    )
 
     # `specs/source-declaration-authoring/spec.md`, `Requirement: The
     # Position Report Names Every Declarable Root's And Every Guidance
@@ -2227,7 +2414,9 @@ def compute_phases(
         declarations_record["body"] if declarations_record is not None
         else {"generation": 0, "records": []}
     )
-    provenance_report = _compute_provenance_report(main_tex_bytes, status, declarations_body, corpus)
+    provenance_report = _compute_provenance_report(
+        main_tex_bytes, status, declarations_body, corpus, sections_dir,
+    )
     provenance_by_block = {entry["block"]: entry["state"] for entry in provenance_report}
 
     declared_facts, declared_declarations = paper_declarations.read_satisfied(paper_dir)
@@ -2283,12 +2472,16 @@ def compute_phases(
         })
         previous_complete = previous_complete and wave_complete
 
+    stale_facts, stale_unmeasured = _stale_facts(paper_dir)
     return {
         "declared": {
             "facts": sorted(declared_facts),
             "declarations": sorted(declared_declarations),
         },
         "waves": wave_reports,
+        # #184 item 7: fixed facts whose source changed since they were declared.
+        "stale_facts": stale_facts,
+        **({"stale_facts_unmeasured": stale_unmeasured} if stale_unmeasured else {}),
     }
 
 
@@ -2441,6 +2634,16 @@ def _resolve_packet_source_sections(
     return resolved_sections, {"state": "resolved", "reason": None, "unresolved": []}
 
 
+def _packet_declarations(paper_dir: Path, requires_declarations: tuple) -> dict:
+    """Each required declaration id -> its recorded value, or None while it
+    is unrecorded or the paper has no `main.tex` yet (the packet is
+    read-only and never refuses for that)."""
+    if not (paper_dir / "main.tex").is_file():
+        return {declaration_id: None for declaration_id in requires_declarations}
+    return {declaration_id: paper_declarations.read_declaration(paper_dir, declaration_id)
+            for declaration_id in requires_declarations}
+
+
 def assemble_packet(
     sections_dir: Path, guidance_dir: Path, section: str, block_id: str,
     *, corpus=None, paper_dir: Path | None = None,
@@ -2527,6 +2730,12 @@ def assemble_packet(
         "source_sections": source_sections,
         "source_sections_state": source_sections_state,
     }
+    # A block that requires declarations carries their recorded values (None
+    # while unrecorded): the redactor copies them verbatim into sentences it
+    # binds `declaration:<id>`, and `write` checks them against these values.
+    requires_declarations = paper_contract.requirement_values(block["requires_declarations"])
+    if requires_declarations and paper_dir is not None:
+        packet["declarations"] = _packet_declarations(paper_dir, requires_declarations)
     # The AI-use declaration states what the pipeline record shows; only the
     # blocks that declare AI use carry it, so every other packet is unchanged.
     if qualified_id in paper_ai_usage.AI_USAGE_BLOCKS and paper_dir is not None:
@@ -2650,6 +2859,43 @@ def _load_audit_envelope(audit_path: Path) -> dict:
     return data
 
 
+def _licensed_declarations(qualified_id: str, requires_declarations: tuple) -> tuple:
+    """The ids a `declaration:` binding in `qualified_id` may name: its own
+    `requires_declarations`, plus `ai-usage` when its packet carries the
+    `ai_usage` record (`paper_ai_usage.AI_USAGE_BLOCKS`)."""
+    licensed = tuple(requires_declarations)
+    if qualified_id in paper_ai_usage.AI_USAGE_BLOCKS:
+        licensed += (paper_bindings.AI_USAGE_DECLARATION,)
+    return licensed
+
+
+def _resolve_write_declarations(
+    paper_dir: Path, qualified_id: str, requires_declarations: tuple, draft: dict,
+) -> tuple:
+    """`(licensed_declarations, declared)` for `write`'s `BlockContract`.
+    Only the licensed ids the draft actually binds are read: a recorded
+    declaration's value through `paper_declarations.read_declaration`
+    (absent when unrecorded, so `write` refuses `DECLARATION_UNDECLARED`),
+    and the `ai_usage` record through `paper_ai_usage.build`, reduced to what
+    a sentence may carry (`paper_ai_usage.declarable`)."""
+    licensed = _licensed_declarations(qualified_id, requires_declarations)
+    named: set = set()
+    for entry in draft["bindings"]:
+        raw = entry.get("binding") if isinstance(entry, dict) else None
+        if isinstance(raw, str) and raw.startswith("declaration:"):
+            named.update(paper_bindings.declaration_ids(raw.split(":", 1)[1]))
+    declared: dict = {}
+    for declaration_id in requires_declarations:
+        if declaration_id in named:
+            value = paper_declarations.read_declaration(paper_dir, declaration_id)
+            if value is not None:
+                declared[declaration_id] = value
+    if paper_bindings.AI_USAGE_DECLARATION in licensed and paper_bindings.AI_USAGE_DECLARATION in named:
+        declared[paper_bindings.AI_USAGE_DECLARATION] = paper_ai_usage.declarable(
+            paper_ai_usage.build(paper_dir))
+    return licensed, declared
+
+
 def cmd_write(args: argparse.Namespace) -> dict:
     """`write`: reconciles an already-shuttled redactor draft and
     contract-auditor account against one block's real contract, evidence
@@ -2694,8 +2940,12 @@ def cmd_write(args: argparse.Namespace) -> dict:
     and possibly after a judge-cycle attempt was already spent.
     """
     paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
-    sections_dir = paper_contract.resolve_sections_dir(args.sections)
     qualified_id = f"{args.section}.{args.block}"
+    # #185: a stale base refuses before any gate runs or any attempt is
+    # recorded; `write_block` checks it again at `substitute` time.
+    expected_digest = getattr(args, "expect_digest", None)
+    paper_block.check_base_digest(paper_dir, qualified_id, expected_digest)
+    sections_dir = paper_contract.resolve_sections_dir(args.sections)
     corpus = _resolve_write_gate(paper_dir, sections_dir, qualified_id)
 
     guidance_dir = paper_guidance.resolve_guidance_dir(args.guidance)
@@ -2715,13 +2965,15 @@ def cmd_write(args: argparse.Namespace) -> dict:
         sections_dir, guidance_dir, args.section, args.block, corpus=corpus, paper_dir=paper_dir,
     )
 
+    precheck = bool(getattr(args, "precheck", False))
     draft_path = _resolve_repo_path(args.draft)
-    audit_path = _resolve_repo_path(args.audit)
     if args.transcript:
         _resolve_repo_path(args.transcript)
 
     draft = _load_draft_envelope(draft_path)
-    audit_account = _load_audit_envelope(audit_path)
+    audit_account = None
+    if not precheck:
+        audit_account = _load_audit_envelope(_resolve_repo_path(args.audit))
 
     # `the-block-asserts-only-what-its-section-carries`, design.md D7:
     # `--grounding` stays `default=None` -- requiring it would break every
@@ -2735,6 +2987,11 @@ def cmd_write(args: argparse.Namespace) -> dict:
 
     mode_obj = paper_contract.resolve_mode(header, block)
     mode = mode_obj["value"] if mode_obj is not None else None
+
+    licensed_declarations, declared = _resolve_write_declarations(
+        paper_dir, qualified_id, paper_contract.requirement_values(block["requires_declarations"]),
+        draft,
+    )
 
     evidence_set = ()
     if args.evidence:
@@ -2762,9 +3019,18 @@ def cmd_write(args: argparse.Namespace) -> dict:
         evidence_set=evidence_set,
         style_set=style_set,
         source_sections=paper_source_span.resolve_bound_sections(corpus, qualified_id),
+        licensed_declarations=licensed_declarations,
+        declared=declared,
+        declared_blocks=tuple(entry["id"] for entry in header.blocks),
     )
+    if precheck:
+        # `--precheck`: the deterministic checks only, before any judge is
+        # spawned -- no ledger write and no substitution (S4 of
+        # `odd/tasks/efficiency-stage-b.md`).
+        return paper_write.precheck_block(paper_dir, contract, draft)
     res = paper_write.write_block(
         paper_dir, contract, draft, audit_account, grounding_account=grounding_account,
+        expected_digest=expected_digest,
     )
     sec_name = str(getattr(args, "section", "") or "").lower()
     block_name = str(getattr(args, "block", "") or "").lower()
@@ -2811,10 +3077,18 @@ def _resolve_expected_components(paper_dir: Path, sections_dir: Path, fact_id: s
     Producer's Own Rendered Text`): when `fact_id` resolves to one or more
     corpus producers (`paper_graph.producers_by_fact`), the expected list is
     read from the producer's OWN rendered `main.tex` body — never a second,
-    separately-declared copy — through `paper_verify.item_lines`'s `\\item`
-    extraction (the exact slice `paper_coupling_evidence.gather` already
-    builds for `check_gap`; `check_contribution_list` and `paper_declarations
-    .read_fact` are both bypassed for a produced fact). The deterministic
+    separately-declared copy — in one of the two forms a contract admits
+    for a list: the `\\item` roster (`paper_verify.item_lines`, the exact
+    slice `paper_coupling_evidence.gather` already builds for `check_gap`),
+    or, when the block holds no `\\item` line at all, one `\\subsection`
+    per element (`paper_verify.subsection_titles`: printed titles, in
+    order). A roster present beside subsections IS the list: the
+    methods contract's own "one [subsection] that carries them all and
+    closes on the roster" has both, and whether a roster merely repeats
+    subsections is that contract's disqualifier, judged by
+    `contract-auditor`, never by this resolver. `check_contribution_list`
+    and `paper_declarations.read_fact` are both bypassed for a produced
+    fact. The deterministic
     first (lowest qualified id) producer is used when more than one exists
     — no live corpus consumer resolves a corroborated pair's value this way
     today (design.md: 'no live consumer resolves gap's text this way
@@ -2833,7 +3107,8 @@ def _resolve_expected_components(paper_dir: Path, sections_dir: Path, fact_id: s
     never declared (or, for a produced fact, its producer is not yet
     written). Refuses `COMPONENTS_FACT_NOT_A_LIST` (work-state) when the
     resolved value does not parse as a JSON array of strings (declared
-    route) or yields no `\\item` lines (produced route) — the resolved
+    route) or yields neither `\\item` lines nor `\\subsection` titles
+    (produced route) — the resolved
     value for a fact a `figure:` object names via `components_from` MUST be
     exactly that list, in the order the diagram must show it when
     `ordered: true`.
@@ -2857,12 +3132,16 @@ def _resolve_expected_components(paper_dir: Path, sections_dir: Path, fact_id: s
         begin, end = parsed_blocks.pairs[producer_id]
         body = main_tex_bytes[begin["end"]:end["start"]]
         items = paper_verify.item_lines(body)
-        if not items:
-            raise Refused(
-                "COMPONENTS_FACT_NOT_A_LIST",
-                f"{fact_id!r}'s producer {producer_id!r} yields no \\item lines to resolve as a list",
-            )
-        return items
+        if items:
+            return items
+        titles = paper_verify.subsection_titles(body)
+        if titles:
+            return titles
+        raise Refused(
+            "COMPONENTS_FACT_NOT_A_LIST",
+            f"{fact_id!r}'s producer {producer_id!r} yields neither \\item lines nor "
+            "\\subsection titles to resolve as a list",
+        )
 
     resolution = paper_declarations.read_fact(paper_dir, fact_id)
     if resolution is None:
@@ -3016,6 +3295,85 @@ def _scan_manuscript_language(main_tex_bytes: bytes) -> dict:
     return paper_language.scan(main_tex_bytes.decode("utf-8", errors="replace"))
 
 
+#: The empirical module's verify-side disk read (S7, decision D9). It imports
+#: its sibling `records` as a package, so it is loaded as `skills._core.empirical`
+#: from the kit root that holds this script, like the manuscript graph.
+ANALYSIS_LOG = Path(__file__).resolve().parents[2] / "_core" / "empirical" / "analysis_log.py"
+
+
+def _looks_like_study(root: Path) -> bool:
+    """A study workspace by its files alone (no empirical module needed): a
+    study-protocol revision, the protocol lock or the analysis log."""
+    try:
+        return (any((root / "protocol").glob("study-protocol-*.md"))
+                or (root / "study" / "protocol.lock.json").is_file()
+                or (root / "analysis" / "log.jsonl").is_file())
+    except OSError:
+        return False
+
+
+def _study_inputs(paper_dir: Path) -> dict | None:
+    """`analysis_log.manuscript_inputs` of the workspace holding `paper_dir`:
+    None when the workspace has no study protocol, so an applied-AI or review
+    paper gets no study check. In a study workspace whose kit does not ship the
+    module, or whose module fails to load or raises, `{"unavailable": <why>}`,
+    which `run_study` reports as unmeasured checks: the hard
+    primary-outcome-switch check never vanishes silently."""
+    root = Path(paper_dir).resolve().parent
+    if not ANALYSIS_LOG.is_file():
+        return ({"unavailable": "skills/_core/empirical/analysis_log.py is not shipped in this kit"}
+                if _looks_like_study(root) else None)
+    try:
+        import importlib  # noqa: PLC0415
+
+        kit_root = str(ANALYSIS_LOG.parents[3])
+        if kit_root not in sys.path:
+            sys.path.insert(0, kit_root)
+        module = importlib.import_module("skills._core.empirical.analysis_log")
+        return module.manuscript_inputs(root)
+    except Exception as exc:  # noqa: BLE001 - an advisory read never fails the verb
+        return ({"unavailable": f"the study module failed ({type(exc).__name__}: {exc})"[:300]}
+                if _looks_like_study(root) else None)
+
+
+#: The qualitative module's verify-side disk read (S8, decision K3), loaded like the
+#: empirical one from the kit root that holds this script.
+QUALITATIVE_RECORDS = Path(__file__).resolve().parents[2] / "_core" / "qualitative" / "records.py"
+
+
+def _quote_check(paper_dir: Path) -> dict | None:
+    """`records.check_quotes` of the workspace holding `paper_dir`: None when the
+    workspace has no `study/transcripts.json`, so no other line gets the check;
+    `{"unavailable": <why>}` when the module is not shipped or raises, which
+    `paper_verify.qualitative_entries` reports unmeasured, never dropped."""
+    root = Path(paper_dir).resolve().parent
+    try:
+        if not (root / "study" / "transcripts.json").is_file():
+            return None
+    except OSError:
+        return None
+    if not QUALITATIVE_RECORDS.is_file():
+        return {"unavailable": "skills/_core/qualitative/records.py is not shipped in this kit"}
+    try:
+        import importlib  # noqa: PLC0415
+
+        kit_root = str(QUALITATIVE_RECORDS.parents[3])
+        if kit_root not in sys.path:
+            sys.path.insert(0, kit_root)
+        module = importlib.import_module("skills._core.qualitative.records")
+        return module.check_quotes(root, Path(paper_dir).resolve())
+    except Exception as exc:  # noqa: BLE001 - reported unmeasured, never fails the verb
+        return {"unavailable": f"the qualitative module failed ({type(exc).__name__}: {exc})"[:300]}
+
+
+def _outcomes_fact(paper_dir: Path) -> str | None:
+    """The paper's fixed `outcomes` fact, or None (never declared, reopened, or unreadable)."""
+    try:
+        return paper_declarations.read_fact(paper_dir, "outcomes")
+    except Exception:  # noqa: BLE001 - `verify` reports the fact as undeclared
+        return None
+
+
 def cmd_verify(args: argparse.Namespace) -> dict:
     """`verify`: a pure, read-only report over the five cross-section
     couplings, citation integrity, and contract currency
@@ -3045,6 +3403,25 @@ def cmd_verify(args: argparse.Namespace) -> dict:
     report = paper_verify.run(evidence, optional_block_ids=optional_block_ids,
                               language=_scan_manuscript_language(evidence.main_tex_bytes),
                               references=references)
+    # #180, #183: advisory caption and coherence warnings, never counted.
+    report = paper_verify.attach_coherence(
+        report, paper_coherence.run_guarded(evidence.main_tex_bytes, evidence.record))
+    # S7, D9: a study workspace's manuscript diffed against its locked protocol and analysis log.
+    study = _study_inputs(paper_dir)
+    report = paper_verify.attach_study(report, paper_coherence.run_study_guarded(
+        evidence.main_tex_bytes, None if study is None else _outcomes_fact(paper_dir), study))
+    # S8, K3: every participant quote found verbatim in a registered, current transcript.
+    report = paper_verify.attach_qualitative(report, paper_verify.qualitative_entries(_quote_check(paper_dir)))
+    # #182 item 1: a cited source with no title or abstract on disk is a visible warning, never a failure.
+    report = paper_verify.attach_reference_warnings(report)
+    # #182 items 2-3: the cite-once policy, quotes that share no term with their claim,
+    # and possibly off-field sources; advisory warnings, never verdicts.
+    try:
+        evidence_records = paper_evidence.read_all_records(paper_dir)
+    except (OSError, ValueError):
+        evidence_records = []  # an unreadable store screens nothing; `validate` rewrites it
+    report = paper_verify.attach_citation_warnings(report, evidence.main_tex_bytes, evidence.record,
+                                                   evidence_records, references)
     citations =next((c for c in report["checks"] if c.get("check") == "citations"), None)
     if citations is not None and citations.get("verdict") == "pass":
         return _refresh_atlas_manuscript(paper_dir, report)
@@ -3097,6 +3474,7 @@ def cmd_venue(args: argparse.Namespace) -> dict:
     if verb == "select":
         return paper_venue.select(
             paper_dir, args.slug, candidate=args.candidate, journal=args.journal, issn=args.issn,
+            publisher=args.publisher,
         )
     if verb == "requirements":
         return paper_venue.store_requirements(paper_dir, args.slug, _resolve_repo_path(args.file))
@@ -3123,24 +3501,55 @@ def cmd_venue(args: argparse.Namespace) -> dict:
     return paper_venue.list_venues(paper_dir)
 
 
+def cmd_translate(args: argparse.Namespace) -> dict:
+    """`translate <verb> --lang es`: the Spanish translation of the finished
+    English paper, under `paper/translations/<lang>/` (`paper_translate.py`
+    does every read and write). `store --file` resolves inside the
+    repository root like every other shuttled file. Never writes
+    `paper/main.tex`."""
+    paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
+    verb = args.translate_command
+    if verb == "plan":
+        return paper_translate.plan(paper_dir, args.lang, terms=args.term)
+    if verb == "store":
+        if args.fragment is not None:
+            return paper_translate.store_fragment(paper_dir, args.lang, args.fragment, _resolve_repo_path(args.file))
+        return paper_translate.store(paper_dir, args.lang, args.block, _resolve_repo_path(args.file))
+    if verb == "build":
+        return paper_translate.build(paper_dir, args.lang)
+    if verb == "audit":
+        return paper_translate.audit(paper_dir, args.lang)
+    return paper_translate.status(paper_dir, args.lang)
+
+
 def cmd_place(args: argparse.Namespace) -> dict:
     """`place`: places an already-measured figure's PDF — compiles nothing,
     requires provenance naming the run (`authored-diagram` spec,
     `Requirement: Data-Figure Boundary`). Before the copy,
     `paper_place.gate` refuses a figure that would print badly (S2-S4 of
     `odd/tasks/figure-and-table-quality.md`); a compliant figure places
-    exactly as before."""
+    exactly as before. With a built venue, `venueWarnings` lists each venue
+    whose page the figure prints badly on (`paper_place.venue_warnings`)."""
     paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
     paper_place.gate(paper_dir, Path(args.pdf), Path(args.provenance))
-    return paper_figure.place_figure(
+    # venue-figures-and-content-tracking S2: the same measurement on every
+    # built venue's page, as warnings beside the canonical verdict; absent
+    # when no venue is built, never a refusal
+    warnings = paper_place.venue_warnings(paper_dir, Path(args.pdf), Path(args.provenance))
+    result = paper_figure.place_figure(
         paper_dir, args.figure_id, Path(args.pdf), Path(args.provenance),
     )
+    if warnings is not None:
+        result["venueWarnings"] = warnings
+    return result
 
 
 def cmd_figure(args: argparse.Namespace) -> dict:
     """`figure`: one nested namespace over the two halves of this skill's
-    diagram capability — `optimize` (rewrite a source, compile-validated)
-    and `audit` (compare a source against the prose that describes it).
+    diagram capability — `optimize` (rewrite a source, compile-validated),
+    `provenance` (record the generating script and data inputs in the
+    manifest) and `audit` (compare a source against the prose that
+    describes it).
 
     Nested the way `bib build` already is. `render`/`place` stay top-level:
     moving them would break every call site and every document that names
@@ -3148,7 +3557,43 @@ def cmd_figure(args: argparse.Namespace) -> dict:
     """
     if args.figure_command == "optimize":
         return _cmd_figure_optimize(args)
+    if args.figure_command == "provenance":
+        return _cmd_figure_provenance(args)
     return _cmd_figure_audit(args)
+
+
+def _cmd_figure_provenance(args: argparse.Namespace) -> dict:
+    """`figure provenance`: records the generating script and its data
+    inputs in `<id>.diagram.json`'s `provenance` key, each as a
+    repository-relative path with its sha256, so a figure can be redrawn
+    later from what the repository holds (#181 item 5). Every path must
+    resolve inside the repository (`PAPER_OUTSIDE_REPOSITORY`, through
+    `_resolve_repo_path`) and name an existing file (`TARGET_UNREADABLE`);
+    both are checked before the manifest is touched, so a refusal leaves
+    it byte-identical. `render` and `figure audit` warn, never refuse, on
+    what this records going missing or changing.
+    """
+    paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
+    paths = paper_figure.figure_paths(paper_dir, args.figure_id)
+    if not paths["manifest"].is_file():
+        raise Refused("DIAGRAM_SOURCE_ABSENT", f"{paths['manifest']} does not exist")
+    resolved = []
+    for raw in [args.script, *(args.input or [])]:
+        target = _resolve_repo_path(raw)
+        if not target.is_file():
+            raise Refused("TARGET_UNREADABLE", f"{raw}: file not found")
+        try:
+            with open(target, "rb") as handle:
+                handle.read(1)
+        except OSError as exc:
+            raise Refused("TARGET_UNREADABLE", f"{raw}: {exc.strerror or type(exc).__name__}") from exc
+        resolved.append(target)
+    provenance = paper_figure.record_provenance(
+        paths, resolved[0], resolved[1:], repo_root=paper_scaffold.FORGE_ROOT,
+    )
+    return {
+        "figureId": args.figure_id, "manifest": str(paths["manifest"]), "provenance": provenance,
+    }
 
 
 def _cmd_figure_optimize(args: argparse.Namespace) -> dict:
@@ -3303,6 +3748,10 @@ def _cmd_figure_audit(args: argparse.Namespace) -> dict:
     )
     report["figureId"] = args.figure_id or tex_path.stem
     report["evidence"]["section"] = f"{args.section}.md"
+    # Advisory provenance findings (#181 item 5) ride beside the semantic
+    # verdict and never change it: `audit_semantics` stays a pure function
+    # of its inputs, and a manifest without `provenance` audits as before.
+    report["provenanceWarnings"] = paper_figure.provenance_warnings(manifest)
     if scratch_dir is not None:
         scratch_dir.mkdir(parents=True, exist_ok=True)
         (scratch_dir / "figure_audit.json").write_text(
@@ -3400,6 +3849,15 @@ def cmd_ai_audit(args: argparse.Namespace) -> dict:
         raise Refused("TARGET_REQUIRED", "One of --file, --draft, --block, or --all is required for ai_audit.")
 
 
+def cmd_review(args: argparse.Namespace) -> dict:
+    """Records one round of the `paper-reviewer`'s review of the assembled
+    manuscript in `.papersmith/paper_review.json`, the file the dashboard's
+    final-judge panel reads. The agent returns the round; this verb is its
+    only writer."""
+    paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
+    return paper_review.record(paper_dir, paper_review.read_input(args.input))
+
+
 def cmd_humanize(args: argparse.Namespace) -> dict:
     """Style revision of one block: the draft must keep every F5 invariant and,
     to be applied, reach the style target. It improves readability only; it
@@ -3408,7 +3866,18 @@ def cmd_humanize(args: argparse.Namespace) -> dict:
         raise Refused("BLOCK_REQUIRED", "--block <id> is required for humanize")
     draft_body = ""
     if args.draft:
-        draft_path = _resolve_repo_path(args.draft)
+        try:
+            draft_path = _resolve_repo_path(args.draft)
+        except Refused as exc:
+            if exc.code != "PAPER_OUTSIDE_REPOSITORY":
+                raise
+            # #184 item 1: the containment rule stays; the refusal names the
+            # way a scratch draft outside the repository gets in.
+            raise Refused(
+                "PAPER_OUTSIDE_REPOSITORY",
+                f"{exc.detail}; pass a draft kept outside the repository inline with "
+                "--replacement \"$(cat <path>)\" instead of --draft",
+            )
         if not draft_path.is_file():
             raise Refused("DRAFT_UNREADABLE", f"{args.draft}: draft not found")
         draft_body = draft_path.read_text(encoding="utf-8")
@@ -3425,6 +3894,9 @@ def cmd_humanize(args: argparse.Namespace) -> dict:
         raise Refused("BLOCK_UNKNOWN", f"{args.block}: block not found in {main_tex}")
 
     begin, end = doc.pairs[args.block]
+    expected_digest = getattr(args, "expect_digest", None)
+    # #185: refuse a stale base before judging a draft written against it.
+    paper_block.check_expected_digest(args.block, begin, expected_digest)
     orig_body = data[begin["end"]:end["start"]].decode("utf-8", errors="replace")
 
     # 1. Enforce F5 invariant gate
@@ -3460,7 +3932,10 @@ def cmd_humanize(args: argparse.Namespace) -> dict:
         paper_write.check_lead_ins(args.block, draft_body)
         contract = Path(args.contract) if args.contract else None
         body = paper_write.own_paragraph_body(args.block, draft_body)
-        paper_block.substitute(paper_dir, args.block, new_body=body.encode("utf-8"), contract=contract)
+        paper_block.substitute(
+            paper_dir, args.block, new_body=body.encode("utf-8"), contract=contract,
+            expected_digest=expected_digest,
+        )
         applied = True
 
     return {
@@ -3481,6 +3956,30 @@ def cmd_humanize(args: argparse.Namespace) -> dict:
         "meets_target": meets_target,
         "deprecated_keys": ["target_score", "meets_target"],
     }
+
+
+def _sha256_hex(value: str) -> str:
+    """argparse type for `--expect-digest`: 64 hexadecimal characters."""
+    digest = value.strip().lower()
+    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise argparse.ArgumentTypeError(f"{value!r} is not a sha256 hex digest (64 hexadecimal characters)")
+    return digest
+
+
+def _add_expect_digest(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--expect-digest", default=None, type=_sha256_hex, dest="expect_digest", metavar="SHA256",
+        help="the block's digest as `status` listed it when you read the block; refuses "
+             "BLOCK_CHANGED_SINCE_READ, writing nothing, when the block changed since. "
+             "Omitted, nothing is compared",
+    )
+
+
+def cmd_reorder(args: argparse.Namespace) -> dict:
+    """Moves canonical back-matter blocks into `back-matter-order`'s order:
+    a report by default, a byte-preserving write with `--apply`."""
+    paper_dir = paper_scaffold.resolve_paper_dir(args.paper)
+    return paper_reorder.reorder(paper_dir, apply=bool(args.apply))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -3523,6 +4022,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--contract", default=None,
         help="record this substitution's provenance against this contract file's current digest",
     )
+    _add_expect_digest(p_substitute)
 
     p_contract = sub.add_parser(
         "contract", help="validate the section corpus, or show one file's parsed header",
@@ -3600,6 +4100,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--dataset-in", default=None, choices=("materials", "experimental-setup"),
         help="where the dataset is described; asked once",
     )
+    p_skeleton.add_argument(
+        "--frame", action="store_true", default=False,
+        help="also write the canonical document frame around the blocks (preamble, \\begin{document}, "
+        "one \\section{...}\\label{sec:...} line per body section outside the blocks, the back-matter "
+        "heading, \\bibliography, \\end{document}); block bytes and digests never change. On a paper "
+        "that already has blocks the two answers may be omitted. A file already framed is left alone; "
+        "refuses FRAME_OUTSIDE_TEXT, FRAME_BLOCK_CARRIES_HEADING, FRAME_BLOCK_UNDECLARED",
+    )
 
     p_order = sub.add_parser("order", help="derive the writing order from the block graph")
     p_order.add_argument(
@@ -3668,7 +4176,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_bind.add_argument(
         "--section", action="append", default=None,
         help="a section title the named lineage's current revision must carry; repeatable for "
-             "a binding fed by more than one section (required unless --reopen)",
+             "a binding fed by more than one section (required unless --reopen). A title two "
+             "or more headings share is named <title>#<n>: the n-th heading with exactly "
+             "that title, in document order",
     )
     p_bind.add_argument(
         "--reopen", action="store_true",
@@ -3753,7 +4263,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_separate.add_argument(
         "--proposal", required=True,
         help="path to the proposal JSON file naming the whole cut; must resolve inside the "
-             "repository root",
+             "repository root. A section title two or more headings share is named "
+             "<title>#<n>: the n-th heading with exactly that title, in document order. An "
+             "assignment carrying \"shares\": true names sections it is grounded against "
+             "without claiming them (an abstract sharing the sections another block "
+             "transposes): it is left out of scoring, need not be contiguous, and every "
+             "section it names must be claimed by a non-sharing assignment of the same cut",
     )
 
     p_observe = sub.add_parser(
@@ -3782,6 +4297,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="the target implementation repository's own path, for the disk-truth "
              "reconciliation; no default -- omit to skip reconciling implementation/results "
              "against disk; must resolve inside the repository root",
+    )
+    p_observe.add_argument(
+        "--protocol", default=None,
+        help="protocol/ location (the study protocol revisions), for the disk-truth "
+             "reconciliation; no default -- omit to skip reconciling protocol/sample/outcomes/"
+             "analysis-plan against disk; must resolve inside the repository root",
+    )
+    p_observe.add_argument(
+        "--flow", default=None,
+        help="study/flow.json location (the participant flow counts), for the disk-truth "
+             "reconciliation; no default -- omit to skip reconciling participant-flow against "
+             "disk; must resolve inside the repository root",
     )
 
     p_resolve = sub.add_parser(
@@ -3947,7 +4474,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_write = sub.add_parser(
         "write",
-        help="judge an already-drafted, already-audited block: reconcile, then substitute or report why not",
+        help="judge an already-drafted, already-audited block: reconcile, then substitute or report "
+             "why not; --precheck runs the deterministic checks alone, before the judges",
     )
     p_write.add_argument(
         "--paper", default=None,
@@ -3961,11 +4489,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_write.add_argument("--block", required=True, help="block id to write")
     p_write.add_argument(
         "--draft", required=True,
-        help="path to the redactor's JSON envelope: {latex, bindings}; must resolve inside the repository root",
+        help="path to the redactor's JSON envelope: {latex, bindings}, each binding one of "
+             "evidence:<id>, fact:<id>, declaration:<id>[,<id>...] (an id the block's "
+             "requires_declarations lists, or ai-usage for the AI-use blocks) or structural; "
+             "must resolve inside the repository root",
     )
-    p_write.add_argument(
-        "--audit", required=True,
-        help="path to the contract-auditor's JSON envelope: {verdicts}; must resolve inside the repository root",
+    p_write_judge = p_write.add_mutually_exclusive_group(required=True)
+    p_write_judge.add_argument(
+        "--audit", default=None,
+        help="path to the contract-auditor's JSON envelope: {verdicts}, one verdict per "
+             "## Disqualifiers bullet; must resolve inside the repository root",
+    )
+    p_write_judge.add_argument(
+        "--precheck", action="store_true",
+        help="run every deterministic check write runs (gates, language, lead-ins, headings, "
+             "evidence audit and binding, table lint, style tripwire, verbatim-from-source) "
+             "before any judge is spawned, refusing with the same codes; reads no --audit and "
+             "refuses --grounding beside it, writes no attempt ledger, substitutes nothing, and lists the "
+             "bullets and grounding subject sentences the judges must rule on",
     )
     p_write.add_argument(
         "--evidence", default=None,
@@ -3990,9 +4531,13 @@ def build_parser() -> argparse.ArgumentParser:
              "{support: [{sentence, fact, verdict, span}, ...]}; must resolve inside the "
              "repository root",
     )
+    _add_expect_digest(p_write)
 
     p_render = sub.add_parser(
-        "render", help="compile one diagram id standalone, exactly once, via latexmk",
+        "render",
+        help="compile one diagram id standalone, exactly once, via latexmk; the result "
+             "carries provenanceWarnings (advisory) for an unrecorded, missing, "
+             "outside-the-repository or changed script/data input",
     )
     p_render.add_argument(
         "--paper", default=None,
@@ -4062,7 +4607,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     p_figure = sub.add_parser(
-        "figure", help="optimize a diagram's TikZ source, or audit it against the prose",
+        "figure",
+        help="optimize a diagram's TikZ source, record its generating script and data "
+             "inputs (provenance), or audit it against the prose",
     )
     figure_sub = p_figure.add_subparsers(dest="figure_command", required=True)
 
@@ -4104,10 +4651,34 @@ def build_parser() -> argparse.ArgumentParser:
         help="test-only: override the PATH shutil.which searches for latexmk",
     )
 
+    p_figure_provenance = figure_sub.add_parser(
+        "provenance",
+        help="record the script that generates a diagram and its data inputs in "
+             "<id>.diagram.json (repository-relative paths with a sha256 each); render and "
+             "figure audit then warn when one is missing, outside the repository or changed",
+    )
+    p_figure_provenance.add_argument(
+        "--paper", default=None,
+        help="override paper/ location; must resolve inside the repository root",
+    )
+    p_figure_provenance.add_argument(
+        "--figure-id", required=True, help="the diagram id under paper/Figures/",
+    )
+    p_figure_provenance.add_argument(
+        "--script", required=True,
+        help="the script that generates the figure; must be a file inside the repository",
+    )
+    p_figure_provenance.add_argument(
+        "--input", action="append", default=None,
+        help="a data file the script reads (repeatable); must be inside the repository. "
+             "Omitted, the manifest records an empty input list",
+    )
+
     p_figure_audit = figure_sub.add_parser(
         "audit",
         help="verify a diagram's declared components against its section's prose "
-             "(pass | fail | unmeasured; a content finding is never a refusal)",
+             "(pass | fail | unmeasured; a content finding is never a refusal); also "
+             "reports provenanceWarnings for the manifest's script and data inputs",
     )
     p_figure_audit.add_argument(
         "--paper", default=None,
@@ -4160,6 +4731,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_venue_select.add_argument("--journal", default=None, help="the journal's name (with --issn)")
     p_venue_select.add_argument("--issn", default=None, help="the journal's ISSN (with --journal)")
+    p_venue_select.add_argument(
+        "--publisher", default=None,
+        help="the journal's publisher (with --journal/--issn), e.g. 'Elsevier'; it decides the "
+             "back-matter placement family (elsevier, mdpi, ieee, else neutral)",
+    )
 
     p_venue_requirements = _venue_verb(
         "requirements", "validate and store the agent's requirements.json; every requirement quoted and sourced",
@@ -4199,6 +4775,42 @@ def build_parser() -> argparse.ArgumentParser:
     _venue_verb("build", "assemble paper/venues/<slug>/main.tex from the canonical blocks")
     _venue_verb("status", "the venue's state machine and its next action, read-only")
     _venue_verb("list", "every venue and its state, read-only", slug=False)
+
+    p_translate = sub.add_parser(
+        "translate",
+        help="translate the finished English paper block by block under paper/translations/<lang>/ "
+             "(fidelity-gated, style-audited) -- never writes paper/main.tex",
+    )
+    translate_sub = p_translate.add_subparsers(dest="translate_command", required=True)
+
+    def _translate_verb(name: str, help_text: str) -> argparse.ArgumentParser:
+        verb_parser = translate_sub.add_parser(name, help=help_text)
+        verb_parser.add_argument("--lang", required=True, help="the target language; only 'es' is supported")
+        verb_parser.add_argument(
+            "--paper", default=None,
+            help="override paper/ location; must resolve inside the repository root",
+        )
+        return verb_parser
+
+    p_translate_plan = _translate_verb(
+        "plan", "write translation.json (states, glossary) and list the per-block work")
+    p_translate_plan.add_argument(
+        "--term", action="append", default=[],
+        help="a protected term to add to the glossary (repeatable); kept across plans")
+    p_translate_store = _translate_verb(
+        "store", "store one block's or one fragment's Spanish text after the fidelity, placeholder and "
+                 "language checks")
+    translate_target = p_translate_store.add_mutually_exclusive_group(required=True)
+    translate_target.add_argument("--block", help="the canonical block id")
+    translate_target.add_argument(
+        "--fragment", help="a fragment id outside every block, as `translate plan` lists it "
+                           "(<kind>-<n>-<sha8>: title, section ... paragraph, caption)")
+    p_translate_store.add_argument(
+        "--file", required=True, help="the Spanish body; must resolve inside the repository root")
+    _translate_verb("build", "assemble paper/translations/<lang>/main.tex once every block is current")
+    _translate_verb("audit", "style, flow and redundancy audit of the stored blocks plus per-block fidelity; "
+                             "writes audit.json (a readability estimate, not an authorship test)")
+    _translate_verb("status", "read-only: block states, built and compiled paths, last audit")
 
     p_packet = sub.add_parser(
         "packet",
@@ -4286,7 +4898,36 @@ def build_parser() -> argparse.ArgumentParser:
     p_humanize.add_argument("--inplace", action="store_true", default=False, dest="apply", help="substitute into paper/main.tex if verified (alias for --apply)")
     p_humanize.add_argument("--force", action="store_true", default=False, help="apply even if target score is not met")
     p_humanize.add_argument("--contract", default=None, help="path to the section contract")
+    _add_expect_digest(p_humanize)
+
+    p_reorder = sub.add_parser(
+        "reorder",
+        help="move canonical back-matter blocks into verify's back-matter-order: declarations before "
+             "the reference list, appendices after it; reports the moves unless --apply",
+        description="Move canonical back-matter blocks into the order verify's back-matter-order "
+                    "check expects: declaration blocks before the reference list, appendices after "
+                    "it. Each block moves whole and byte for byte; nothing else changes. Reports "
+                    "the moves unless --apply; refuses REORDER_LAYOUT_AMBIGUOUS when there is no "
+                    "single reference list outside every block.",
+    )
+    p_reorder.add_argument(
+        "--paper", default=None,
+        help="override paper/ location; must resolve inside the repository root",
+    )
+    p_reorder.add_argument(
+        "--apply", action="store_true", default=False,
+        help="write the moves (byte-preserving, with the one-deep pre-image); without it nothing is written",
+    )
     p_humanize.add_argument("--paper", default=None, help="override paper/ location")
+
+    p_review = sub.add_parser(
+        "review",
+        help="record one round of the paper-reviewer's review in .papersmith/paper_review.json "
+             "(numbered and dated here; a later round judges every revision of the one before)",
+    )
+    p_review.add_argument("--input", required=True,
+                          help="path to the round as JSON, or - to read it from stdin")
+    p_review.add_argument("--paper", default=None, help="override paper/ location")
 
     return parser
 
@@ -4295,7 +4936,7 @@ COMMANDS = (
     "scaffold", "status", "open", "substitute", "contract", "readiness", "phases", "skeleton", "order",
     "declare", "bind", "mark", "separate", "observe", "plan", "resolve", "full_text", "bib", "validate",
     "write", "render", "place", "couplings", "verify", "figure", "packet", "reuse", "exhaustion", "venue",
-    "ai_audit", "humanize",
+    "ai_audit", "humanize", "review", "translate", "reorder",
 )
 _COMMANDS = {
     "scaffold": cmd_scaffold,
@@ -4329,17 +4970,38 @@ _COMMANDS = {
     "venue": cmd_venue,
     "ai_audit": cmd_ai_audit,
     "humanize": cmd_humanize,
+    "review": cmd_review,
+    "translate": cmd_translate,
+    "reorder": cmd_reorder,
 }
 
 
+def _reject_conflicting_options(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    """Option pairs argparse's single exclusive group cannot express. `write
+    --precheck` reads no judge account, so `--grounding` beside it is an
+    invocation error (exit 2, the same exit argparse gives `--audit` beside
+    `--precheck`), never silently ignored."""
+    if getattr(args, "command", None) == "write" and getattr(args, "precheck", False) and args.grounding:
+        parser.error("argument --grounding: not allowed with argument --precheck "
+                     "(the precheck reads no judge account)")
+
+
 def main(argv: list[str] | None = None) -> int:
+    args = None
     try:
         _require_supported_python()
         parser = build_parser()
         args = parser.parse_args(argv)
+        _reject_conflicting_options(parser, args)
         result = _COMMANDS[args.command](args)
     except Refused as exc:
-        print(json.dumps({"status": "refused", "code": exc.code, "detail": exc.detail}))
+        refusal = {"status": "refused", "code": exc.code, "detail": exc.detail}
+        if getattr(args, "command", None) == "translate":
+            # The translation contract shared with the dashboard
+            # (odd/tasks/manuscript-translation-es.md) also names the refusal
+            # `{"ok": false, "error", "message"}`; both shapes ride together.
+            refusal.update(ok=False, error=exc.code, message=exc.detail)
+        print(json.dumps(refusal))
         return 2
     print(json.dumps({"status": "ok", "command": args.command, **result}))
     return 0

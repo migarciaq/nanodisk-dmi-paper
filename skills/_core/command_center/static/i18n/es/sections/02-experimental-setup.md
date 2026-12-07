@@ -116,7 +116,7 @@
 ---
 # Configuración Experimental
 
-**Extensión** 800–3500 palabras · un preámbulo opcional y dos subsecciones
+**Extensión** 800–3500 palabras · un preámbulo opcional y dos subsecciones · al menos tantas figuras (el protocolo, la entrada, el diagrama de cierre) como tablas
 **Contiene** todo el protocolo de evaluación — los datos tal como se usan, las métricas, los métodos comparados, la prueba estadística, el diseño de ablación y de sensibilidad, las medidas de interpretabilidad — y un diagrama de cierre
 **No contiene** ningún resultado
 
@@ -162,8 +162,8 @@ que la sección especifica, en orden. Puede remitir al diagrama de cierre.
 
 ## Subsección 1 — Evaluación y Comparación de Métodos
 
-Nueve bloques. Cada uno es condicional a que el artículo tenga lo que cubre, salvo las
-métricas.
+Diez bloques. Cada uno es condicional a que el artículo tenga lo que cubre, salvo las
+métricas y, en un artículo de IA aplicada, los instrumentos ilustrativos.
 
 **1. Los conjuntos de datos** — solo cuando la sección de métodos no los posee. Primero. Cuando
 hay varios escenarios, los controlados van primero — sintético, luego
@@ -224,10 +224,36 @@ la pieza prestada que modifica, bajo el mismo protocolo. Luego los barridos de s
 cada perilla que expone la sección de métodos y que se varía, con su rango. Cada variante y
 cada barrido se nombra aquí para que los resultados solo puedan leerlo.
 
+**10. Los instrumentos ilustrativos** — siempre que la tarea sea de series de tiempo,
+regresión, clasificación, agrupamiento o similar, lo que abarca en general los artículos de
+IA aplicada. Los resultados abren con lo que hace la novedad en sus etapas básicas antes de
+cualquier desempeño agregado (`rd-illustrative`), y este bloque declara lo que esas figuras
+leen, para cada ítem que aplica:
+
+- **qué ejemplos representativos** — las instancias, ventanas o sujetos que se muestran,
+  sobre el conjunto de juguete y sobre el conjunto de datos real o semisintético más
+  relevante, y el criterio que los eligió (un caso mediano, un caso difícil, una estructura
+  conocida), nunca la mejor ejecución;
+- **qué comparadores** — los métodos del estado del arte más relevantes que se dibujan junto
+  a la propuesta, un subconjunto de los métodos competidores anteriores;
+- **qué método de banda** — nativo del modelo (una distribución predictiva, un ensamble),
+  Monte Carlo sobre las entradas o los parámetros, o Monte Carlo dropout, con el número de
+  muestras y el intervalo que reporta; o la declaración de que el modelo no da banda;
+- **qué método de incrustación y qué puntos** — UMAP, t-SNE o similar, con su
+  configuración, y los puntos de la arquitectura donde se toma el espacio latente; y, para
+  clasificación, las matrices de confusión y las curvas ROC que se leen;
+- **qué cantidades internas y qué términos de la pérdida** — la representación que se
+  muestra como imagen o como gráfica, y los términos de la pérdida o del regularizador cuyos
+  historiales se dibujan.
+
+Un ítem de la lista de los resultados que no aplica se nombra aquí con su razón, de modo que
+su ausencia en los resultados sea una decisión, no una omisión.
+
 ### Qué se cita aquí
 
 **Una cita por objeto comparado.** Una por método competidor, una por eje o
-arquitectura barrida, una por instrumento cualitativo y una por métrica **no estándar**.
+arquitectura barrida, una por instrumento cualitativo, una por método ilustrativo de banda
+o de incrustación y una por métrica **no estándar**.
 
 **Las métricas estándar llevan una ecuación, no una cita.** La misma asimetría que en la
 sección de métodos: lo que se toma prestado se cita, lo que es convencional se define.
@@ -328,7 +354,7 @@ y sus tablas contienen las arquitecturas de cada eje y los valores de los parám
 
 La sección cierra con un diagrama, y **es el traspaso a la sección de resultados**.
 Lo que el lector debe llevar consigo es el cruce, no los valores: los valores se
-consultan cuando se necesitan, el cruce debe tenerse en mente para leer una tabla de resultados.
+consultan cuando se necesitan, el cruce debe tenerse en mente para leer una figura o una tabla de resultados.
 
 Muestra:
 
@@ -378,6 +404,18 @@ del cuerpo.
   `table*` o a una página apaisada cuando la revista permite cualquiera de los dos —
   nunca se encoge por debajo del mínimo.
 - **La leyenda va encima de la tabla.**
+- **Una tabla tiene al menos tres columnas y tres filas.** Una tabla de dos
+  columnas (una etiqueta y un valor) o de dos filas (un encabezado y un
+  registro, o dos registros) es una cuadrícula sin nada que cruzar: explore
+  primero si una gráfica se lee mejor. Los conteos o medidas por categoría se
+  vuelven un diagrama de barras; las partes de un todo, con seis partes como
+  máximo, un diagrama de pastel; uno o dos valores van en la oración. La
+  gráfica la dibuja un script a partir de los valores registrados, su
+  procedencia se registra con `paper_cli.py figure provenance` y se coloca con
+  `paper_cli.py place`. Conserve una tabla tan pequeña solo cuando sus celdas
+  sean palabras que ninguna gráfica puede llevar.
+- Figuras antes que tablas. En Métodos y Resultados, presente las comparaciones, las distribuciones, las tendencias, los efectos con sus intervalos y las series de tiempo como figuras de datos (de líneas, de barras, de punto y bigote o de bosque, de violín o de caja, mapas de calor) o como diagramas. Conserve una tabla solo para los valores que el lector debe consultar con exactitud (configuraciones, hiperparámetros, conjunto de datos, características de los participantes o del hardware, metadatos) o cuando la revista exija una. Entre los flotantes de Métodos y Resultados, apunte a cerca de 60 % de figuras y 40 % de tablas.
+- La leyenda de una figura o una tabla tiene como máximo cuatro renglones: un título que dice qué muestra el flotante, más la única definición que el lector necesita para leerlo. La notación y las demás definiciones van en una nota debajo de la tabla o en el texto.
 
 ## Estilo de la casa LIA
 
@@ -455,6 +493,7 @@ ablación — el resto los presenta en los resultados, lo que este contrato proh
 
 ## Descalificadores
 
+- Una tabla de dos columnas o dos filas cuyos valores podría llevar un diagrama de barras o de pastel, o la oración.
 - Un conjunto de datos real descrito aquí cuya explicación no cierra con su diagrama del
   protocolo de adquisición, o cuyo diagrama es solo de cajas.
 - Un paso de preprocesamiento, protocolo de partición, prueba estadística o criterio de
@@ -466,6 +505,9 @@ ablación — el resto los presenta en los resultados, lo que este contrato proh
   cuando existe una formalización.
 - Un eje barrido sin declarar su estructura.
 - Una propiedad afirmada por una contribución sin un instrumento nombrado aquí.
+- Un artículo de IA aplicada cuya evaluación no declara instrumentos ilustrativos — ni
+  ejemplos representativos, ni comparadores, ni método de banda, ni método de
+  incrustación — o deja sin nombrar un ítem que no aplica.
 - Un instrumento nombrado con un nombre distinto al que la propiedad que mide lleva en
   el planteamiento del problema y en la contribución.
 - Un artefacto que aparece antes de cualquier referencia a él, o al que nada referencia en
@@ -499,3 +541,4 @@ ablación — el resto los presenta en los resultados, lo que este contrato proh
 - Una tabla escalada con `\resizebox`, `\scalebox` o `adjustbox` por debajo de 0,85, o
   escalada a `\textwidth`.
 - Una tabla con reglas verticales, o una tabla cuya leyenda queda debajo de ella.
+- Una configuración, ronda o revisión del protocolo piloto, preliminar o reemplazada: solo se describen los experimentos finales aprobados.

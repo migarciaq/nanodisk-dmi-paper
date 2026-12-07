@@ -1,9 +1,11 @@
 ---
 name: proposal-deliberation
-description: "Trigger: session-local scientific deliberation about a mathematical paper proposal, first-version creation, edits to an existing managed proposal, or managed-revision lifecycle operations. Conditions the agent to act as the mathematical tutor for the deliberation and applies approved edits through the keyless bounded engine."
+description: "Trigger: deliberate a mathematical paper proposal: create the first version, edit a managed proposal or manage its revisions, as its mathematical tutor, applying approved edits through the keyless bounded engine."
 ---
 
 # Proposal Deliberation
+
+**Scope.** Session-local scientific deliberation about a mathematical paper proposal, first-version creation, edits to an existing managed proposal, or managed-revision lifecycle operations. Conditions the agent to act as the mathematical tutor for the deliberation and applies approved edits through the keyless bounded engine.
 
 Invoking this skill does not just call a tool — it conditions **you, the running agent**, to become the proposal-deliberation tutor for this deliberation. There is no separate model behind the engine anymore: the engine is a deterministic, byte-exact executor; you are the one who proposes, discusses, refutes, and ultimately resolves the edits it applies.
 
@@ -198,6 +200,26 @@ publish stretch, which has no `Write`) from that revision and the pillars and
 hypotheses discussed, and name the revision in `trl`. Without the file the tab
 shows a neutral placeholder built from `papersmith.yaml`.
 
+**The latest revision is the identity of the ideas; the file is their
+enrichment.** After every published revision, sync the file instead of
+hand-copying the pillars and hypotheses:
+
+```bash
+python skills/_core/command_center/idea_sync.py --root .            # --dry-run to preview
+```
+
+It takes from the revision's `.sky.json` overlay the pillar ids and names, the
+hypothesis ids, statements, pillar links and experiments (and the problem tree,
+when the overlay carries a `problem_tree`). It keeps what you wrote on each
+surviving id (`title`, `summary`, `status`, `evidence`...), moves an id the
+revision dropped to `novelty.retired` with the last revision that held it, and
+records `novelty.source_revision`. It prints what it added, pruned, renamed or
+restated; a second run changes nothing. The dashboard's "Update board" runs the
+same sync. Then refresh the enrichment of what changed: a restated or new
+hypothesis needs its `title`, `status` and `evidence` rewritten for this
+revision, never carried over from an older protocol. A file synced from an older
+revision is shown as stale, never as current.
+
 **It is written in English**, like every artifact, whatever language the
 deliberation was held in. The dashboard shows the file as written; its language
 selector translates the dashboard's own labels, never this file. A file whose
@@ -224,6 +246,7 @@ and asks for this rewrite.
                      "status": "...", "evidence": "..."}]
   },
   "contribution_type": {"type": "Theory", "why": "<one to three sentences>"},
+  "contribution_type_revision": "r02",
   "conceptual_map": {
     "layers": [{"name": "Layer 1: ...", "color": "#38bdf8", "tag": "...",
                  "description": "...", "nodes": [{"name": "...", "desc": "..."}]}]
@@ -280,10 +303,15 @@ proposed, hand the revision to the `paper-reviewer` agent in its proposal mode
 `Use-Inspired`, `Concept & Feasibility`, `Negative Results`; `why` is one to
 three sentences, at most 600 characters, naming what decides it; `affinity` scores
 each of the five types from 0 to 100 with a reason of at most 300 characters, the
-chosen type on top. The Concept
-Map & Model tab shows it right after the hypotheses; a missing or malformed
-object shows as not classified yet. Re-classify whenever an accepted revision
-changes a hypothesis, an equation or the claimed novelty. This is Phase 4's
+chosen type on top. Record the revision it was classified from in
+`contribution_type_revision` (`r02`), beside the object, never inside it. The
+Concept Map & Model tab shows it right after the hypotheses; a missing or
+malformed object shows as not classified yet, and one whose
+`contribution_type_revision` predates the latest revision (or, once the file was
+synced, is missing) is flagged stale (`contribution_type_stale`). Re-classify
+whenever an accepted revision changes a hypothesis, an equation or the claimed
+novelty: when `idea_sync.py` reports an added, pruned or restated hypothesis,
+hand the revision to the `paper-reviewer` again and refresh both fields. This is Phase 4's
 last step: the dashboard's "Launch the judge-reviewer" button asks for it, and
 Phase 5 stays locked until the type is recorded.
 
@@ -454,7 +482,7 @@ Every decision must name the *engine's own* resolved entry ID for its target —
 - ✅ `"## 5. Normalización de los términos de adaptación"` — level marks first: the heading spelled out, label and punctuation included
 - ❌ `"Sección 5. Normalización de los términos de adaptación"` — after a section noun, punctuation truncates it to `"5"`
 
-**Naming an outer section.** Open the query with the heading's level marks and only headings of that level are considered: `## Data` names the whole `## Data` section, subsections included, even when `### Synthetic data` carries the same word, which is how a line directly under `## Data` (a `**Dataset:**` label, say) becomes editable. A level-marked query is read as the heading spelled out, so its label and punctuation are harmless: `## 4. Baselines: comparison table` is a valid selector. Without level marks every level is considered, and a match nested inside another is no longer collapsed to the innermost section: a tie blocks and lists both.
+**Naming an outer section.** Open the query with the heading's level marks and only headings of that level are considered: `## Data` names the whole `## Data` section, subsections included, even when `### Synthetic data` carries the same word, which is how a line directly under `## Data` (a `**Dataset:**` label, say) becomes editable. A level-marked query is read as the heading spelled out, so its label and punctuation are harmless: `## 4. Baselines: comparison table` is a valid selector. Without level marks every level is considered, and a match nested inside another is no longer collapsed to the innermost section: a tie blocks and lists both. **Naming one of several identical headings.** When two or more headings share the exact title you mean, no choice of words separates them: name one as `<title>#<n>` (no space before `#`), the n-th heading with exactly that title in document order; with level marks (`# <title>#2`) only that level is counted. It applies only to a repeated title, so any other query reads as before, and an ordinal past the last occurrence resolves nothing. A blocked query lists that form for each such candidate. `paper-writing`'s `separate`/`bind` read the same form.
 
 which returns:
 
@@ -464,115 +492,7 @@ which returns:
 
 `RESOLVE_TARGET` reuses the exact same resolver (`loadDocumentState` → `resolveSuccessorTarget` → `ambiguityGate`) that `CREATE_SUCCESSOR` itself uses internally, so the `entryId` it returns is guaranteed to match what `CREATE_SUCCESSOR` will resolve for the identical `sourceFilename`/query — there is no separate, divergent resolution path. If `blocked` is true the locus is ambiguous — **remove words, never add them** (and never guess from the menu). When a query is blocked, `question` and `candidates` list every candidate with its level marks and its real heading path (`### Methods › Setup`); name the one you meant by its own heading words, or by level marks for the outer one. Adding words to "narrow" the description is what caused the ambiguity: every extra word matches more headings. The blocked `question` names the terms that matched every candidate; drop exactly those and resolve again. If instead you get `SUCCESSOR_TARGET_NOT_FOUND`, no heading line matched at all — the query described the section's *content* rather than its *title*, so name the heading. A successor locus is never resolved from body text, precisely so a near-miss cannot silently hand you the wrong section. Do this once per independent locus you intend to touch. To resolve more than one locus in a single call, send `queries` (an array of `{ "query": "..." }`) instead of `query`; the response returns one `{ query, entryId, blocked, question }` result per entry in the same order. See [usage examples](references/usage.md) for a worked recipe.
 
-### 2. Build one `EditAction` per resolved locus
-
-| Kind | Fields | Notes |
-| --- | --- | --- |
-| `replace` | `targetEntryId`, `replacementText` | The default for a rewritten paragraph, definition, or block. |
-| `insert` | `anchorEntryId`, `position` (`before`\|`after`\|`inside_start`\|`inside_end`), `content` | Adds new content at a resolved anchor. |
-| `delete` | `targetEntryId`, `instructionEvidence`, `reason` | Removes the resolved target. |
-| `move` / `copy` | `sourceEntryIds` (one entry), `destinationAnchorId`, `position`, `moveMode` (`LITERAL`\|`ADAPTIVE`), `removeSource`, `cleanupLevel`, `transformedContent`? | A relocation. |
-
-For `move`/`copy`: the kind, source, destination, and position are whatever the user's own instruction asked for — you review and refute them, you do not invent them. A `LITERAL` relocation carries the source content byte-for-byte (omit `transformedContent`). An `ADAPTIVE` relocation (the moved/copied text must be reworded to fit its new context) requires you to supply that reworded text yourself in `transformedContent` — never leave it to the engine, and never fabricate wording you have no basis for.
-
-**Never alter text you were not authorized to touch.** For every kind, everything outside the declared locus is left completely untouched — this is enforced by the engine, not by convention.
-
-**Keep your replacement/inserted content well-formed Markdown, or the engine will reject it.** The candidate validator refuses a successor that fuses or malforms Markdown/display blocks (`successor-markdown-block-safety`). Concretely, when you write `replacementText`/`content`:
-- **Preserve block-boundary blank lines.** End a block-scoped replacement with the same trailing blank-line separation the original block had, so it does not fuse with the following block (e.g. a section body that ends before the next `## ` heading keeps its terminating `\n\n`).
-- **Display math is its own block.** Write a `$$ … $$` display equation on its own lines with blank lines around it — never inline inside a prose sentence — and keep every `$$` balanced and every LaTeX command well-formed. Inline or unbalanced display math is rejected.
-- Patch only complete Markdown blocks; do not cut a replacement off mid-block.
-- **Every ATX heading stands on its own line.** A `#`–`######` marker followed by a space anywhere else on a line is refused as `atx-heading-standalone`. A marker inside a backtick code span (`` `## Results` ``) is text, not a heading, and passes.
-- **Label a section you want tracked downstream.** `proposal-implementation`'s `verify` reports which sections moved between two revisions, keyed by the label a heading starts with: a number (`## 3. Formulation`), a dotted number (`### 3.1 Kernel`) or an identifier (`### O1. Objective`), as defined once in `skills/_core/conventions/sections.json`. Keep a section's label unchanged across revisions; a heading with no label is reported as part of the labelled section around it.
-If the engine returns `successor-markdown-block-safety` or `atx-heading-standalone`, the fix is a well-formed replacement (fix the spacing / make the equation a standalone block / put the heading on its own line), never a workaround. The preview runs the accept turn's own pre-publish validation, so either refusal arrives at the preview as `CANDIDATE_VALIDATION_FAILED`, before any acceptance token is issued, with `nextAction: "repair_candidate"` and one blocker naming the rule, its message and its repair step.
-
-#### The canonical form: how this document spells mathematics
-
-Every byte you send the engine — `replacementText`, `content`, `transformedContent` — obeys these. They are what makes the `.md` render, and the engine now blocks a candidate that breaks any of them (`mathCanonicalForm`).
-
-1. **Inline math is `$…$`**, opened and closed on the same line. Never `\(…\)`.
-2. **Display math is `$$` alone on its own line**, opening and closing, with a blank line before and after the block. Never `$$…$$` inside a prose line. Never `\[…\]`. (A LaTeX line break with spacing, `\\[1em]`, is not a delimiter and is fine.)
-3. **Notation is LaTeX commands, never Unicode glyphs**: `\varepsilon` not `ε`, `\sum` not `∑`, `\leq` not `≤`, `\mathcal L` not `ℒ`, `\infty` not `∞`. Checked inside math delimiters, where notation lives; prose may be any Unicode it needs.
-4. **Numbering is `\tag{N}`**; cite in the document's own prose form, `(Ec. N)`. A citation whose tag does not exist blocks the candidate.
-5. **Chat rendering is a view, never a source.** See [Showing mathematics in chat](#showing-mathematics-in-chat) — Unicode belongs in what you say to the user, never in a byte the engine stores. Rule 3 enforces this: a leaked glyph fails the candidate.
-
-#### Removing mathematics requires saying so
-
-The preview returns a `mathDelta`: which mathematical atoms — display equations, inline math, `\tag` values, LaTeX macros, `(Ec. N)` citations — existed before and are gone after.
-
-```json
-"mathDelta": { "lost": [{ "id": "display:2a32c3fe", "kind": "display", "text": "x_{t+1}=A x_t" }], "added": [] }
-```
-
-**Read that list. It is the only thing standing between a rewritten section and mathematics that silently disappears from the paper.** Byte coverage guards what lies outside the locus; inside it, this is the guard.
-
-To publish, echo the ids of every lost atom in `acknowledgedMathRemovals` on the accept call. Leave one out and the engine answers `MATH_REMOVALS_NOT_ACKNOWLEDGED` and publishes nothing.
-
-```json
-{ "operation": "CREATE_SUCCESSOR", "…": "…", "acceptSuccessor": true, "successorAcceptanceToken": "…", "acknowledgedMathRemovals": ["display:2a32c3fe"] }
-```
-
-Editing an equation counts as removing its previous form — that is deliberate. Before you acknowledge anything, tell the user in plain language what is leaving the document and confirm it was part of what they approved. An acknowledgment you cannot justify from the deliberation is a defect, not a formality.
-
-### 3. Call the engine: `CREATE_SUCCESSOR` + `resolvedDecisions`
-
-Send this as the next line on the SAME `--serve` stdin you resolved the entry ID on in step 1:
-
-```json
-{
-  "operation": "CREATE_SUCCESSOR",
-  "sourceFilename": "<managed-filename>.md",
-  "instruction": "<the user's request, in their own words>",
-  "selectedEntryId": "<the same query used to resolve the entry ID above>",
-  "resolvedDecisions": [
-    { "kind": "replace", "targetEntryId": "<resolved entry ID>", "replacementText": "<new text>" }
-  ]
-}
-```
-
-For more than one independent locus in the same version, use `selectedEntryIds` (plural — one query per entry) instead of `selectedEntryId`, and supply one decision per resolved locus in `resolvedDecisions`.
-
-No `ANTHROPIC_API_KEY` and no model configuration are ever required — this call never makes a network or model call. There is no separate `PROPOSAL_DELIBERATION_MODEL` setting anymore, and no per-call cost budget to manage; the environment is only `PROPOSAL_DELIBERATION_PROJECT_ROOT` (defaults to cwd) and `PROPOSAL_DELIBERATION_SESSION_ID`.
-
-**The instruction cap: 65,536 characters.** Every operation's `instruction` — for `CREATE_INITIAL_REVISION`, the whole idea — is at most 65,536 characters (JavaScript string length, UTF-16 code units). A longer one is refused before anything runs, `status: "blocked"`, `code: "INSTRUCTION_TOO_LONG"`, `nextAction: "shorten_instruction"`, nothing written. The successor preview and the first revision's result carry `instructionBudget: { "limit": 65536, "used": <n>, "remaining": <65536 - n> }`, so you can see the room left before you grow an instruction further.
-
-### 4. Preview, then accept, in the same session
-
-The call above only **previews**: it returns `status: "awaiting_acceptance"`, an `acceptanceToken`, the would-be `targetFilename`, and (once approved decisions are large enough) a non-blocking `growthAdvisory`. Nothing is written yet.
-
-To publish, send the identical request with `acceptSuccessor: true` and `successorAcceptanceToken: "<the returned acceptanceToken>"` as the next line on the SAME `--serve` stdin — the acceptance token is short-lived, single-use, and held in that process's memory only. So by this point one `--serve` process (opened in step 0) has already carried the resolve line, the preview line, and now the accept line:
-
-```
-node skills/proposal-deliberation/cli.mjs --serve
-```
-
-```
-{"operation":"RESOLVE_TARGET", ...}
-{"operation":"CREATE_SUCCESSOR", ...}
-{"operation":"CREATE_SUCCESSOR", ..., "acceptSuccessor":true, "successorAcceptanceToken":"<from the preview line>"}
-```
-
-Never split resolve/preview/accept across separate one-shot invocations of `cli.mjs` — a fresh process has no memory of the previous one's acceptance token (and pays a fresh cold start for nothing). Keep the same `--serve` process open for the rest of the deliberation, too: resolving and applying a later version reuses it exactly the same way.
-
-**Record why, and who decided.** The receipt keeps an `instructionHash`, not the instruction, so on its own it cannot say why the revision exists. Add `"rationale": "<why, at most 2000 characters>"` and `"decider": "agent"` or `"human"` to the request and the successor's receipt (`.proposal-deliberation/receipts/<file>.json`) records both verbatim beside the hash. Both are optional: a receipt without them, including every receipt written before 0.14.0, validates exactly as before. Send them on the accept line (sending them on the preview too is harmless); `decider` states who took the decision — `human` when the user accepted the change, `agent` when you decided it yourself — and never what you would have liked it to be. A blank or over-long `rationale` or any other `decider` is refused `DECISION_RECORD_INVALID` before anything runs, and either field on an operation other than `CREATE_SUCCESSOR` is refused `DECISION_RECORD_UNSUPPORTED`.
-
-A successful accept returns `status: "published"`, the new managed filename and hash, a `receiptId`, `manifestStatus: "COMMITTED"`, and `auditStatus`/`selfAuditStatus: "PASS"`. Treat anything else — a different status, a failed audit, or a `recoveryStatus` other than `not_required` — as incomplete; do not tell the user the edit is done.
-
-### 5. One version per homogeneous batch
-
-In-place edits (`replace`/`insert`/`delete`) publish as one successor version. A relocation (`move`/`copy`) publishes as a separate version. A batch that mixes both kinds still completes in one accept call, but produces two published versions in sequence — the response's `versions` array reports both.
-
-### 6. The engine is still your safety net
-
-The engine independently re-resolves every locus at call time and validates what you supplied against it — it does not trust you blindly, because you can still err (name the wrong section, alter text outside your authorization, or send a malformed decision). Treat a rejection as a real defect in your own resolution, not an engine bug:
-
-- `WRONG_TARGET_ENTRY_ID` — your decision's target does not match what the engine resolved for that locus. Re-resolve (step 1) and retry.
-- `ALTERED_REPLACEMENT_TEXT` — for an exact-block fidelity edit, your replacement text does not match the block the user asked to preserve byte-for-byte. Copy it exactly.
-- `MALFORMED_DECISION_SHAPE` / `UNEXPECTED_DECISION_FIELD` / `WRONG_ACTION_KIND` — your decision's shape or kind does not match the table above.
-- `NO_MATCHING_DECISION` / `AMBIGUOUS_MATCHING_DECISIONS` — every resolved locus needs exactly one decision; none or more than one was supplied for it.
-- `DECISIONS_OUTSIDE_SELECTION` — a single `selectedEntryId` was sent with decisions for other sections too (listed in `outsideSelection`); those would have been dropped, so nothing is previewed. Send one query per section in `selectedEntryIds`.
-- `SOURCE_EQUALS_DESTINATION` / `HIERARCHY_CYCLE_DESTINATION_DESCENDANT` / `NO_OP_PLAN` — the relocation or replacement you described is structurally impossible (self-referential, nests inside itself, or changes nothing). Ask the user to clarify instead of forcing it through.
-
-None of this is negotiable and none of it is something you should work around — if the engine rejects a decision, the fix is a better resolution or a clarified instruction, never a different request shape designed to slip past validation.
+Section reference: `references/publishing-the-successor.md`. Read it before building the edit actions of an approved change: steps 2 to 6, from one `EditAction` per locus to the accepted successor.
 
 ## Non-negotiables
 

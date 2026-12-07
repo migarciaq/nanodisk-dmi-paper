@@ -13,6 +13,12 @@ dashboard shows it as written: it is never translated nor dropped. A file whose
 prose reads as Spanish gets a ``language_notice`` naming the fields that do, so
 the panel can say so in the dashboard's language instead of passing it off as
 the English view. The detector is the manuscript's own (``paper_language``).
+
+The ideas follow the latest proposal revision: its sky overlay gives the ids,
+names, statements and links of the pillars, hypotheses and problem tree, and the
+file gives their enrichment (``idea_sync.current_novelty``). A file synced from
+an older revision is flagged ``stale`` with both revisions, never shown as
+current; ``idea_sync.py`` writes the sync.
 """
 
 import importlib.util
@@ -39,6 +45,13 @@ def _spanish_detector():
     return module.is_spanish_prose
 
 
+def reads_spanish(text: str) -> bool:
+    """Whether ``text`` reads as Spanish prose (``paper_language.is_spanish_prose``);
+    ``False`` when the detector is absent."""
+    detector = _spanish_detector()
+    return bool(detector and detector(str(text or "")))
+
+
 def _strings(value: Any, path: str = "") -> Iterator[tuple[str, str]]:
     if isinstance(value, dict):
         for key, item in value.items():
@@ -61,6 +74,37 @@ def language_notice(spec: dict[str, Any], file: str = SPEC_REL) -> dict[str, Any
     return {"expected": "en", "file": file, "fields": fields} if fields else None
 
 
+ACCEPTANCE_REL = ".papersmith/plausibility.json"
+#: The command that records the acceptance again; without ``--idea-file`` it
+#: takes the approved English idea brief draft (``paper_type_cli.py``).
+RERECORD_COMMAND = 'python skills/_core/paper_types/paper_type_cli.py accept --root . --by "<operator>"'
+
+
+def acceptance_notice(accepted: dict[str, Any] | None) -> dict[str, Any] | None:
+    """``language_notice`` for the plausibility acceptance the board shows (its
+    ``idea`` and ``accepted_by``), with the command that re-records it."""
+    if not isinstance(accepted, dict):
+        return None
+    shown = {key: accepted.get(key) for key in ("idea", "accepted_by")}
+    notice = language_notice(shown, ACCEPTANCE_REL)
+    return {**notice, "command": RERECORD_COMMAND} if notice else None
+
+
+#: A board detail about a stored acceptance that is not English (server-es.json holds its Spanish).
+ACCEPTANCE_NOT_ENGLISH = ("{detail} (the accepted idea in {file} is not written in English: {fields}; "
+                          "re-record it with {command})")
+
+
+def with_acceptance_notice(detail: str, accepted: dict[str, Any] | None) -> str:
+    """``detail`` naming the acceptance's non-English fields and the command that
+    re-records it, or ``detail`` unchanged for an English (or absent) acceptance."""
+    notice = acceptance_notice(accepted)
+    if not notice:
+        return detail
+    return ACCEPTANCE_NOT_ENGLISH.format(detail=detail, file=notice["file"], fields=", ".join(notice["fields"]),
+                                         command=notice["command"])
+
+
 def _contribution_type():
     """The shared contribution-type contract (``contribution_type.py``), loaded by path."""
     import importlib.util
@@ -76,6 +120,26 @@ def _contribution_type():
     return sys.modules[name]
 
 
+def _follow_latest_revision(root: Path, spec: dict[str, Any]) -> None:
+    """The latest revision gives the ideas' identity, the file their enrichment
+    (``idea_sync.current_novelty``). A file synced from an older revision, or
+    never synced while a revision exists, carries ``stale`` and both revisions;
+    a ``contribution_type`` older than the revision, ``contribution_type_stale``."""
+    from . import idea_sync
+
+    proposal, sky = idea_sync.latest_overlay(root)
+    latest = idea_sync.revision_label(proposal)
+    fresh = idea_sync.freshness(spec, latest)
+    current = idea_sync.current_novelty(spec.get("novelty"), sky)
+    if isinstance(current, dict):
+        spec["novelty"] = current
+    if fresh["stale"]:
+        spec.update(stale=True, source_revision=fresh["source_revision"],
+                    latest_revision=fresh["latest_revision"])
+    if fresh["contribution_type_stale"]:
+        spec["contribution_type_stale"] = True
+
+
 def get_model_specification(root_path: Path | None = None) -> dict[str, Any]:
     """Return the structured specification of conceptual architecture,
     mathematical modeling, and proof-of-concept plan for a workspace."""
@@ -88,6 +152,8 @@ def get_model_specification(root_path: Path | None = None) -> dict[str, Any]:
             except Exception:
                 pass
             else:
+                if isinstance(spec, dict):
+                    _follow_latest_revision(root, spec)
                 notice = language_notice(spec) if isinstance(spec, dict) else None
                 if notice:
                     spec["language_notice"] = notice
@@ -97,6 +163,7 @@ def get_model_specification(root_path: Path | None = None) -> dict[str, Any]:
                         spec["contribution_type"] = kind
                     else:
                         del spec["contribution_type"]
+                        spec.pop("contribution_type_stale", None)
                 return spec
 
         yaml_file = root / "papersmith.yaml"

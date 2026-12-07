@@ -32,6 +32,20 @@ import { PROSE_REFERENCE_PATTERN } from "./experiment-convention.js";
  */
 const ACHIEVED_RESULT = /\b(?:outperform(?:s|ed)|beats|beat|surpass(?:es|ed)|achiev(?:es|ed)|obtain(?:s|ed)|state[- ]of[- ]the[- ]art|significantly better|reduces the error|wins against)\b/iu;
 
+/**
+ * The level-2 heading v1 renders above every loaded read-only source fragment. Its section
+ * is the data paper quoting itself, verbatim and carried into every successor, so
+ * `detectConflicts` skips it: a source sentence there is not the plan asserting an outcome.
+ */
+const SOURCE_REFERENCE_HEADING = "Reference Sources";
+
+/**
+ * The change header every successor renders after the reference sources. It ends the
+ * reference-sources span: the quoted sources carry level-2 headings of their own (the data
+ * paper's `## Structure`, `## Provenance`, ...), so the next level-2 heading cannot.
+ */
+const CHANGE_HEADING = "Changes";
+
 /** Where the data paper and dataset guidance live, and the one source that bounds every claim in this document. */
 const DATA_PAPER = "guidance/data-paper";
 
@@ -106,14 +120,14 @@ export const profile: DeliberationDomainProfile = {
 		// guide) and wrong here: this domain's declared sources are a data paper, the
 		// latest managed proposal and an area benchmark -- never a paper guide. Declared
 		// so v1 names what it actually loaded.
-		sourceReferenceHeading: "Reference Sources",
+		sourceReferenceHeading: SOURCE_REFERENCE_HEADING,
 		// Declared, unlike the mathematical sibling. A mathematical revision is answerable
 		// to its own derivation, which is timeless; an experimental one is answerable to a
 		// reader who has to know what changed between two plans before a run is launched
 		// against the newer one. The block is its own resolved span each version, and the
 		// receipt chain is where the full history lives.
 		changeHeader: {
-			heading: "Changes",
+			heading: CHANGE_HEADING,
 			// The FULL block, its own heading line included, and ending in a blank line:
 			// `document-index.ts` folds the trailing blank line into a heading's span, so a
 			// render that stopped one newline short would not fill the span it replaces and
@@ -131,8 +145,18 @@ export const profile: DeliberationDomainProfile = {
 		detectConflicts: (candidateText) => {
 			const conflicts: { id: string; sourceName: string; claim: string; evidence: string }[] = [];
 			const seen = new Set<string>();
+			// From `## <SOURCE_REFERENCE_HEADING>` until `## <CHANGE_HEADING>` or the end: the
+			// verbatim source fragments v1 rendered, with their own level-2 headings, which
+			// every successor carries.
+			let inReferenceSources = false;
 			for (const line of candidateText.split("\n")) {
 				const evidence = line.replace(/\s+/gu, " ").trim();
+				if (/^## /u.test(evidence)) {
+					const heading = evidence.slice(3).trim();
+					if (heading === SOURCE_REFERENCE_HEADING) inReferenceSources = true;
+					else if (heading === CHANGE_HEADING) inReferenceSources = false;
+				}
+				if (inReferenceSources) continue;
 				if (!evidence || !ACHIEVED_RESULT.test(evidence)) continue;
 				const id = `claimed-result:${sha256(evidence).slice(0, 12)}`;
 				if (seen.has(id)) continue;

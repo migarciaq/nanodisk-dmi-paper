@@ -4,7 +4,7 @@
 Stdlib only. One JSON object on stdout per call; a refusal is
 `{"ok": false, "error": CODE, "message": ...}` with exit 2 and nothing written.
 
-    journal_cli.py search --workspace <dir> --quartiles <range> [--oa-only]
+    journal_cli.py search --workspace <dir> --quartiles <range> [--oa-only] [--refine-top N]
                           [--max-apc N] [--max-review-days N] [--limit N]
                           [--source auto|openalex|crossref] [--include-unknown-quartile]
                           [--sjr <csv>] [--out <path>] [--no-cache]
@@ -31,6 +31,13 @@ Fit score (`fit`, `fit_score`, `query.scoring`)
     Facets: the title's tail after "for" is the application, the rest the method; each gets its own OR query
     of at most 5 phrases and half the works budget. When both were searched, a journal with no application
     hit and application-topic overlap < 0.05 gets fit_score * 0.5 and the flag no-application-evidence.
+
+Second stage (`--refine-top N`, default 5, both scopes; `query.refinement`, candidate `refinement`)
+    For each of the first N journals, up to 10 recent articles of that journal like the paper (OpenAlex works
+    filtered by source, the paper's phrases as an OR search, else its latest articles) get a lexical research
+    profile (research_profile.py: approach, AI use, contribution kind, math depth); `style_match` compares them
+    with the paper's profile and the top N are re-ordered by
+    refined_score = 0.5 * fit_score / best fit_score of the top + 0.5 * style_match. fit_score is unchanged.
 
 Proxy quartile (`quartile_source: "openalex-proxy"`)
     share = journals of the same OpenAlex field (core journals with a
@@ -87,6 +94,7 @@ Environment
     PAPERSMITH_CONTACT_EMAIL     polite `mailto`/User-Agent/NCBI `email` (never hard-coded)
     NCBI_API_KEY, OPENALEX_API_KEY                         sent only when set
     PAPERSMITH_SJR_DIR           SJR cache (default ~/.cache/papersmith/sjr)
+    PAPERSMITH_SJR_BUNDLED_DIR   SJR snapshot shipped with the skill (default <skill>/data; empty disables)
     PAPERSMITH_HTTP_TIMEOUT      per-request seconds (default 15)
     PAPERSMITH_HTTP_RETRIES      retries on 429/5xx/transport errors (default 3)
     PAPERSMITH_HTTP_BACKOFF      first backoff in seconds, doubling (default 0.5)
@@ -94,12 +102,23 @@ Environment
     PAPERSMITH_JOURNAL_MAX_WORKS works fetched from OpenAlex (default 200)
     PAPERSMITH_OPENALEX_MIN_INTERVAL  seconds between OpenAlex calls (default 0.11)
     PAPERSMITH_JOURNAL_CACHE_DIR response cache (default ~/.cache/papersmith/journal-finder/http)
+    PAPERSMITH_JOURNAL_REFINE_TOP     default of --refine-top (5; 0 turns the second stage off)
+    PAPERSMITH_JOURNAL_REFINE_DEADLINE   seconds for the national second stage (default 60)
 """
 from __future__ import annotations
+
+import sys as _floor_sys
+if _floor_sys.version_info < (3, 11):  # the package floor (pyproject requires-python >=3.11)
+    _floor_sys.stdout.write('{"ok": false, "error": "PYTHON_VERSION_UNSUPPORTED", "message": "this skill needs '
+                            'Python 3.11+; the running interpreter is %d.%d. Run it with the workspace '
+                            'environment (.micromamba/envs/papersmith/bin/python) or the smith interpreter."}\n'
+                            % _floor_sys.version_info[:2])
+    raise SystemExit(2)
 
 import argparse
 import csv
 import datetime as dt
+import gzip
 import hashlib
 import http.client
 import importlib.util
@@ -112,6 +131,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -178,6 +198,40 @@ MAX_CROSSREF_DOIS = 100
 UNAVAILABLE_STATUSES = (200, 401, 402, 403, 429)  # 200: an answer that is not JSON
 PROVIDER_ORDER = ("asta", "openalex", "crossref", "europepmc", "semanticscholar", "sjr", "doaj")
 SOURCE_CHOICES = ("auto", "asta", "openalex", "crossref")
+SCOPE_CHOICES = ("international", "national")
+#: Colombia's IBN - Publindex categories, best first; RC is "reconocida" (recognized, not classified).
+PUBLINDEX_CATEGORIES = ("A1", "A2", "B", "C", "RC")
+#: The categories the national match ranks: the classified journals of the top of the list.
+NATIONAL_CATEGORIES = ("A1", "A2", "B")
+PUBLINDEX_DEFAULT = Path(__file__).resolve().parents[1] / "data" / "publindex-ibn.json"
+NATIONAL_FIT_WEIGHTS = {"subfield_affinity": 0.5, "topic_overlap": 0.3, "cited_in_paper": 0.2}
+#: The paper's OpenAlex subfield profile, cached beside the paper so a later national search needs no network.
+SUBFIELD_PROFILE_FILE = ".journal-subfields.json"
+#: Facet phrases asked to OpenAlex for the profile (one `group_by` call each; an application phrase weighs double).
+SUBFIELD_PHRASES = 4
+#: Subfields kept per phrase, and the smallest share one must hold.
+SUBFIELD_TOP = 8
+SUBFIELD_MIN_SHARE = 0.03
+#: With a profile, a journal is on topic when its subfield affinity reaches this share of the best journal's.
+SUBFIELD_FLOOR = 0.25
+#: Without a profile, a journal is on topic when its name, scope or topics share this many distinct paper terms.
+LEXICAL_MIN_TERMS = 2
+#: After OpenAlex fails to answer the profile, it is not asked again for this many seconds (the national search
+#: then ranks with its lexical gate at once instead of paying the deadline on every search).
+SUBFIELD_RETRY_SECONDS = 900
+#: Each search also keeps its own result, so the dashboard can show the scope it is on.
+SCOPED_CANDIDATES = "journal-candidates-{scope}.json"
+REFINE_DEFAULT = 5  # journals of the first stage that get the similar-papers second stage
+REFINE_MAX = 10
+REFINE_WORKS = 10  # recent articles sampled per journal
+REFINE_WORKS_SHOWN = 5
+REFINE_PHRASES = 4
+REFINE_FIT_SHARE = 0.5
+REFINE_SELECT = "id,title,publication_year,doi,abstract_inverted_index"
+NATIONAL_MIN_PREFIX = 5
+#: A median below this many days from submission to publication means OJS dated articles loaded after acceptance.
+NATIONAL_MIN_PLAUSIBLE_DAYS = 30
+NATIONAL_PREFIX_SHARE = 0.75
 OPENALEX_KEY_URL = "openalex.org/settings/api-key"
 OPENALEX_KEY_GUIDE = ("OpenAlex now asks for a free API key for real use: keyless calls are a small demo "
                       "allowance and a free key gives about USD 1 per day, 10x the keyless budget. Create a free "
@@ -194,6 +248,7 @@ SOURCE_SELECT = ("id,display_name,issn_l,issn,type,host_organization_name,is_oa,
 REFUSAL_CODES = (
     "QUARTILE_RANGE_INVALID", "PAPER_ABSENT", "NETWORK_UNAVAILABLE", "SJR_FILE_INVALID",
     "WORKSPACE_ABSENT", "FILTER_INVALID", "CANDIDATES_UNREADABLE", "USAGE", "INTERNAL_ERROR",
+    "CATEGORY_RANGE_INVALID", "PUBLINDEX_DATA_INVALID",
 )
 
 
@@ -279,6 +334,16 @@ def sjr_dir() -> Path:
     if override:
         return Path(override).expanduser()
     return Path.home() / ".cache" / "papersmith" / "sjr"
+
+
+def bundled_sjr_dir() -> Path | None:
+    """The SCImago snapshot this skill ships (``<skill>/data``), copied into
+    every workspace by ``smith init``; ``PAPERSMITH_SJR_BUNDLED_DIR`` set to an
+    empty value disables it."""
+    override = os.environ.get("PAPERSMITH_SJR_BUNDLED_DIR")
+    if override is not None:
+        return Path(override.strip()).expanduser() if override.strip() else None
+    return Path(__file__).resolve().parent.parent / "data"
 
 
 # --------------------------------------------------------------------------- HTTP
@@ -426,9 +491,21 @@ class Http:
         contact = _contact()
         agent = "papersmith-journal-finder/1.0"
         self.user_agent = f"{agent} (mailto:{contact})" if contact else agent
+        self._in_flight: dict[str, threading.Lock] = {}
+        self._in_flight_guard = threading.Lock()
 
     def get_json(self, url: str, params: dict, limiter: RateLimiter | None = None,
                  service: str = "http", headers: dict | None = None) -> dict:
+        """One GET, asked once per search: an identical request made concurrently by another worker (two
+        candidates of one field share their field's total) waits for that answer and reads it from the cache,
+        so how many calls a search makes never depends on thread timing."""
+        with self._in_flight_guard:
+            gate = self._in_flight.setdefault(ResponseCache._canonical(url, params), threading.Lock())
+        with gate:
+            return self._get_json(url, params, limiter, service, headers)
+
+    def _get_json(self, url: str, params: dict, limiter: RateLimiter | None,
+                  service: str, headers: dict | None) -> dict:
         cached = self.cache.get(url, params)
         if cached is not None:
             self.stats.record(service, cached=True)
@@ -1000,6 +1077,11 @@ def read_sjr(path: Path) -> SjrTable:
         raw = path.read_bytes()
     except OSError as exc:
         raise _invalid(f"{path} cannot be read ({exc.strerror or exc})") from exc
+    if raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except (OSError, EOFError) as exc:
+            raise _invalid(f"{path} is a damaged gzip file ({exc})") from exc
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -1046,14 +1128,29 @@ def read_sjr(path: Path) -> SjrTable:
     return SjrTable(rows, by_issn)
 
 
-def latest_cached_sjr() -> tuple[Path, int] | None:
-    folder = sjr_dir()
+def _newest_sjr(folder: Path | None, pattern: str) -> tuple[Path, int] | None:
     best: tuple[Path, int] | None = None
-    for path in folder.glob("scimagojr-*.csv") if folder.is_dir() else []:
+    for path in folder.glob(pattern) if folder is not None and folder.is_dir() else []:
         year = year_from_name(path.name)
         if year is not None and (best is None or year > best[1]):
             best = (path, year)
     return best
+
+
+def latest_cached_sjr() -> tuple[Path, int] | None:
+    return _newest_sjr(sjr_dir(), "scimagojr-*.csv")
+
+
+def latest_sjr() -> tuple[Path, int, str] | None:
+    """The newest SCImago file available: the operator's import or the bundled
+    snapshot, the import winning a tie. The third item names the source."""
+    cached = latest_cached_sjr()
+    bundled = _newest_sjr(bundled_sjr_dir(), "scimagojr-*.csv.gz")
+    if cached is not None and (bundled is None or cached[1] >= bundled[1]):
+        return cached[0], cached[1], "imported"
+    if bundled is not None:
+        return bundled[0], bundled[1], "bundled"
+    return None
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
@@ -1664,18 +1761,35 @@ def apply_fit(details: list[dict]) -> dict:
 # --------------------------------------------------------------------------- review time
 
 
-def _empty_review(n: int, window: dict) -> dict:
+def publication_deltas(triples) -> list[int]:
+    """Received -> online publication days per article (Crossref first_online, PubMed epublish)."""
+    return [(online - received).days for received, _, online in triples
+            if received is not None and online is not None and online >= received]
+
+
+def _publication(published: list[int]) -> dict:
+    """Submission to publication over the same articles; withheld below REVIEW_MIN_N dated articles."""
+    if len(published) < REVIEW_MIN_N:
+        return {"publication_median_days": None, "publication_p25_days": None, "publication_p75_days": None,
+                "publication_n": len(published)}
+    median, p25, p75 = summarize_days(published)
+    return {"publication_median_days": median, "publication_p25_days": p25, "publication_p75_days": p75,
+            "publication_n": len(published)}
+
+
+def _empty_review(n: int, window: dict, published: list[int] | None = None) -> dict:
     return {"median_days": None, "p25_days": None, "p75_days": None, "n": n,
             "accept_to_online_median_days": None, "accept_to_online_n": 0, "source": "none",
-            "kind": "submission-to-acceptance-estimate", "window": window}
+            "kind": "submission-to-acceptance-estimate", "window": window, **_publication(published or [])}
 
 
-def _review_result(source: str, review: list[int], online: list[int], window: dict) -> dict:
+def _review_result(source: str, review: list[int], online: list[int], window: dict,
+                   published: list[int] | None = None) -> dict:
     median, p25, p75 = summarize_days(review)
     return {"median_days": median, "p25_days": p25, "p75_days": p75, "n": len(review),
             "accept_to_online_median_days": summarize_days(online)[0] if online else None,
             "accept_to_online_n": len(online), "source": source,
-            "kind": "submission-to-acceptance-estimate", "window": window}
+            "kind": "submission-to-acceptance-estimate", "window": window, **_publication(published or [])}
 
 
 def estimate_review_time(services: Services, candidate: dict, today: dt.date) -> tuple[dict, list[str]]:
@@ -1685,6 +1799,7 @@ def estimate_review_time(services: Services, candidate: dict, today: dt.date) ->
     name = candidate["display_name"]
     notes: list[str] = []
     best_n = 0
+    best_published: list[int] = []
 
     for issn in issns:
         try:
@@ -1700,10 +1815,14 @@ def estimate_review_time(services: Services, candidate: dict, today: dt.date) ->
         items = ((data.get("message") or {}).get("items")) or []
         if not items:
             continue
-        review, online = review_deltas(crossref_item_dates(i) for i in items)
+        dates = [crossref_item_dates(i) for i in items]
+        review, online = review_deltas(dates)
+        published = publication_deltas(dates)
         best_n = max(best_n, len(review))
+        if len(published) > len(best_published):
+            best_published = published
         if len(review) >= REVIEW_MIN_N:
-            return _review_result("crossref", review, online, window), notes
+            return _review_result("crossref", review, online, window, published), notes
         break
 
     for issn in issns:
@@ -1721,13 +1840,16 @@ def estimate_review_time(services: Services, candidate: dict, today: dt.date) ->
             notes.append(f"review time: PubMed failed for {name} ({exc})")
             break
         result = summary.get("result") or {}
-        review, online = review_deltas(
-            pubmed_history_dates((result.get(uid) or {}).get("history")) for uid in result.get("uids") or [])
+        dates = [pubmed_history_dates((result.get(uid) or {}).get("history")) for uid in result.get("uids") or []]
+        review, online = review_deltas(dates)
+        published = publication_deltas(dates)
         best_n = max(best_n, len(review))
+        if len(published) > len(best_published):
+            best_published = published
         if len(review) >= REVIEW_MIN_N:
-            return _review_result("pubmed", review, online, window), notes
+            return _review_result("pubmed", review, online, window, published), notes
         break
-    return _empty_review(best_n, window), notes
+    return _empty_review(best_n, window, best_published), notes
 
 
 # --------------------------------------------------------------------------- the fallback chain (no OpenAlex)
@@ -2177,15 +2299,15 @@ def _validated_filters(args: argparse.Namespace) -> tuple[dict, list[str]]:
 def _load_sjr(args: argparse.Namespace, notes: list[str]) -> tuple[SjrTable | None, dict | None]:
     if args.sjr:
         path = Path(args.sjr).expanduser()
-        return read_sjr(path), {"file": str(path), "year": year_from_name(path.name)}
-    cached = latest_cached_sjr()
-    if cached is None:
+        return read_sjr(path), {"file": str(path), "year": year_from_name(path.name), "source": "explicit"}
+    found = latest_sjr()
+    if found is None:
         return None, None
-    path, year = cached
+    path, year, source = found
     try:
-        return read_sjr(path), {"file": str(path), "year": year}
+        return read_sjr(path), {"file": str(path), "year": year, "source": source}
     except Refusal as exc:
-        notes.append(f"cached SJR file ignored: {exc.message}")
+        notes.append(f"{'cached' if source == 'imported' else 'bundled'} SJR file ignored: {exc.message}")
         return None, None
 
 
@@ -2328,10 +2450,531 @@ def run_fallback(services: Services, profile: dict, terms: list[str], facets: di
                 "europepmc": found["europepmc"], "semanticscholar": found["semanticscholar"]}}
 
 
+# --------------------------------------------------------------------------- national scope (Publindex)
+
+
+def publindex_file() -> Path:
+    override = os.environ.get("PAPERSMITH_PUBLINDEX_FILE")
+    return Path(override).expanduser() if override else PUBLINDEX_DEFAULT
+
+
+def parse_category_range(text: str | None) -> list[str]:
+    """`A1`, `A1-B`, `a2-b` -> the categories of that range, best first; only A1, A2 and B are ranked."""
+    if text is None:
+        return list(NATIONAL_CATEGORIES)
+    names = "|".join(NATIONAL_CATEGORIES)
+    match = re.fullmatch(rf"\s*({names})\s*(?:-\s*({names})\s*)?", text.upper())
+    if not match:
+        raise Refusal("CATEGORY_RANGE_INVALID", f"{text!r} is not a ranked Publindex category or range: the "
+                                                "national match covers A1, A2 and B (for example A1, A1-A2 or A1-B)")
+    low = NATIONAL_CATEGORIES.index(match.group(1))
+    high = NATIONAL_CATEGORIES.index(match.group(2) or match.group(1))
+    if low > high:
+        raise Refusal("CATEGORY_RANGE_INVALID", f"{text!r} is not ascending: write the better category first "
+                                                "(A1 before A2 and B)")
+    return list(NATIONAL_CATEGORIES[low:high + 1])
+
+
+def load_publindex(path: Path) -> dict:
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+        journals = document["journals"]
+        if not isinstance(journals, list) or not all(
+                isinstance(j, dict) and j.get("name") and j.get("category") in PUBLINDEX_CATEGORIES for j in journals):
+            raise ValueError("every journal needs a name and a category among " + ", ".join(PUBLINDEX_CATEGORIES))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise Refusal("PUBLINDEX_DATA_INVALID", f"{path} is not a Publindex list ({exc}); rebuild it with "
+                                                "scripts/fetch-publindex.py") from exc
+    return document
+
+
+def _bilingual_word(token: str) -> str:
+    """One spelling for English and Spanish cognates: classification and clasificación both read `clasificacion`."""
+    text = _bilingual_ascii(token).lower()
+    for old, new in (("tion", "cion"), ("ph", "f"), ("th", "t"), ("y", "i"), ("k", "c")):
+        text = text.replace(old, new)
+    return re.sub(r"(.)\1+", r"\1", text)
+
+
+def _same_word(a: str, b: str) -> bool:
+    """Short words match exactly; longer ones when they share a prefix of 75% of the shorter one (at least 5)."""
+    shorter = min(len(a), len(b))
+    if shorter < NATIONAL_MIN_PREFIX:
+        return a == b
+    need = max(NATIONAL_MIN_PREFIX, math.ceil(NATIONAL_PREFIX_SHARE * shorter))
+    return a[:need] == b[:need]
+
+
+def _journal_words(journal: dict) -> set[str]:
+    topics = (journal.get("openalex") or {}).get("topics") or []
+    names = [t.get(k) or "" for t in topics for k in ("name", "subfield", "field")]
+    text = " ".join([journal.get("name") or "", journal.get("scope") or "", *names])
+    return {_bilingual_word(w) for w in re.findall(r"[^\W\d_]{3,}", text)}
+
+
+def _international_only(args: argparse.Namespace) -> list[str]:
+    given = [("--quartiles", args.quartiles is not None), ("--oa-only", args.oa_only),
+             ("--max-apc", args.max_apc is not None), ("--max-review-days", args.max_review_days is not None),
+             ("--source", args.source is not None), ("--include-unknown-quartile", args.include_unknown_quartile),
+             ("--sjr", args.sjr is not None), ("--no-cache", args.no_cache)]
+    return [flag for flag, present in given if present]
+
+
+
+def _write_candidates(out: Path, document: dict, workspace: Path) -> None:
+    """Write the result; at the default path also keep `journal-candidates-<scope>.json` beside it."""
+    _write_json(out, document)
+    default = workspace / "paper" / "journal-candidates.json"
+    if out.resolve() == default.resolve():
+        _write_json(default.with_name(SCOPED_CANDIDATES.format(scope=document.get("scope") or "international")),
+                    document)
+
+
+def _subfield_phrases(profile: dict) -> list[tuple[str, float]]:
+    """The facet phrases asked for the subfield profile, each with its weight (an application phrase counts double)."""
+    facets = build_phrase_facets(profile)
+    application = [(phrase, 2.0) for phrase in facets.get("application") or []][:2]
+    method = [(phrase, 1.0) for phrase in facets.get("method") or []]
+    chosen = (application + method)[:SUBFIELD_PHRASES]
+    return chosen or ([(profile["title"], 1.0)] if profile.get("title") else [])
+
+
+def paper_subfields(workspace: Path, profile: dict, notes: list[str], status: dict | None = None) -> dict[str, float]:
+    """The paper's OpenAlex subfield shares, from `group_by=primary_topic.subfield.id` over each facet phrase.
+
+    Cached in `paper/.journal-subfields.json` under a digest of the phrases; empty when OpenAlex does not
+    answer and nothing is cached (the national match then falls back to its lexical gate)."""
+    phrases = _subfield_phrases(profile)
+    if not phrases:
+        return {}
+    digest = hashlib.sha256(json.dumps(phrases, ensure_ascii=False).encode("utf-8")).hexdigest()
+    cache = workspace / "paper" / SUBFIELD_PROFILE_FILE
+    fallback = "the national match falls back to its lexical gate, two distinct paper terms at least"
+    try:
+        cached = json.loads(cache.read_text(encoding="utf-8"))
+        if cached.get("digest") == digest and isinstance(cached.get("subfields"), dict):
+            return {str(k): float(v) for k, v in cached["subfields"].items()}
+        failed_at = float(cached.get("failed_at") or 0) if cached.get("digest") == digest else 0.0
+        if failed_at and time.time() - failed_at < SUBFIELD_RETRY_SECONDS:
+            retry = dt.datetime.fromtimestamp(failed_at + SUBFIELD_RETRY_SECONDS, dt.timezone.utc)
+            notes.append(f"OpenAlex did not answer the paper's subfield profile recently and is not asked again "
+                         f"before {retry.isoformat(timespec='minutes')}: {fallback}")
+            if status is not None:
+                status["openalex_failed"] = True
+            return {}
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    services = Services(Deadline(_env_float("PAPERSMITH_JOURNAL_NATIONAL_DEADLINE", 45.0)),
+                        ResponseCache(cache_dir(), enabled=True))
+    since = f"{dt.date.today().year - 6}-01-01"
+    total_weight = sum(weight for _, weight in phrases)
+    shares: dict[str, float] = {}
+    try:
+        for phrase, weight in phrases:
+            data = services.openalex_get("/works", {"search": phrase, "group_by": "primary_topic.subfield.id",
+                                                    "filter": f"from_publication_date:{since}"})
+            groups = [g for g in data.get("group_by") or [] if g.get("key_display_name") and g.get("count")]
+            counted = sum(g["count"] for g in groups) or 1
+            for group in groups[:SUBFIELD_TOP]:
+                share = group["count"] / counted
+                if share >= SUBFIELD_MIN_SHARE:
+                    name = group["key_display_name"]
+                    shares[name] = shares.get(name, 0.0) + share * weight / total_weight
+    except Exception as exc:  # noqa: BLE001 - any failure here degrades to the offline gate, never fails the search
+        notes.append(f"OpenAlex did not answer the paper's subfield profile ({type(exc).__name__}: {exc}): {fallback}")
+        if status is not None:
+            status["openalex_failed"] = True
+        try:
+            _write_json(cache, {"digest": digest, "failed_at": time.time()})
+        except OSError:
+            pass
+        return {}
+    total = sum(shares.values())
+    if not total:
+        notes.append("OpenAlex returned no subfield for the paper's phrases: the national match falls back to its "
+                     "lexical gate, two distinct paper terms at least")
+        return {}
+    shares = {name: round(value / total, 4) for name, value in sorted(shares.items(), key=lambda kv: -kv[1])}
+    _write_json(cache, {"digest": digest, "phrases": [p for p, _ in phrases], "subfields": shares,
+                        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
+    return shares
+
+
+def subfield_rarity(journals: list[dict]) -> dict[str, float]:
+    """log((1 + N) / (1 + journals carrying the subfield)): a subfield most journals carry (Education is in a
+    third of the Publindex list) says little about a journal's topic, a rare one says much."""
+    total = len(journals)
+    counts: dict[str, int] = {}
+    for journal in journals:
+        for name in {t.get("subfield") or "" for t in (journal.get("openalex") or {}).get("topics") or []}:
+            counts[name] = counts.get(name, 0) + 1
+    return {name: math.log((1 + total) / (1 + count)) for name, count in counts.items()}
+
+
+def subfield_affinity(journal: dict, shares: dict[str, float], rarity: dict[str, float] | None = None) -> float:
+    """The mean, over the journal's OpenAlex topics, of the paper's share of each topic's subfield, weighted
+    by the subfield's rarity across the list when given."""
+    topics = (journal.get("openalex") or {}).get("topics") or []
+    if not topics or not shares:
+        return 0.0
+    def weight(name: str) -> float:
+        return shares.get(name, 0.0) * (rarity.get(name, 0.0) if rarity is not None else 1.0)
+    return sum(weight(t.get("subfield") or "") for t in topics) / len(topics)
+
+
+# --------------------------------------------------------------------------- second stage: similar papers
+
+
+def _research_profile():
+    """research_profile.py, beside this script, loaded by path once."""
+    module = sys.modules.get("journal_finder_research_profile")
+    if module is None:
+        source = Path(__file__).resolve().parent / "research_profile.py"
+        spec = importlib.util.spec_from_file_location("journal_finder_research_profile", source)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {source}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+    return module
+
+
+def refine_top(args: argparse.Namespace) -> int:
+    """How many of the first-stage journals get the second stage: --refine-top, else
+    PAPERSMITH_JOURNAL_REFINE_TOP, else REFINE_DEFAULT; 0 turns it off."""
+    raw = args.refine_top if getattr(args, "refine_top", None) is not None \
+        else os.environ.get("PAPERSMITH_JOURNAL_REFINE_TOP", "").strip() or None
+    top = REFINE_DEFAULT if raw is None else _number(raw, "--refine-top", integer=True)
+    if not 0 <= top <= REFINE_MAX:
+        raise Refusal("FILTER_INVALID", f"--refine-top must be between 0 and {REFINE_MAX}")
+    return top
+
+
+def _paper_body(workspace: Path) -> str:
+    """The paper's LaTeX (main.tex and paper/sections/*.tex), read for its math density."""
+    parts = [_read_text(workspace / "paper" / "main.tex")]
+    folder = workspace / "paper" / "sections"
+    if folder.is_dir():
+        parts += [_read_text(path) for path in sorted(folder.glob("*.tex")) if path.is_file()]
+    return "\n".join(parts)
+
+
+def _recorded_contribution_type(workspace: Path) -> dict | None:
+    try:
+        spec = json.loads((workspace / ".papersmith" / "model_spec.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    value = spec.get("contribution_type") if isinstance(spec, dict) else None
+    return value if isinstance(value, dict) else None
+
+
+def _sample_journal_works(services: Services, source_id: str, query: str, since: dt.date) -> tuple[list[dict], str]:
+    """Up to REFINE_WORKS recent articles of one journal: those matching the paper's phrases, else its latest."""
+    base = {"filter": f"primary_location.source.id:{source_id},from_publication_date:{since.isoformat()},"
+                      "type:article", "select": REFINE_SELECT, "per-page": REFINE_WORKS}
+    if query:
+        works = services.openalex_get("/works", {**base, "search": query}).get("results") or []
+        if works:
+            return works, "similar"
+    works = services.openalex_get("/works", {**base, "sort": "publication_date:desc"}).get("results") or []
+    return works, "latest" if works else "none"
+
+
+def refine_candidates(services: Services | None, workspace: Path, profile: dict, terms: list[str],
+                      phrases: list[str], candidates: list[dict], top: int, notes: list[str],
+                      skipped: str | None = None) -> dict:
+    """Second stage: sample the works of each of the first `top` candidates that are like the paper, read
+    their research profile and re-order those candidates by `refined_score`. Never fails the search: a
+    journal with no sample (no record, no article, no answer) keeps its first-stage place, with a note."""
+    research = _research_profile()
+    paper = research.paper_profile(profile.get("title", ""), profile.get("abstract", ""), profile.get("keywords"),
+                                   _paper_body(workspace), _recorded_contribution_type(workspace))
+    summary = {"top": top, "applied": False, "basis": "lexical", "paper": paper, "weights": research.WEIGHTS,
+               "formula": f"refined_score = {REFINE_FIT_SHARE:g} * fit_score / best fit_score of the top "
+                          f"+ {1 - REFINE_FIT_SHARE:g} * style_match",
+               "sampled": 0, "unavailable": 0}
+    head = candidates[:top]
+    if not head:
+        return summary
+    if skipped:
+        notes.append(f"Second stage skipped: {skipped}; the order is the first-stage fit.")
+        return summary
+    query = or_query(phrases[:REFINE_PHRASES]) if phrases else " ".join(terms[:3])
+    since = recency_start(dt.date.today())
+
+    def sample(candidate: dict):
+        source_id = _short_id(candidate.get("openalex_id") or "")
+        if not re.fullmatch(r"S\d+", source_id):
+            return None, "no-record", None
+        try:
+            works, how = _sample_journal_works(services, source_id, query, since)
+        except Exception as exc:  # noqa: BLE001 - one journal's sample never fails the search
+            return None, "unavailable", f"{type(exc).__name__}: {exc}"
+        return works, how, None
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as executor:
+        samples = list(executor.map(sample, head))
+    best_fit = max((c.get("fit_score") or 0.0 for c in head), default=0.0) or 1.0
+    failures = []
+    for candidate, (works, how, error) in zip(head, samples):
+        if error:
+            failures.append(error)
+        texts = [f"{w.get('title') or ''}. {research.abstract_from_index(w.get('abstract_inverted_index'))}"
+                 for w in works or []]
+        profiles = [research.classify(text) for text in texts]
+        matched = research.match(paper, profiles, texts, terms)
+        candidate["refinement"] = {
+            "status": how, "works_sampled": len(texts), "shares": research.shares(profiles),
+            "dimensions": matched["dimensions"], "active": matched["active"], "style_match": matched["score"],
+            "works": [{"title": w.get("title") or "", "year": w.get("publication_year"), "doi": w.get("doi"),
+                       **{k: p[k] for k in ("approach", "ai", "kind", "math")},
+                       "has_abstract": bool(w.get("abstract_inverted_index"))}
+                      for w, p in list(zip(works or [], profiles))[:REFINE_WORKS_SHOWN]]}
+        relative = (candidate.get("fit_score") or 0.0) / best_fit
+        style = matched["score"]
+        candidate["refined_score"] = round(REFINE_FIT_SHARE * relative + (1 - REFINE_FIT_SHARE) * style, 4) \
+            if style is not None else None
+        if style is not None:
+            summary["sampled"] += 1
+    summary["unavailable"] = len(failures)
+    summary["applied"] = bool(summary["sampled"])
+    # Only the journals that have a refined_score trade places, among the places they held; a journal with
+    # no sample keeps its first-stage place (its relative fit is on another scale than a refined_score).
+    places = [i for i, c in enumerate(head) if c["refined_score"] is not None]
+    ranked = sorted(places, key=lambda i: (-head[i]["refined_score"], i))
+    reordered = list(head)
+    for place, source in zip(places, ranked):
+        reordered[place] = head[source]
+    candidates[:len(head)] = reordered
+    if failures:
+        notes.append(f"OpenAlex did not answer the similar-papers sample of {len(failures)} of the top "
+                     f"{len(head)} journal(s) ({failures[0]}); they keep their first-stage place.")
+    if summary["applied"]:
+        notes.append(f"Second stage: the top {len(head)} journals were re-ordered by refined_score, which mixes the "
+                     "first-stage fit with style_match, how their recent articles like the paper agree with it in "
+                     "topic, research approach (quantitative, qualitative, mixed), contribution kind, AI use and "
+                     "mathematical depth. The profiles are lexical cues read from titles and abstracts: read the "
+                     "sampled articles before choosing.")
+    return summary
+
+
+def cmd_search_national(args: argparse.Namespace) -> dict:
+    """Rank the journals of the Publindex list by lexical fit with the paper and by the paper's references."""
+    refused = _international_only(args)
+    if refused:
+        raise Refusal("FILTER_INVALID", f"{', '.join(refused)} applies to --scope international only; "
+                                        "--scope national accepts --categories, --limit and --out")
+    categories = parse_category_range(args.categories)
+    filters, notes = _validated_filters(args)
+    top = refine_top(args)
+    filters = {"categories": categories, "limit": filters["limit"], "refine_top": top}
+    workspace = Path(args.workspace).expanduser()
+    if not workspace.is_dir():
+        raise Refusal("WORKSPACE_ABSENT", f"{workspace} is not a directory")
+    path = publindex_file()
+    listing = load_publindex(path)
+    profile = extract_profile(workspace)
+    terms = build_terms(profile)
+    out = Path(args.out).expanduser() if args.out else workspace / "paper" / "journal-candidates.json"
+    references_file, entries = load_bibliography(workspace)
+    if references_file is None:
+        notes.append("no references file (paper/refs.bib) was found: the cited-venues signal is inactive")
+    cited_names: dict[str, int] = {}
+    for entry in entries:
+        key = _name_key(_bilingual_ascii(entry.get("journal") or ""))
+        if key:
+            cited_names[key] = cited_names.get(key, 0) + 1
+
+    journals = listing["journals"]
+    words = [_journal_words(j) for j in journals]
+    spelled = [(term, _bilingual_word(term)) for term in terms]
+    # hits[i]: the indexes of the paper's terms that journal i's name or scope contains
+    hits = [{k for k, (_, word) in enumerate(spelled) if any(_same_word(word, w) for w in found)} for found in words]
+    total = len(journals) or 1
+    frequency = [sum(k in h for h in hits) for k in range(len(spelled))]
+    # earlier terms weigh more (build_terms ranks them), terms that few journals share weigh more
+    weight = [(len(terms) - k) / len(terms) * math.log((1 + total) / (1 + frequency[k])) for k in range(len(terms))]
+
+    def raw_overlap(found: set[int]) -> tuple[float, list[str]]:
+        ordered = sorted(found)
+        return sum(weight[k] for k in ordered), [spelled[k][0] for k in ordered]
+
+    profile_status: dict = {}
+    shares = paper_subfields(workspace, profile, notes, profile_status)
+    rarity = subfield_rarity(journals)
+    rows = []
+    reasons = {"category_range": 0, "off_topic": 0}
+    for journal, found in zip(journals, hits):
+        if journal["category"] not in categories:
+            reasons["category_range"] += 1
+            continue
+        score, matched = raw_overlap(found)
+        cited = cited_names.get(_name_key(_bilingual_ascii(journal["name"])), 0)
+        rows.append((journal, score, matched, cited, subfield_affinity(journal, shares, rarity)))
+    # A journal the paper cites is always on topic; otherwise the subfield profile decides, or, without one,
+    # at least LEXICAL_MIN_TERMS distinct paper terms in the journal's name, scope or topics.
+    top_affinity = max((r[4] for r in rows), default=0.0)
+    if shares and not top_affinity:
+        notes.append("no journal of the list shares the paper's OpenAlex subfields (or only subfields every journal "
+                     "carries): the national match falls back to its lexical gate, two distinct paper terms at least")
+        shares = {}
+    on_topic = []
+    for row in rows:
+        _, _, matched, cited, affinity = row
+        # distinct by stem: "classification" and "classify", or "signal" and "signals", are one term
+        stems = {_bilingual_word(term)[:NATIONAL_MIN_PREFIX] for term in matched}
+        if cited or (affinity > 0 and affinity >= SUBFIELD_FLOOR * top_affinity if shares
+                     else len(stems) >= LEXICAL_MIN_TERMS):
+            on_topic.append(row)
+        else:
+            reasons["off_topic"] += 1
+    rows = on_topic
+    top_overlap = max((r[1] for r in rows), default=0.0) or 1.0
+    top_cited = max((r[3] for r in rows), default=0) or 1
+    top_affinity = max((r[4] for r in rows), default=0.0) or 1.0
+    active = [name for name, present in (("subfield_affinity", any(r[4] for r in rows)),
+                                         ("topic_overlap", any(r[1] for r in rows)),
+                                         ("cited_in_paper", any(r[3] for r in rows))) if present]
+    weight_total = sum(NATIONAL_FIT_WEIGHTS[name] for name in active) or 1.0
+
+    candidates = []
+    for journal, score, matched, cited, affinity in rows:
+        fit = {"subfield_affinity": round(affinity / top_affinity, 4), "topic_overlap": round(score / top_overlap, 4),
+               "cited_in_paper": round(cited / top_cited, 4)}
+        fit_score = sum(NATIONAL_FIT_WEIGHTS[name] * fit[name] for name in active) / weight_total
+        issns = journal.get("issn") or []
+        openalex = journal.get("openalex") or {}
+        candidates.append({
+            "id": f"publindex:{journal.get('publindex_id')}", "openalex_id": openalex.get("id"),
+            "display_name": journal["name"], "issn_l": issns[0] if issns else None, "issn": issns,
+            "publisher": "; ".join(journal.get("institutions") or []) or None,
+            "homepage_url": journal.get("homepage_url"), "is_oa": openalex.get("is_oa"),
+            "is_in_doaj": openalex.get("is_in_doaj"), "apc_usd": openalex.get("apc_usd"),
+            "h_index": openalex.get("h_index"), "topics": [t.get("name") for t in openalex.get("topics") or []],
+            "quartile": None, "quartile_source": "publindex", "proxy": None, "sjr": None,
+            "publindex": {"category": journal["category"], "period": listing.get("period"),
+                          "valid_until": listing.get("valid_until"), "institutions": journal.get("institutions") or []},
+            "scope": journal.get("scope") or "", "matched_terms": matched,
+            "cited_in_paper_count": cited, "similar_works_count": 0, "similar_works": [],
+            "fit": fit, "fit_score": round(fit_score, 4), "flags": [],
+            "review_time": _national_review_time(journal.get("review_time")),
+            "languages": _national_languages(journal.get("languages")),
+            "sources": ["publindex"],
+        })
+    candidates.sort(key=lambda c: (-c["fit_score"], PUBLINDEX_CATEGORIES.index(c["publindex"]["category"]),
+                                   c["display_name"].lower()))
+    if len(candidates) > filters["limit"]:
+        notes.append(f"{len(candidates) - filters['limit']} further journals of the list ranked below the limit")
+    candidates = candidates[:filters["limit"]]
+    refine_services = Services(Deadline(_env_float("PAPERSMITH_JOURNAL_REFINE_DEADLINE", 60.0)),
+                               ResponseCache(cache_dir(), enabled=True)) if top else None
+    skipped = ("it reads the journals' articles from OpenAlex, which did not answer the paper's subfield profile"
+               if profile_status.get("openalex_failed") else None)
+    refinement = refine_candidates(refine_services, workspace, profile, terms, build_phrases(profile), candidates,
+                                   top, notes, skipped=skipped)
+    for rank, candidate in enumerate(candidates, start=1):
+        candidate["rank"] = rank
+
+    valid_until = listing.get("valid_until")
+    if valid_until and valid_until < dt.date.today().isoformat():
+        notes.append(f"The Publindex list ({listing.get('period')}) was valid until {valid_until}; Colombia's Ministry of Science may "
+                     "have published a newer classification. Refresh it with `python scripts/fetch-publindex.py`.")
+    if reasons["off_topic"]:
+        notes.append(f"{reasons['off_topic']} journals of the list were left out as off topic: "
+                     + ("their OpenAlex subfields do not meet the paper's" if shares
+                        else f"they share fewer than {LEXICAL_MIN_TERMS} distinct paper terms"))
+    notes.append(f"National scope: journals of Colombia's IBN - Publindex {listing.get('period')} "
+                 f"(resolution {listing.get('resolution') or 'unrecorded'}). subfield_affinity compares the "
+                 "paper's OpenAlex subfields (from its key phrases) with each journal's topics, a subfield most "
+                 "journals of the list carry weighing less; topic_overlap is a "
+                 "lexical match of the paper's terms with each journal's name, editorial scope and topics (English "
+                 "and Spanish share crude stems), so read the scope before choosing; categories are Publindex's, "
+                 "not SJR quartiles.")
+    scoring = {"formula": "fit_score = " + " + ".join(f"{NATIONAL_FIT_WEIGHTS[n]:g} * {n}" for n in NATIONAL_FIT_WEIGHTS)
+               + (f" (renormalized over {', '.join(active)})" if active and len(active) < 2 else ""),
+               "weights": NATIONAL_FIT_WEIGHTS, "active": active}
+    document = {
+        "schema": SCHEMA,
+        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "scope": "national",
+        "source": "publindex",
+        "providers": {"similar_works": [], "cited_venues": [], "metadata": ["publindex"], "quartile": "publindex"},
+        "fallback": {"used": False, "reason": None, "code": None},
+        "publindex": {"file": str(path), "source": listing.get("source"), "period": listing.get("period"),
+                      "resolution": listing.get("resolution"), "valid_until": valid_until,
+                      "retrieved_at": listing.get("retrieved_at"), "journals": len(journals)},
+        "query": {"title": profile["title"], "keywords": profile["keywords"], "terms": terms, "phrases": [],
+                  "search_mode": "publindex-subfields" if shares else "publindex-lexical",
+                  "subfields": [{"name": name, "share": share} for name, share in shares.items()],
+                  "facets": {"tail": [], "queries": []}, "topics": [],
+                  "cited": {"references_file": references_file, "entries": len(entries)},
+                  "fallback": None, "asta": {"queried": False, "answered": False}, "scoring": scoring,
+                  "refinement": refinement},
+        "quartiles": categories,
+        "filters": filters,
+        "quartile_source_summary": {"publindex": len(candidates)},
+        "sjr": None,
+        "candidates": candidates,
+        "excluded_count": sum(reasons.values()),
+        "excluded_reasons": reasons,
+        "notes": list(dict.fromkeys(notes)),
+        "api_calls": None,
+    }
+    _write_candidates(out, document, workspace)
+    return {"ok": True, "out": str(out), "works_scanned": 0, **document}
+
+
+def _national_review_time(survey: dict | None) -> dict:
+    """The journal-website survey of scripts/fetch-publindex-review-times.py, as a candidate's review_time.
+
+    `measured` is submission to publication (OJS article dates), so it includes production time; fewer than
+    REVIEW_MIN_N dated articles reads as `source: "none"` with `n` kept, like the international estimate."""
+    survey = survey or {}
+    measured = survey.get("measured") or {}
+    n = measured.get("n") or 0
+    declared = survey.get("declared") or []
+    base = {"basis": "submission-to-publication", "declared": declared, "surveyed_at": survey.get("surveyed_at"),
+            "survey_status": survey.get("status", "not-surveyed"), "url": survey.get("url")}
+    if n < REVIEW_MIN_N or measured.get("median_days") is None:
+        return {"source": "none", "n": n, "median_days": None, **base}
+    if measured["median_days"] < NATIONAL_MIN_PLAUSIBLE_DAYS:
+        return {"source": "none", "n": n, "median_days": None, **base, "survey_status": "implausible-dates",
+                "measured_median_days": measured["median_days"]}
+    return {"source": "journal-website", "n": n, "median_days": measured["median_days"],
+            "p25_days": measured.get("p25_days"), "p75_days": measured.get("p75_days"),
+            "accept_median_days": measured.get("accept_median_days"), "years": measured.get("years"), **base}
+
+
+def _national_languages(survey: dict | None) -> dict:
+    """The languages a journal receives (scripts/fetch-publindex-languages.py): declared on its own pages, else
+    those that make up at least 10% of what it published; `spanish`/`english` are null when nothing is known."""
+    survey = survey or {}
+    accepts = sorted(survey.get("accepts") or [])
+    basis = survey.get("basis") or "unknown"
+    known = bool(accepts) and basis != "unknown"
+    return {"accepts": accepts if known else [], "basis": basis if known else "unknown",
+            "spanish": ("es" in accepts) if known else None, "english": ("en" in accepts) if known else None,
+            "published": (survey.get("published") or {}).get("shares") or {},
+            "declared": [{"quote": d.get("quote"), "url": d.get("url")} for d in survey.get("declared") or []]}
+
+
+def _bilingual_ascii(text: str) -> str:
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode()
+
+
 def cmd_search(args: argparse.Namespace) -> dict:
+    if args.scope == "national":
+        return cmd_search_national(args)
+    if args.categories is not None:
+        raise Refusal("FILTER_INVALID", "--categories applies to --scope national only (Publindex categories)")
+    if args.quartiles is None:
+        raise Refusal("USAGE", "--quartiles is required for --scope international (Q1, Q2-Q3, Q1-Q4 ...)")
+    args.source = args.source or "auto"
     low, high = parse_quartile_range(args.quartiles)
     filters, notes = _validated_filters(args)
     filters["include_unknown_quartile"] = bool(args.include_unknown_quartile)
+    top = refine_top(args)
+    filters["refine_top"] = top
     workspace = Path(args.workspace).expanduser()
     if not workspace.is_dir():
         raise Refusal("WORKSPACE_ABSENT", f"{workspace} is not a directory")
@@ -2479,6 +3122,10 @@ def cmd_search(args: argparse.Namespace) -> dict:
             notes.append(f"{len(eligible) - index} further matching journals ranked below the limit were not "
                          "evaluated for review time")
 
+    skipped = ("it reads the journals' articles from OpenAlex, which did not answer this search"
+               if not on_openalex and candidates else None)
+    refinement = refine_candidates(services, workspace, profile, terms, found["phrases"], candidates, top, notes,
+                                   skipped=skipped)
     meta_by: set[str] = set()
     for rank, candidate in enumerate(candidates, start=1):
         candidate["rank"] = rank
@@ -2544,7 +3191,8 @@ def cmd_search(args: argparse.Namespace) -> dict:
             "cited": {"references_file": references_file, **cited["summary"]},
             "fallback": run["europepmc"],
             "asta": asta,
-            "scoring": scoring},
+            "scoring": scoring,
+            "refinement": refinement},
         "quartiles": [f"Q{n}" for n in range(low, high + 1)],
         "filters": filters,
         "quartile_source_summary": summary,
@@ -2555,7 +3203,7 @@ def cmd_search(args: argparse.Namespace) -> dict:
         "notes": notes,
         "api_calls": services.stats.summary(services.cache),
     }
-    _write_json(out, document)
+    _write_candidates(out, document, workspace)
     return {"ok": True, "out": str(out), "works_scanned": found["scanned"], **document}
 
 
@@ -2576,11 +3224,12 @@ def cmd_status(args: argparse.Namespace) -> dict:
                        "filters": document["filters"],
                        "quartile_source_summary": document["quartile_source_summary"],
                        "excluded_count": document.get("excluded_count"),
-                       "title": (document.get("query") or {}).get("title"), "sjr": document.get("sjr")}
+                       "title": (document.get("query") or {}).get("title"), "sjr": document.get("sjr"),
+                       "scope": document.get("scope", "international")}
         except (ValueError, KeyError, TypeError, OSError) as exc:
             raise Refusal("CANDIDATES_UNREADABLE", f"{path} cannot be read as journal candidates ({exc})") from exc
-    cached = latest_cached_sjr()
-    sjr = {"file": str(cached[0]), "year": cached[1]} if cached else None
+    found = latest_sjr()
+    sjr = {"file": str(found[0]), "year": found[1], "source": found[2]} if found else None
     return {"ok": True, "candidates": summary, "sjr": sjr}
 
 
@@ -2598,7 +3247,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     search = sub.add_parser("search", help="rank journals for the paper in a workspace")
     search.add_argument("--workspace", required=True)
-    search.add_argument("--quartiles", required=True, help="Q1, Q2-Q3, Q1-Q4 ...")
+    search.add_argument("--scope", choices=SCOPE_CHOICES, default="international",
+                        help="international: journals found through OpenAlex and ranked by SJR quartile; "
+                             "national: Colombian journals of the IBN - Publindex list")
+    search.add_argument("--quartiles", default=None, help="Q1, Q2-Q3, Q1-Q4 ... (required for --scope international)")
+    search.add_argument("--categories", default=None,
+                        help="--scope national only: a Publindex category or range such as A1, A1-B or A1-RC "
+                             "(default A1-RC, every journal of the list)")
     search.add_argument("--oa-only", action="store_true", help="fully open-access journals only")
     search.add_argument("--max-apc", default=None, help="maximum APC in USD (unknown APC is kept, flagged)")
     search.add_argument("--max-review-days", default=None,
@@ -2608,11 +3263,15 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("--out", default=None, help="default <workspace>/paper/journal-candidates.json")
     search.add_argument("--no-cache", action="store_true",
                         help="neither read nor write the on-disk response cache")
-    search.add_argument("--source", choices=SOURCE_CHOICES, default="auto",
+    search.add_argument("--source", choices=SOURCE_CHOICES, default=None,
                         help="auto: OpenAlex, falling back to Crossref/Europe PMC/DOAJ when it is unavailable; "
                              "openalex: refuse when unavailable; crossref: skip OpenAlex")
     search.add_argument("--include-unknown-quartile", action="store_true",
                         help="keep journals whose quartile is unknown (excluded and counted by default)")
+    search.add_argument("--refine-top", default=None,
+                        help=f"both scopes: re-order the first N journals (default {REFINE_DEFAULT}, 0 off, max "
+                             f"{REFINE_MAX}) by how their recent articles like the paper match its research "
+                             "profile (PAPERSMITH_JOURNAL_REFINE_TOP sets the default)")
     search.set_defaults(func=cmd_search)
 
     imp = sub.add_parser("sjr-import", help="validate and cache a SCImago 'Download data' CSV")

@@ -11,6 +11,29 @@
   },
   "blocks": [
     {
+      "id": "rd-illustrative",
+      "requires_facts": [
+        {
+          "value": "results",
+          "source": {
+            "file": "sections/03-results-and-discussion.md",
+            "quote": "The illustrative records — per-term loss histories, representative predictions with their comparators and bands, representation snapshots, embeddings"
+          }
+        }
+      ],
+      "requires_declarations": [],
+      "citations": "resolution",
+      "after": [
+        {
+          "target": "materials-and-methods.mm-proposal",
+          "source": {
+            "file": "sections/03-results-and-discussion.md",
+            "quote": "what the novelty does at its basic stages"
+          }
+        }
+      ]
+    },
+    {
       "id": "rd-general-task",
       "requires_facts": [
         {
@@ -22,7 +45,16 @@
         }
       ],
       "requires_declarations": [],
-      "citations": "resolution"
+      "citations": "resolution",
+      "after": [
+        {
+          "target": "results-and-discussion.rd-illustrative",
+          "source": {
+            "file": "sections/03-results-and-discussion.md",
+            "quote": "Before any aggregate performance artefact (error, R², accuracy and the like), the Results show what the novelty does at its basic stages"
+          }
+        }
+      ]
     },
     {
       "id": "rd-contribution-blocks",
@@ -97,7 +129,7 @@
 ---
 # Results and Discussion
 
-**Extent** 1170–4150 words · two to five content blocks, plus limitations last
+**Extent** 1170–4150 words · three to six content blocks, plus limitations last · at least as many figures as tables
 **Input** the results of the experiments
 **Carries** 3–12 figures and 0–8 tables — the artefact-densest section of the paper
 **Does not carry** a preamble, a closing artefact, or a single numbered equation
@@ -127,9 +159,23 @@ data whose ground truth is known — synthetic or simulated — showing the prop
 problem names under conditions where it can be checked. It is short, and it is what
 makes the real-data blocks credible.
 
+**Then the illustrative results**, always (`rd-illustrative`), before the general task
+and before any other block that reports a metric.
+
+**Illustrative results before performance.** Before any aggregate performance artefact (error, R², accuracy and the like), the Results show what the novelty does at its basic stages: (a) the improved representation: for a physics-informed network, a transformer or a new architecture, imshow maps or plots of the relevant internal quantities on representative examples; (b) for a new or modified loss or regularizer, how it converges and how its terms interact during training; (c) for time series, regression and similar tasks, prediction examples on the toy set and on the most relevant real or semi-synthetic dataset, showing the input window and the estimated output against the target and the most relevant state-of-the-art comparators, with a confidence or variability band when the model provides one or Monte Carlo or Monte Carlo dropout can estimate it; (d) for classification, clustering and similar tasks, latent spaces at key points of the architecture (UMAP, t-SNE or similar) that show representation and separability or grouping, plus confusion matrices and ROC curves where they apply.
+
+The block carries each item from (a) to (d) that the novelty and the task admit, and
+names the ones that do not apply in the experimental setup, never here. It reads only
+the illustrative instruments the setup declared — the representative examples, the
+comparators, the band method (model-native, Monte Carlo or Monte Carlo dropout) and the
+embedding method with the points of the architecture it is taken at — and the records
+the runs kept for them. **These figures show behaviour, not superiority**: each is read
+with the three-beat move, its mechanism tied to the component of the proposal it
+illustrates, and no aggregate number appears in it. It takes 15% to 25% of the section.
+
 **1. The general task.** The evidence that the proposal works on the task it was
 built for: the main metric, on the main data, against the baselines. This block
-carries the bulk of the section — 40% to 66% of it — and closes on the statistical
+carries the bulk of the section — 35% to 55% of it — and closes on the statistical
 test the setup declared.
 
 **2. One block per contribution.** Each validates the property that contribution
@@ -176,7 +222,9 @@ The obligation runs both ways:
 - **every contribution has a block here**, and
 - **every block here belongs to a contribution or to the general task.**
 
-A block belonging to neither is a measurement nobody asked for.
+The illustrative block belongs to the contributions: it shows each one at work before
+the general task measures it. A block belonging to neither is a measurement nobody
+asked for.
 
 ## How a result is presented
 
@@ -279,10 +327,14 @@ direction.
 
 ## The artefact type follows the claim
 
-A grid of numbers is a table. A spatial, temporal, or spectral pattern is a figure.
-This is not a stylistic preference: a block whose claim is a comparison across cells
-takes tables and may carry no figure at all, while a block whose claim is a pattern
-takes figures and may carry no table.
+A comparison, a distribution, a trend, an effect with its interval, and a spatial,
+temporal, or spectral pattern are figures: dot-and-whisker or forest plots against the
+baselines, grouped bars, violin or box plots over the runs, lines over a sweep, heat
+maps over a grid of conditions. A grid of numbers stays a table only when a reader
+must look up each value exactly, or when the venue requires one. This is not a
+stylistic preference: a block whose claim is a pattern takes figures and may carry no
+table, and a block whose claim is a comparison across cells takes its figure first and
+a table only for the exact values beside it.
 
 ## Citations
 
@@ -324,6 +376,17 @@ document): never smaller, and never at the body size.
 - **A table wider than `\textwidth` is split, transposed, or moved** to a `table*` or
   a landscape page when the venue allows either — never shrunk below the floor.
 - **The caption goes above the table.**
+- **A table has at least three columns and three rows.** A table of two
+  columns (a label and one value) or of two rows (a header and one record, or
+  two records) is a grid with nothing to cross: explore first whether a chart
+  reads better. Counts or measures across categories become a bar chart; the
+  shares of one whole, with at most six parts, become a pie chart; one or two
+  values go in the sentence. The chart is drawn by a script from the recorded
+  values, its provenance recorded with `paper_cli.py figure provenance`, and
+  placed with `paper_cli.py place`. Keep such a small table only when its
+  cells are words no chart can carry.
+- Figures over tables. In Methods and Results, present comparisons, distributions, trends, effects with their intervals and time series as data figures (line, bar, dot-and-whisker or forest, violin or box plots, heat maps) or diagrams. Keep a table only for values a reader must look up exactly (settings, hyperparameters, dataset, participant or hardware characteristics, metadata) or when the venue requires one. Among the floats of Methods and Results, aim at about 60 % figures and 40 % tables.
+- A figure or table caption is at most four lines: a title that says what the float shows, plus the one definition a reader needs to read it. Notation and further definitions go in a table note below the table or in the text.
 
 ## LIA house style
 
@@ -357,8 +420,9 @@ ablation. Subsections close on a *Taken together* synthesis; no section closes o
 - **The best value of each column is in bold, and the caption says so**: *Bold marks
   the best result for each metric.*
 - **A figure or table is the subject of its sentence** (*Table 4 compares*, *As shown
-  in Figure 5,*), and its caption is a noun phrase followed by one to three sentences
-  that explain the panels, colours and abbreviations — about 30 to 60 words.
+  in Figure 5,*), and its caption is a noun phrase followed by the one sentence a
+  reader needs to read the panels, colours or bold — at most four lines, about 60
+  words; further abbreviations go in a table note below the table or in the text.
 
 ## Inputs
 
@@ -366,6 +430,7 @@ ablation. Subsections close on a *Taken together* synthesis; no section closes o
 
 | Input | Unblocks |
 |---|---|
+| The **illustrative records** — per-term loss histories, representative predictions with their comparators and bands, representation snapshots, embeddings with their labels, confusion counts and ROC points | `rd-illustrative` |
 | The **results** — the main runs, against the baselines | `rd-general-task` |
 | The **implementation** — the most demanding configuration, and the hardware declared in the setup | `rd-cost` |
 
@@ -373,6 +438,8 @@ ablation. Subsections close on a *Taken together* synthesis; no section closes o
 
 | Block | Depends on |
 |---|---|
+| `results-and-discussion.rd-illustrative` — what the novelty does at its basic stages | `materials-and-methods.mm-proposal` — the components of the proposal each illustration shows at work |
+| `results-and-discussion.rd-general-task` — before any aggregate performance artefact, the Results show what the novelty does at its basic stages | `results-and-discussion.rd-illustrative` — the illustrative results, the block immediately before it |
 | `results-and-discussion.rd-contribution-blocks` — a mechanism block opens by naming the previous block's result as the question it comes to answer | `results-and-discussion.rd-general-task` — the general task's evidence, the block immediately before it |
 | `results-and-discussion.rd-contribution-blocks` — The property a contribution promised, and the instrument the setup named for it | `materials-and-methods.mm-proposal` — the enumerated contributions each property traces to |
 | `results-and-discussion.rd-cost` — a mechanism block opens by naming the previous block's result as the question it comes to answer | `results-and-discussion.rd-contribution-blocks` — the per-contribution validation, the block immediately before cost |
@@ -390,6 +457,8 @@ ablation. Subsections close on a *Taken together* synthesis; no section closes o
 
 ## Disqualifiers
 
+- Aggregate performance shown before any illustrative result of the novelty.
+- A table of two columns or two rows whose values a bar or pie chart, or the sentence, could carry.
 - An interpretive mechanism, a baseline analysis or a qualitative-interpretability
   argument stated without a citation that supports it.
 - A numbered equation.
@@ -413,7 +482,7 @@ ablation. Subsections close on a *Taken together* synthesis; no section closes o
 - A conceded loss paired with an asserted gain instead of a measured one.
 - A deficiency justified here and absent from limitations.
 - A citation credited to a result.
-- A table used for a pattern, or a figure used for a comparison grid.
+- A table used for a pattern, or a table used for a comparison a figure could carry when no reader must look up its values exactly.
 - Limitations placed anywhere but last.
 - Interpretation of a result no artefact contains.
 - A comparison against the baselines with no statistical significance test.
@@ -429,3 +498,6 @@ ablation. Subsections close on a *Taken together* synthesis; no section closes o
 - A table scaled with `\resizebox`, `\scalebox` or `adjustbox` below 0.85, or scaled
   to `\textwidth`.
 - A table with vertical rules, or a table whose caption sits below it.
+- A round, attempt, pilot run, proof of concept or superseded experiment narrated or
+  discussed: only the final, approved experiments and their results appear.
+- An idea, model or result discussed that no figure or table of the paper shows.

@@ -11,9 +11,14 @@ stretch: instrumentation
 
 # Experimental implementation — the review stretch
 
-Skill: `skills/experimental-implementation/SKILL.md`. Load it and follow it.
-Every rule is there and none is repeated here. The statistical half of this
-review is judged against the table in
+Skill: `skills/experimental-implementation/SKILL.md`. Read its core (the objective flow,
+the delegation map and the gates), then only the slices below; never load the
+whole skill. Every rule lives in those files and is not repeated here.
+
+Section reference: `skills/experimental-implementation/references/documents.md`. Read it before judging code against the bound protocol: the two declared documents, each verified on its own claim vocabulary.
+Section reference: `skills/experimental-implementation/references/locating-experiments.md`. Read it before judging a module's `__provenance__` or what `verify` reports about it: how an experiment is located and the shared `__implementation__`.
+
+The statistical half of this review is judged against the table in
 `skills/experimental-deliberation/SKILL.md`, section **Choosing the
 significance test by experiment type** — read it before judging any test.
 
@@ -113,6 +118,22 @@ a suggested change in words. You never write the change.
    **Results layout** says the dashboard reads them
    (`Results/history*`, `Results/significance*.json`). Suggest which tests to
    add when the protocol declares none or an inappropriate one.
+
+   Confirm too that the code records the raw material of every illustrative
+   artefact the protocol declares (`experimental-deliberation`'s **Declaring
+   the illustrative results**, items (a)-(d); `experimental-implementation`'s
+   **Recording the illustrative results**): per-term loss histories in
+   `Results/history*`; representative input windows, predictions, targets,
+   comparator predictions and bands; representation snapshots; 2-D
+   embeddings with labels, confusion counts and ROC points under
+   `Results/illustrative/`. A declared illustrative artefact the code never
+   records is a `major` finding (the Results would open on aggregate
+   metrics alone). So is an experiment whose kind calls for one of items
+   (a)-(d) (a new architecture, a new loss term, a forecasting or
+   regression task, a classification or clustering task) while the protocol
+   declares neither the artefact nor the reason it does not apply. Examples
+   picked by best error, or recorded in a different run from the one that
+   produced the aggregate numbers, are `major` too.
 
    When `Results/discussion.json` exists, review it under this dimension too
    (the skill's **After the runs: the results discussion**): run

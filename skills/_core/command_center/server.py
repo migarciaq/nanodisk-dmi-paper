@@ -17,6 +17,7 @@ script and reports its output; it changes no paper byte.
 from __future__ import annotations
 
 import argparse
+import atexit
 import asyncio
 import contextlib
 import hashlib
@@ -26,6 +27,7 @@ import json
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import logging
@@ -41,7 +43,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 
 from . import agents_view, ai_archive, ai_history, banco_suggest, ai_transcripts, atlas, atlas_build, atlas_manuscript, atlas_coverage, atlas_reference, decisions, experiments_tutor, experiments_view, math_view, office, phase_actions, phase_steps, terminal, tutor, history, paper_preview, novelty_graph, model_spec, manuscript_graph, paper_explorer
-from . import doctor_view, keys_view, localize, toolchain
+from . import board_refresh, caztor, doctor_view, idea_view, keys_view, lines, localize, draft_judgment, paper_revisions, paper_type_view, prompt_gate, prompt_review, revision_cycle, review_view, study_view, toolchain
+from ..paper_types import decision as paper_line
 from .health_inspector import get_wiring_health
 from .state_extractor import get_workspace_state, memo_by_file
 from .watcher import EventBus, WorkspaceWatcher, is_health_path
@@ -55,6 +58,15 @@ DEFAULT_HEALTH_TTL_SECONDS = 10.0
 #: left, and sends a keep-alive comment after this much silence.
 TERMINAL_WAIT_SECONDS = 1.0
 TERMINAL_PING_SECONDS = 15.0
+
+#: How long shutdown waits for open connections (the board's event stream never
+#: closes by itself) before it cancels them and runs the lifespan's cleanup,
+#: which stops Caztor; without a bound it waited forever and Caztor kept its port.
+SHUTDOWN_GRACE_SECONDS = 3
+
+#: The telemetry row of an experimental phase: no telemetry is recorded for
+#: it, so the row carries this note and no number (as the other lines do).
+EXPERIMENTAL_TELEMETRY_NOTE = "No telemetry is recorded for the experimental phases yet"
 
 _log = logging.getLogger(__name__)
 
@@ -376,6 +388,51 @@ def _framework_version(root: Path) -> str:
         return (root / ".papersmith" / "version").read_text(encoding="utf-8").strip()[:32]
     except OSError:
         return ""
+
+
+#: A final release: digits and dots only, as `papersmith.core.update_check`.
+_FINAL_RELEASE_RE = re.compile(r"v?(\d+(?:\.\d+)*)")
+
+
+def _release(version: Any) -> tuple[int, ...] | None:
+    match = _FINAL_RELEASE_RE.fullmatch(version.strip()) if isinstance(version, str) else None
+    return tuple(int(part) for part in match.group(1).split(".")) if match else None
+
+
+def update_notice(env: Any = None) -> dict[str, str] | None:
+    """The topbar's release badge, or None.
+
+    `smith ui` hands this process its CLI version and upgrade command
+    (``PAPERSMITH_CLI_VERSION``, ``PAPERSMITH_UPGRADE_COMMAND``) and refreshes
+    ``$XDG_CACHE_HOME/papersmith/latest.json`` in the background; this only
+    reads that cache, so a page load never waits on the network. The
+    workspace's environment does not hold ``papersmith``, hence the small
+    copy of the version comparison. ``PAPERSMITH_NO_UPDATE_CHECK`` or ``CI``
+    turns it off, as in the CLI.
+    """
+    env = os.environ if env is None else env
+    installed, command = env.get("PAPERSMITH_CLI_VERSION", ""), env.get("PAPERSMITH_UPGRADE_COMMAND", "")
+    if not installed or not command:
+        return None
+    if env.get("PAPERSMITH_NO_UPDATE_CHECK", "").strip().lower() not in ("", "0", "false", "no", "off"):
+        return None
+    if env.get("CI", "").strip():
+        return None
+    cache = Path(env.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "papersmith" / "latest.json"
+    try:
+        latest = json.loads(cache.read_text(encoding="utf-8")).get("version")
+    except (OSError, ValueError, AttributeError):
+        return None
+    current = _FINAL_RELEASE_RE.match(installed.strip())
+    newer = _release(latest)
+    if current is None or newer is None:
+        return None
+    ours = tuple(int(part) for part in current.group(1).split("."))
+    width = max(len(ours), len(newer))
+    if newer + (0,) * (width - len(newer)) <= ours + (0,) * (width - len(ours)):
+        return None
+    return {"installed": installed, "latest": latest, "command": command,
+            "workspace_command": "smith upgrade"}
 
 
 # --------------------------------------------------------------------------
@@ -815,6 +872,12 @@ _SKILLS = Path(__file__).resolve().parents[2]
 JOURNAL_CLI = _SKILLS / "journal-finder" / "scripts" / "journal_cli.py"
 #: The venue verbs, imported by file path so `approve` can record `via=dashboard`.
 PAPER_VENUE = _SKILLS / "paper-writing" / "scripts" / "paper_venue.py"
+#: The paper-writing CLI; the dashboard runs its `translate` verb as a child process.
+PAPER_CLI = _SKILLS / "paper-writing" / "scripts" / "paper_cli.py"
+#: The only manuscript translations the dashboard knows (paper/translations/<lang>/).
+TRANSLATION_LANGS = ("es",)
+TRANSLATE_STATUS_TIMEOUT_SECONDS = 30.0
+TRANSLATE_AUDIT_TIMEOUT_SECONDS = 180.0
 #: The writing-quality style metrics module (cadence, overused phrasing, lexical diversity).
 PAPER_AI_METRICS = _SKILLS / "paper-writing" / "scripts" / "paper_ai_metrics.py"
 #: The visual QA of the compiled manuscript (pypdfium2 geometry, pdftoppm pages).
@@ -833,12 +896,22 @@ VENUE_TEXT_MAX_BYTES = 256 * 1024
 SJR_FIRST_YEAR = 1999
 JOURNAL_MAX_LIMIT = 50
 JOURNAL_SOURCES = ("auto", "asta", "openalex", "crossref")
-#: One journal search at a time: it spends a shared API budget and writes
-#: `paper/journal-candidates.json`.
-_JOURNAL_LOCK = threading.Lock()
+JOURNAL_SCOPES = ("international", "national")
+#: The Publindex categories the national match ranks, best first (C and RC are left out).
+PUBLINDEX_CATEGORIES = ("A1", "A2", "B")
+#: Body fields that only the international (OpenAlex/SJR) search reads.
+_INTERNATIONAL_FIELDS = ("quartiles", "oa_only", "max_apc", "max_review_days", "source",
+                         "include_unknown_quartile", "no_cache")
+#: One search per scope at a time: a slow international search never blocks a national one. The two can
+#: share the OpenAlex budget at once, but a national search asks it at most SUBFIELD_PHRASES group_by
+#: queries, once per paper (its profile is cached in the workspace), against the hundreds an international
+#: search spends.
+_JOURNAL_LOCKS = {scope: threading.Lock() for scope in JOURNAL_SCOPES}
+_JOURNAL_LOCK = _JOURNAL_LOCKS["international"]
 
 _JOURNAL_ERROR_STATUS = {
-    "QUARTILE_RANGE_INVALID": 422, "FILTER_INVALID": 422, "SJR_FILE_INVALID": 422, "USAGE": 422,
+    "QUARTILE_RANGE_INVALID": 422, "CATEGORY_RANGE_INVALID": 422, "PUBLINDEX_DATA_INVALID": 500,
+    "FILTER_INVALID": 422, "SJR_FILE_INVALID": 422, "USAGE": 422,
     "PAPER_ABSENT": 409, "CANDIDATES_UNREADABLE": 409, "WORKSPACE_ABSENT": 404,
     "NETWORK_UNAVAILABLE": 502, "TIMEOUT": 504, "INTERNAL_ERROR": 500,
 }
@@ -849,6 +922,7 @@ _VENUE_ERROR_STATUS = {
     "REQUIREMENTS_ABSENT": 409, "TEMPLATE_ABSENT": 409, "BLOCK_HAND_EDITED": 409,
 }
 _QUARTILE_RE = re.compile(r"^\s*[Qq]([1-4])\s*(?:-\s*[Qq]([1-4]))?\s*$")
+_CATEGORY_RE = re.compile(r"^\s*(A1|A2|B)\s*(?:-\s*(A1|A2|B))?\s*$", re.IGNORECASE)
 
 
 def _journal_error(code: str, message: str, status: int | None = None) -> tuple[dict[str, Any], int]:
@@ -1018,27 +1092,199 @@ def _run_journal_cli(root: Path, argv: list[str], timeout: float) -> tuple[dict[
     return payload, 200
 
 
-def _read_candidates(root: Path) -> tuple[dict[str, Any] | None, dict[str, str] | None]:
-    """paper/journal-candidates.json as (document, error); both None when absent."""
-    path = root / "paper" / "journal-candidates.json"
+_TRANSLATE_ERROR_STATUS = {
+    "USAGE": 422, "LANG_UNSUPPORTED": 422, "TRANSLATION_LANG_INVALID": 422,
+    "TRANSLATION_LANGUAGE_UNSUPPORTED": 422, "WORKSPACE_ABSENT": 404,
+    "PAPER_CLI_ABSENT": 503, "PAPER_CLI_FAILED": 502, "TIMEOUT": 504, "INTERNAL_ERROR": 500,
+}
+
+
+def _translate_error(code: str, message: str, status: int | None = None) -> tuple[dict[str, Any], int]:
+    # A refusal the table does not name is a conflict with the workspace state
+    # (nothing translated, no paper, a stale build): 409.
+    return {"ok": False, "error": code, "message": message}, status or _TRANSLATE_ERROR_STATUS.get(code, 409)
+
+
+def _translation_lang_refusal(value: str | None, field: str) -> tuple[dict[str, Any], int] | None:
+    """None when `value` names a known translation; a typed 422 otherwise."""
+    if value in TRANSLATION_LANGS:
+        return None
+    return _translate_error("TRANSLATION_LANG_INVALID",
+                            f"{field} must be one of {', '.join(TRANSLATION_LANGS)}", 422)
+
+
+def _run_translate_cli(root: Path, verb: str, lang: str, timeout: float) -> tuple[dict[str, Any], int]:
+    """`paper_cli.py translate <verb> --lang <lang>` from the workspace root:
+    (its JSON object, HTTP status). Blocking: callers run it off the event
+    loop. Never raises."""
+    if not PAPER_CLI.is_file():
+        return _translate_error("PAPER_CLI_ABSENT", f"{PAPER_CLI.name} is not installed beside the dashboard")
+    try:
+        # The workspace's paper is named explicitly, never left to the CLI's own default location.
+        done = subprocess.run([sys.executable, str(PAPER_CLI), "translate", verb, "--lang", lang,
+                               "--paper", str(root / "paper")], cwd=str(root),
+                              capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return _translate_error("TIMEOUT", f"translate {verb} did not finish in {timeout:g} s and was stopped")
+    except OSError as exc:
+        return _translate_error("PAPER_CLI_FAILED", f"the paper CLI could not start: {exc}")
+    # One JSON object, indented or on one line; a stray line before it is tolerated.
+    payload = None
+    lines = [line for line in done.stdout.splitlines() if line.strip()]
+    for text in (done.stdout, lines[-1] if lines else ""):
+        try:
+            payload = json.loads(text)
+            break
+        except ValueError:
+            continue
+    if not isinstance(payload, dict):
+        tail = (done.stderr or done.stdout or "no output").strip()[-300:]
+        return _translate_error("PAPER_CLI_FAILED",
+                                f"translate {verb} answered no JSON (exit {done.returncode}): {tail}")
+    if payload.get("ok") is False:
+        return payload, _TRANSLATE_ERROR_STATUS.get(str(payload.get("error")), 409)
+    return payload, 200
+
+
+def _compile_translation(root: Path, lang: str) -> tuple[dict[str, Any], int]:
+    """paper/translations/<lang>/main.tex, compiled in place. The canonical
+    paper/ stays on the TeX and BibTeX search paths so the translation reaches
+    its figures and refs.bib. Blocking: the caller runs it off the event loop,
+    holding _PAPER_LOCK."""
+    directory = paper_preview.translation_directory(root, lang)
+    if directory is None or paper_preview._contained(directory, directory / "main.tex") is None:
+        body, status = _translate_error(
+            "TRANSLATION_NOT_BUILT",
+            f"paper/translations/{lang}/main.tex does not exist: run `translate build --lang {lang}` first.")
+        return {**body, "outputs": []}, status
+    paper = str((root / "paper").resolve())
+    search = {key: f".{os.pathsep}{paper}{os.pathsep}" for key in ("TEXINPUTS", "BIBINPUTS", "BSTINPUTS")}
+    return _compile_tex(root, directory, directory / "main.pdf", search)
+
+
+def _read_candidates(root: Path, scope: str | None = None) -> tuple[dict[str, Any] | None, dict[str, str] | None]:
+    """The journal search result as (document, error); both None when absent.
+
+    Without a scope, paper/journal-candidates.json (the latest search). With one, that scope's own
+    paper/journal-candidates-<scope>.json, else the latest search when it is of that scope."""
+    if scope is not None:
+        document, error = _read_candidates_file(root, f"journal-candidates-{scope}.json")
+        if document is not None or error is not None:
+            return document, error
+        document, error = _read_candidates_file(root, "journal-candidates.json")
+        if document is not None and (document.get("scope") or "international") != scope:
+            return None, None
+        return document, error
+    return _read_candidates_file(root, "journal-candidates.json")
+
+
+def _read_candidates_file(root: Path, name: str) -> tuple[dict[str, Any] | None, dict[str, str] | None]:
+    path = root / "paper" / name
     status, text = paper_preview.bounded_read(root, path, JOURNALS_FILE_MAX_BYTES)
     if status == "absent":
         return None, None
     if status != "ok" or text is None:
         return None, {"code": "CANDIDATES_UNREADABLE",
-                      "message": f"paper/journal-candidates.json is {status.replace('_', ' ')}"}
+                      "message": f"paper/{name} is {status.replace('_', ' ')}"}
     try:
         document = json.loads(text)
         if not isinstance(document, dict) or not isinstance(document.get("candidates"), list):
             raise ValueError("no candidates list")
     except ValueError as exc:
         return None, {"code": "CANDIDATES_UNREADABLE",
-                      "message": f"paper/journal-candidates.json cannot be read ({exc})"}
+                      "message": f"paper/{name} cannot be read ({exc})"}
     return document, None
 
 
-def _journals_state(root: Path) -> dict[str, Any]:
-    document, error = _read_candidates(root)
+async def _json_body(request: Request) -> dict[str, Any] | None:
+    """The request's JSON object, or None when the body is not one."""
+    try:
+        body = await request.json()
+    except ValueError:
+        return None
+    return body if isinstance(body, dict) else None
+
+
+async def _revision_plan_action(request: Request, root: Path) -> JSONResponse:
+    """One plan operation: generate (from a round), add, edit, drop, or approve (with its iteration snapshot)."""
+    body = await _json_body(request)
+    if body is None:
+        return JSONResponse({"ok": False, "code": "INVALID_JSON", "message": "the body is not a JSON object"},
+                            status_code=422, headers=dict(_PAPER_HEADERS))
+    operation = body.get("op")
+    try:
+        if operation == "generate":
+            result = revision_cycle.generate_plan(root, int(body.get("round", 1)))
+        elif operation == "approve":
+            result = revision_cycle.approve_plan(root, label=str(body.get("label") or "iteration"))
+        elif operation in ("add", "edit", "drop"):
+            result = revision_cycle.revise_plan(root, operation, item_id=body.get("id"), text=body.get("text"),
+                                                action=body.get("action"), status=body.get("status"))
+        else:
+            raise revision_cycle.CycleError("INVALID_OPERATION", "op is generate, add, edit, drop or approve")
+    except revision_cycle.CycleError as refusal:
+        return JSONResponse({"ok": False, "code": refusal.code, "message": refusal.message},
+                            status_code=422, headers=dict(_PAPER_HEADERS))
+    except (TypeError, ValueError):
+        return JSONResponse({"ok": False, "code": "INVALID_ROUND", "message": "the round is 1, 2 or 3"},
+                            status_code=422, headers=dict(_PAPER_HEADERS))
+    return JSONResponse({"ok": True, "result": result}, headers=dict(_PAPER_HEADERS))
+
+
+async def _revision_upload(request: Request, root: Path, *, review: bool) -> JSONResponse:
+    """A journal review (round, reviewer) or a base draft, from a JSON body with base64 content.
+
+    Refusals answer with a typed code: they never store a partial file.
+    """
+    try:
+        body = await request.json()
+    except ValueError:
+        return JSONResponse({"ok": False, "code": "INVALID_JSON", "message": "the body is not JSON"},
+                            status_code=422, headers=dict(_PAPER_HEADERS))
+    if not isinstance(body, dict):
+        return JSONResponse({"ok": False, "code": "INVALID_JSON", "message": "the body is not an object"},
+                            status_code=422, headers=dict(_PAPER_HEADERS))
+    try:
+        payload = paper_revisions.decode_content(body.get("content_base64"))
+        if review:
+            round_number = body.get("round")
+            result = paper_revisions.ingest_review(root, round_number, body.get("reviewer", ""),
+                                                   str(body.get("filename", "")), payload)
+        else:
+            result = paper_revisions.ingest_draft(root, str(body.get("filename", "")), payload)
+    except paper_revisions.RevisionError as refusal:
+        return JSONResponse({"ok": False, "code": refusal.code, "message": refusal.message},
+                            status_code=422, headers=dict(_PAPER_HEADERS))
+    return JSONResponse({"ok": True, **result}, headers=dict(_PAPER_HEADERS))
+
+
+PAPER_REVIEW_FILE = ".papersmith/paper_review.json"
+PAPER_REVIEW_MAX_BYTES = 2 * 1024 * 1024
+
+
+def _paper_review_state(root: Path) -> dict[str, Any]:
+    """The final judge's rounds over the assembled manuscript, read-only.
+
+    ``.papersmith/paper_review.json`` holds ``{"rounds": [...]}``, one entry per
+    paper-reviewer pass: overall and confidence scores, the four ratings, the
+    verdict on each item of the previous round, the remaining revisions and the
+    full report text. ``status`` is ``ok``, ``absent`` or why it was not read.
+    """
+    status, text = paper_preview.bounded_read(root, root / PAPER_REVIEW_FILE, PAPER_REVIEW_MAX_BYTES)
+    if status != "ok" or text is None:
+        return {"status": status, "rounds": []}
+    try:
+        document = json.loads(text)
+    except ValueError:
+        return {"status": "invalid", "rounds": []}
+    rounds = document.get("rounds") if isinstance(document, dict) else None
+    if not isinstance(rounds, list):
+        return {"status": "invalid", "rounds": []}
+    return {"status": "ok", "rounds": [r for r in rounds if isinstance(r, dict)]}
+
+
+def _journals_state(root: Path, scope: str | None = None) -> dict[str, Any]:
+    document, error = _read_candidates(root, scope)
     sjr = None
     status_payload, status_code = _run_journal_cli(
         root, ["status", "--workspace", str(root)], JOURNAL_QUICK_TIMEOUT_SECONDS)
@@ -1047,10 +1293,40 @@ def _journals_state(root: Path) -> dict[str, Any]:
     notes = paper_preview.bounded_read(root, root / "paper" / "journal-candidates.md", 1)[0] in ("ok", "too_large")
     state: dict[str, Any] = {"ok": True, "candidates": document, "sjr": sjr,
                              "sjr_download_url": SJR_DOWNLOAD_URL, "notes_md": notes,
-                             "busy": _JOURNAL_LOCK.locked()}
+                             # without a scope, busy means any search runs (as before the per-scope locks)
+                             "busy": (_JOURNAL_LOCKS[scope].locked() if scope
+                                      else any(lock.locked() for lock in _JOURNAL_LOCKS.values())),
+                             "busy_scopes": {name: lock.locked() for name, lock in _JOURNAL_LOCKS.items()}}
     if error:
         state["candidates_error"] = error
     return state
+
+
+def _national_search_arguments(payload: dict, refuse) -> tuple[list[str] | None, dict[str, Any] | None]:
+    """scope national: the Publindex list, filtered by category; no international option applies."""
+    given = [name for name in _INTERNATIONAL_FIELDS
+             if payload.get(name) is not None and payload.get(name) is not False]
+    if given:
+        return refuse("FILTER_INVALID", f"{', '.join(given)} applies to scope international only; scope national "
+                      "accepts categories and limit")
+    argv = ["--scope", "national"]
+    raw = payload.get("categories")
+    if raw is not None:
+        match = _CATEGORY_RE.match(raw) if isinstance(raw, str) else None
+        low = PUBLINDEX_CATEGORIES.index(match.group(1).upper()) if match else 0
+        high = PUBLINDEX_CATEGORIES.index((match.group(2) or match.group(1)).upper()) if match else 0
+        if not match or low > high:
+            return refuse("CATEGORY_RANGE_INVALID", "categories must be one ranked Publindex category or an ascending "
+                          "range of A1, A2 and B such as A1, A1-A2 or A1-B")
+        low_name, high_name = PUBLINDEX_CATEGORIES[low], PUBLINDEX_CATEGORIES[high]
+        argv += ["--categories", low_name if low == high else f"{low_name}-{high_name}"]
+    limit = payload.get("limit")
+    if limit is not None:
+        if isinstance(limit, bool) or not isinstance(limit, (int, float)) or limit != int(limit) \
+                or not 1 <= int(limit) <= JOURNAL_MAX_LIMIT:
+            return refuse("FILTER_INVALID", f"limit must be a whole number from 1 to {JOURNAL_MAX_LIMIT}")
+        argv += ["--limit", str(int(limit))]
+    return argv, None
 
 
 def _search_arguments(payload: Any) -> tuple[list[str] | None, dict[str, Any] | None]:
@@ -1059,8 +1335,15 @@ def _search_arguments(payload: Any) -> tuple[list[str] | None, dict[str, Any] | 
         return None, _journal_error(code, message)[0]
 
     if not isinstance(payload, dict):
-        return refuse("FILTER_INVALID", "expected a JSON object {quartiles, oa_only, max_apc, max_review_days, limit, no_cache, "
-                      "source, include_unknown_quartile}")
+        return refuse("FILTER_INVALID", "expected a JSON object {scope, quartiles, oa_only, max_apc, max_review_days, limit, "
+                      "no_cache, source, include_unknown_quartile, categories}")
+    scope = payload.get("scope", "international")
+    if not isinstance(scope, str) or scope not in JOURNAL_SCOPES:
+        return refuse("FILTER_INVALID", f"scope must be one of {', '.join(JOURNAL_SCOPES)}")
+    if scope == "national":
+        return _national_search_arguments(payload, refuse)
+    if payload.get("categories") is not None:
+        return refuse("FILTER_INVALID", "categories applies to scope national only (Publindex categories)")
     raw = payload.get("quartiles")
     match = _QUARTILE_RE.match(raw) if isinstance(raw, str) else None
     low = int(match.group(1)) if match else 0
@@ -1371,6 +1654,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
     watcher = WorkspaceWatcher(root_path, on_flush, debounce_ms=debounce_ms)
     smoke_lock = threading.Lock()
     terminals = terminal.TerminalManager(root_path, login_token=terminal_token)
+    # The PDF tab's LaTeX editor, started the first time the tab asks (caztor.py).
+    caztor_sidecar = caztor.CaztorSidecar(root_path)
     #: Engram interactions observed in live session output, bounded by
     #: office.MEMORY_EVENTS_MAX; the office state endpoint owns this ring.
     office_ring: list = []
@@ -1390,11 +1675,13 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         finally:
             watcher.stop()
             terminals.close_all()
+            caztor_sidecar.stop()
 
     app = FastAPI(title="Paper Command Center", version="0.1.0", lifespan=lifespan)
     app.state.root = root_path
     app.state.bus = bus
     app.state.watcher = watcher
+    app.state.caztor = caztor_sidecar
     app.state.measure_health = measure_health
     app.state.history = store
     # Display labels in English, or Spanish on `?lang=es` (see localize.py).
@@ -1412,12 +1699,21 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         ai_archive.sync_in_background(root_path)
         return status_payload()
 
-    def status_payload() -> JSONResponse:
+    def status_payload(paper_kind: str | None = None) -> JSONResponse:
         """What ``/api/status`` answers, without the archive sync its route
-        starts, so a read-only caller (``smith doctor``) writes nothing."""
+        starts, so a read-only caller (``smith doctor``) writes nothing.
+        ``paper_kind`` is the paper line a caller already read for the same
+        request; read here otherwise."""
         import re
         from datetime import datetime, timezone
 
+        # The paper line, read on every call: `smith kind set` can move the
+        # workspace to another line while the dashboard runs.
+        if paper_kind is None:
+            paper_kind = paper_line.current_line(root_path)
+        # Its board (lines.board): the experimental one, with a notice, for a
+        # line that has none.
+        board = lines.board(paper_kind)
         state = get_workspace_state(root_path)
         paper_meta = state.get("paper_metadata", {})
         project_name = root_path.name
@@ -1455,6 +1751,9 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 total_words = max(total_words, len(words))
             except Exception:
                 pass
+        if board.blocks_total is None:
+            # The line's contracts declare their own blocks; 46 is the experimental paper's.
+            total_blocks = totals_meta.get("blocks_total", 0)
 
         # Dynamic PDF page count
         pdf_pages = 0
@@ -1650,7 +1949,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "stage_id": "plausibility",
                 "name": "Phase 2: Plausibility & 3D SOTA Atlas",
                 "gate": "G-SOTA",
-                "desc": "SOTA exploration, plausibility validation and compilation of the 3D atlas of candidates and the conceptual constellation. Without a clear idea, the optional thematic help turns 3 to 5 keywords into a proposed idea from the Banco LIA, which the operator edits, approves and launches.",
+                "desc": "SOTA exploration, plausibility validation and compilation of the 3D atlas of candidates and the conceptual constellation. Without a clear idea, the optional Idea tab (/idea-shaping, smith idea) first asks which knowledge bank to use, if any, then the operator's profile, experience and interests, and turns them into a draft the operator approves and launches.",
                 "tools": ["read", "write", "mcp"],
                 "outputs": ["sota-pool/atlas.json", "sota-pool/atlas.html", "sota-pool/candidates.json"],
                 "status": fase2_status,
@@ -1660,7 +1959,9 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                     {"id": "2.1", "name": "SOTA Article Discovery", "status": fase2_status, "detail": "Search and filtering of Q1/Q2 literature"},
                     {"id": "2.2", "name": "Metadata & Family Extraction", "status": fase2_status, "detail": "Taxonomic classification of candidates"},
                     {"id": "2.3", "name": "Spatial Embedding & 3D Constellation", "status": fase2_status, "detail": "Generation of atlas.json for the WebGL view"},
-                    {"id": "2.4", "name": "Novelty Gap Detection", "status": fase2_status, "detail": "Identification of conceptual voids and opportunity"}
+                    {"id": "2.4", "name": "Novelty Gap Detection", "status": fase2_status, "detail": "Identification of conceptual voids and opportunity"},
+                    # Advisory: the type agreed after plausibility; it locks nothing (paper-type-lines S1).
+                    paper_type_view.safe_subphase(root_path),
                 ]
             },
             {
@@ -1865,9 +2166,21 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             )
         )
 
-        phase_actions.attach(fases, root_path,
-                             gates={"G-EXP-POC": g_exp_poc_status, "G-NOVELTY": g_nov_status,
-                                    phase_actions.CITATIONS_GATE: p5_citations_status})
+        line_gates = None
+        if board.build is not None:
+            # The line's own steps and gates replace the experimental phases.
+            fases, line_gates = board.build(root_path, {
+                "harness_ok": harness_ok, "has_scaffold": has_scaffold, "has_decl": has_decl,
+                "blocks_written": written_blocks, "blocks_total": total_blocks, "words": total_words,
+                "figures": len([f for f in fig_dir.glob("*") if f.suffix in (".pdf", ".svg")]) if fig_dir.is_dir() else 0,
+                "pdf_exists": pdf_exists, "pdf_pages": pdf_pages, "pdf_kb": round(pdf_size / 1024, 1),
+                "audit": _audit_verdict(root_path)})
+            phase_actions.attach(fases, root_path, gates={g["id"]: g["status"] for g in line_gates},
+                                 kind=board.kind)
+        else:
+            phase_actions.attach(fases, root_path,
+                                 gates={"G-EXP-POC": g_exp_poc_status, "G-NOVELTY": g_nov_status,
+                                        phase_actions.CITATIONS_GATE: p5_citations_status})
 
         artifacts = []
         for p in (root_path / "proposals").glob("*.md"):
@@ -1885,6 +2198,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "category": "LaTeX Manuscript",
                 "size_kb": round(tex.stat().st_size / 1024, 1)
             })
+        artifacts.extend(board.artifacts(root_path))
         guidance_guide = root_path / "guidance" / "paper-guide"
         if guidance_guide.is_dir():
             for gp in sorted(guidance_guide.glob("*.md")):
@@ -2004,6 +2318,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "page": 6,
                 "principles": "Density of quantitative evidence. Corroboration with plots, performance tables and contrast with baselines.",
                 "blocks": [
+                    {"id": "results-and-discussion.rd-illustrative", "role": "Illustrative Results of the Novelty", "question": "What does the novelty do at its basic stages, shown on representative examples before any aggregate metric?"},
                     {"id": "results-and-discussion.rd-general-task", "role": "Hypothesis Validation and Main Task", "question": "Are the main hypotheses stated in the introduction corroborated?"},
                     {"id": "results-and-discussion.rd-contribution-blocks", "role": "Quantitative Analysis and Performance", "question": "What empirical results were obtained against the success metrics?"},
                     {"id": "results-and-discussion.rd-cost", "role": "Contrast with Baselines and Discussion", "question": "What quantitative and qualitative advantages are shown over the state of the art?"}
@@ -2048,6 +2363,12 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             }
         }
 
+        if board.section_metadata is not None:
+            # Keyed by file stem per line: the review contracts share section
+            # names (limitations, conclusions) with the experimental ones.
+            SECTION_METADATA = {**board.section_metadata(root_path),
+                                "10-back-matter": SECTION_METADATA["10-back-matter"]}
+
         sections_data = []
         for s in state.get("sections", []):
             sec_meta = SECTION_METADATA.get(s["id"], {})
@@ -2058,7 +2379,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "filename": f"{s['id']}.md",
                 "words": s.get("word_count", 0),
                 "citations": s.get("citations", {}).get("verified", 0),
-                "has_figures": s.get("section") in ("materials-and-methods", "experimental-setup", "results-and-discussion"),
+                "has_figures": sec_meta.get("has_figures",
+                                            s.get("section") in ("materials-and-methods", "experimental-setup", "results-and-discussion")),
                 "status": s.get("status", "CONTRACTED"),
                 "blocks_written": s.get("blocks_written", 0),
                 "blocks_total": s.get("blocks_total", 0),
@@ -2068,7 +2390,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "cross_relations": sec_meta.get("cross_relations", "Cross traceability with the rest of the manuscript.")
             })
 
-        gates_list = [
+        gates_list = line_gates if line_gates is not None else [
             {
                 "id": "G-EXP-POC",
                 "name": "Proof-of-Concept Verification Gate",
@@ -2114,35 +2436,24 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 "name": "Diagram & Raster Gate",
                 "status": "PASS" if fase9_status == "PASS" else ("ACTIVE" if fase9_status == "ACTIVE" else "PENDING"),
                 "criteria": "Compilation check of TikZ diagrams, methodological schemes and vector figures.",
-                "reviewer": "figure-auditor",
+                "reviewer": "figure-auditor + figure-visual-reviewer",
                 "phase": "Fase 9"
             }
         ]
 
-        telemetry_defaults = {
-            "Fase 1": {"fase": "Phase 1: Environment Setup & Harness", "gate": "G-HARNESS", "tool_uses": 8, "duracion": "1m 12s", "tokens": "14,250"},
-            "Fase 2": {"fase": "Phase 2: Plausibility & 3D SOTA Atlas", "gate": "G-SOTA", "tool_uses": 16, "duracion": "3m 45s", "tokens": "32,800"},
-            "Fase 3": {"fase": "Phase 3: Reference Ingestion & Main Thesis", "gate": "G-INGEST", "tool_uses": 24, "duracion": "5m 20s", "tokens": "48,500"},
-            "Fase 4": {"fase": "Phase 4: Proposal Deliberation & Conceptual Model", "gate": "G-PROP", "tool_uses": 14, "duracion": "2m 30s", "tokens": "26,100"},
-            "Fase 5": {"fase": "Phase 5: Proof of concept and experiments", "gate": "G-EXP-POC", "tool_uses": 15, "duracion": "2m 55s", "tokens": "29,400"},
-            "Fase 6": {"fase": "Phase 6: Manuscript Scaffolding & Contracts", "gate": "G-SCAFFOLD", "tool_uses": 10, "duracion": "1m 50s", "tokens": "18,900"},
-            "Fase 7": {"fase": "Phase 7: Operational Declarations & Co-authorship", "gate": "G-DECLARATIONS", "tool_uses": 7, "duracion": "1m 10s", "tokens": "12,400"},
-            "Fase 8": {"fase": "Phase 8: Technical Writing & Transposition", "gate": "G-WRITING", "tool_uses": 19, "duracion": "4m 15s", "tokens": "38,200"},
-            "Fase 9": {"fase": "Phase 9: Technical Diagrams & Grounding", "gate": "G-FIGURES", "tool_uses": 9, "duracion": "1m 40s", "tokens": "16,500"},
-            "Fase 10": {"fase": "Phase 10: Compilation & PDF Manuscript", "gate": "G-PDF", "tool_uses": 6, "duracion": "50s", "tokens": "9,800"},
-            "Fase 11": {"fase": "Phase 11: Cross-cutting Audit & Gates", "gate": "G-AUDIT", "tool_uses": 8, "duracion": "1m 30s", "tokens": "15,600"},
-        }
-        telemetria = []
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        for f in fases:
-            fid = f["id"]
-            if f["status"] in ("PASS", "ACTIVE") and fid in telemetry_defaults:
-                t_info = dict(telemetry_defaults[fid])
-                t_info["veredicto"] = f["status"]
-                t_info["fecha"] = today_str
-                telemetria.append(t_info)
+        if board.telemetry is not None:
+            # No numbers are recorded for the line's steps: none are invented.
+            telemetria = board.telemetry(fases, today_str)
+        else:
+            # No telemetry is recorded for the experimental phases either: a row
+            # names each started phase and says so, and carries no number.
+            telemetria = [{"fase": f["name"], "gate": f["gate"], "tool_uses": None, "duracion": None,
+                           "tokens": None, "veredicto": f["status"], "fecha": today_str,
+                           "note": EXPERIMENTAL_TELEMETRY_NOTE}
+                          for f in fases if f["status"] in ("PASS", "ACTIVE")]
 
-        tokens_sum = sum(int(t.get("tokens", "0").replace(",", "")) for t in telemetria)
+        tokens_sum = sum(int(str(t.get("tokens") or "0").replace(",", "")) for t in telemetria)
         totals_payload = {
             "sections_count": len(sections_data),
             "total_words": total_words,
@@ -2151,7 +2462,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             "gates_total": len(gates_list),
             "total_tokens": f"{tokens_sum:,}" if tokens_sum else "0",
             "pdf_pages": pdf_pages,
-            "total_tool_uses": sum(t.get("tool_uses", 0) for t in telemetria),
+            "total_tool_uses": sum(t.get("tool_uses") or 0 for t in telemetria),
             "blocks_written": written_blocks,
             "blocks_total": total_blocks,
             "phases_completed": sum(1 for f in fases if f["status"] == "PASS"),
@@ -2170,7 +2481,12 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
         return JSONResponse({
             "project_name": project_name,
+            "paper_kind": paper_kind,
+            # Only for a line with no board: which board is shown, and why.
+            **({"board_kind": board.kind, "board_notice": board.notice} if board.notice else {}),
             "framework_version": _framework_version(root_path),
+            # Only while a newer papersmith-ai is on PyPI: the topbar badge.
+            **({"update": release} if (release := update_notice()) else {}),
             "target_title": target_title,
             "topic": topic,
             "authors": authors,
@@ -2243,10 +2559,17 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
     @app.get("/api/flow")
     def api_flow() -> Response:
         # A workspace's own flow wins; otherwise the framework's, shipped with
-        # the dashboard (a copy of docs/diagrams/papersmith-pi-flow.html).
+        # the dashboard: the line's board names it (lines.board, read per
+        # request like the board): the review line's (a copy of
+        # docs/diagrams/papersmith-review-flow.html) for a review workspace,
+        # each empirical line's own (a copy of
+        # docs/diagrams/papersmith-<kind>-flow.html, generated from its
+        # LineTable) for a workspace of that line, else the Pi flow (a copy of
+        # docs/diagrams/papersmith-pi-flow.html).
         flow_path = root_path / "docs" / "papersmith-flow.html"
         if not flow_path.is_file():
-            flow_path = Path(__file__).resolve().parent / "static" / "papersmith-flow.html"
+            shipped = lines.board(paper_type_view.decision.current_line(root_path)).flow_html
+            flow_path = Path(__file__).resolve().parent / "static" / shipped
         if flow_path.is_file():
             return HTMLResponse(flow_path.read_text(encoding="utf-8"))
         return JSONResponse({"detail": "flow diagram not found"}, status_code=404)
@@ -2442,6 +2765,18 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         # Each idea's SOTA citations and what each stage owes (read-only).
         return JSONResponse(phase_steps.citation_state(root_path), headers=dict(_PAPER_HEADERS))
 
+    @app.get("/api/model/findings")
+    def api_model_findings() -> JSONResponse:
+        # The Concept Map's hypothesis statuses: the findings of the latest
+        # protocol only, keyed by proposal hypothesis id (discussion.py
+        # current_findings); older products are listed as superseded.
+        warnings: list[str] = []
+        reader = experiments_view._Reader(root_path, warnings)
+        products = [folder for _repo, folder in experiments_view._product_dirs(root_path, reader)]
+        current = experiments_view.results_discussion().current_findings(root_path, products)
+        body = {key: current[key] for key in ("protocol", "version", "statuses", "superseded")}
+        return JSONResponse(body, headers=dict(_PAPER_HEADERS))
+
     @app.get("/api/model")
     def api_model() -> JSONResponse:
         """Return conceptual architecture, formal mathematical model, and PoC deliberation plan."""
@@ -2467,9 +2802,23 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             **_PAPER_HEADERS, "Content-Disposition": "inline"})
 
     @app.get("/api/pdf")
-    def api_pdf_direct(request: Request, venue: str | None = None) -> Response:
-        # `?venue=<slug>` serves paper/venues/<slug>/main.pdf instead.
+    def api_pdf_direct(request: Request, venue: str | None = None, translation: str | None = None) -> Response:
+        # `?venue=<slug>` serves paper/venues/<slug>/main.pdf instead, and
+        # `?translation=es` paper/translations/es/main.pdf.
         pdf_path = root_path / "paper" / "main.pdf"
+        if translation is not None:
+            if venue is not None:
+                body, code = _translate_error("TRANSLATION_WITH_VENUE", "pass venue or translation, not both", 422)
+                return JSONResponse(body, status_code=code)
+            refused = _translation_lang_refusal(translation, "translation")
+            if refused is not None:
+                return JSONResponse(refused[0], status_code=refused[1])
+            found, resolved = paper_preview.resolve_translation_pdf(root_path, translation)
+            if found == "too_large":
+                return JSONResponse({"detail": "artifact exceeds the 100 MiB limit"}, status_code=413)
+            if resolved is None:
+                return JSONResponse({"detail": "translation main.pdf not found"}, status_code=404)
+            pdf_path = resolved
         if venue is not None:
             found, resolved = paper_preview.resolve_venue_pdf(root_path, venue)
             if found == "bad":
@@ -2501,6 +2850,63 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             except Exception:
                 pass
         return JSONResponse({"timestamp": None, "annotations": [], "applied": {}})
+
+    def _caztor_refusal(request: Request, answer: str) -> JSONResponse | None:
+        """Why this request may not reach Caztor, or None. With the terminal on, Caztor's frame key (and so its
+        launch token) goes only to the browser holding the terminal login cookie; that cookie is scoped to
+        /api/terminal, so the page calls these routes under /api/terminal/caztor."""
+        if not origin_is_same(request):
+            return JSONResponse({answer: False, "reason": "cross-origin request rejected"}, status_code=403)
+        if enable_terminal and not terminals.authorized(request.cookies.get(TERMINAL_COOKIE)):
+            return JSONResponse({answer: False, "error": "TERMINAL_LOGIN_REQUIRED", "reason": (
+                "The LaTeX editor needs the terminal access link, the same one the CLI assistant needs: "
+                "open the dashboard from the login URL the server printed (or sign in from the CLI "
+                "assistant), then reload the PDF tab.")}, status_code=403,
+                headers={"Cache-Control": "no-store"})
+        return None
+
+    @app.post("/api/terminal/caztor")
+    @app.post("/api/caztor")
+    async def api_caztor(request: Request) -> JSONResponse:
+        """Caztor's address, instance and frame key for this page, starting it on first use.
+
+        Caztor lets only the origin the page was opened at (and its loopback
+        twin) frame it, so the origin comes from this request's Host (already
+        checked against the allowlist when one is configured). The page loads
+        the frame at ``<url>/?k=<key>``: Caztor hands its launch token only to
+        a request carrying that key.
+
+        With the terminal enabled, only the browser holding the terminal login
+        cookie gets the key; any other caller is refused (403,
+        ``TERMINAL_LOGIN_REQUIRED``). With the terminal disabled there is no
+        per-browser secret to tie it to: any local process that can send a
+        same-origin request to this loopback dashboard learns the key, and with
+        it Caztor's launch token, as any local process could open the dashboard
+        itself."""
+        refused = _caztor_refusal(request, "available")
+        if refused is not None:
+            return refused
+        host = request.headers.get("host", "")
+        # Only a dashboard opened on this machine: a page that reached it under
+        # another name (DNS rebinding) must not become Caztor's framing origin.
+        hostname = host.rsplit(":", 1)[0] if not host.endswith("]") else host
+        if not is_loopback_bind(hostname):
+            return JSONResponse({"available": False, "reason": (
+                "The LaTeX editor runs only for a dashboard opened on a loopback address "
+                "(127.0.0.1 or localhost).")})
+        result = await asyncio.to_thread(app.state.caztor.ensure, f"http://{host}")
+        return JSONResponse(result, headers={"Cache-Control": "no-store"})
+
+    @app.post("/api/terminal/caztor/stop")
+    @app.post("/api/caztor/stop")
+    async def api_caztor_stop(request: Request) -> JSONResponse:
+        """Stop Caztor when the operator turns the PDF tab's LaTeX editor off; the next visit with it on starts it
+        again. Gated like `api_caztor`; it never waits for a download in progress."""
+        refused = _caztor_refusal(request, "stopped")
+        if refused is not None:
+            return refused
+        await asyncio.to_thread(app.state.caztor.stop)
+        return JSONResponse({"stopped": True})
 
     @app.post("/api/pdf/execute")
     async def api_pdf_execute(request: Request) -> JSONResponse:
@@ -2560,6 +2966,16 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         if not origin_is_same(request):
             return JSONResponse({"ok": False, "error": "cross-origin request rejected"},
                                 status_code=403)
+        translation = request.query_params.get("translation")
+        if translation is not None:
+            # `?translation=es`: the Spanish quality audit of the translation
+            # (`translate audit`); the English audit below is not involved.
+            refused = _translation_lang_refusal(translation, "translation")
+            if refused is not None:
+                return JSONResponse(refused[0], status_code=refused[1])
+            body, code = await asyncio.to_thread(_run_translate_cli, root_path, "audit", translation,
+                                                 TRANSLATE_AUDIT_TIMEOUT_SECONDS)
+            return JSONResponse(body, status_code=code, headers=dict(_PAPER_HEADERS))
         try:
             payload = await request.json()
         except Exception as e:
@@ -2675,16 +3091,29 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         if not origin_is_same(request):
             return JSONResponse({"ok": False, "error": "cross-origin request rejected"},
                                 status_code=403)
-        response = await _phase_check(request)
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        payload = payload if isinstance(payload, dict) else {}
+        # The paper line, read once: the stage is resolved, run and verified
+        # under the same line even when `smith kind set` moves it meanwhile.
+        line = paper_line.current_line(root_path)
+        response = await _phase_check(payload, line)
         try:
             body = json.loads(bytes(response.body))
-            payload = await request.json()
         except ValueError:
             return response
-        stage = phase_actions.stage_for(str((payload or {}).get("phase_id", "")))
+        stage = _stage_of(str(payload.get("phase_id", "")), line)
         if stage:
-            fases = json.loads(bytes(api_status_adapter().body)).get("fases", [])
+            ai_archive.sync_in_background(root_path)
+            fases = json.loads(bytes(status_payload(line).body)).get("fases", [])
             phase = next((f for f in fases if f.get("stage_id") == stage), {})
+            if lines.board(line).shared_checks is not None:
+                # A step that shares a check (the review's writing, paper,
+                # audit) answers with its own step id; the experimental body
+                # is unchanged.
+                body["stage"] = stage
             body["status"] = phase.get("status", "PENDING")
             body["verified"] = body["status"] == "PASS"
             body["evidence"] = phase.get("evidence", [])
@@ -2706,21 +3135,194 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         payload = payload if isinstance(payload, dict) else {}
         try:
             result = await asyncio.to_thread(
-                banco_suggest.suggest, payload.get("keywords"), str(payload.get("language") or "es"),
+                banco_suggest.suggest, payload.get("keywords"), str(payload.get("language") or "en"),
                 root=root_path)
         except banco_suggest.KeywordsInvalid as exc:
             return JSONResponse({"ok": False, "code": exc.code, "error": str(exc)}, status_code=422)
         return JSONResponse(result)
 
-    async def _phase_check(request: Request) -> JSONResponse:
+    async def _prompt_payload(request: Request) -> Any:
+        try:
+            return await request.json()
+        except Exception:
+            return None
+
+    @app.get("/api/paper-type")
+    def api_paper_type() -> JSONResponse:
+        """The Paper type panel: catalogue, accepted idea, scores, agreement."""
+        return JSONResponse(paper_type_view.view(root_path))
+
+    @app.post("/api/paper-type/score")
+    async def api_paper_type_score(request: Request) -> JSONResponse:
+        """Score the accepted idea again; the operator's click."""
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"}, status_code=403)
+        try:
+            result = await asyncio.to_thread(paper_type_view.rescore, root_path)
+        except paper_type_view.decision.DecisionError as exc:
+            result = {"ok": False, "code": exc.code, "error": str(exc)}
+        return JSONResponse(result, status_code=200 if result.get("ok") else 422)
+
+    @app.post("/api/paper-type/agree")
+    async def api_paper_type_agree(request: Request) -> JSONResponse:
+        """Record the paper type the operator agreed in the panel."""
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"}, status_code=403)
         try:
             payload = await request.json()
         except Exception:
-            payload = {}
+            payload = None
+        try:
+            return JSONResponse(await asyncio.to_thread(paper_type_view.agree, root_path, payload))
+        except paper_type_view.decision.DecisionError as exc:
+            return JSONResponse({"ok": False, "code": exc.code, "error": str(exc)}, status_code=422)
+
+    # ---- Idea tab (idea-shaping S6): the optional guided phase before /plausibility.
+    # Every route answers the tab's whole state (idea_view.view) plus the step's
+    # result; a refusal of the engine answers {ok: false, code, message}. The
+    # engine reads and writes .papersmith/idea_brief.json, probes MCP servers and
+    # asks OpenAlex, so every call runs off the event loop.
+    async def _idea(request: Request | None, step: Callable[..., Any], *args: Any) -> JSONResponse:
+        if request is not None and not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"}, status_code=403)
+        payload = await _prompt_payload(request) if request is not None else None
+        try:
+            return JSONResponse(await asyncio.to_thread(step, root_path, payload, *args))
+        except idea_view.IdeaError as exc:
+            return JSONResponse(idea_view.refusal(exc), status_code=idea_view.status_of(exc))
+
+    @app.get("/api/idea")
+    async def api_idea() -> JSONResponse:
+        """The Idea tab: the brief, the bank choices and whether the draft is ready to hand off."""
+        return await _idea(None, lambda root, _payload: idea_view.view(root))
+
+    @app.post("/api/idea/bank")
+    async def api_idea_bank(request: Request) -> JSONResponse:
+        """Step 1, sources: list, probe, choose or add a bank (or search the chosen one)."""
+        return await _idea(request, idea_view.bank_step)
+
+    @app.post("/api/idea/profile")
+    async def api_idea_profile(request: Request) -> JSONResponse:
+        """Step 2: find the author in OpenAlex by ORCID, OpenAlex id, Scholar link or name."""
+        return await _idea(request, idea_view.profile_step)
+
+    @app.post("/api/idea/experience")
+    async def api_idea_experience(request: Request) -> JSONResponse:
+        """Step 3: level, methods, resources and time."""
+        return await _idea(request, idea_view.experience_step)
+
+    @app.post("/api/idea/interests")
+    async def api_idea_interests(request: Request) -> JSONResponse:
+        """Step 4: keywords, application domain and an admired paper."""
+        return await _idea(request, idea_view.interests_step)
+
+    @app.post("/api/idea/topics")
+    async def api_idea_topics(request: Request) -> JSONResponse:
+        """Step 5: propose candidate topics with their evidence."""
+        return await _idea(request, idea_view.propose)
+
+    @app.post("/api/idea/choose")
+    async def api_idea_choose(request: Request) -> JSONResponse:
+        """Step 5: record the topics the operator picked (one, or several to combine)."""
+        return await _idea(request, idea_view.choose)
+
+    @app.post("/api/idea/draft")
+    async def api_idea_draft(request: Request) -> JSONResponse:
+        """Step 6: compose a draft, record the operator's text, or check a text with the prompt gate."""
+        return await _idea(request, idea_view.draft_step)
+
+    @app.post("/api/idea/approve")
+    async def api_idea_approve(request: Request) -> JSONResponse:
+        """Step 6: approve the draft (refused while the prompt gate fails)."""
+        return await _idea(request, idea_view.approve)
+
+    @app.get("/api/review")
+    def api_review() -> JSONResponse:
+        """The Review tab of a review workspace: protocol, search log, screening,
+        PRISMA flow, extraction, risk of bias and sign-offs; 409 elsewhere."""
+        refused = review_view.refusal(root_path)
+        if refused:
+            return JSONResponse(refused, status_code=409)
+        return JSONResponse(review_view.view(root_path))
+
+    @app.get("/api/review/checklist")
+    async def api_review_checklist() -> JSONResponse:
+        """The 27 PRISMA 2020 items, on the operator's click only: the verb runs
+        paper_cli.py as subprocesses, so it runs off the event loop."""
+        refused = review_view.refusal(root_path)
+        if refused:
+            return JSONResponse(refused, status_code=409)
+        return JSONResponse(await asyncio.to_thread(review_view.checklist, root_path))
+
+    @app.get("/api/study")
+    def api_study() -> JSONResponse:
+        """The Study tab of an empirical workspace: protocol lock, ethics and
+        registration, own data, analysis log, participant flow and the agreed
+        variant's guideline; 409 elsewhere."""
+        refused = study_view.refusal(root_path)
+        if refused:
+            return JSONResponse(refused, status_code=409)
+        return JSONResponse(study_view.view(root_path))
+
+    @app.get("/api/study/checklist")
+    async def api_study_checklist(guideline: str | None = None) -> JSONResponse:
+        """The agreed variant's reporting checklist, or ``?guideline=<id>`` (one of
+        the line's guidelines; 400 otherwise), on the operator's click only: the
+        engine runs paper_cli.py as subprocesses, so it runs off the event loop."""
+        refused = study_view.refusal(root_path)
+        if refused:
+            return JSONResponse(refused, status_code=409)
+        if (wrong := study_view.checklist_refusal(root_path, guideline)) is not None:
+            return JSONResponse(wrong, status_code=400)
+        return JSONResponse(await asyncio.to_thread(study_view.checklist, root_path, guideline))
+
+    @app.post("/api/prompt/check")
+    async def api_prompt_check(request: Request) -> JSONResponse:
+        """The prompt gate's deterministic score of a phase prompt (no model
+        call): the phase cards run it on every launch. Read only."""
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"}, status_code=403)
+        try:
+            skill, text, optional = prompt_review.validate(await _prompt_payload(request))
+        except prompt_review.ReviewInvalid as exc:
+            return JSONResponse({"ok": False, "code": "PROMPT_INVALID", "error": str(exc)}, status_code=422)
+        return JSONResponse(prompt_gate.check(skill, text, optional=optional))
+
+    @app.post("/api/prompt/review")
+    async def api_prompt_review(request: Request) -> JSONResponse:
+        """A failed phase prompt handed to the headless prompt-reviewer agent:
+        an improved prompt, or clarifying questions (and, with the operator's
+        answers, the composed prompt). Read only; the operator launches."""
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "error": "cross-origin request rejected"}, status_code=403)
+        payload = await _prompt_payload(request)
+        try:
+            result = await asyncio.to_thread(prompt_review.review, root_path, payload)
+        except prompt_review.ReviewInvalid as exc:
+            return JSONResponse({"ok": False, "code": "PROMPT_INVALID", "error": str(exc)}, status_code=422)
+        return JSONResponse(result)
+
+    def _stage_of(phase_id: str, line: str) -> str | None:
+        """The stage a phase id names in the paper line ``line``."""
+        return lines.board(line).stage_for(phase_id)
+
+    async def _phase_check(payload: dict, line: str) -> JSONResponse:
         phase_id = str(payload.get("phase_id", ""))
-        stage = phase_actions.stage_for(phase_id)
+        stage = _stage_of(phase_id, line)
         if stage is None:
             return JSONResponse({"ok": False, "error": f"unknown phase: {phase_id}"}, status_code=422)
+        board = lines.board(line)
+        if board.shared_checks is not None:
+            # A step that compiles, builds or audits shares that check; every
+            # other one runs from its card.
+            shared = board.shared_checks.get(stage)
+            if shared is None:
+                return JSONResponse({
+                    "ok": True, "phase_id": phase_id, "stage": stage,
+                    "message": f"Phase {board.stages.index(stage) + 1}: it runs from its card (agent command or panel).",
+                    "outputs": []
+                })
+            stage = shared
 
         if stage == "paper" and not (root_path / "paper" / "main.tex").is_file():
             return JSONResponse({
@@ -3353,6 +3955,61 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
             status_code = 422
         return JSONResponse(result, status_code=status_code, headers=dict(_PAPER_HEADERS))
 
+    # ------------------------------------------------- board refresh
+    # "Update board": regenerate every derived artifact (board_refresh.py),
+    # then summarize the phase, the missing steps and the gates. main() runs
+    # it once when the server starts; one refresh at a time.
+    board_lock = threading.Lock()
+    app.state.board_refresh_lock = board_lock
+    app.state.board_refresh_last = None
+
+    def _utc_now() -> str:
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+    def _current_status() -> dict[str, Any]:
+        return json.loads(bytes(status_payload().body).decode("utf-8"))
+
+    def refresh_board() -> dict[str, Any] | None:
+        """Regenerate and summarize; ``None`` while another refresh runs."""
+        if not board_lock.acquire(blocking=False):
+            return None
+        try:
+            started = _utc_now()
+            artifacts = board_refresh.refresh_artifacts(
+                root_path, health=lambda: measure_health(force=True))
+            result = {"ok": True, "busy": False, "started_at": started,
+                      "finished_at": _utc_now(), "artifacts": artifacts,
+                      "summary": board_refresh.summarize(_current_status(), artifacts)}
+            app.state.board_refresh_last = result
+            return result
+        finally:
+            board_lock.release()
+
+    app.state.refresh_board = refresh_board
+
+    @app.post("/api/board/refresh")
+    def api_board_refresh(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "detail": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        result = refresh_board()
+        if result is None:
+            return JSONResponse({"ok": False, "busy": True,
+                                 "detail": "a board refresh is already running"},
+                                status_code=409, headers=dict(_PAPER_HEADERS))
+        return JSONResponse(result, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/board/summary")
+    def api_board_summary() -> JSONResponse:
+        # Read-only: the status as it stands, plus the last refresh (the one
+        # main() ran at start, or the button's), so the page can report it.
+        last = app.state.board_refresh_last
+        return JSONResponse({"summary": board_refresh.summarize(
+                                 _current_status(), (last or {}).get("artifacts")),
+                             "last_refresh": last,
+                             "refreshing": board_lock.locked()},
+                            headers=dict(_PAPER_HEADERS))
+
     # ------------------------------------------------- journals and venues
     # The PDF Preview tab's journal finder and venue adapter. Reads are
     # bounded and contained; every POST is same-origin; nothing here submits
@@ -3376,9 +4033,121 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                              "message": "cross-origin request rejected"},
                             status_code=403, headers=dict(_PAPER_HEADERS))
 
+    @app.get("/api/paper/review")
+    def api_paper_review() -> JSONResponse:
+        return JSONResponse(_paper_review_state(root_path), headers=dict(_PAPER_HEADERS))
+
+    # The revision cycle (odd/tasks/paper-revision-cycle.md): journal reviews per round
+    # and the base draft. Uploads arrive as JSON with base64 content.
+    @app.get("/api/revisions")
+    def api_revisions() -> JSONResponse:
+        return JSONResponse(paper_revisions.state(root_path), headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/revisions/review")
+    async def api_revisions_review(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "code": "CROSS_ORIGIN", "message": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        return await _revision_upload(request, root_path, review=True)
+
+    @app.get("/api/revisions/analysis")
+    def api_revisions_analysis(round: int = 1) -> JSONResponse:
+        try:
+            return JSONResponse(revision_cycle.analyze_round(root_path, round), headers=dict(_PAPER_HEADERS))
+        except revision_cycle.CycleError as refusal:
+            return JSONResponse({"ok": False, "code": refusal.code, "message": refusal.message},
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/revisions/plan")
+    def api_revisions_plan() -> JSONResponse:
+        return JSONResponse({"plan": revision_cycle.load_plan(root_path),
+                             "iterations": revision_cycle.list_iterations(root_path)}, headers=dict(_PAPER_HEADERS))
+
+    @app.get("/api/revisions/draft-evaluation")
+    def api_revisions_draft_evaluation() -> JSONResponse:
+        try:
+            body = revision_cycle.evaluate_draft(root_path)
+        except revision_cycle.CycleError as refusal:
+            return JSONResponse({"ok": False, "code": refusal.code, "message": refusal.message},
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+        try:
+            judgment = draft_judgment.check_scores(root_path)
+            reconstruction = draft_judgment.check_artifacts(root_path)
+        except draft_judgment.DraftError as refusal:
+            judgment = {"status": "unavailable", "problems": [refusal.message], "scores": None}
+            reconstruction = {"status": "unavailable", "problems": [refusal.message], "artifacts": None}
+        return JSONResponse({**body, "judgment": judgment, "reconstruction": reconstruction},
+                            headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/revisions/draft-judgment")
+    async def api_revisions_draft_judgment(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "code": "CROSS_ORIGIN", "message": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        body = await _json_body(request)
+        if body is None:
+            return JSONResponse({"ok": False, "code": "INVALID_JSON", "message": "the body is not a JSON object"},
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+        operation = body.get("op")
+        try:
+            if operation == "packet":
+                result = draft_judgment.draft_packet(root_path)
+            elif operation == "plan":
+                result = draft_judgment.add_improvements(root_path)
+            else:
+                return JSONResponse({"ok": False, "code": "INVALID_OPERATION",
+                                     "message": "op must be packet or plan"},
+                                    status_code=422, headers=dict(_PAPER_HEADERS))
+        except (draft_judgment.DraftError, revision_cycle.CycleError) as refusal:
+            return JSONResponse({"ok": False, "code": refusal.code, "message": refusal.message},
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+        return JSONResponse({"ok": True, "result": result}, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/revisions/plan")
+    async def api_revisions_plan_action(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "code": "CROSS_ORIGIN", "message": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        return await _revision_plan_action(request, root_path)
+
+    @app.post("/api/revisions/submission")
+    async def api_revisions_submission(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "code": "CROSS_ORIGIN", "message": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        body = await _json_body(request)
+        if body is None:
+            return JSONResponse({"ok": False, "code": "INVALID_JSON", "message": "the body is not a JSON object"},
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+        try:
+            result = revision_cycle.record_submission(root_path, journal=str(body.get("journal", "")),
+                                                      note=str(body.get("note", "")))
+        except revision_cycle.CycleError as refusal:
+            return JSONResponse({"ok": False, "code": refusal.code, "message": refusal.message},
+                                status_code=422, headers=dict(_PAPER_HEADERS))
+        return JSONResponse({"ok": True, **result}, headers=dict(_PAPER_HEADERS))
+
+    @app.post("/api/revisions/draft")
+    async def api_revisions_draft(request: Request) -> JSONResponse:
+        if not origin_is_same(request):
+            return JSONResponse({"ok": False, "code": "CROSS_ORIGIN", "message": "cross-origin request rejected"},
+                                status_code=403, headers=dict(_PAPER_HEADERS))
+        return await _revision_upload(request, root_path, review=False)
+
+    @app.get("/api/translations")
+    async def api_translations(lang: str = "es") -> JSONResponse:
+        """`translate status --lang <lang>`: which blocks are translated, built, audited."""
+        refused = _translation_lang_refusal(lang, "lang")
+        if refused is not None:
+            return JSONResponse(refused[0], status_code=refused[1], headers=dict(_PAPER_HEADERS))
+        body, code = await asyncio.to_thread(_run_translate_cli, root_path, "status", lang,
+                                             TRANSLATE_STATUS_TIMEOUT_SECONDS)
+        return JSONResponse(body, status_code=code, headers=dict(_PAPER_HEADERS))
+
     @app.get("/api/journals")
-    def api_journals() -> JSONResponse:
-        return JSONResponse(_journals_state(root_path), headers=dict(_PAPER_HEADERS))
+    def api_journals(scope: str | None = None) -> JSONResponse:
+        return JSONResponse(_journals_state(root_path, scope if scope in JOURNAL_SCOPES else None),
+                            headers=dict(_PAPER_HEADERS))
 
     @app.post("/api/journals/search")
     async def api_journals_search(request: Request) -> JSONResponse:
@@ -3391,8 +4160,10 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         argv, refusal = _search_arguments(payload)
         if refusal is not None:
             return JSONResponse(refusal, status_code=422, headers=dict(_PAPER_HEADERS))
-        if not _JOURNAL_LOCK.acquire(blocking=False):
-            body, status_code = _journal_error("SEARCH_RUNNING", "a journal search is already running", 409)
+        scope = payload.get("scope", "international")  # validated by _search_arguments
+        lock = _JOURNAL_LOCKS[scope]
+        if not lock.acquire(blocking=False):
+            body, status_code = _journal_error("SEARCH_RUNNING", f"a {scope} journal search is already running", 409)
             return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
 
         def locked_search() -> tuple[dict[str, Any], int]:
@@ -3402,7 +4173,7 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
                 return _run_journal_cli(root_path, ["search", "--workspace", str(root_path), *argv],
                                         JOURNAL_SEARCH_TIMEOUT_SECONDS)
             finally:
-                _JOURNAL_LOCK.release()
+                lock.release()
 
         body, status_code = await asyncio.to_thread(locked_search)
         return JSONResponse(body, status_code=status_code, headers=dict(_PAPER_HEADERS))
@@ -3535,7 +4306,14 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
         if not origin_is_same(request):
             return _forbidden()
         slug = request.query_params.get("venue")
-        if slug is not None:
+        translation = request.query_params.get("translation")
+        if translation is not None:
+            # `?translation=es` compiles paper/translations/es/main.tex in place.
+            refused = (_translate_error("TRANSLATION_WITH_VENUE", "pass venue or translation, not both", 422)
+                       if slug is not None else _translation_lang_refusal(translation, "translation"))
+            if refused is not None:
+                return JSONResponse(refused[0], status_code=refused[1], headers=dict(_PAPER_HEADERS))
+        elif slug is not None:
             refused = _slug_or_400(slug)
             if refused is not None:
                 return refused
@@ -3549,6 +4327,8 @@ def create_app(root: Path | str, *, debounce_ms: int = 300,
 
         def locked_compile() -> tuple[dict[str, Any], int]:
             try:
+                if translation is not None:
+                    return _compile_translation(root_path, translation)
                 return _compile_paper(root_path) if slug is None else _compile_venue(root_path, slug)
             finally:
                 _PAPER_LOCK.release()
@@ -4266,6 +5046,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--no-browser", action="store_true",
                         help="never open a browser window")
+    parser.add_argument("--no-refresh", action="store_true",
+                        help="do not regenerate the board's derived artifacts at start")
     parser.add_argument("--debounce-ms", type=int, default=300)
     parser.add_argument("--health-ttl", type=float, default=DEFAULT_HEALTH_TTL_SECONDS)
     parser.add_argument("--export-static", metavar="<dir>", default=None,
@@ -4364,12 +5146,95 @@ def _is_wsl() -> bool:
     return sys.platform == "linux" and "microsoft" in platform.release().lower()
 
 
-#: Launchers that hand a URL to the Windows browser from WSL, in order.
-WSL_BROWSER_LAUNCHERS = ("wslview", "explorer.exe")
+#: Launchers that hand a URL to the Windows browser from WSL, in order: the
+#: executable, then the arguments before the URL. ``rundll32 url.dll`` passes
+#: the URL to the default browser with its query string intact. Never
+#: ``explorer.exe``: given a URL with a query string (the terminal login
+#: ``?token=``) it opens the Documents folder, yet starts, so it would report a
+#: launch that never happened (issue #188).
+WSL_BROWSER_LAUNCHERS: tuple[tuple[str, ...], ...] = (
+    ("wslview",),
+    ("rundll32.exe", "url.dll,FileProtocolHandler"),
+)
+
+
+#: Where an X server listens on its local socket, one ``X<N>`` per display.
+X11_SOCKET_DIR = Path("/tmp/.X11-unix")
+_WAYLAND_SOCKET = re.compile(r"wayland-(\d+)")
+_X11_SOCKET = re.compile(r"X(\d+)")
+#: Seconds open_browser waits for ``xdg-open`` to report a failure; one still
+#: running after that started a browser in the foreground.
+XDG_OPEN_WAIT_S = 5.0
+
+
+def _own_sockets(directory: str | Path, pattern: re.Pattern[str]) -> list[tuple[int, str]]:
+    """``(N, name)`` of each Unix socket in ``directory`` whose whole name
+    matches ``pattern`` and that belongs to this user, lowest ``N`` first.
+    A ``wayland-0.lock`` file, a plain file and another user's socket do not
+    count: the login URL must never reach another user's display."""
+    try:
+        entries = list(os.scandir(directory))
+    except OSError:
+        return []
+    found: list[tuple[int, str]] = []
+    for entry in entries:
+        match = pattern.fullmatch(entry.name)
+        if match is None:
+            continue
+        try:
+            info = entry.stat(follow_symlinks=False)
+        except OSError:
+            continue
+        if stat.S_ISSOCK(info.st_mode) and info.st_uid == os.getuid():
+            found.append((int(match.group(1)), entry.name))
+    return sorted(found)
+
+
+def _socket_display() -> dict[str, str] | None:
+    """The variable that names a graphical session this user can reach when
+    the environment names none: a terminal multiplexer started outside the
+    desktop session inherits no DISPLAY or WAYLAND_DISPLAY, but the
+    compositor's ``wayland-N`` socket in XDG_RUNTIME_DIR, or an X server's
+    ``/tmp/.X11-unix/X<N>``, is still there. ``None`` without one."""
+    runtime = os.environ.get("XDG_RUNTIME_DIR")
+    if runtime:
+        wayland = _own_sockets(runtime, _WAYLAND_SOCKET)
+        if wayland:
+            return {"WAYLAND_DISPLAY": wayland[0][1]}
+    x11 = _own_sockets(X11_SOCKET_DIR, _X11_SOCKET)
+    if x11:
+        return {"DISPLAY": f":{x11[0][0]}"}
+    return None
+
+
+def _named_display() -> bool:
+    return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 
 
 def _has_graphical_display() -> bool:
-    return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+    return _named_display() or _socket_display() is not None
+
+
+def _open_on_display(url: str, display: dict[str, str]) -> bool:
+    """Hand ``url`` to ``xdg-open`` with ``display`` added to a copy of the
+    environment (the server's own is left alone); print it when that fails."""
+    launcher = shutil.which("xdg-open")
+    if launcher:
+        try:
+            # argv keeps the query string intact; the login URL never travels
+            # through the child's output.
+            child = subprocess.Popen([launcher, url], stdin=subprocess.DEVNULL,
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                     close_fds=True, env={**os.environ, **display})
+            try:
+                if child.wait(timeout=XDG_OPEN_WAIT_S) == 0:
+                    return True
+            except subprocess.TimeoutExpired:
+                return True
+        except OSError:
+            pass
+    _print_url(url)
+    return False
 
 
 def _print_url(url: str) -> None:
@@ -4400,13 +5265,14 @@ def open_browser(url: str) -> bool:
     printed on the server's console.
 
     Under WSL the Windows browser is reached through ``wslview`` (wslu), then
-    ``explorer.exe``. On Linux without a graphical display Python's
+    ``rundll32.exe url.dll,FileProtocolHandler``. On Linux without a graphical display Python's
     ``webbrowser`` would start a text browser (w3m, lynx) on the server's own
-    terminal, so the URL is printed instead. macOS and desktop Linux use
-    ``webbrowser``.
+    terminal, so the URL is printed instead. A display found only through its
+    socket (a terminal outside the desktop session) is named to ``xdg-open``
+    in the child's environment. macOS and desktop Linux use ``webbrowser``.
     """
     if _is_wsl():
-        for launcher in WSL_BROWSER_LAUNCHERS:
+        for launcher, *args in WSL_BROWSER_LAUNCHERS:
             executable = shutil.which(launcher)
             if not executable:
                 continue
@@ -4414,15 +5280,18 @@ def open_browser(url: str) -> bool:
             # interpolation). Do not expose the terminal login URL through
             # child process output.
             try:
-                subprocess.Popen([executable, url], stdin=subprocess.DEVNULL,
+                subprocess.Popen([executable, *args, url], stdin=subprocess.DEVNULL,
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                  close_fds=True)
                 return True
             except OSError:
                 continue
-    if sys.platform.startswith("linux") and not _has_graphical_display():
-        _print_url(url)
-        return False
+    if sys.platform.startswith("linux") and not _named_display():
+        display = _socket_display()
+        if display is None:
+            _print_url(url)
+            return False
+        return _open_on_display(url, display)
     import webbrowser
 
     try:
@@ -4445,6 +5314,15 @@ def warm_caches(root: Path, *extra: Callable[[], Any]) -> None:
             warm()
         except Exception:  # noqa: BLE001 - warming is best effort
             _log.debug("warming a dashboard cache failed", exc_info=True)
+
+
+def refresh_board_quietly(app: Any) -> None:
+    """The start-up board refresh; a failure only means the board shows what
+    was on disk."""
+    try:
+        app.state.refresh_board()
+    except Exception:  # noqa: BLE001 - the start-up refresh is best effort
+        _log.warning("the start-up board refresh failed", exc_info=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -4487,9 +5365,18 @@ def main(argv: list[str] | None = None) -> int:
         url = f"{url}api/terminal/login?token={app.state.terminal.login_token}"
         print(f"support terminal enabled; dashboard login URL: {url}", flush=True)
     threading.Thread(target=warm_caches, args=(root, app.state.warm_doctor), name="warm-caches", daemon=True).start()
+    if not args.no_refresh:
+        # Regenerate the atlas, the graphs and the health so the first visit
+        # shows the project as it stands; the files land in watched folders,
+        # so the live channel repaints the board when they do.
+        threading.Thread(target=refresh_board_quietly, args=(app,), name="board-refresh",
+                         daemon=True).start()
     if not args.no_browser:
         threading.Timer(1.0, open_browser, args=(url,)).start()
-    uvicorn.run(app, host=args.host, port=args.port, log_level=args.log_level)
+    # A forced quit skips the lifespan's cleanup: Caztor is stopped when the process exits anyway.
+    atexit.register(app.state.caztor.stop)
+    uvicorn.run(app, host=args.host, port=args.port, log_level=args.log_level,
+                timeout_graceful_shutdown=SHUTDOWN_GRACE_SECONDS)
     return 0
 
 

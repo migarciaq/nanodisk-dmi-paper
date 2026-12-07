@@ -1,9 +1,11 @@
 ---
 name: plausibility
-description: "Trigger: explore a research idea before any ingestion — scout ~25 SOTA references from their abstracts, map the pool to one solar-system constellation HTML, then discuss the hypothesis' plausibility against that SOTA with quoted evidence. Three stretches, one command, no ingestion."
+description: "Trigger: explore a research idea before any ingestion: scout ~25 SOTA references from their abstracts, map them to a constellation HTML, and discuss the hypothesis' plausibility with quoted evidence. One command, no ingestion."
 ---
 
 # Plausibility
+
+**Scope.** Explore a research idea before any ingestion — scout ~25 SOTA references from their abstracts, map the pool to one solar-system constellation HTML, then discuss the hypothesis' plausibility against that SOTA with quoted evidence. Three stretches, one command, no ingestion.
 
 Before a single PDF is ingested, an idea needs two things: a map of the
 territory, and an honest reading of where the idea stands on it. This skill
@@ -25,6 +27,14 @@ the lab's own continuity context (projects `H*`/`P*` as background, articles
 by title and DOI), never SOTA evidence: they enter the pool only if the
 scout finds them as references on their own merits, and the report never
 cites the draft's items as state of the art.
+
+An operator who needs more guidance than keywords can shape the idea first
+with `/idea-shaping` (`skills/idea-shaping/SKILL.md`, `smith idea`, or the
+dashboard's Idea tab): it asks which bank to use, if any, the operator's
+profile, experience and interests, proposes three topics with their evidence,
+and hands over `/plausibility <draft>` once the draft passes this skill's
+two-sentence rule and the operator approves it. Treat that draft like any
+other idea; its bank items are continuity context, as above.
 
 ## The three stretches
 
@@ -117,7 +127,7 @@ and the 20-planet limit per system is absolute.
 | `sun` | exactly 1 | 0 | The paper: title at the center |
 | `branch` | 0 to 2 | 1 | Research branches the paper claims |
 | `topic_app` | exactly 1 | 1 | The topic as the application domain states it |
-| `topic_ai` | exactly 1 | 1 | The same topic framed as an AI problem |
+| `topic_ai` | exactly 1 | 1 | The same topic framed as an AI problem; for a paper whose method is not AI, framed by its method (a cohort, a field trial, a simulation) |
 | `problem` | exactly 1 | 1 | The problem the paper faces, in one claim |
 | `application` | exactly 1 | 1 | Where it lands in the world |
 | `family` | exactly 1 | 2 | The group this system belongs to: one family per paper, 3 to 7 families per pool |
@@ -292,18 +302,33 @@ carry over to it.
 section exists to prevent.** A gate that cannot be refused is a summary. The
 operator has to be able to say no and have that change what happens next.
 
+**After acceptance: the paper type.** Once the operator accepts, hand over to
+`/paper-type` (`skills/paper-type/SKILL.md`): it records the accepted idea in
+`.papersmith/plausibility.json` (in English, like every artifact under
+`.papersmith/`: the approved idea brief draft when there is one, never the
+operator's words in another language), scores it against smith's paper types and
+discusses with the operator which kind of paper to build. A workspace with no
+agreed type stays on its line, and an agreed applied-AI type keeps the
+experimental phases; another agreed type moves the workspace with `smith kind
+set <type> --by <name>` to its own line's flow (`smith init --kind` takes
+`experimental`, `review`, `observational-measurement`, `hardware`,
+`lab-simulation`, `data-resource`, `experiment-intervention` or
+`qualitative-participatory`).
+
 ## Decision gates
 
 | Situation | Action |
 | --- | --- |
 | Idea under two sentences | Refuse before searching; scouting an unstated idea invents its own question |
 | The idea comes from the dashboard's thematic help | Treat it as any stated idea: two sentences still apply, and its LIA items are continuity context, never SOTA evidence |
+| The idea is vague, or the operator asks for help building it | Suggest `/idea-shaping` first; never shape it here, and never refuse to scout a stated two-sentence idea for lacking a brief |
 | Fewer than 25 resolvable candidates | Report the pool short with what was tried; never pad with unquoted entries |
 | More than 7 families | Keep the 7 the abstracts lean on hardest and say which were left out |
 | The checker refuses | Fix the atlas and re-run, up to 3 repair passes; then stop with the violations quoted in `owed` |
 | A quote is not verbatim in its abstract | Copy the passage from the pool's abstract again, or drop the planet; never edit the abstract to fit the quote |
 | A claim has no abstract passage | The planet does not exist; a quoteless planet is a drawing |
 | The report is not accepted | Hand nothing to ingestion. Ask what to change and re-screen; the top 5 does not travel on an unaccepted report |
+| The report is accepted | Hand over to `/paper-type` to record the idea and discuss the paper type; then ingestion takes the top 5 |
 
 ## Measure before you assert
 

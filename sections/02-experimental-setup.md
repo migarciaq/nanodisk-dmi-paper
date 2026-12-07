@@ -116,7 +116,7 @@
 ---
 # Experimental Set-Up
 
-**Extent** 800–3500 words · an optional preamble and two subsections
+**Extent** 800–3500 words · an optional preamble and two subsections · at least as many figures (the protocol, the input, the closing diagram) as tables
 **Carries** the whole evaluation protocol — data as used, metrics, compared methods, statistical test, ablation and sensitivity design, interpretability measures — and one closing diagram
 **Does not carry** any result
 
@@ -162,8 +162,8 @@ the section specifies, in order. It may point to the closing diagram.
 
 ## Subsection 1 — Assessment and Method Comparison
 
-Nine blocks. Each one is conditional on the paper having what it covers, except the
-metrics.
+Ten blocks. Each one is conditional on the paper having what it covers, except the
+metrics and, in an applied-AI paper, the illustrative instruments.
 
 **1. The datasets** — only when the methods section does not own them. First. When
 there are several scenarios, the controlled ones come first — synthetic, then
@@ -224,11 +224,35 @@ the borrowed piece it modifies, under the same protocol. Then the sensitivity sw
 each knob the methods section exposes that is varied, with its range. Each variant and
 each sweep is named here so the results can only read it.
 
+**10. The illustrative instruments** — whenever the task is time series, regression,
+classification, clustering or similar, which covers applied-AI papers in general. The
+results open on what the novelty does at its basic stages before any aggregate
+performance (`rd-illustrative`), and this block declares what those figures read, for
+each item that applies:
+
+- **which representative examples** — the instances, windows or subjects shown, on the
+  toy set and on the most relevant real or semi-synthetic dataset, and the criterion
+  that picked them (a median case, a hard case, a known structure), never the best run;
+- **which comparators** — the most relevant state-of-the-art methods drawn beside the
+  proposal, a subset of the competing methods above;
+- **which band method** — model-native (a predictive distribution, an ensemble),
+  Monte Carlo over the inputs or the parameters, or Monte Carlo dropout, with the
+  number of samples and the interval it reports; or the statement that the model gives
+  no band;
+- **which embedding method and points** — UMAP, t-SNE or similar, with its settings,
+  and the points of the architecture where the latent space is taken; and, for
+  classification, the confusion matrices and ROC curves read;
+- **which internal quantities and loss terms** — the representation shown as an image
+  or a plot, and the loss or regularizer terms whose histories are drawn.
+
+An item from the results' list that does not apply is named here with the reason, so
+its absence in the results is a decision, not an omission.
+
 ### What is cited here
 
 **One citation per compared object.** One per competing method, one per axis or
-architecture swept, one per qualitative instrument, and one per **non-standard**
-metric.
+architecture swept, one per qualitative instrument, one per illustrative band or
+embedding method, and one per **non-standard** metric.
 
 **Standard metrics carry an equation, not a citation.** The same asymmetry as the
 methods section: what is borrowed is cited, what is conventional is defined.
@@ -328,7 +352,7 @@ and its tables carry the architectures of each axis and the parameter values.
 
 The section closes on one diagram, and **it is the handoff to the results section**.
 What the reader must carry forward is the crossing, not the values: the values are
-looked up when needed, the crossing has to be held in mind to read a results table.
+looked up when needed, the crossing has to be held in mind to read a results figure or table.
 
 It shows:
 
@@ -376,6 +400,17 @@ document): never smaller, and never at the body size.
 - **A table wider than `\textwidth` is split, transposed, or moved** to a `table*` or
   a landscape page when the venue allows either — never shrunk below the floor.
 - **The caption goes above the table.**
+- **A table has at least three columns and three rows.** A table of two
+  columns (a label and one value) or of two rows (a header and one record, or
+  two records) is a grid with nothing to cross: explore first whether a chart
+  reads better. Counts or measures across categories become a bar chart; the
+  shares of one whole, with at most six parts, become a pie chart; one or two
+  values go in the sentence. The chart is drawn by a script from the recorded
+  values, its provenance recorded with `paper_cli.py figure provenance`, and
+  placed with `paper_cli.py place`. Keep such a small table only when its
+  cells are words no chart can carry.
+- Figures over tables. In Methods and Results, present comparisons, distributions, trends, effects with their intervals and time series as data figures (line, bar, dot-and-whisker or forest, violin or box plots, heat maps) or diagrams. Keep a table only for values a reader must look up exactly (settings, hyperparameters, dataset, participant or hardware characteristics, metadata) or when the venue requires one. Among the floats of Methods and Results, aim at about 60 % figures and 40 % tables.
+- A figure or table caption is at most four lines: a title that says what the float shows, plus the one definition a reader needs to read it. Notation and further definitions go in a table note below the table or in the text.
 
 ## LIA house style
 
@@ -453,6 +488,7 @@ ablation here — the rest surface them in the results, which this contract forb
 
 ## Disqualifiers
 
+- A table of two columns or two rows whose values a bar or pie chart, or the sentence, could carry.
 - A real dataset described here whose explanation does not close on its
   acquisition-protocol diagram, or whose diagram is boxes alone.
 - A preprocessing step, partition protocol, statistical test or comparison criterion
@@ -464,6 +500,9 @@ ablation here — the rest surface them in the results, which this contract forb
   where a formalization exists.
 - An axis swept without its structure declared.
 - A property claimed by a contribution with no instrument named here.
+- An applied-AI paper whose assessment declares no illustrative instruments — no
+  representative examples, comparators, band method or embedding method — or leaves
+  an inapplicable item unnamed.
 - An instrument named under a different name than the property it measures carries in
   the problem statement and the contribution.
 - An artefact that appears before any reference to it, or that nothing references at
@@ -496,3 +535,5 @@ ablation here — the rest surface them in the results, which this contract forb
 - A table scaled with `\resizebox`, `\scalebox` or `adjustbox` below 0.85, or scaled
   to `\textwidth`.
 - A table with vertical rules, or a table whose caption sits below it.
+- A pilot, preliminary or superseded configuration, round or protocol revision:
+  only the final, approved experiments are described.

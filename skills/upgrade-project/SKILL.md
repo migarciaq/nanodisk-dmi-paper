@@ -1,9 +1,11 @@
 ---
 name: upgrade-project
-description: "Trigger: a workspace created by `smith init` is running an older release and needs the current one — its skills, agents, slash commands, harness wiring and artifact shapes brought up to the installed distribution. Delegates every write to `smith upgrade`, which owns the kit copy, the projections, the orphan sweep and the artifact migrations; this skill never copies a file or edits an artifact itself. Refuses before writing when the directory is not a workspace or the CLI is unreachable, and names the one command that fixes each. Verbs: `plan` previews pending migrations and writes nothing; `apply` performs the upgrade; `status` reports the recorded version against the installed one."
+description: "Trigger: a workspace created by `smith init` runs an older release and needs the current one. Delegates every write to `smith upgrade` (`plan` previews, `apply` upgrades, `status` compares versions); never copies a file itself."
 ---
 
 # Upgrade Project
+
+**Scope.** A workspace created by `smith init` is running an older release and needs the current one — its skills, agents, slash commands, harness wiring and artifact shapes brought up to the installed distribution. Delegates every write to `smith upgrade`, which owns the kit copy, the projections, the orphan sweep and the artifact migrations; this skill never copies a file or edits an artifact itself. Refuses before writing when the directory is not a workspace or the CLI is unreachable, and names the one command that fixes each. Verbs: `plan` previews pending migrations and writes nothing; `apply` performs the upgrade; `status` reports the recorded version against the installed one.
 
 A workspace is not a checkout. `smith init` copies a release's skills,
 renders its slash commands and agents for every harness, and records which
@@ -201,6 +203,20 @@ lone marker, a repeated one, or the two in the wrong order) are never guessed
 at: the file is left as it is, the report lists it under **unsynchronized**,
 and it stays drift until the markers are repaired. Edit outside the block, not
 inside it: a line added inside the block is replaced on the next upgrade.
+
+### The paper line is kept
+
+`upgrade` never changes a workspace's line. It reads `paper_kind` from
+`.papersmith/config.json` (absent means `experimental`) and keeps it, and the
+kit it copies is filtered for that line (`manifest.kit_layout`): files only
+another line receives (its section contracts, its line skill, its folders) are
+never copied in, and a non-experimental line's contracts are served at
+`sections/`. A section contract the workspace edited is kept and reported as
+`Kept edited contract: <path>`; `smith upgrade --force` replaces it with the
+kit's. Moving a workspace to another line is not an upgrade: it is
+`smith kind set <type> --by <name>` after `/paper-type` has scored the idea
+(see `docs/cli.md`), which records the agreement and then runs the upgrade for
+the new line.
 
 ## Reading the result
 

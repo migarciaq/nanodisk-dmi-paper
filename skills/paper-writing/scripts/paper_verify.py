@@ -1,4 +1,4 @@
-"""paper_verify: eight pure checks over a `paper_coupling_evidence.Evidence`,
+"""paper_verify: the pure checks over a `paper_coupling_evidence.Evidence`,
 and the report they assemble into (`the-couplings-hold-or-they-do-not`).
 
 Every function below is a pure function of an already-built `Evidence`
@@ -10,7 +10,7 @@ report, never repair.
 
 `CHECKS` is one closed roster (contribution-list, chain, gap, artefacts,
 future-work, citations, contract-currency, figure-semantics, language,
-references); `language` reads a scan the caller hands in (`run(..., language=)`)
+references, figure-table-balance, caption-length); `language` reads a scan the caller hands in (`run(..., language=)`)
 and `references` the sidecar's records (`run(..., references=)`); `run()` is
 held to producing
 exactly one report object per member, in both directions
@@ -31,7 +31,7 @@ carried forward into a second live vocabulary.
 
 Public surface:
 
-    CHECKS               -> the seven check ids, in report order
+    CHECKS               -> the check ids, in report order
     UNMEASURED_REASONS   -> every reason a check can report `unmeasured` for
     item_lines(body: bytes) -> list[str]  -- every `\\item ...` line's text,
                              stripped, in document order (`a-fact-is-
@@ -39,12 +39,34 @@ Public surface:
                              `check_gap`'s own front extraction and
                              `paper_cli._resolve_expected_components`'s
                              produced-fact route)
+    subsection_titles(body: bytes) -> list[str]  -- every `\\subsection{...}`
+                             title, whitespace-collapsed, in document order
+                             (the produced-fact route's second form, read
+                             only when the block has no `\\item` roster)
     STRUCTURE_CHECKS     -> structural checks reported apart, under `structure`
     check_back_matter_order(evidence) -> dict -- declarations before the
                              references, appendices after them
     run(evidence) -> dict  {"checks": [...], "clean": bool,
                              "holds": int, "fails": int, "unmeasured": int,
                              "structure": [...]}
+    COHERENCE_CHECKS     -> the advisory caption and coherence checks
+                             (#180, #183) `paper_coherence.run` computes
+    attach_coherence(report, coherence) -> dict -- `report` plus a
+                             validated `coherence` list: warnings only,
+                             verdict `pass|warn|unmeasured`, never counted
+                             and never changing `clean`
+    STUDY_CHECKS         -> the study checks (S7, D9) `paper_coherence.
+                             run_study` computes, for a study workspace only
+    attach_study(report, study) -> dict -- `report` plus `study`; a failed
+                             `primary-outcome-switch` makes `clean` false
+    QUALITATIVE_CHECKS   -> the qualitative check (S8, decision K3), for a
+                             workspace with `study/transcripts.json` only
+    qualitative_entries(result) -> list -- the `quote-not-verbatim` entry
+                             built from `skills/_core/qualitative/records.
+                             check_quotes`, `[]` for None (no transcripts)
+    attach_qualitative(report, entries) -> dict -- `report` plus
+                             `qualitative`; a failed `quote-not-verbatim`
+                             makes `clean` false
 """
 from __future__ import annotations
 
@@ -61,6 +83,8 @@ CHECKS: tuple[str, ...] = (
     "figure-semantics",
     "language",
     "references",
+    "figure-table-balance",
+    "caption-length",
 )
 
 #: Every reason a check's `unmeasured_reason` may carry. Closed: a check
@@ -106,6 +130,41 @@ UNMEASURED_REASONS: tuple[str, ...] = (
 #: arithmetic stay exactly what `ReportShapeTests` pins).
 STRUCTURE_CHECKS: tuple[str, ...] = ("back-matter-order", "own-paragraph", "appendix-length")
 
+#: Advisory checks reported under `coherence` (#180 captions, #183 claims,
+#: not-performed work, symbols and names): warnings only, so they never move
+#: `holds`/`fails`/`unmeasured` and never change `clean`. Computed by
+#: `paper_coherence.run` one level up in `cmd_verify`, the way `language` is
+#: (this module imports only `re`), and restated here as the registered
+#: roster; `tests/test_paper_coherence.py` holds the two equal.
+COHERENCE_CHECKS: tuple[str, ...] = (
+    "caption-results",
+    "caption-interpretation",
+    "caption-duplicates",
+    "caption-identifiers",
+    "overclaiming",
+    "claims-findings",
+    "not-performed",
+    "symbol-redefinition",
+    "naming-consistency",
+    "iteration-history",
+    "future-work-uncited",
+)
+_COHERENCE_VERDICTS = ("pass", "warn", "unmeasured")
+
+#: The study checks (S7, decision D9) `paper_coherence.run_study` computes
+#: from the manuscript, its `outcomes` fact and the study protocol's disk read,
+#: reported under their own `study` key and only for a workspace with a study
+#: protocol, so an applied-AI or review report is byte-identical to before.
+#: `primary-outcome-switch` is a hard check (a `fail` makes `clean` false);
+#: the other three are advisory warnings. Restated from `paper_coherence`;
+#: `tests/test_paper_protocol_switch.py` holds the two equal.
+STUDY_CHECKS: tuple[str, ...] = (
+    "primary-outcome-switch",
+    "exploratory-as-confirmatory",
+    "outcome-not-in-protocol",
+    "protocol-outcome-not-analysed",
+)
+
 _VERDICTS = ("pass", "fail", "unmeasured")
 #: Restated from `paper_bib.REFERENCE_STATUSES`: this module imports only `re`.
 _REFERENCE_STATUSES = ("resolved", "not_found", "unreachable")
@@ -120,6 +179,11 @@ _CITE_RE = re.compile(
 )
 _BIB_ENTRY_RE = re.compile(rb"@[A-Za-z]+\{\s*([^,\s]+)\s*,")
 _ITEM_RE = re.compile(r"^\\item (.*)$", re.MULTILINE)
+#: A `\subsection` heading opening its own line (leading blanks allowed, so a
+#: `%`-commented heading never matches): starred or not, an optional
+#: `[short title]`, then the `{` that opens the printed title. Never matches
+#: `\subsubsection`, whose name does not start with `\subsection`.
+_SUBSECTION_OPEN_RE = re.compile(r"^[ \t]*\\subsection\*?[ \t]*(?:\[[^\]\n]*\][ \t]*)?\{", re.MULTILINE)
 _CLOSING_RE = re.compile(r"^Closing: (.*)$", re.MULTILINE)
 _CHAIN_ROLES: tuple[str, ...] = ("Problem", "Contribution", "Property", "Instrument", "Evidence")
 _CHAIN_ROLE_RE = {
@@ -237,6 +301,52 @@ def item_lines(body: bytes) -> list[str]:
     the bytes it is given, never disk (`ReadOnlyTests`)."""
     text = body.decode("utf-8", errors="replace")
     return [match.group(1).strip() for match in _ITEM_RE.finditer(text)]
+
+
+def subsection_titles(body: bytes) -> list[str]:
+    """The second form a produced list fact may take: one `\\subsection`
+    per element, its printed title naming the element, in document order
+    (`sections/01-materials-and-methods.md`, slot 3: "Each contribution is
+    its own subsection. The sectioning already is the ordered list").
+    `paper_cli._resolve_expected_components` reads it only when
+    `item_lines` finds no roster in the same block.
+
+    What counts, decided once here so every consumer reads the same list:
+
+    - `\\subsection{...}` and `\\subsection*{...}` both count: an
+      unnumbered heading is still a heading the reader meets as structure.
+    - `\\subsection[short]{long}` yields the long title, the one printed
+      in the body; the bracketed short title only feeds the table of
+      contents.
+    - The title is read brace-balanced (a title holding `$\\mathcal{L}$`
+      stays whole), may span lines, and has every whitespace run
+      collapsed to one space and its ends stripped. A `\\label{...}` after
+      the closing brace is not part of it.
+    - Only headings that open their own line count; a `%`-commented one
+      does not. `\\subsubsection` and deeper levels never count: they
+      subdivide an element, they are not elements.
+    - A heading whose title brace never closes inside the block is
+      skipped, never guessed.
+
+    Allowlist stays `{"re"}`; reads only the bytes it is given."""
+    text = body.decode("utf-8", errors="replace")
+    titles: list[str] = []
+    for match in _SUBSECTION_OPEN_RE.finditer(text):
+        depth, index = 1, match.end()
+        while index < len(text) and depth:
+            char = text[index]
+            if char == "\\":
+                index += 2
+                continue
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+            index += 1
+        if depth:
+            continue
+        titles.append(" ".join(text[match.end():index - 1].split()))
+    return titles
 
 
 def _gap_shape(body: bytes) -> dict:
@@ -818,6 +928,15 @@ def check_references(evidence, *, optional_block_ids: frozenset = frozenset(),
 #: Their markers are comments, so a block that follows another with no blank
 #: line in between would run into its last paragraph.
 OWN_PARAGRAPH_BLOCKS: frozenset = frozenset({
+    # Introduction: paragraphs 2-7 (block-4b continues block-4a's paragraph).
+    "introduction.block-2", "introduction.block-3", "introduction.block-4a",
+    "introduction.block-5", "introduction.block-6",
+    # Related work: the panorama, the closing and the synthesis pointer.
+    "related-work.rw-panorama", "related-work.rw-closing", "related-work.rw-synthesis-artefact",
+    # Limitations: one paragraph, or a second that carries the failure mode.
+    "limitations.lim-failure-mode",
+    # Conclusions: block 1 never merges, so block 2 opens its own paragraph.
+    "conclusions.concl-block-2",
     "conclusions.concl-block-4",
     "back-matter.bm-author-contributions", "back-matter.bm-funding",
     "back-matter.bm-data-availability", "back-matter.bm-code-availability",
@@ -924,6 +1043,210 @@ def check_appendix_length(evidence, *, optional_block_ids: frozenset = frozenset
     )
 
 
+#: The sections whose floats `figure-table-balance` counts: every line's
+#: Methods and Results/Discussion (`odd/tasks/figures-over-tables.md`, S3).
+#: Applied-AI experimental: materials and methods, the experimental set-up
+#: (its Methods part) and results and discussion; review, observational,
+#: lab-simulation, experiment-intervention and qualitative: methods, results
+#: and the discussion that reads them; data resource: methods, data records and technical validation;
+#: hardware: hardware description and validation/characterization. A section
+#: id names the same section in every line that has it, so the union needs
+#: no line lookup (this module reads no manifest, no `sections_dir`).
+FIGURE_TABLE_SECTIONS: frozenset = frozenset({
+    "materials-and-methods", "experimental-setup", "results-and-discussion",
+    "methods", "results", "discussion", "data-records", "technical-validation",
+    "hardware-description", "validation-characterization",
+})
+#: The share of figures among the floats of those sections at or above which
+#: the check passes: about 60 % figures and 40 % tables.
+FIGURE_SHARE = 0.6
+_FIGURE_FLOAT_RE = re.compile(rb"\\begin\{figure\*?\}")
+_TABLE_FLOAT_RE = re.compile(rb"\\begin\{(?:table\*?|longtable\*?)\}")
+_LINE_COMMENT_RE = re.compile(rb"(?<!\\)%[^\n]*")
+_BODY_STOP_RE = re.compile(
+    rb"^%% paper-writing block back-matter\.[A-Za-z0-9._-]+ begin\b"
+    rb"|^[ \t]*\\appendix\b"
+    rb"|^[ \t]*\\(?:bibliography\{|begin\{thebibliography\}|printbibliography\b)"
+    rb"|^[ \t]*\\end\{document\}", re.M)
+_BEGIN_DOCUMENT_RE = re.compile(rb"\\begin\{document\}")
+
+
+def _count_floats(body: bytes) -> tuple[int, int]:
+    body = _LINE_COMMENT_RE.sub(b"", body)
+    return len(_FIGURE_FLOAT_RE.findall(body)), len(_TABLE_FLOAT_RE.findall(body))
+
+
+def check_figure_table_balance(evidence, *, optional_block_ids: frozenset = frozenset()) -> dict:
+    """`figure-table-balance` (`odd/tasks/figures-over-tables.md`, S3): among
+    the floats of Methods and Results, about 60 % are data figures. Counts
+    the figure environments (`figure`, `figure*`) and the table environments
+    (`table`, `table*`, `longtable`) inside the blocks of the sections in
+    `FIGURE_TABLE_SECTIONS`, commented lines left out; passes when
+    figures / (figures + tables) >= `FIGURE_SHARE`, and fails below. With no
+    table there is nothing to violate: figures only, or no float at all,
+    passes, the counts saying which.
+
+    The section map is read from the block markers themselves: a manuscript
+    `write` builds names each block `<section>.<id>`. When no marker outside
+    the back matter carries a section, the map cannot be resolved, and the
+    check counts the body instead -- from `\\begin{document}` to the first
+    back-matter block, `\\appendix`, reference list or `\\end{document}` --
+    and says so in `limits`.
+
+    `optional_block_ids` is accepted, unused, only for call-uniformity."""
+    data = evidence.main_tex_bytes
+    markers = [(m.group(1).decode("ascii"), m) for m in _ANY_BEGIN_RE.finditer(data)]
+    resolved = any("." in block_id and not block_id.startswith("back-matter.") for block_id, _ in markers)
+    figures = tables = 0
+    counted: list = []
+    limits: list = []
+    if resolved:
+        for block_id, begin in markers:
+            if "." not in block_id or block_id.split(".", 1)[0] not in FIGURE_TABLE_SECTIONS:
+                continue
+            end = re.compile(rb"^%% paper-writing block " + re.escape(block_id.encode("ascii")) + rb" end",
+                             re.M).search(data, begin.end())
+            if end is None:
+                continue
+            found = _count_floats(data[begin.end():end.start()])
+            figures, tables = figures + found[0], tables + found[1]
+            counted.append(block_id)
+        origin = "main.tex blocks of the Methods and Results sections"
+    else:
+        start = _BEGIN_DOCUMENT_RE.search(data)
+        start_at = start.end() if start else 0
+        stop = _BODY_STOP_RE.search(data, start_at)
+        figures, tables = _count_floats(data[start_at:stop.start() if stop else len(data)])
+        origin = "main.tex body before the back matter"
+        limits.append("no block marker names its section, so the whole body before the back matter "
+                      "was counted instead of the Methods and Results sections")
+    total = figures + tables
+    ratio = round(figures / total, 3) if total else None
+    verdict = "fail" if total and figures / total < FIGURE_SHARE else "pass"
+    return _entry(
+        "figure-table-balance", classification="mechanical", verdict=verdict,
+        sides=[{"name": "figure and table environments", "source": "derived", "origin": origin},
+               {"name": "figure share", "source": "derived", "origin": f"{FIGURE_SHARE} of the floats"}],
+        evidence={"figures": figures, "tables": tables, "ratio": ratio, "threshold": FIGURE_SHARE,
+                  "scope": "sections" if resolved else "body", "blocks": counted},
+        limits=limits, unmeasured_reason=None,
+    )
+
+
+#: The most words a caption may hold: four lines of a single-column caption
+#: at about 17 words per line, with room for the terse decoded entries a
+#: `caption_decodes: true` contract asks for (`odd/tasks/figures-over-tables.md`, S6). "A figure or table caption
+#: is at most four lines: a title that says what the float shows, plus the
+#: one definition a reader needs to read it. Notation and further definitions
+#: go in a table note below the table or in the text."
+CAPTION_WORDS = 70
+_CAPTION_RE = re.compile(r"\\caption(?![A-Za-z@])\*?\s*")
+#: Cross-references, citations and labels print a number or a key, never a
+#: word of the caption's own prose: each counts as no word.
+_NO_WORD_COMMAND_RE = re.compile(
+    r"\\(?:label|ref|eqref|autoref|cref|Cref|pageref|nameref|cite[A-Za-z]*|nocite)\*?"
+    r"(?:\s*\[[^\]]*\])*\s*\{[^{}]*\}")
+_CAPTION_MATH_RE = re.compile(r"\$\$.*?\$\$|\$[^$]*\$|\\\(.*?\\\)|\\\[.*?\\\]", re.S)
+_CAPTION_COMMAND_RE = re.compile(r"\\[A-Za-z@]+\*?|\\.")
+_CAPTION_LABEL_RE = re.compile(r"\\label\s*\{([^{}]*)\}")
+_FLOAT_END_RE = re.compile(r"\\end\{(?:figure|table|longtable)\*?\}|\\caption(?![A-Za-z@])")
+_MATH_WORD = "\x00"
+_CAPTION_SPACES = str.maketrans("{}~", "   ")
+
+
+def _closing(text: str, index: int, opening: str, closing: str) -> int | None:
+    """The index just past the `closing` that balances the `opening` at
+    `index`, skipping escaped characters and nested braces; `None` when it
+    never closes."""
+    depth = braces = 0
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            index += 2
+            continue
+        if opening == "[" and char in "{}":
+            braces += 1 if char == "{" else -1
+        elif braces == 0 and char == opening:
+            depth += 1
+        elif braces == 0 and char == closing:
+            depth -= 1
+            if depth == 0:
+                return index + 1
+        index += 1
+    return None
+
+
+def caption_words(caption: str) -> int:
+    """The words of one caption's printed text. A math span (`$...$`,
+    `\\(...\\)`, `\\[...\\]`, `$$...$$`) is one word; `\\label`, `\\ref`-like
+    commands and `\\cite`-like commands are none; every other command is
+    stripped while the text of its arguments keeps its words (`\\emph{x}` is
+    `x`). A word is a whitespace-separated run holding a letter or digit."""
+    text = _CAPTION_MATH_RE.sub(f" {_MATH_WORD} ", caption)
+    text = _NO_WORD_COMMAND_RE.sub(" ", text)
+    text = _CAPTION_COMMAND_RE.sub(" ", text)
+    text = text.translate(_CAPTION_SPACES)
+    return sum(1 for token in text.split() if token == _MATH_WORD or any(c.isalnum() for c in token))
+
+
+def _captions(text: str) -> list:
+    """Every `\\caption[short]{long}` in `text` as `(long title, label)`: the
+    long title read brace-balanced, the label the one inside the caption or,
+    failing that, the first one after it before the float ends."""
+    found = []
+    for match in _CAPTION_RE.finditer(text):
+        index = match.end()
+        if text.startswith("[", index):
+            index = _closing(text, index, "[", "]")
+            if index is None:
+                continue
+            while index < len(text) and text[index].isspace():
+                index += 1
+        if not text.startswith("{", index):
+            continue
+        end = _closing(text, index, "{", "}")
+        if end is None:
+            continue
+        body = text[index + 1:end - 1]
+        label = _CAPTION_LABEL_RE.search(body)
+        if label is None:
+            stop = _FLOAT_END_RE.search(text, end)
+            label = _CAPTION_LABEL_RE.search(text, end, stop.start() if stop else len(text))
+        found.append((body, label.group(1).strip() if label else None))
+    return found
+
+
+def check_caption_length(evidence, *, optional_block_ids: frozenset = frozenset()) -> dict:
+    """`caption-length` (`odd/tasks/figures-over-tables.md`, S6): no figure or
+    table caption runs past four lines. Counts the words of every
+    `\\caption` in `main.tex` (commented lines left out) by `caption_words`,
+    and fails when one exceeds `CAPTION_WORDS`; no caption at all is
+    a pass with `max_words` 0: there is nothing to violate. Each offending
+    caption is named by its label, or by its first five words when it has
+    none.
+
+    The supplement is not covered: `Evidence` carries `main.tex` alone, and
+    this module reads no disk, so `limits` says so on every report.
+
+    `optional_block_ids` is accepted, unused, only for call-uniformity."""
+    text = _LINE_COMMENT_RE.sub(b"", evidence.main_tex_bytes).decode("utf-8", errors="replace")
+    counted = [(body, label, caption_words(body)) for body, label in _captions(text)]
+    limits = ["only main.tex is covered: a supplement's captions are not read"]
+    over = []
+    for body, label, count in counted:
+        if count > CAPTION_WORDS:
+            name = label or " ".join(_CAPTION_COMMAND_RE.sub(" ", body).translate(_CAPTION_SPACES).split()[:5])
+            over.append({"caption": name, "words": count})
+    return _entry(
+        "caption-length", classification="mechanical", verdict="fail" if over else "pass",
+        sides=[{"name": "caption words", "source": "derived", "origin": "main.tex \\caption{...}"},
+               {"name": "four lines", "source": "derived", "origin": f"{CAPTION_WORDS} words"}],
+        evidence={"captions": len(counted), "max_words": max((count for _, _, count in counted), default=0),
+                  "limit": CAPTION_WORDS, "over_limit": over},
+        limits=limits, unmeasured_reason=None,
+    )
+
+
 _STRUCTURE_FUNCTIONS = {"back-matter-order": check_back_matter_order,
                         "own-paragraph": check_own_paragraph,
                         "appendix-length": check_appendix_length}
@@ -941,6 +1264,8 @@ _CHECK_FUNCTIONS = {
     "figure-semantics": check_figure_semantics,
     "language": check_language,
     "references": check_references,
+    "figure-table-balance": check_figure_table_balance,
+    "caption-length": check_caption_length,
 }
 assert set(_CHECK_FUNCTIONS) == set(CHECKS), "every CHECKS member needs exactly one function, and the reverse"
 
@@ -987,3 +1312,254 @@ def run(evidence, *, optional_block_ids: frozenset = frozenset(), language: dict
         "holds": holds, "fails": fails, "unmeasured": unmeasured,
         "structure": structure,
     }
+
+
+def attach_reference_warnings(report: dict) -> dict:
+    """`report` plus `warnings` when the `references` check found cited keys
+    whose source has no title (`not_found`, `unreachable`) or no abstract on
+    disk (#182 item 1). A warning, never a verdict: offline work is never
+    blocked, so `clean`, `holds`, `fails` and `unmeasured` are untouched and
+    the key is absent when there is nothing to warn about."""
+    check = next((c for c in report.get("checks", []) if c.get("check") == "references"), None)
+    if check is None:
+        return report
+    evidence = check.get("evidence") or {}
+    untitled = sorted(set(evidence.get("not_found") or []) | set(evidence.get("unreachable") or []))
+    abstractless = list(evidence.get("without_abstract") or [])
+    warnings = []
+    if untitled:
+        warnings.append({
+            "code": "CITED_SOURCE_WITHOUT_TITLE", "check": "references", "keys": untitled,
+            "message": (f"{len(untitled)} cited key(s) have no title on disk: the claim they support cannot "
+                        "be checked against the source; rerun `resolve --references` online or replace them"),
+        })
+    if abstractless:
+        warnings.append({
+            "code": "CITED_SOURCE_WITHOUT_ABSTRACT", "check": "references", "keys": abstractless,
+            "message": (f"{len(abstractless)} cited key(s) have no abstract on disk: confirm by hand that "
+                        "each source holds the claim it is cited for"),
+        })
+    return {**report, "warnings": list(report.get("warnings") or []) + warnings} if warnings else report
+
+
+#: #182: advisory citation warnings. Content terms are compared by their first
+#: TERM_PREFIX letters after folding accents and case, so "clasificacion",
+#: "clasificaciones" and "classification" meet; words shorter than four letters
+#: and generic research vocabulary never count as a shared topic.
+TERM_PREFIX = 5
+_FOLD = str.maketrans("\u00e1\u00e0\u00e4\u00e2\u00e3\u00e9\u00e8\u00eb\u00ea\u00ed\u00ec\u00ef\u00ee"
+                      "\u00f3\u00f2\u00f6\u00f4\u00f5\u00fa\u00f9\u00fc\u00fb\u00f1\u00e7",
+                      "aaaaaeeeeiiiiooooouuuunc")
+_TERM_RE = re.compile(r"[a-z]{4,}")
+_LATEX_COMMAND_RE = re.compile(r"\\[A-Za-z]+\*?")
+_TEX_COMMENT_RE = re.compile(rb"(?<!\\)%[^\n]*")
+_TITLE_RE = re.compile(rb"\\title\s*(?:\[[^\]]*\])?\s*\{((?:[^{}]|\{[^{}]*\})*)\}")
+_ABSTRACT_RE = re.compile(rb"\\begin\{abstract\}(.*?)\\end\{abstract\}", re.S)
+_STOP_PREFIXES = frozenset(word[:TERM_PREFIX] for word in """
+    that this with from have been were which their these those into than then also such when where
+    while there what they them more most other some only over under between about each both very
+    will would could should using used based show shows shown result results paper study studies
+    propose proposed approach method methods model models data work works first new
+    para como entre sobre este esta estos estas pero porque cuando donde desde hasta tambien segun
+    cada otro otra otros otras puede pueden tiene tienen modelo modelos metodo metodos datos
+    resultado resultados estudio estudios propuesta trabajo nuevo nueva
+""".split())
+
+
+def _terms(text) -> set:
+    folded = _LATEX_COMMAND_RE.sub(" ", str(text or "")).lower().translate(_FOLD)
+    return {word[:TERM_PREFIX] for word in _TERM_RE.findall(folded)} - _STOP_PREFIXES
+
+
+def _cite_occurrences(main_tex_bytes: bytes) -> list:
+    """Every cited key in reading order, once per citation; a `%`-commented
+    citation is not one."""
+    keys = []
+    for match in _CITE_RE.finditer(_TEX_COMMENT_RE.sub(b"", main_tex_bytes)):
+        for raw in match.group(1).split(b","):
+            key = raw.strip()
+            if key:
+                keys.append(key.decode("utf-8", errors="replace"))
+    return keys
+
+
+def _paper_terms(main_tex_bytes: bytes, record: dict) -> set:
+    text = []
+    for pattern in (_TITLE_RE, _ABSTRACT_RE):
+        found = pattern.search(main_tex_bytes)
+        if found:
+            text.append(found.group(1).decode("utf-8", errors="replace"))
+    # A hand-edited record may hold any shape; a wrong one adds no vocabulary.
+    facts = record.get("facts")
+    contributions = facts.get("contributions") if isinstance(facts, dict) else None
+    if isinstance(contributions, list):
+        text.extend(name for name in contributions if isinstance(name, str))
+    chain = record.get("chain")
+    links = chain.get("links") if isinstance(chain, dict) else None
+    if isinstance(links, list):
+        text.extend(link["word"] for link in links
+                    if isinstance(link, dict) and isinstance(link.get("word"), str))
+    return _terms(" ".join(text))
+
+
+def attach_citation_warnings(report: dict, main_tex_bytes: bytes, record: dict,
+                             evidence_records: list, references: dict) -> dict:
+    """`report` plus advisory `warnings` about citations (#182). Pure over its
+    inputs, like `run`; warnings never touch `clean`, `holds`, `fails` or
+    `unmeasured`.
+
+    - `CITED_MORE_THAN_ONCE`: only when `couplings.json` declares
+      `"citation_policy": {"cite_once": true}`, each key cited more than once.
+    - `QUOTE_SHARES_NO_TERM_WITH_CLAIM`: an evidence record judged `holds`
+      whose verbatim quote shares no content term with its claim.
+    - `SOURCE_SHARES_NO_TERM_WITH_PAPER`: a cited source whose title and
+      abstract share no content term with the paper's title, abstract and
+      declared contributions or chain words: possibly off-field. Unmeasured
+      when the paper declares none of those.
+
+    A lexical screen, not a judgement: a flagged citation may still be right,
+    and an unflagged one may still be wrong; the final judge reads them."""
+    record = record if isinstance(record, dict) else {}
+    occurrences = _cite_occurrences(main_tex_bytes)
+    warnings = []
+
+    policy = record.get("citation_policy")
+    if isinstance(policy, dict) and policy.get("cite_once") is True:
+        counts = {}
+        for key in occurrences:
+            counts[key] = counts.get(key, 0) + 1
+        repeated = {key: n for key, n in sorted(counts.items()) if n > 1}
+        if repeated:
+            warnings.append({
+                "code": "CITED_MORE_THAN_ONCE", "check": "citations", "keys": list(repeated),
+                "counts": repeated,
+                "message": (f"{len(repeated)} key(s) are cited more than once, and the paper declares "
+                            "citation_policy.cite_once: cite each source once and cross-reference it after"),
+            })
+
+    unsupported = []
+    for item in evidence_records or []:
+        if not isinstance(item, dict) or item.get("verdict") != "holds":
+            continue
+        claim_terms = _terms(item.get("claim"))
+        quote_terms = _terms(item.get("quote"))
+        if claim_terms and quote_terms and not claim_terms & quote_terms:
+            unsupported.append({"block_id": str(item.get("block_id") or ""),
+                                "cite_key": str(item.get("cite_key") or ""),
+                                "claim": str(item.get("claim") or "")[:200]})
+    if unsupported:
+        warnings.append({
+            "code": "QUOTE_SHARES_NO_TERM_WITH_CLAIM", "check": "citations",
+            "keys": sorted({entry["cite_key"] for entry in unsupported}), "records": unsupported,
+            "message": (f"{len(unsupported)} evidence record(s) quote a span that shares no term with the "
+                        "claim it is recorded to hold: confirm the quote supports the claim, or quote the span that does"),
+        })
+
+    paper_terms = _paper_terms(main_tex_bytes, record)
+    if paper_terms:
+        off_field = []
+        for key in sorted(set(occurrences)):
+            source = (references or {}).get(key)
+            if not isinstance(source, dict):
+                continue
+            source_terms = _terms(f"{source.get('title') or ''} {source.get('abstract') or ''}")
+            if source_terms and not source_terms & paper_terms:
+                off_field.append(key)
+        if off_field:
+            warnings.append({
+                "code": "SOURCE_SHARES_NO_TERM_WITH_PAPER", "check": "references", "keys": off_field,
+                "message": (f"{len(off_field)} cited source(s) share no term with the paper's title, abstract "
+                            "or declared contributions: check each is not off-field, or cite a source from the paper's own field"),
+            })
+    return {**report, "warnings": list(report.get("warnings") or []) + warnings} if warnings else report
+
+
+def attach_coherence(report: dict, coherence: list) -> dict:
+    """`report` plus `coherence`: one entry per `COHERENCE_CHECKS` member, in
+    roster order, each a warning (`severity` `warning`, verdict `pass`,
+    `warn` or `unmeasured`). Advisory by construction: `clean`, `holds`,
+    `fails` and `unmeasured` are returned untouched, so a paper that
+    verified clean before these checks existed still does. A malformed list
+    is a programming error, raised rather than shipped."""
+    if [entry.get("check") for entry in coherence] != list(COHERENCE_CHECKS):
+        raise AssertionError("coherence entries must follow COHERENCE_CHECKS exactly")
+    for entry in coherence:
+        if entry.get("verdict") not in _COHERENCE_VERDICTS or entry.get("severity") != "warning":
+            raise AssertionError(f"coherence entry {entry.get('check')!r} is not an advisory warning")
+    return {**report, "coherence": list(coherence)}
+
+
+def attach_study(report: dict, study: list) -> dict:
+    """`report` plus `study` (one entry per `STUDY_CHECKS` member, in roster
+    order) when the workspace has a study protocol; `report` unchanged for an
+    empty list. A `primary-outcome-switch` that fails makes `clean` false and
+    leaves `holds`/`fails`/`unmeasured`, which count the `CHECKS` roster,
+    untouched; the advisory entries never change `clean`. A malformed list is
+    a programming error, raised rather than shipped."""
+    if not study:
+        return report
+    if [entry.get("check") for entry in study] != list(STUDY_CHECKS):
+        raise AssertionError("study entries must follow STUDY_CHECKS exactly")
+    hard, advisory = study[0], study[1:]
+    if hard.get("severity") != "error" or hard.get("verdict") not in _VERDICTS:
+        raise AssertionError("primary-outcome-switch is a hard check: severity error, verdict pass|fail|unmeasured")
+    for entry in advisory:
+        if entry.get("verdict") not in _COHERENCE_VERDICTS or entry.get("severity") != "warning":
+            raise AssertionError(f"study entry {entry.get('check')!r} is not an advisory warning")
+    return {**report, "study": list(study), "clean": report.get("clean", False) and hard["verdict"] != "fail"}
+
+
+#: The qualitative check (S8, decision K3): every participant quote of the
+#: paper (`\\pquote{<code>}{<text>}`) is found verbatim in a registered,
+#: current transcript of that participant (`skills/_core/qualitative/
+#: records.check_quotes`, read one level up in `cmd_verify` because this
+#: module touches disk never). Reported under its own `qualitative` key and
+#: only for a workspace with `study/transcripts.json`, so every other line's
+#: report is byte-identical to before. A hard check: a `fail` makes `clean`
+#: false; `unmeasured` (the register unreadable, the module missing) does not,
+#: as with the study checks.
+QUALITATIVE_CHECKS: tuple[str, ...] = ("quote-not-verbatim",)
+QUALITATIVE_UNMEASURED_REASONS: tuple[str, ...] = ("TRANSCRIPTS_CORRUPT", "CHECK_FAILED")
+_QUOTE_FINDING_KEYS = ("file", "line", "participant", "reason", "quote")
+
+
+def qualitative_entries(result: dict | None) -> list:
+    """The `quote-not-verbatim` entry from `check_quotes`'s result: `[]` for
+    None (the workspace has no transcripts register), `unmeasured` for
+    `{"corrupt": why}` (`TRANSCRIPTS_CORRUPT`) or `{"unavailable": why}`
+    (`CHECK_FAILED`), else `fail` with one finding per failing quote (file,
+    line, participant, reason and the paper's own words) or `pass`."""
+    if result is None:
+        return []
+    rule = ("every \\pquote{<participant code>}{<text>} of the paper is found verbatim (whitespace and "
+            "quote ligatures normalised) in a registered, current transcript of that participant")
+    base = {"check": QUALITATIVE_CHECKS[0], "classification": "mechanical", "severity": "error", "rule": rule}
+    for key, reason in (("corrupt", "TRANSCRIPTS_CORRUPT"), ("unavailable", "CHECK_FAILED")):
+        if result.get(key):
+            return [{**base, "verdict": "unmeasured", "findings": [], "evidence": {key: str(result[key])[:300]},
+                     "unmeasured_reason": reason}]
+    findings = [{key: failure.get(key) for key in _QUOTE_FINDING_KEYS} for failure in result.get("failures") or []]
+    evidence = {key: result.get(key) for key in ("quotes", "verified", "transcripts", "files")}
+    return [{**base, "verdict": "fail" if findings else "pass", "findings": findings, "evidence": evidence,
+             "unmeasured_reason": None}]
+
+
+def attach_qualitative(report: dict, entries: list) -> dict:
+    """`report` plus `qualitative` (one entry per `QUALITATIVE_CHECKS`
+    member) when the workspace has a transcripts register; `report`
+    unchanged for an empty list. A failed `quote-not-verbatim` makes `clean`
+    false and leaves `holds`/`fails`/`unmeasured` (the `CHECKS` roster)
+    untouched. A malformed list is a programming error, raised rather than
+    shipped."""
+    if not entries:
+        return report
+    if [entry.get("check") for entry in entries] != list(QUALITATIVE_CHECKS):
+        raise AssertionError("qualitative entries must follow QUALITATIVE_CHECKS exactly")
+    entry = entries[0]
+    if entry.get("severity") != "error" or entry.get("verdict") not in _VERDICTS:
+        raise AssertionError("quote-not-verbatim is a hard check: severity error, verdict pass|fail|unmeasured")
+    if (entry["verdict"] == "unmeasured") != (entry.get("unmeasured_reason") in QUALITATIVE_UNMEASURED_REASONS):
+        raise AssertionError("unmeasured_reason is a declared qualitative reason exactly when unmeasured")
+    if (entry["verdict"] == "fail") != bool(entry.get("findings")):
+        raise AssertionError("quote-not-verbatim fails exactly when it names a finding")
+    return {**report, "qualitative": list(entries), "clean": report.get("clean", False) and entry["verdict"] != "fail"}

@@ -2,8 +2,9 @@
 declarations and fact resolutions, collected progressively, fixed once
 recorded, reopened only by name.
 
-Two record kinds, `declaration` (seven operator-input ids, field `value`) and
-`fact` (ten fact ids, field `resolution`) — deliberately different field
+Two record kinds, `declaration` (the operator-input ids of
+`paper_vocabulary.DECLARATIONS`, field `value`) and `fact` (the fact ids of
+`paper_vocabulary.FACTS`, field `resolution`) — deliberately different field
 names, so the two vocabularies can never share a code path by accident
 (design.md, `JSON region bodies, comment-prefixed, canonically serialized`:
 "a shared field name invites a shared code path, and a shared code path is
@@ -18,7 +19,7 @@ repository's roster exists to prevent").
 
 Public surface:
 
-    OBSERVABLE_FACTS / DERIVED_FACTS / STRUCTURAL_FACTS  -> the ten facts,
+    OBSERVABLE_FACTS / DERIVED_FACTS / STRUCTURAL_FACTS  -> every fact,
         partitioned (design.md, `A fact the agent may observe is a
         partition, not a guideline`)
     set_declaration(paper_dir, id, value, *, clock=...) -> dict
@@ -53,10 +54,15 @@ Public surface:
         its own current revision/paper, and the section titles read from it --
         what `write`'s own SECTION_BINDING_ABSENT refusal shows an operator)
     read_fact(paper_dir, id) -> str | None  (read-only; None when unresolved)
+    read_declaration(paper_dir, id) -> str | None  (read-only; None when unrecorded)
     read_declined(paper_dir) -> dict[str, dict]  (read-only;
         {fact_id: {"reason", "condition", "holds", "detail"}}, condition
         re-evaluated fresh from disk on every call)
     read_satisfied(paper_dir) -> (set[str], set[str])  (read-only; fixed facts, fixed declarations)
+    source_basis(base, fact_id) -> dict  (pure disk read; {root: sha256} of the
+        source roots a fact is read from, stored by set_fact as `basis`)
+    read_stale_facts(paper_dir, *, source_base=None) -> dict  (read-only; every
+        fixed fact whose source changed since it was declared -- a warning)
     reopen(paper_dir, id, *, clock=...)                  -> dict
     affected_blocks(corpus, id)  -> set[str]  (pure; the reopen scan)
     infer_related_work(corpus, opened_ids) -> bool  (pure; skeleton inference)
@@ -69,8 +75,9 @@ Public surface:
                                                      EVIDENCE_CONFLATED)
     FACT_SOURCE_ROOT -> dict[str, SourceRoot]  (fact id -> the root it is read from,
         AND that root's kind -- PROSE (a document revision, section-bindable),
-        REPOSITORY (a target code repository, measured by running it), or
-        INGESTED (a published paper under guidance/, identity-resolved))
+        REPOSITORY (a target code repository, measured by running it),
+        INGESTED (a published paper under guidance/, identity-resolved), or
+        STRUCTURED (a JSON record its own module writes and hashes))
     declarable_source_roots() -> dict[str, SourceRoot]  (PROSE-kind roots only, derived)
     declaration_state(status, root) -> str  ('undeclared' | 'declared-unsealed' |
         'declared-sealed' | 'n/a' -- design.md Decision C/I, S2's four-value widening)
@@ -78,7 +85,7 @@ Public surface:
         (`mark revisions`'s own engine; design.md Decision F)
     resolve_ingested_document(evidence_dir, lineage) -> Path  (pure disk read;
         the INGESTED-kind counterpart to resolve_lineage above)
-    source_available(root) -> bool  (pure disk measurement; gitignore-blind, `Path.iterdir()`)
+    source_available(root, *, structured=False) -> bool  (pure disk measurement; gitignore-blind, `Path.iterdir()`)
     reconcile_observation_report(report, measured) -> list[dict]  (pure; every
         disagreement between the agent's account and a real disk measurement)
 """
@@ -105,9 +112,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_core" / "implemen
 from impl_refusals import Refused  # noqa: E402
 import impl_layout  # noqa: E402
 
-#: The five facts an outside observer (`insumos-observer`) may report on —
-#: read from `proposals/`, `experiments/`, or the target implementation
-#: repository. Held by exact equality against `paper_vocabulary.FACTS`
+#: The facts an outside observer (`insumos-observer`) may report on —
+#: read from `proposals/`, `experiments/`, the target implementation
+#: repository, and, for the study facts (S7), `protocol/` and
+#: `study/flow.json`. Held by exact equality against `paper_vocabulary.FACTS`
 #: below, so a fact Phase 2 ever adds goes red here until somebody
 #: classifies it (design.md, `A fact the agent may observe is a partition,
 #: not a guideline`).
@@ -117,6 +125,11 @@ OBSERVABLE_FACTS: tuple[str, ...] = (
     "experimental-design",
     "implementation",
     "results",
+    "protocol",
+    "sample",
+    "outcomes",
+    "analysis-plan",
+    "participant-flow",
 )
 
 #: Facts the agent reports the MATERIAL for, never the derivation itself.
@@ -307,13 +320,205 @@ def set_fact(
     record is ever read or written. Defaults to `()`, so every existing
     caller — declaring one of the five externally-sourced observable facts
     — is unaffected.
+
+    The new record also carries `basis` (`source_basis`): the digest of the
+    source root(s) the fact is read from, so `read_stale_facts` can warn
+    when they change after the declaration (issue #184 item 7). A fact with
+    no digestible root (a REPOSITORY root, a derived or structural fact)
+    records none. Existing records are never rewritten to add one.
     """
     paper_vocabulary.validate_fact(fact_id)
     _refuse_if_produced(fact_id, produced_by)
+    basis = source_basis(paper_dir.parent, fact_id)
     return _set_record(
         paper_dir, kind="fact", id_=fact_id, value_field="resolution", value=resolution,
-        clock=clock,
+        clock=clock, extra={"basis": basis} if basis else None,
     )
+
+
+#: Bounds on what one basis digest reads, so a huge evidence tree never
+#: stalls `declare`.
+_BASIS_MAX_FILES = 2000
+_BASIS_MAX_BYTES = 64 * 1024 * 1024
+
+
+def _basis_roots(fact_id: str) -> tuple:
+    """The `FACT_SOURCE_ROOT` roots a fact's declared value was read from:
+    its own root when it is read as prose, as ingested evidence or as a
+    structured record (a REPOSITORY root is measured by running it, never
+    digested), plus the
+    experimental protocol's root for `dataset`, since the protocol names the
+    dataset an experiment uses (issue #184 item 7)."""
+    own = FACT_SOURCE_ROOT.get(fact_id)
+    if own is None or own.kind is SourceRootKind.REPOSITORY:
+        return ()
+    roots = [own]
+    protocol = FACT_SOURCE_ROOT["experimental-design"]
+    if fact_id == "dataset" and protocol not in roots:
+        roots.append(protocol)
+    return tuple(roots)
+
+
+def _root_files(base: Path, root) -> list | None:
+    """The `*.md` files a root's digest covers, or None when it cannot be read.
+    A PROSE root is the top-level `*.md` of `base / root.name` (what
+    `source_root_status` counts); an INGESTED root is every `*.md` under its
+    evidence folders. An absent root is an empty list: a root that appears
+    later is a change too."""
+    if root.kind is SourceRootKind.PROSE:
+        folder = base / root.name
+        return sorted(folder.glob("*.md")) if folder.is_dir() else []
+    try:
+        status = _ingested_root_status(base)
+    except (Refused, OSError, ValueError):
+        return None
+    files: list = []
+    for folder in status.get("paths") or []:
+        if Path(folder).is_dir():
+            files.extend(sorted(Path(folder).rglob("*.md")))
+    return files
+
+
+#: Where the participant flow module lives beside this skill; it owns the
+#: hash of `study/flow.json` (`model.flow_sha256`: canonical JSON, timestamp
+#: keys aside), so a STRUCTURED basis is the hash its sign-off binds to.
+_FLOW_MODEL_PATH = Path(__file__).resolve().parents[2] / "_core" / "participant_flow" / "model.py"
+_flow_model_cache: list = []
+
+
+def _flow_model():
+    """`_core/participant_flow/model.py`, loaded once by path (stdlib only, no
+    side effects at import), or None when this workspace does not carry it."""
+    if not _flow_model_cache:
+        module = None
+        if _FLOW_MODEL_PATH.is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "_paper_writing_participant_flow_model", _FLOW_MODEL_PATH)
+            if spec is not None and spec.loader is not None:
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+        _flow_model_cache.append(module)
+    return _flow_model_cache[0]
+
+
+def _structured_digest(base: Path, root) -> str | None:
+    """The digest of a STRUCTURED root, the JSON record `base / root.name`:
+    its owning module's hash of the parsed record (timestamp keys aside, so a
+    re-stamped but unchanged record is no change); the sha256 of its bytes when
+    it is not valid JSON, so a broken record is a change too; the sha256 of
+    nothing when it is absent, so a record that appears later is a change.
+    The sha256 of its bytes also when no module owns it (a kit without
+    `_core/participant_flow`: every byte change, a re-stamp included, then
+    counts as a change, never silently none) and when the module cannot hash
+    what was parsed (a lone surrogate, nesting deeper than the parser allows).
+    None when it cannot be read or exceeds the bounds."""
+    path = base / root.name
+    if not path.exists():
+        return hashlib.sha256().hexdigest()
+    try:
+        if path.stat().st_size > _BASIS_MAX_BYTES:
+            return None
+        data = path.read_bytes()
+    except OSError:
+        return None
+    model = _flow_model()
+    if model is None:
+        return hashlib.sha256(data).hexdigest()
+    try:
+        return model.flow_sha256(json.loads(data.decode("utf-8")))
+    except (ValueError, TypeError, RecursionError):  # UnicodeError and JSONDecodeError are ValueErrors
+        return hashlib.sha256(data).hexdigest()
+
+
+def _root_digest(base: Path, root) -> str | None:
+    """sha256 over each covered file's base-relative path and bytes, in
+    sorted order; None when the root cannot be read or exceeds the bounds.
+    A STRUCTURED root is one record, hashed by `_structured_digest`."""
+    if root.kind is SourceRootKind.STRUCTURED:
+        return _structured_digest(base, root)
+    files = _root_files(base, root)
+    if files is None or len(files) > _BASIS_MAX_FILES:
+        return None
+    digest = hashlib.sha256()
+    total = 0
+    for path in files:
+        try:
+            data = path.read_bytes()
+            rel = path.relative_to(base).as_posix()
+        except (OSError, ValueError):
+            return None
+        total += len(data)
+        if total > _BASIS_MAX_BYTES:
+            return None
+        digest.update(rel.encode("utf-8") + b"\0" + hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
+def source_basis(base: Path, fact_id: str) -> dict:
+    """`{root name: sha256}` for every source root `fact_id` is read from,
+    measured under `base` (the repository root, `paper_dir.parent` under the
+    default layout, as `decline_fact` resolves its condition). `set_fact`
+    stores it in the new record as `basis`; `read_stale_facts` compares it
+    against the same measurement taken again. A root that cannot be read is
+    left out, never guessed. `{}` for a fact with no digestible root."""
+    out = {}
+    for root in _basis_roots(fact_id):
+        digest = _root_digest(Path(base), root)
+        if digest is not None:
+            out[root.name] = digest
+    return out
+
+
+def _root_label(name: str) -> str:
+    """How a stale-fact detail names a root: a folder as `name/`, a
+    STRUCTURED record as its own path."""
+    kinds = {root.name: root.kind for root in FACT_SOURCE_ROOT.values()}
+    return name if kinds.get(name) is SourceRootKind.STRUCTURED else f"{name}/"
+
+
+def read_stale_facts(paper_dir: Path, *, source_base: Path | None = None) -> dict:
+    """Read-only: every FIXED, non-declined fact whose recorded `basis` no
+    longer matches its source on disk, as `{fact_id: {"roots": [root, ...],
+    "recorded": str, "detail": str}}` (issue #184 item 7: a dataset or
+    experimental-design declaration that stayed stale after the protocol
+    changed, without any warning). A warning, never a refusal: the operator
+    decides whether the declared value still holds, and `declare --reopen`
+    then `declare --fact` records it again against the current source.
+
+    A record written before `basis` existed carries none and is never
+    reported: there is nothing to compare, and this reader never rewrites a
+    record. `source_base` defaults to `paper_dir.parent`, the base `set_fact`
+    measured against.
+    """
+    _tex_path, _pre, record = _read_declarations(paper_dir)
+    _verify_not_hand_edited(record)
+    body = _body_or_default(record)
+    base = Path(source_base) if source_base is not None else paper_dir.parent
+    stale = {}
+    for entry in body["records"]:
+        if entry["kind"] != "fact" or not entry.get("fixed") or entry.get("declined"):
+            continue
+        basis = entry.get("basis")
+        if not isinstance(basis, dict) or not basis:
+            continue
+        current = source_basis(base, entry["id"])
+        changed = sorted(name for name, digest in basis.items()
+                         if name in current and current[name] != digest)
+        if not changed:
+            continue
+        folders = ", ".join(_root_label(name) for name in changed)
+        stale[entry["id"]] = {
+            "roots": changed,
+            "recorded": entry.get("recorded", ""),
+            "detail": (
+                f"fact {entry['id']!r} was declared at {entry.get('recorded', 'an unknown time')} "
+                f"from {folders}, which changed since; check that "
+                f"{entry.get('resolution', '')!r} still holds, and if not run "
+                f"`declare --reopen {entry['id']}` then `declare --fact {entry['id']} --value ...`"
+            ),
+        }
+    return stale
 
 
 def _validate_condition_shape(condition, root: Path) -> None:
@@ -465,6 +670,25 @@ def read_fact(paper_dir: Path, fact_id: str) -> str | None:
     if entry is None or not entry.get("fixed") or entry.get("declined"):
         return None
     return entry["resolution"]
+
+
+def read_declaration(paper_dir: Path, declaration: str) -> str | None:
+    """Read-only: the currently FIXED value recorded for the declaration id `declaration`,
+    or `None` when it was never declared, or was reopened and not yet
+    redeclared. The declaration counterpart of `read_fact`, through the same
+    private readers. Read by `write` to judge a `declaration:`-bound
+    sentence against the value it carries, and by `packet` to hand that
+    value to the redactor. Raises `UNKNOWN_DECLARATION` for an id outside
+    the closed vocabulary and `DECLARATIONS_HAND_EDITED` like every other
+    reader of this region."""
+    paper_vocabulary.validate_declaration(declaration)
+    _tex_path, _pre, record = _read_declarations(paper_dir)
+    _verify_not_hand_edited(record)
+    body = _body_or_default(record)
+    entry = _find_record(body, "declaration", declaration)
+    if entry is None or not entry.get("fixed"):
+        return None
+    return entry["value"]
 
 
 def read_declined(paper_dir: Path) -> dict:
@@ -742,10 +966,12 @@ def _canonicalize_separation_assignments(assignments) -> tuple:
     treats as sets (the assignments list as a whole, and each
     assignment's own `sections`), so two proposals naming the identical
     cut in a different JSON order are recognized as the SAME cut, never a
-    spuriously new round."""
+    spuriously new round. Whether an assignment shares its sections
+    (`"shares": true`) is part of the cut, so the same titles claimed in
+    one round and shared in the next are two cuts."""
     return tuple(
         sorted(
-            (entry["block"], entry["fact"], tuple(sorted(entry["sections"])))
+            (entry["block"], entry["fact"], tuple(sorted(entry["sections"])), bool(entry.get("shares")))
             for entry in assignments
         )
     )
@@ -829,8 +1055,11 @@ def record_separation_round(
             return latest
     round_number = (existing[-1]["round"] + 1) if existing else 1
     id_ = _separation_record_id(root, lineage, revision, round_number)
+    # A sharing assignment keeps `"shares": true`; a claim is stored with no
+    # `shares` key at all, exactly as before sharing existed.
     stored_assignments = [
-        {"block": entry["block"], "fact": entry["fact"], "sections": list(entry["sections"])}
+        {"block": entry["block"], "fact": entry["fact"], "sections": list(entry["sections"]),
+         **({"shares": True} if entry.get("shares") else {})}
         for entry in assignments
     ]
     _set_record(
@@ -1261,7 +1490,7 @@ def infer_related_work(corpus, opened_ids) -> bool:
 
 def dataset_placement_candidates(corpus) -> dict:
     """Pure: the dataset-placement candidate block, per section, DERIVED
-    from the corpus itself rather than hardcoded (SKILL.md:154-158, "block
+    from the corpus itself rather than hardcoded (references/safety-net.md ("What 'shape only' means for block ids"), "block
     ids are shape only ... never validates an id against a list of what
     should exist" -- WHICH ids exist is `sections/*.md`'s business, never
     this engine's). A candidate is any block whose own contract REQUIRES
@@ -1372,11 +1601,16 @@ class SourceRootKind(enum.Enum):
     INGESTED-kind root is not a revisioned lineage at all -- a published
     paper gets no `r22` -- so its resolution is IDENTITY (the lineage IS
     the document), never the PROSE branch's marker-driven max-ordinal
-    search."""
+    search. T7-U8 (D10): a STRUCTURED-kind root is one JSON record a module
+    of its own writes, validates and hashes (`study/flow.json`, the
+    participant flow) -- never prose, so it is unmeasured for section
+    binding BY KIND, carries no revisions marker, and its basis digest is
+    the owning module's hash of the record (`_structured_digest`)."""
 
     PROSE = "prose"
     REPOSITORY = "repository"
     INGESTED = "ingested"
+    STRUCTURED = "structured"
 
 
 class SourceRoot(NamedTuple):
@@ -1431,6 +1665,19 @@ FACT_SOURCE_ROOT: dict = {
     "experimental-design": SourceRoot("experiments", SourceRootKind.PROSE),
     "implementation": SourceRoot("implementation", SourceRootKind.REPOSITORY),
     "results": SourceRoot("implementation", SourceRootKind.REPOSITORY),
+    # The study facts (S7, T7-U8). The four protocol facts share one PROSE
+    # root, the managed revisions `protocol/study-protocol-<slug>-vNN.md`
+    # that `study-protocol-deliberation` publishes (labelled fields parsed by
+    # its `protocol-fields.ts`, never here); its `.paper-writing.json`
+    # marker is `mark revisions --root protocol --revision-prefix v
+    # --ordinal-digits 2`, as for `experiments/`. `participant-flow` is read
+    # from the operator-entered counts `study/flow.json`, a STRUCTURED root
+    # (D10) named by its own path.
+    "protocol": SourceRoot("protocol", SourceRootKind.PROSE),
+    "sample": SourceRoot("protocol", SourceRootKind.PROSE),
+    "outcomes": SourceRoot("protocol", SourceRootKind.PROSE),
+    "analysis-plan": SourceRoot("protocol", SourceRootKind.PROSE),
+    "participant-flow": SourceRoot("study/flow.json", SourceRootKind.STRUCTURED),
 }
 
 
@@ -1601,7 +1848,8 @@ def declaration_state(status: dict, root: SourceRoot) -> str:
     that `paper_marker.py` exists).
 
     `root.kind is not PROSE` reports `'n/a'` BY KIND, never by name --
-    `REPOSITORY` and `INGESTED` roots carry no revisions rule at all. A
+    `REPOSITORY`, `INGESTED` and `STRUCTURED` roots carry no revisions rule
+    at all. A
     `PROSE` root whose directory does not exist yet (`status['path']` is
     `None`) can carry no marker file, so it reports `'undeclared'` without
     ever calling the reader. Otherwise this calls `read_revisions_marker`
@@ -1720,6 +1968,9 @@ def source_root_status(base: Path, root: SourceRoot) -> dict:
     `_ingested_root_status` below — its path is DERIVED from `guidance/`'s
     own per-folder classification, never resolved from `root.name`.
 
+    A `SourceRootKind.STRUCTURED` root (D10) is ALWAYS `unmeasured` too: a
+    JSON record, never prose; `path` is the record when it exists.
+
     Otherwise (`SourceRootKind.PROSE`), document-rooted iff `base /
     root.name` is a directory holding at least one `*.md` file — a
     property computed on disk, never keyed by a fact id
@@ -1739,6 +1990,16 @@ def source_root_status(base: Path, root: SourceRoot) -> dict:
         }
     if root.kind is SourceRootKind.INGESTED:
         return _ingested_root_status(base)
+    if root.kind is SourceRootKind.STRUCTURED:
+        record = base / root.name
+        return {
+            "state": "unmeasured", "path": record if record.is_file() else None,
+            "documents": 0,
+            "reason": (
+                f"{root.name!r} is a {root.kind.value} record, read as JSON by its own "
+                "module, not as prose for section binding"
+            ),
+        }
     path = base / root.name
     if not path.is_dir():
         return {
@@ -1887,7 +2148,7 @@ def is_bindable_fact(fact_id: str) -> bool:
     return fact_id in FACT_SOURCE_ROOT
 
 
-def source_available(root: Path) -> bool:
+def source_available(root: Path, *, structured: bool = False) -> bool:
     """Gitignore-blind disk measurement of one source root's real
     availability, taken by THIS process -- `Path.iterdir()`, the same
     mechanism `paper_guidance.ingested_papers` already proved correct for
@@ -1896,8 +2157,13 @@ def source_available(root: Path) -> bool:
     in the session that produced this fix; `Path.iterdir()` is gitignore-
     blind by construction, never by instruction). A non-existent root and
     an existing-but-empty one both report `False` -- indistinguishable to
-    a fact this root is supposed to ground either way.
+    a fact this root is supposed to ground either way. A STRUCTURED root
+    (`structured=True`) is one file (`study/flow.json`): available when it is
+    a non-empty file. Every other root is a folder, so a file given for it
+    measures unavailable, as it always did.
     """
+    if structured:
+        return root.is_file() and root.stat().st_size > 0
     return root.is_dir() and any(root.iterdir())
 
 

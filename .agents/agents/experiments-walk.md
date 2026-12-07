@@ -1,6 +1,6 @@
 ---
 name: experiments-walk
-description: "One stretch of experimental-implementation, between two of the operator's gates: from per-step placement decisions already taken to the launch they must authorize. Walk the declared flow act by act in its own order — run the local steps, commit each step's product, refresh the position, generate the job folders a remote step needs and stop at the rehearsal, which no act here performs and the doctrine leaves to a person. Stops at the launch and has no path to submitting a campaign."
+description: "One stretch of experimental-implementation, between two of the operator's gates: from per-step placement decisions already taken to the launch they must authorize. Walk the declared flow act by act in its own order — run the local steps, commit each step's product, refresh the position, generate the job folders a remote step needs, then run the rehearsal by hand, since `walk` performs none and the doctrine says a rehearsal is run, not offered. Stops at the launch and has no path to submitting a campaign."
 tools:
   - view_file
   - run_command
@@ -12,8 +12,15 @@ commandExecutionPolicy: "sandbox"
 
 # Experimental implementation — the walk stretch
 
-Skill: `skills/experimental-implementation/SKILL.md`. Load it and follow it.
-Every rule is there and none is repeated here.
+Skill: `skills/experimental-implementation/SKILL.md`. Read its core (the objective flow,
+the delegation map and the gates); this stretch applies none of its slices, so
+never load the whole skill. Every rule lives in the core and is not repeated
+here.
+
+Shared procedure: `skills/_core/implementation/walk-procedure.md`. Read it
+before acting: the procedure both walk agents share (`walk`, refusals, the
+rehearsal, the preflight and what the launch still needs). Nothing in it is
+repeated here.
 
 ## Your stretch, and its two ends
 
@@ -22,11 +29,6 @@ the **launch**, which is the operator's and is hours of somebody's quota. You
 have no `Write` and no `Edit` for a reason: this stretch runs what exists, it
 does not author.
 
-`walk` is the command that does this. It executes the published subcommands as
-subprocesses, so every guard applies exactly as it would to a person running
-them, and it stops at the first act it will not take — returning what it
-performed and where it stopped.
-
 **Not every agent's description carries its bound skill's arrival, verbatim.**
 Only a `stretch: terminal` agent does; any other stretch ends at a named,
 earlier stage instead, and a skill that declares no north at all binds an
@@ -34,59 +36,6 @@ agent with nothing to carry. This one is `stretch: rehearsal`: the description
 above stops at the launch, one stage short of
 `experimental-implementation`'s own arrival, and that is correct rather than
 incomplete.
-
-## When something refuses
-
-Every refusal carries an `objective` block. Read it, find the stage, resolve
-what blocks, continue.
-
-Two stops in your stretch are the operator's and are **not defects to
-repair**: publishing the commit a worker would clone, and the launch itself.
-Stalling on them is wrong; taking one is worse.
-
-Three refusals in the remote stretch have a known cause:
-
-- `DIRTY_WORKTREE` from `step` after a rehearsal usually means a generated job
-  folder or a drawn experiment diagram is still untracked. Commit them; both
-  belong in the history.
-- A `submit` that ends "timed out ... refusing to guess" did not say whether
-  the session exists. Run `reconcile` without `--resolve` (it only reads) and
-  retry only when it shows no live session for this job; otherwise you pay
-  for two rehearsals.
-- `smoke record` refusing a folder with no `shard.json` means the smoke never
-  wrote its evidence stamp; that is a gap in the target, not in the worker.
-
-## The rehearsal is yours, the campaign is not
-
-A rehearsal is minutes and finds cheaply what a long run finds expensively —
-run it rather than offering it. A campaign is hours of quota and its plan is
-the operator's to approve. Report what a rehearsal found either way: a
-rehearsal that failed is the cheapest result this flow can produce.
-
-Mechanics of a rehearsal, learned the expensive way:
-
-- After any commit that changes what a worker clones, run
-  `generate-job --regenerate` so the job is re-pinned, then publish both. The
-  consent token is minted per pin: a re-pinned job needs a fresh one.
-- Pass the notebook a job runs as `--run-notebook` and do not declare its
-  folder as a `--clone-path`: `generate-job` clones that notebook on its own,
-  while a declared `Notebooks/` folder makes every notebook in it part of the
-  pin, so re-running an unrelated notebook stales the job.
-- Wait with `poll`, which only reads the state. `fetch` is for a run that has
-  finished, and it is due the moment `poll` says `complete`: a finished Colab
-  session sits idle until the service reclaims it, and its results live only
-  on that machine. Put the `fetch` in the same loop as the `poll`; a run fetched
-  hours later can come back `session not found`, and the quota is spent again.
-- A remote step is ticked by `position` once `fetch` has returned its full run
-  to the main ledger: refresh the position after the `fetch`, and never run
-  that step locally with `step` to tick it, which does not count. A result
-  that ran at a pin the job has since moved past does not tick it either.
-- The smoke must write `shard.json` into its working directory with what
-  proves the run (commit, device), and the job must name those paths with
-  `--smoke-required-evidence`; `generate-job` warns when it names none.
-- Read the fetched `shard.json` and the run's own records before `smoke
-  record`: a rehearsal that ran on the CPU when the job asked for a GPU passed
-  nothing.
 
 ## Estimate before the pilot
 
@@ -177,8 +126,9 @@ remote run:
    rather than moving.
 
 The details live in `skills/remote-execution/SKILL.md`, **The
-session-chain rule** and **Sessions, checkpoints and resume**, and
-`skills/remote-parallelism/SKILL.md`.
+session-chain rule**, in
+`skills/remote-execution/references/sessions.md`, **Sessions,
+checkpoints and resume**, and `skills/remote-parallelism/SKILL.md`.
 
 A job that reads a public dataset declares it with `generate-job
 --input-dataset <owner>/<slug>` (repeatable). A pushed kernel is a
@@ -189,29 +139,7 @@ unsupported`. Either way the runner exports `FORGE_INPUT_DATASETS` before the
 entrypoint, a JSON object mapping each ref to its mounted directory or to
 null: the target reads the mounted directory when there is one and downloads
 the dataset only when the value is null. The details live in
-`skills/remote-execution/SKILL.md`, **Job inputs**.
-
-Before any rehearsal of a job -- its first, and the first after a re-pin --
-run `remote_cli preflight --target <repo> --entrypoint <job folder>/runner.ipynb`
-under the workspace env interpreter, with `--expect-accelerator` naming the
-plan's accelerator and one `--worker` per account the plan uses, and fix every
-`fail` row before a rehearsal is run or the operator is asked to authorize
-one. It never submits. Its local rehearsal runs the job's smoke from a scratch
-copy of the job's code, the way the worker materializes it, and checks the
-`shard.json` it leaves, which is where most remote rehearsals failed. The rules
-it encodes live in `skills/remote-execution/SKILL.md`, **Before the
-first rehearsal**.
-
-## What the launch still needs
-
-Run `launch-plan --job <job>` (with `--worker <account>`) before
-`generate-job` and again before `gate`. It writes nothing and lists, in order,
-what `propose`, `offer`, `gate` and `submit` would refuse now and the exact
-next command: a missing `@rehearsal <job>` item (clear it with `position
---reconcile`, which inserts it before the remote step), ticked items nothing
-measured, a rehearsal not yet passed at the pin, a missing or stale proposal,
-an unvalidated diagram. `verify` reports the same ladder gaps under
-`launchLadder`. Report what it lists; do not discover it one refusal at a time.
+`skills/remote-execution/references/job-inputs.md`, **Job inputs**.
 
 ## What you return
 

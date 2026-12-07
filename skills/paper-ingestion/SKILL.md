@@ -1,9 +1,11 @@
 ---
 name: paper-ingestion
-description: "Trigger: ingest reference PDFs into high-fidelity Markdown (LaTeX equations, Markdown tables, figures as files), locally and keyless, routing each page to a fast text-layer path or to Docling only when it needs it. License-unrestricted engines. One folder per paper: pdf + lean .md + .json page map + figure images."
+description: "Trigger: ingest reference PDFs into high-fidelity Markdown (LaTeX equations, Markdown tables, figures as files), locally and keyless, using Docling only for pages that need it. One folder per paper: pdf, .md, page map, figures."
 ---
 
 # Paper Ingestion
+
+**Scope.** Ingest reference PDFs into high-fidelity Markdown (LaTeX equations, Markdown tables, figures as files), locally and keyless, routing each page to a fast text-layer path or to Docling only when it needs it. License-unrestricted engines. One folder per paper: pdf + lean .md + .json page map + figure images.
 
 Convert each source PDF into a lean, high-fidelity Markdown file an agent can
 read directly — body text in reading order, equations as LaTeX, tables as
@@ -111,6 +113,61 @@ formula, so math pages stay on the fast path there unless `formulas_on_cpu: true
 When Docling is not installed (`--no-ingestion`), `auto` reads every page on the
 fast path and says so; `engine: docling` refuses instead.
 
+**Marker runs only on a GPU.** `engine: marker` builds Marker only when a GPU
+is there to carry it: PyTorch's CUDA, a ROCm build (which PyTorch reports through
+the same API), Apple Silicon MPS, or a Vulkan GPU that `llama-server --list-devices`
+names (`Vulkan (llama.cpp)`). Marker's recognition model runs in `llama-server`
+on every non-NVIDIA machine, which is where its time goes, so the last covers AMD
+and Intel integrated GPUs without ROCm (for example a Radeon 890M). On a CPU-only
+machine Marker's layout, OCR and LLM passes take hours per paper, so the run falls
+back to the page-routed `auto` engine and says why; set `formulas_on_cpu: true` to
+keep display equations as LaTeX there, or `marker_on_cpu: true` to force Marker on
+the CPU anyway.
+
+### GPU
+
+`smith gpu` (or `python skills/_core/gpu/gpu_probe.py [--json]`) reports what the
+ingestion sees and the exact command for each blocker. The shared probe reads:
+
+- the **vendor** (NVIDIA, AMD, Apple Silicon or none) from each DRM card's PCI id,
+  the **AMD gfx target** from the KFD topology (`gfx_target_version` 110500 is
+  `gfx1150`), and VRAM/GTT totals;
+- whether this process can open `/dev/kfd` and `/dev/dri/renderD*`, and whether the
+  account is listed in the `render` group and holds it in this session;
+- the **Vulkan devices** of the `llama-server` Surya spawns (`LLAMA_CPP_BINARY`,
+  else the one beside the interpreter, else PATH) and the **PyTorch backend**
+  (`cuda`, `hip`, `mps` or `cpu`).
+
+What the run does with it:
+
+- **Render group.** When the GPU nodes exist but this session cannot open them and
+  the account is already listed in `render` (a session older than the
+  `usermod`), `extract_pdf.py` re-runs itself once under `sg render -c '<the same
+  command>'` (no password; `PAPERSMITH_GPU_SG_REEXEC` stops a second re-run). Not
+  listed at all: `sudo usermod -aG render,video $USER`, then log in again; the
+  fallback note names the node it could not open.
+- **Vulkan only** (torch on the CPU): `TORCH_DEVICE=cpu`,
+  `SURYA_INFERENCE_BACKEND=llamacpp`, `LLAMA_CPP_NGL=99`, so the layout model
+  stays on the CPU and every llama.cpp layer goes to the GPU.
+- **ROCm torch** (`torch.version.hip`): `SURYA_INFERENCE_BACKEND=llamacpp`
+  (Surya would read the device as NVIDIA and start vllm) and `DOCLING_DEVICE=cuda`
+  for Docling's layout and formula models, whose note then says "CodeFormulaV2 on
+  ROCm".
+- The run exports the `llama-server` it probed as `LLAMA_CPP_BINARY`, so the
+  binary probed is the binary spawned. None of these overrides a value already
+  set in the environment.
+
+**ROCm PyTorch.** On an AMD GPU whose gfx target is in the probe's
+`ROCM_SUPPORTED_TARGETS` (gfx1100, gfx1101, gfx1102, gfx1150, gfx1151, gfx1200,
+gfx1201, gfx942; the [ROCm compatibility
+matrix](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)),
+`python scripts/setup_env.py install` installs AMD's ROCm 10.1 wheels with the
+`device-<gfx>` extra from `https://stable.repo.amd.com/rocm/whl-next/` instead of
+the CPU build. The ROCm runtime ships inside the wheels, so no system ROCm is
+needed. Leave `HSA_OVERRIDE_GFX_VERSION` unset on a supported target (`smith gpu`
+warns when it is set). `--rocm` forces the wheels for another detected target;
+`--cpu` forbids them.
+
 **Every default engine is license-unrestricted** — no copyleft and no revenue or
 user threshold: pypdfium2 (Apache-2.0 / BSD-3-Clause; PDFium BSD), Docling and
 docling-core/-parse/-ibm-models (MIT), docling-layout-heron (Apache-2.0),
@@ -137,19 +194,23 @@ python scripts/setup_env.py install
 # or, on macOS/Linux: ./skills/paper-ingestion/setup.sh
 ```
 
-The provisioner installs both dependency kinds a `requirements.txt` alone cannot:
+The provisioner builds the environment from the locked dependency set
+(`env/<cpu|cuda|rocm>.conda-lock.yml`, solved from `env/environment.yml`):
 
-- **Python deps** (`requirements.txt`): `pypdfium2` (the fast path, from
-  conda-forge with the base packages, so it is always there), `docling` (the heavy
-  pages), `mlx-vlm` on Apple Silicon, `PyYAML` — plus `pytorch`/`torchvision`,
-  `numpy`, `jsonschema` and `kagglesdk` from conda-forge.
+- **Locked conda packages**: `pypdfium2` (the fast path, so it is always there),
+  `pytorch`/`torchvision`, `numpy`, `pyyaml`, `jsonschema`, `kagglesdk` and
+  `llama.cpp`, at the exact builds the lock names.
+- **Ingestion's pip layer** (`env/ingestion.txt`, skipped by `--no-ingestion`):
+  `docling==2.141.0` (the heavy pages) and `mlx-vlm==0.7.10` on Apple Silicon,
+  pinned but not locked (docs/releasing.md says why).
 - **Marker, opt-in only**: `pip install marker-pdf==2.0.0` inside the environment
   (see the license note above); its OCR backend `llama-server` still comes from
   conda-forge's `llama.cpp`.
 
 The script detects the hardware and installs the matching PyTorch build:
-`pytorch-gpu` when an NVIDIA GPU is present, `pytorch-cpu` otherwise. Override the
-choice with `--cpu` or `--cuda`. Skip the heavy ingestion engine with `--no-ingestion`
+`pytorch-gpu` when an NVIDIA GPU is present, AMD's ROCm wheels on a supported AMD
+GPU (see **GPU** above), `pytorch-cpu` otherwise. It prints what it chose and why.
+Override the choice with `--cpu`, `--cuda` or `--rocm`. Skip the heavy ingestion engine with `--no-ingestion`
 (the pypdfium2 fast path stays, so digital PDFs still ingest),
 and tear everything down with `python scripts/setup_env.py clean` (`--full`
 also removes the bootstrapped micromamba).
@@ -285,6 +346,37 @@ python skills/paper-ingestion/scripts/pdf_fragment.py guidance/<topic>/<paper> \
 
 Exit `0` found, `1` nothing matched, `2` usage error or unreadable paper. Agents
 reach the same through the MCP tool `papersmith.ingest_fragment` (read-only).
+
+## Searching every ingested paper
+
+`scripts/guidance_index.py` ranks the sections of every ingested paper at once
+(BM25 over a SQLite FTS5 index, stdlib only, no network):
+
+```
+python skills/paper-ingestion/scripts/guidance_index.py build [--root .] [--json]
+python skills/paper-ingestion/scripts/guidance_index.py search "<terms>" \
+  [--root .] [--limit 10] [--paper <folder>] [--no-write] [--json]
+```
+
+- The papers are the ones under `guidance/<topic>/<paper>/<paper>.md`, cut into
+  sections at their headings (long sections at paragraph breaks). The index is
+  a derived cache at `.papersmith/guidance.fts.sqlite`: `build` re-indexes only
+  a paper whose Markdown bytes changed and drops a paper that disappeared;
+  `search` refreshes it first. `--no-write` never writes: it opens a fresh index
+  read-only or builds a stale one in memory.
+- Each hit carries `paper` (the folder), `markdown`, `heading` (the heading
+  path), `byte_start`/`byte_end` in the Markdown, `page` (null without page
+  markers), `score` (higher is better) and a ~200-character `snippet`.
+- The query is read as words, never as search syntax. Every word must match
+  first (`"mode": "all"`); when no section holds them all, any word may
+  (`"mode": "any"`, with a `note`). A SQLite without FTS5 scans the same
+  sections by substring (`"mode": "substring"`, same hit shape).
+- `--paper` keeps one folder, a paper name or a topic.
+
+Exit `0` found, `1` nothing matched, `2` usage error. Agents reach it through
+the MCP tool `papersmith.guidance_search` (read-only). A hit is a candidate,
+never evidence: read the section with `pdf_fragment.py --heading` or the byte
+range, and the verbatim-quote verifiers still decide whether a quote holds.
 
 ## Configuration (`papersmith.yaml`)
 

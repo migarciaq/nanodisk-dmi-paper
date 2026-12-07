@@ -13,37 +13,45 @@
   <link rel="stylesheet" href="./vendor/xterm.css">
   <script src="./vendor/xterm.js"></script>
   <script src="./vendor/xterm-addon-fit.js"></script>
-  <script src="./i18n/en.js?v=0.74.0"></script>
-  <script src="./i18n/es.js?v=0.74.0"></script>
-  <script src="./i18n.js?v=0.74.0"></script>
-<script src="./snapshot.js?v=0.74.0"></script>
-  <script src="./text-size.js?v=0.74.0"></script>
-  <script src="./section-folds.js?v=0.74.0"></script>
-  <script src="./cli-console.js?v=0.74.0"></script>
+  <script src="./i18n/en.js?v=0.89.2"></script>
+  <script src="./i18n/es.js?v=0.89.2"></script>
+  <script src="./i18n.js?v=0.89.2"></script>
+<script src="./snapshot.js?v=0.89.2"></script>
+<script src="./board-refresh.js?v=0.89.2"></script>
+  <script src="./text-size.js?v=0.89.2"></script>
+  <script src="./section-folds.js?v=0.89.2"></script>
+  <script src="./cli-console.js?v=0.89.2"></script>
   <link rel="stylesheet" href="./vendor/katex/katex.min.css">
   <script src="./vendor/katex/katex.min.js"></script>
-  <script src="./citations.js?v=0.74.0"></script>
-  <script src="./atlas-reference.js?v=0.74.0"></script>
-  <script src="./math-panel.js?v=0.74.0"></script>
-  <script src="./contribution-affinity.js?v=0.74.0"></script>
-  <script src="./model-panel.js?v=0.74.0"></script>
+  <script src="./citations.js?v=0.89.2"></script>
+  <script src="./atlas-reference.js?v=0.89.2"></script>
+  <script src="./math-panel.js?v=0.89.2"></script>
+  <script src="./contribution-affinity.js?v=0.89.2"></script>
+  <script src="./model-panel.js?v=0.89.2"></script>
+  <script src="./paper-type-panel.js?v=0.89.2"></script>
+<script src="./idea-panel.js?v=0.89.2"></script>
+  <script src="./review-panel.js?v=0.89.2"></script>
+  <script src="./study-panel.js?v=0.89.2"></script>
   <script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js"}}</script>
-  <script type="module" src="./office3d.js?v=0.74.0"></script>
-  <script src="./office-panel.js?v=0.74.0"></script>
-  <script src="./experiments-panel.js?v=0.74.0"></script>
-  <script src="./experiments-tutor.js?v=0.74.0"></script>
-  <script src="./novelty-panel.js?v=0.74.0"></script>
-  <script src="./agents-panel.js?v=0.74.0"></script>
-  <script src="./doctor-panel.js?v=0.74.0"></script>
-  <script src="./keys-panel.js?v=0.74.0"></script>
-  <script src="./journals-panel.js?v=0.74.0"></script>
-  <script src="./ai-history-panel.js?v=0.74.0"></script>
-  <script src="./phase-console.js?v=0.74.0"></script>
-  <script src="./phase-run.js?v=0.74.0"></script>
-  <script src="./atlas-manuscript-panel.js?v=0.74.0"></script>
-  <script src="./manuscript-graph-panel.js?v=0.74.0"></script>
-  <script src="./paper-explorer-panel.js?v=0.74.0"></script>
-  <script src="./manuscript-qa-panel.js?v=0.74.0"></script>
+  <script type="module" src="./office3d.js?v=0.89.2"></script>
+  <script src="./office-panel.js?v=0.89.2"></script>
+  <script src="./experiments-panel.js?v=0.89.2"></script>
+  <script src="./experiments-tutor.js?v=0.89.2"></script>
+  <script src="./novelty-panel.js?v=0.89.2"></script>
+  <script src="./agents-panel.js?v=0.89.2"></script>
+  <script src="./doctor-panel.js?v=0.89.2"></script>
+  <script src="./keys-panel.js?v=0.89.2"></script>
+  <script src="./journals-panel.js?v=0.89.2"></script>
+  <script src="./translation-panel.js?v=0.89.2"></script>
+  <script src="./ai-history-panel.js?v=0.89.2"></script>
+  <script src="./phase-console.js?v=0.89.2"></script>
+  <script src="./phase-run.js?v=0.89.2"></script>
+  <script src="./atlas-manuscript-panel.js?v=0.89.2"></script>
+  <script src="./manuscript-graph-panel.js?v=0.89.2"></script>
+  <script src="./paper-explorer-panel.js?v=0.89.2"></script>
+  <script src="./manuscript-qa-panel.js?v=0.89.2"></script>
+  <script src="./paper-review-panel.js?v=0.89.2"></script>
+  <script src="./revisions-panel.js?v=0.89.2"></script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -201,6 +209,9 @@
     .badge--warn { background: var(--warn-dim); color: var(--warn); border-color: var(--warn); }
     .badge--bad { background: var(--bad-dim); color: var(--bad); border-color: var(--bad); }
     .badge--info { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+    /* The release badge (renderUpdateBadge): `.badge` sets display, so [hidden] needs its own rule. */
+    #updateBadge[hidden] { display: none; }
+    #updateBadge { cursor: help; white-space: nowrap; }
     .badge--live {
       background: rgba(16, 185, 129, 0.15);
       color: var(--ok);
@@ -1039,6 +1050,58 @@
       border-top: 1px dashed #4b5563;
     }
 
+    /* Light theme: the flow card is light, and its inks are dark enough to
+       read on it (the glows and near-white titles above are for the dark card). */
+    [data-theme="light"] .flujo-general-card {
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="light"] .flujo-step--lit .flujo-title {
+      color: var(--text);
+      text-shadow: none;
+    }
+    [data-theme="light"] .flujo-step--active .flujo-title {
+      color: #0369a1;
+      text-shadow: none;
+    }
+    [data-theme="light"] .flujo-step--lit .flujo-badge {
+      background: rgba(5, 150, 105, 0.12);
+      color: #047857;
+      border-color: #059669;
+      box-shadow: none;
+    }
+    [data-theme="light"] .flujo-step--active .flujo-badge {
+      background: rgba(2, 132, 199, 0.12);
+      color: #0369a1;
+      border-color: #0284c7;
+      box-shadow: none;
+    }
+    [data-theme="light"] .flujo-step--lit .flujo-beacon,
+    [data-theme="light"] .flujo-step--active .flujo-beacon {
+      animation: none;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.35);
+    }
+    [data-theme="light"] .flujo-step--unlit {
+      opacity: 0.7;
+    }
+    [data-theme="light"] .flujo-step--unlit .flujo-beacon {
+      border-color: #94a3b8;
+    }
+    [data-theme="light"] .flujo-step--unlit .flujo-badge {
+      background: var(--surface-2);
+      color: #475569;
+      border-color: #94a3b8;
+    }
+    [data-theme="light"] .flujo-connector--unlit {
+      background: #cbd5e1;
+      border-top-color: #94a3b8;
+    }
+    [data-theme="light"] #flujoActiveBadge {
+      background: rgba(2, 132, 199, 0.12) !important;
+      color: #0369a1 !important;
+      border-color: #0284c7 !important;
+    }
+
     /* Lit vs unlit grid cards */
     .phase-card--lit {
       border: 1px solid rgba(56, 189, 248, 0.55) !important;
@@ -1068,6 +1131,24 @@
     }
     .phase-card--unlit .phase-card__name::before {
       content: '⚫ ';
+    }
+
+    /* Light theme: the grid cards keep their coloured top border on a light
+       body, so the dark name and description stay readable. */
+    [data-theme="light"] .phase-card--lit {
+      border: 1px solid rgba(5, 150, 105, 0.45) !important;
+      background: linear-gradient(135deg, #ffffff, rgba(16, 185, 129, 0.08)) !important;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06) !important;
+      border-top: 3px solid #10b981 !important;
+    }
+    [data-theme="light"] .phase-card--active {
+      border: 1px solid rgba(2, 132, 199, 0.6) !important;
+      background: linear-gradient(135deg, #ffffff, rgba(2, 132, 199, 0.10)) !important;
+      box-shadow: 0 1px 8px rgba(2, 132, 199, 0.15) !important;
+      border-top: 3px solid #0284c7 !important;
+    }
+    [data-theme="light"] .phase-card--unlit {
+      opacity: 0.6 !important;
     }
 
     /* =========================================================
@@ -1135,10 +1216,49 @@
     .pdf-workspace-layout {
       display: flex;
       gap: 1.25rem;
-      min-height: 880px;
       align-items: flex-start;
       width: 100%;
     }
+    /* The height the editor or the viewer fits in: the window under the sticky header and the tab's
+       toolbar. The script measures both (--topbar-h, --pdf-toolbar-h, --pdf-viewer-topbar-h). */
+    #pane-preview {
+      --pdf-fit-h: calc(100vh - var(--topbar-h, 72px) - var(--pdf-toolbar-h, 46px) - 1.5rem);
+    }
+
+    /* The PDF tab's toolbar, the same in the editor and the viewer */
+    .pdf-tab-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+      padding: 0.4rem 0.75rem;
+      margin-bottom: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+    }
+    .pdf-tab-toolbar__title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--teal);
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: help;
+    }
+    .pdf-tab-toolbar__info { color: var(--text-dim); font-weight: 400; }
+    .pdf-tab-toolbar__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-left: auto;
+    }
+    .pdf-tab-toolbar .btn { white-space: nowrap; font-size: 0.74rem; }
+    .pdf-tab-toolbar__changes[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+    .pdf-tab-toolbar__changes .badge { font-size: 0.68rem; padding: 0.05rem 0.4rem; }
+    #btnBackToEditor[hidden] { display: none; }
 
     /* Main PDF column */
     .pdf-main-column {
@@ -1148,6 +1268,101 @@
       flex-direction: column;
       gap: 0.75rem;
     }
+
+    /* Caztor, the LaTeX editor (files, LaTeX, PDF, chat) shown in place of the viewer */
+    .caztor-host {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .caztor-host[hidden],
+    #legacyPdfViewer[hidden],
+    .caztor-notice[hidden] { display: none; }
+    .caztor-frame {
+      width: 100%;
+      height: var(--pdf-fit-h);
+      min-height: 520px;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    /* The four panes need the whole window: the PDF tab drops the page's width cap while Caztor shows */
+    main:has(#pane-preview.active .caztor-host:not([hidden])) {
+      max-width: none;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .caztor-host { position: relative; }
+    .caztor-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-radius: var(--radius);
+    }
+    .caztor-loading[hidden] { display: none; }
+    .caztor-loading__spinner {
+      width: 1.6rem;
+      height: 1.6rem;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: caztor-spin 0.8s linear infinite;
+    }
+    @keyframes caztor-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .caztor-loading__spinner { animation-duration: 2.4s; } }
+    .caztor-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      user-select: none;
+    }
+    .caztor-toggle input {
+      appearance: none;
+      position: relative;
+      width: 2rem;
+      height: 1.1rem;
+      margin: 0;
+      border-radius: 999px;
+      border: 1px solid var(--text-dim);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .caztor-toggle input::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0.12rem;
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: var(--text-dim);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      transform: translateY(-50%);
+      transition: left 0.15s, background 0.15s;
+    }
+    .caztor-toggle input:checked { background: var(--accent); border-color: var(--accent); }
+    .caztor-toggle input:checked::after { left: calc(100% - 0.92rem); background: #fff; }
+    .caztor-toggle input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .caztor-notice {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 0.5rem;
+    }
+    .caztor-notice .btn { margin-left: 0.35rem; }
+    #pdfTabToolbar, #legacyPdfViewer { scroll-margin-top: calc(var(--topbar-h, 72px) + 0.5rem); }
 
     /* PDF viewer top bar */
     .pdf-viewer-topbar {
@@ -1232,6 +1447,13 @@
       max-height: 940px;
       position: relative;
       scroll-behavior: smooth;
+    }
+    /* In the PDF tab the viewer fits the window under its own top bar. */
+    #pane-preview .pdf-viewport-container {
+      max-height: max(420px, calc(var(--pdf-fit-h) - var(--pdf-viewer-topbar-h, 64px) - 0.75rem));
+    }
+    #pane-preview #pdfNativeIframe {
+      height: max(400px, calc(var(--pdf-fit-h) - var(--pdf-viewer-topbar-h, 64px) - 3.75rem));
     }
     .pdf-loading-overlay {
       position: absolute;
@@ -1395,12 +1617,59 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      max-height: 940px;
+      /* Under the sticky header, and clear of the CLI assistant's button in the corner. */
+      max-height: calc(100vh - var(--topbar-h, 72px) - var(--fab-size, 58px) - var(--fab-offset, 24px) - 1.5rem);
       overflow-y: auto;
       position: sticky;
-      top: 75px;
+      top: calc(var(--topbar-h, 72px) + 0.75rem);
       box-shadow: 0 4px 24px rgba(0,0,0,0.22);
     }
+    /* Collapsed, the panel keeps a narrow handle with the pending marks. */
+    .control-panel__handle { display: none; }
+    .pdf-control-panel.is-collapsed {
+      width: 46px;
+      padding: 0.5rem 0.2rem;
+      gap: 0;
+      overflow: visible;
+    }
+    .pdf-control-panel.is-collapsed > :not(.control-panel__handle) { display: none; }
+    .pdf-control-panel.is-collapsed .control-panel__handle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0.45rem 0;
+      background: none;
+      border: 0;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+    }
+    .control-panel__handle:focus-visible,
+    .control-panel__collapse:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+    .control-panel__handle-icon { font-size: 1rem; color: var(--accent); }
+    .control-panel__handle-label {
+      writing-mode: vertical-rl;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+    .control-panel__handle-count { font-size: 0.68rem; padding: 0.05rem 0.35rem; }
+    .control-panel__handle.has-selection .control-panel__handle-icon { color: var(--warn); }
+    .control-panel__collapse {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 0.2rem 0.45rem;
+      margin-left: 0.4rem;
+    }
+    .control-panel__collapse:hover, .control-panel__handle:hover .control-panel__handle-label { color: var(--accent); }
 
     .control-panel__header {
       display: flex;
@@ -2693,33 +2962,135 @@
     .phase-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--surface-2); color: var(--text); border: 1px solid var(--ok); border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 4000; }
     .phase-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
     .phase-toast[data-tone="warn"] { border-color: var(--warn); }
+    .board-status { margin: 0.6rem 1.5rem 0; padding: 0.7rem 1rem; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 8px; background: var(--surface-2); color: var(--text); font-size: 0.86rem; }
+    .board-status[data-tone="done"] { border-color: var(--ok); }
+    .board-status[data-tone="warn"] { border-color: var(--warn); }
+    .board-status[data-tone="alert"] { border-color: var(--bad); }
+    .board-status__head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .board-status__title { font-size: 0.95rem; }
+    .board-status__when { color: var(--text-dim); font-size: 0.76rem; }
+    .board-status__close { margin-left: auto; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; }
+    .board-status__lines, .board-status__missing { margin: 0.4rem 0 0; padding-left: 1.2rem; line-height: 1.45; }
+    .board-status__sub { margin: 0.5rem 0 0; font-weight: 600; }
+    /* Collapsed, the report keeps its title line; the toggle shows the rest. */
+    .board-status__toggle { margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted); cursor: pointer; font-size: 0.74rem; padding: 0.1rem 0.5rem; }
+    .board-status__toggle:hover { color: var(--accent); border-color: var(--accent); }
+    .board-status__toggle + .board-status__close { margin-left: 0.25rem; }
+    .board-status.is-collapsed .board-status__lines,
+    .board-status.is-collapsed .board-status__sub,
+    .board-status.is-collapsed .board-status__missing { display: none; }
     .phase-action__agent { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; font-size: 0.8rem; color: var(--text-muted); }
     .phase-action__agent label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
     .phase-action__agent select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.4rem; font: inherit; }
     .phase-action__note { flex-basis: 100%; color: var(--text-dim); font-size: 0.76rem; }
     .phase-action__error { border: 1px solid var(--bad); background: rgba(248, 113, 113, 0.12); color: var(--text); border-radius: 6px; padding: 0.5rem 0.65rem; font-size: 0.82rem; font-weight: 600; }
     .phase-action__input.is-invalid { border-color: var(--bad); box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25); }
-    .kw-help { border: 1px dashed var(--border); border-radius: 6px; padding: 0.45rem 0.65rem; background: rgba(0,0,0,0.12); }
-    .kw-help > summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--accent); }
-    .kw-help[open] > summary { margin-bottom: 0.45rem; }
-    .kw-help__intro, .kw-help__note { margin: 0 0 0.4rem; font-size: 0.76rem; color: var(--text-dim); line-height: 1.4; }
-    .kw-help__inputs { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.45rem; }
-    .kw-help__input { flex: 1 1 8rem; min-width: 0; box-sizing: border-box; background: rgba(0,0,0,0.25); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.5rem; font: 0.82rem var(--font-sans, inherit); }
-    .kw-help__input:focus { outline: none; border-color: var(--accent); }
-    .kw-help__input[hidden], .kw-help [hidden] { display: none; }
-    .kw-help__bar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .kw-help__status { font-size: 0.74rem; color: var(--text-dim); }
-    .kw-help__result { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .kw-help__result h5 { margin: 0.2rem 0 0; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
-    .kw-help__items { margin: 0; padding-left: 1.1rem; font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.3rem; }
-    .kw-help__meta { display: block; font-size: 0.72rem; color: var(--text-dim); }
-    .kw-help__meta a { color: var(--accent); }
-    .kw-help__topics { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-    .kw-help__topic { font-size: 0.74rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.1rem 0.5rem; color: var(--text-muted); }
-    .kw-help__draftlabel { font-size: 0.78rem; font-weight: 600; }
-    .kw-help__actions { display: flex; gap: 0.5rem; }
-    .kw-help__unavailable { border: 1px solid var(--bad); background: rgba(248, 113, 113, 0.12); border-radius: 6px; padding: 0.5rem 0.65rem; font-size: 0.8rem; }
-    .kw-help__unavailable span { color: var(--text-dim); font-size: 0.76rem; }
+    /* Paper type pane: one card per catalogue type (paper-type-panel.js). */
+    .pt-head { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.8rem; }
+    .pt-head p { margin: 0; }
+    .pt-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+    .pt-card { border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; background: var(--surface-2); }
+    .pt-card p { margin: 0; }
+    .pt-card--suggested { border-color: var(--warn); }
+    .pt-card--agreed { border-color: var(--ok); }
+    .pt-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .pt-card__summary, .pt-card__guidelines, .pt-card__score { color: var(--text-muted); }
+    .pt-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+    .pt-bar span { display: block; height: 100%; background: var(--accent); }
+    .pt-agree { display: flex; flex-direction: column; gap: 0.35rem; }
+    .pt-agree input, .pt-agree select { font: inherit; width: 100%; padding: 0.25rem 0.4rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); color: var(--text); }
+    .pt-agree__actions { display: flex; gap: 0.5rem; }
+    .pt-error { margin: 0; color: var(--bad); }
+    .pt-notice { margin: 0 0 0.5rem; color: var(--text-muted); }
+    .pt-empty { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+    /* Idea pane: the six-step stepper of idea shaping (idea-panel.js). */
+    #ideaPanel { min-width: 0; overflow-wrap: anywhere; }
+    .idea-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .idea-head p { margin: 0; flex: 1 1 320px; }
+    .idea-muted { color: var(--text-muted); font-size: 0.8rem; margin: 0; }
+    .idea-stepper { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0.4rem; }
+    .idea-stepper__btn { width: 100%; display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.55rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 0.8rem; cursor: pointer; text-align: left; }
+    .idea-stepper__btn:hover { background: var(--surface-hover); }
+    .idea-stepper__btn.is-active { border-color: var(--accent); background: var(--accent-dim); }
+    .idea-stepper__btn.is-done .idea-stepper__n { background: var(--ok-dim); color: var(--ok); border-color: var(--ok); }
+    .idea-stepper__n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid var(--border); font-size: 0.75rem; }
+    .idea-step { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+    .idea-step h4 { margin: 0; font-size: 0.95rem; }
+    .idea-notice { margin: 0; color: var(--text-muted); font-size: 0.8rem; }
+    .idea-notice.is-bad { color: var(--bad); }
+    .idea-ok { margin: 0; color: var(--ok); font-size: 0.82rem; }
+    .idea-actions, .idea-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .idea-nav { justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 0.6rem; }
+    .idea-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; }
+    .idea-field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .idea-field label { font-size: 0.78rem; font-weight: 600; }
+    .idea-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .idea-row > input, .idea-row > select { flex: 1 1 220px; min-width: 0; }
+    #ideaPanel input[type="text"], #ideaPanel select, #ideaPanel textarea { font: inherit; font-size: 0.85rem; max-width: 100%; box-sizing: border-box; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); color: var(--text); }
+    #ideaPanel textarea { width: 100%; resize: vertical; }
+    .idea-radios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; }
+    .idea-radio { display: flex; gap: 0.5rem; align-items: flex-start; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.7rem; background: var(--surface-2); cursor: pointer; min-width: 0; }
+    .idea-radio.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .idea-radio__body { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; flex: 1; font-size: 0.82rem; }
+    .idea-add { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .idea-add input { flex: 1 1 140px; min-width: 0; }
+    .idea-status { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .idea-card { display: flex; flex-direction: column; gap: 0.35rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.7rem; background: var(--surface-2); font-size: 0.82rem; }
+    .idea-card--warn { border-color: var(--warn); background: var(--warn-dim); }
+    .idea-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; min-height: 0; }
+    .idea-chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; background: var(--accent-dim); font-size: 0.78rem; max-width: 100%; }
+    .idea-chip--static { background: transparent; }
+    .idea-chip__x { border: 0; background: none; color: inherit; cursor: pointer; padding: 0 0.1rem; font: inherit; }
+    .idea-help { display: flex; flex-direction: column; gap: 0.4rem; border: 1px dashed var(--border); border-radius: 8px; padding: 0.6rem 0.7rem; }
+    .idea-items { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .idea-items li span { margin-left: 0.35rem; }
+    .idea-quote { margin: 0; padding-left: 0.6rem; border-left: 3px solid var(--accent); }
+    .idea-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; }
+    .idea-topic { display: flex; flex-direction: column; gap: 0.35rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.7rem; background: var(--surface-2); font-size: 0.82rem; min-width: 0; }
+    .idea-topic.is-picked { border-color: var(--ok); }
+    .idea-topic__head { display: flex; gap: 0.45rem; align-items: flex-start; cursor: pointer; }
+    .idea-evidence { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .idea-evidence li { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; }
+    .idea-source { flex: none; font-size: 0.7rem; }
+    .idea-evidence a, .idea-card a { color: var(--accent); }
+    #ideaPanel .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .idea-gate { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; }
+    .idea-gate ul { margin: 0; padding-left: 1.1rem; color: var(--text-muted); }
+    .idea-gate .badge { align-self: flex-start; }
+    .phase-idea-link { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; border: 1px dashed var(--border); border-radius: 6px; padding: 0.45rem 0.6rem; font-size: 0.8rem; }
+    .phase-idea-link span { flex: 1 1 220px; color: var(--text-muted); }
+    /* Review tab: the review/ records of a review workspace (review-panel.js). */
+    .rv-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .rv-summary { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+    .rv-summary li { border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.78rem; color: var(--text-muted); }
+    .rv-section { border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.8rem; margin-bottom: 0.75rem; background: var(--surface-2); font-size: 0.82rem; }
+    .rv-section h3 { margin: 0 0 0.45rem; font-size: 0.92rem; }
+    .rv-section h4 { margin: 0.6rem 0 0.3rem; font-size: 0.84rem; }
+    .rv-section p { margin: 0.2rem 0; }
+    .rv-section ul { margin: 0.2rem 0; padding-left: 1.1rem; }
+    .rv-table-wrap { overflow-x: auto; }
+    .rv-table { border-collapse: collapse; width: 100%; font-size: 0.78rem; }
+    .rv-table th, .rv-table td { border: 1px solid var(--border); padding: 0.25rem 0.4rem; text-align: left; vertical-align: top; }
+    .rv-table th { color: var(--text-muted); font-weight: 600; }
+    .rv-quote { display: block; color: var(--text-muted); font-style: italic; }
+    .rv-muted { color: var(--text-muted); }
+    .rv-error { color: var(--bad); }
+    .rv-warn { color: var(--warn); }
+    .rv-ok { color: var(--ok); }
+    .rv-flow img { max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+    /* Prompt quality gate: the alert a failed phase prompt raises in its card. */
+    .phase-gate { margin-top: 0.5rem; border: 1px solid var(--warn); background: rgba(245, 158, 11, 0.1); border-radius: 8px; padding: 0.6rem 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.8rem; }
+    .phase-gate__title { margin: 0; font-weight: 600; }
+    .phase-gate__issues, .phase-gate__kept { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .phase-gate__note { margin: 0; color: var(--text-muted); }
+    .phase-gate__label { font-size: 0.78rem; font-weight: 600; margin: 0; }
+    .phase-gate__question { border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.6rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .phase-gate__question legend { font-weight: 600; padding: 0 0.25rem; }
+    .phase-gate__option { display: flex; align-items: center; gap: 0.35rem; }
+    .phase-gate__free { font: inherit; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); color: var(--text); }
+    .phase-gate__sent { margin: 0; white-space: pre-wrap; font-size: 0.78rem; }
+    .phase-gate__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .run-dock { position: fixed; left: 16px; bottom: 16px; z-index: 99990; display: flex; flex-direction: column; gap: 0.4rem; max-width: min(340px, calc(100vw - 32px)); }
     .run-dock__item { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; align-items: center; text-align: left; background: var(--surface-2); color: var(--text); border: 1px solid var(--accent); border-radius: 12px; padding: 0.55rem 0.75rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); cursor: pointer; font: inherit; font-size: 0.8rem; }
     .run-dock__item.is-verified { border-color: var(--ok); }
@@ -3064,7 +3435,11 @@
     @media (max-width: 900px) {
       .split-layout { grid-template-columns: minmax(0, 1fr); }
       .pdf-workspace-layout { flex-direction: column; }
-      .pdf-control-panel { width: 100%; max-width: 100%; }
+      .pdf-control-panel { width: 100%; max-width: 100%; position: static; max-height: none; }
+      .pdf-control-panel.is-collapsed { width: 100%; padding: 0.35rem 0.75rem; }
+      .pdf-control-panel.is-collapsed .control-panel__handle { flex-direction: row; justify-content: flex-start; }
+      .control-panel__handle-label { writing-mode: horizontal-tb; }
+      .pdf-tab-toolbar__actions { margin-left: 0; }
     }
   
   .office-card { background: #111827; border: 1px solid #374151; border-radius: 10px;
@@ -3155,6 +3530,23 @@
   .office-card-host .office-card { max-height: 46vh; overflow: auto; }
   .office-card__open { margin-top: 6px; background: #1d4ed8; color: #fff; border: 0;
     border-radius: 6px; padding: 4px 10px; cursor: pointer; font: 12px system-ui, sans-serif; }
+  /* A review workspace (paper_kind "review") has no concept map, experiments,
+     novelty gate or SOTA constellation: the views only the experimental line
+     uses carry data-kinds="experimental" and are hidden for it. */
+  body[data-paper-kind="review"] [data-kinds="experimental"] { display: none !important; }
+  /* The Review tab (review-panel.js) is the review line's own: hidden in an
+     experimental workspace and until the page knows the workspace's line. */
+  body:not([data-paper-kind="review"]) [data-kinds="review"] { display: none !important; }
+  /* Another line's own views (a board registered in lines.py) stay hidden
+     until the page knows the line; applyPaperKind then hides, for any line,
+     the views whose data-kinds does not list it. */
+  body:not([data-paper-kind]) [data-kinds]:not([data-kinds~="experimental"]) { display: none !important; }
+  /* The same rule, static, for the first two lines (another line's views, such
+     as the Study tab of the empirical lines, never show under them). */
+  body[data-paper-kind="experimental"] [data-kinds]:not([data-kinds~="experimental"]), body[data-paper-kind="review"] [data-kinds]:not([data-kinds~="review"]) { display: none !important; }
+  /* A line with no board (lines.py) shows the experimental board under this notice. */
+  .board-notice { margin: 0 1rem 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--warn);
+    border-radius: 6px; background: var(--warn-dim); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -3172,6 +3564,8 @@
     </div>
     <div class="topbar__actions">
       <span class="badge badge--live">LIVE</span>
+      <!-- A newer papersmith-ai on PyPI (/api/status update); renderUpdateBadge fills it. -->
+      <span id="updateBadge" class="badge badge--warn" role="status" hidden></span>
       <select id="runSelector" class="btn" onchange="changeActiveRun(this.value)">
         <option value="" data-i18n="header.loadingRuns">Loading runs...</option>
       </select>
@@ -3186,9 +3580,11 @@
         <option value="en" lang="en">EN</option>
         <option value="es" lang="es">ES</option>
       </select>
-      <button class="btn btn--primary" onclick="loadStatus()" title="Refresh data" data-i18n-attr="title:header.refreshData" data-i18n="common.refreshButton">⟳ Refresh</button>
+      <button class="btn btn--primary" id="boardRefreshBtn" onclick="refreshBoard()" title="Regenerate every artifact on the board and report the project's status" data-i18n-attr="title:board.refreshTitle" data-i18n="board.refreshButton">⟳ Update board</button>
     </div>
   </header>
+  <!-- "Update board" report: the phase, its missing steps and the gates (board-refresh.js). -->
+  <div id="boardStatus" class="board-status" role="status" aria-live="polite" hidden></div>
 
   <!-- Meta-strip with totals chips -->
   <div class="meta-strip">
@@ -3207,13 +3603,18 @@
   <nav class="tabs-nav" aria-label="Dashboard navigation" data-i18n-attr="aria-label:nav.label">
     <button class="tab-nav__btn active" onclick="navigateTab('flow')" data-i18n="nav.flow">Archify Flow</button>
     <button class="tab-nav__btn" onclick="navigateTab('pipeline')" data-i18n="nav.pipeline">Pipeline and Progress</button>
-    <button class="tab-nav__btn" onclick="navigateTab('modelo')" data-i18n="nav.model">🧠 Concept Map &amp; Model</button>
-    <button class="tab-nav__btn" onclick="navigateTab('experiments')" data-i18n="nav.experiments">🧪 Experiments</button>
-    <button class="tab-nav__btn" onclick="navigateTab('novelty')" data-i18n="nav.novelty">✨ Novelty &amp; Findings</button>
+    <button class="tab-nav__btn" onclick="navigateTab('review')" data-kinds="review" data-i18n="nav.review">📋 Review</button>
+    <button class="tab-nav__btn" onclick="navigateTab('study')" data-kinds="observational-measurement experiment-intervention qualitative-participatory hardware lab-simulation data-resource restructured-draft" data-i18n="nav.study">🔬 Study</button>
+    <button class="tab-nav__btn" onclick="navigateTab('idea')" data-i18n="nav.idea">💡 Idea</button>
+    <button class="tab-nav__btn" onclick="navigateTab('papertype')" data-i18n="nav.paperType">🧭 Paper Type</button>
+    <button class="tab-nav__btn" onclick="navigateTab('modelo')" data-kinds="experimental" data-i18n="nav.model">🧠 Concept Map &amp; Model</button>
+    <button class="tab-nav__btn" onclick="navigateTab('experiments')" data-kinds="experimental" data-i18n="nav.experiments">🧪 Experiments</button>
+    <button class="tab-nav__btn" onclick="navigateTab('novelty')" data-kinds="experimental" data-i18n="nav.novelty">✨ Novelty &amp; Findings</button>
     <button class="tab-nav__btn" onclick="navigateTab('office')" data-i18n="nav.office">🏢 Agents Office</button>
     <button class="tab-nav__btn" onclick="navigateTab('sections')" data-i18n="nav.sections">Paper Sections</button>
     <button class="tab-nav__btn" onclick="navigateTab('atlas')" data-i18n="nav.atlas">Graph Atlas</button>
     <button class="tab-nav__btn" onclick="navigateTab('preview')" data-i18n="nav.preview">PDF Preview</button>
+    <button class="tab-nav__btn" onclick="navigateTab('revisions')" data-i18n="nav.revisions">Revisions</button>
     <button class="tab-nav__btn" onclick="navigateTab('artifacts')" data-i18n="nav.artifacts">Artifacts</button>
     <button class="tab-nav__btn" onclick="navigateTab('historia')" data-i18n="nav.history">AI History</button>
     <button class="tab-nav__btn" onclick="navigateTab('telemetria')" data-i18n="nav.telemetry">Telemetry and Costs</button>
@@ -3307,6 +3708,62 @@
         </div>
         <div id="agentsPanel"><p class="agents-empty" data-i18n="agents.loading">Loading agents…</p></div>
       </div>
+    </div>
+
+    <!-- TAB: REVISIONS (revisions-panel.js; journal reviews per round 1-3 and the base draft; GET/POST /api/revisions) -->
+    <div id="pane-revisions" class="tab-pane">
+      <section class="panel" id="revisionsCard">
+        <div class="panel__header">
+          <div class="panel__title">Revisions</div>
+          <span class="panel__meta">Journal reviews per round and the base draft. Every upload is a new version.</span>
+        </div>
+        <div id="revisionsPanel">Loading the revisions…</div>
+      </section>
+    </div>
+
+    <!-- TAB: REVIEW (review workspaces only; review-panel.js, GET /api/review) -->
+    <div id="pane-review" class="tab-pane">
+      <section class="panel" id="reviewCard">
+        <div class="panel__header">
+          <div class="panel__title" data-i18n="sysreview.title">📋 Review records</div>
+          <span class="panel__meta" data-i18n="sysreview.meta">Protocol, searches, screening, PRISMA flow, extraction and risk of bias, read from review/</span>
+        </div>
+        <div id="reviewPanel" data-i18n="sysreview.loading">Loading the review records…</div>
+      </section>
+    </div>
+
+    <!-- TAB: STUDY (empirical workspaces only; study-panel.js, GET /api/study) -->
+    <div id="pane-study" class="tab-pane">
+      <section class="panel" id="studyCard">
+        <div class="panel__header">
+          <div class="panel__title" data-i18n="study.title">🔬 Study records</div>
+          <span class="panel__meta" data-i18n="study.meta">Protocol lock, ethics and registration, own data, analysis log and participant flow</span>
+        </div>
+        <div id="studyPanel" data-i18n="study.loading">Loading the study records…</div>
+      </section>
+    </div>
+
+    <!-- TAB: IDEA (every line; idea-panel.js, GET /api/idea): the optional guided phase before /plausibility -->
+    <div id="pane-idea" class="tab-pane">
+      <section class="panel" id="ideaCard">
+        <div class="panel__header">
+          <div class="panel__title" data-i18n="idea.title">💡 Idea shaping: from a vague idea to a plausibility draft</div>
+          <span class="panel__meta" data-i18n="idea.meta">Optional, before Phase 2: sources, profile, experience, interests, topics and a gated draft</span>
+        </div>
+        <div id="ideaPanel" data-i18n="idea.loading">Loading the idea brief…</div>
+      </section>
+    </div>
+
+    <!-- TAB: PAPER TYPE -->
+    <div id="pane-papertype" class="tab-pane">
+      <!-- PAPER TYPE: the accepted idea scored against the catalogue (paper-type-panel.js, GET /api/paper-type) -->
+      <section class="panel" id="paperTypeCard">
+        <div class="panel__header">
+          <div class="panel__title" data-i18n="paperType.title">🧭 Paper type: which kind of paper the idea becomes</div>
+          <span class="panel__meta" data-i18n="paperType.meta">Scored against smith's catalogue after plausibility; you agree the type</span>
+        </div>
+        <div id="paperTypePanel" data-i18n="paperType.loading">Loading the paper type…</div>
+      </section>
     </div>
 
     <!-- TAB: CONCEPT MAP AND MATHEMATICAL MODEL -->
@@ -3617,13 +4074,13 @@
             <span id="atlasPanelTitle" data-i18n="atlas.title.atlas">🌌 3D SOTA Constellation — Literature and Plausibility Atlas</span>
           </div>
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <button id="btnGraphAtlas" class="btn btn--primary" onclick="switchGraph('atlas')" data-i18n="atlas.btn.atlas">🌌 3D Constellation (Solar Atlas)</button>
-            <button id="btnGraphNovelty" class="btn" onclick="switchGraph('novelty')" data-i18n="atlas.btn.novelty">🕸️ 3D Novelty Graph of the Manuscript</button>
+            <button id="btnGraphAtlas" class="btn btn--primary" onclick="switchGraph('atlas')" data-kinds="experimental" data-i18n="atlas.btn.atlas">🌌 3D Constellation (Solar Atlas)</button>
+            <button id="btnGraphNovelty" class="btn" onclick="switchGraph('novelty')" data-kinds="experimental" data-i18n="atlas.btn.novelty">🕸️ 3D Novelty Graph of the Manuscript</button>
             <button id="btnGraphPapers" class="btn" onclick="switchGraph('papers')" data-i18n="atlas.btn.papers">📊 Candidate Matrix</button>
             <button id="btnGraphCited" class="btn" onclick="switchGraph('cited')" title="Search every paper the manuscript cites, by title, author, year, journal, section or abstract" data-i18n-attr="title:explorer.btnTitle" data-i18n="explorer.btn">🔎 Cited papers</button>
-            <button id="btnBuildGraph" class="btn" onclick="triggerBuildAtlas()" title="Regenerates the SOTA constellation from sota-pool/atlas.json (checker + renderer; also: smith atlas build)" data-i18n-attr="title:atlas.buildTitle" data-i18n="atlas.build">⚡ Regenerate graph</button>
-            <button id="btnGroupLayout" class="btn" onclick="toggleAtlasGroupLayout()" title="Rearranges the systems by cluster (family); press it again to return to the original layout" data-i18n-attr="title:atlas.groupTitle" data-i18n="atlas.group">🧩 Group layout</button>
-            <button id="btnAtlasManuscript" class="btn" onclick="toggleAtlasManuscript()" title="Shows which SOTA systems the manuscript cites (sota-pool/atlas.manuscript.json)" data-i18n-attr="title:atlas.manuscript.btnTitle" data-i18n="atlas.manuscript.btn">📚 Cited in manuscript</button>
+            <button id="btnBuildGraph" class="btn" onclick="triggerBuildAtlas()" data-kinds="experimental" title="Regenerates the SOTA constellation from sota-pool/atlas.json (checker + renderer; also: smith atlas build)" data-i18n-attr="title:atlas.buildTitle" data-i18n="atlas.build">⚡ Regenerate graph</button>
+            <button id="btnGroupLayout" class="btn" onclick="toggleAtlasGroupLayout()" data-kinds="experimental" title="Rearranges the systems by cluster (family); press it again to return to the original layout" data-i18n-attr="title:atlas.groupTitle" data-i18n="atlas.group">🧩 Group layout</button>
+            <button id="btnAtlasManuscript" class="btn" onclick="toggleAtlasManuscript()" data-kinds="experimental" title="Shows which SOTA systems the manuscript cites (sota-pool/atlas.manuscript.json)" data-i18n-attr="title:atlas.manuscript.btnTitle" data-i18n="atlas.manuscript.btn">📚 Cited in manuscript</button>
             <a id="linkOpenGraph" href="/api/atlas/view" target="_blank" class="btn" data-i18n="common.openInNewTab">Open in a new tab ↗</a>
           </div>
         </div>
@@ -3767,29 +4224,43 @@
     </div>
 
     <!-- TAB 7: PDF VIEWER WITH A SIDE CHANGE-CONTROL PANEL -->
-    <div id="pane-preview" class="tab-pane">
+    <div id="pane-preview" class="tab-pane" data-pdf-mode="editor">
+      <!-- One toolbar for both modes (LaTeX editor and PDF viewer) -->
+      <div class="pdf-tab-toolbar" id="pdfTabToolbar" role="toolbar" aria-label="PDF tab tools" data-i18n-attr="aria-label:pdf.toolbarLabel">
+        <span class="pdf-tab-toolbar__title" tabindex="0" title="Journal article compiled from the LaTeX scaffolding and the canonical blocks in sections/ and paper/main.tex." data-i18n-attr="title:pdf.manuscriptHint">
+          <span data-i18n="pdf.manuscriptShort">🔬 Manuscript</span>
+          <span class="pdf-tab-toolbar__info" aria-hidden="true">ⓘ</span>
+        </span>
+        <label class="caztor-toggle" data-i18n-attr="title:caztor.toggleHint" title="Show Caztor (files, LaTeX source, PDF and assistant chat) in this tab; off shows the PDF viewer and stops Caztor.">
+          <input type="checkbox" id="caztorToggle" role="switch" checked onchange="setCaztorEnabled(this.checked)">
+          <span data-i18n="caztor.toggle">LaTeX editor</span>
+        </label>
+        <button type="button" class="btn btn--sm btn--primary" id="btnBackToEditor" onclick="backToCaztorEditor()" hidden title="The viewer is shown for a journal version, a translation or a page jump; Caztor keeps running behind it." data-i18n-attr="title:caztor.backToEditorHint" data-i18n="caztor.backToEditor">← Back to the LaTeX editor</button>
+        <div class="pdf-tab-toolbar__actions">
+          <button class="btn btn--sm" id="btnAuditAi" onclick="openStyleRedundancyPanel()" title="Score the writing style and redundancy of the manuscript, 0 to 100, by section" data-i18n-attr="title:pdf.auditAiTitle" data-i18n="pdf.auditAi">✍️ Style &amp; redundancy</button>
+          <a id="linkPdfDirect" href="/api/pdf" target="_blank" class="btn btn--sm" data-i18n="pdf.openNewTab">Open the PDF in a new tab ↗</a>
+          <button type="button" class="btn btn--sm pdf-tab-toolbar__changes" id="btnToggleChangeControl" onclick="toggleChangeControl()" aria-controls="pdfControlPanel" aria-expanded="true" title="Show or hide the Change Control panel" data-i18n-attr="title:changes.toggleHint">
+            <span data-i18n="changes.toggleButton">✎ Change Control</span>
+            <span class="badge badge--info" id="toolbarMarksCount" title="Pending Marks" data-i18n-attr="title:changes.pending">0</span>
+          </button>
+        </div>
+      </div>
       <div class="pdf-workspace-layout">
         <!-- Left column: PDF viewer with navigation controls -->
         <div class="pdf-main-column">
-          <div style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.25); border-radius: var(--radius-sm); padding: 0.55rem 0.85rem; margin-bottom: 0.65rem; font-size: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
-            <div>
-              <span style="color: var(--teal); font-weight: 600;" data-i18n="pdf.manuscript">🔬 Scientific Manuscript:</span>
-              <span style="color: var(--text-secondary); margin-left: 0.3rem;" data-i18n-html="pdf.manuscriptHtml">Journal article compiled from the LaTeX scaffolding and the canonical blocks in <code>sections/</code> and <code>paper/main.tex</code>.</span>
+          <p class="caztor-notice" id="caztorNotice" role="status" hidden></p>
+
+          <!-- Caztor: files, LaTeX editor, PDF and chat; the change-control panel stays to the right of its chat -->
+          <div class="caztor-host" id="caztorHost" hidden>
+            <iframe id="caztorFrame" class="caztor-frame" src="about:blank" title="Caztor LaTeX editor" data-i18n-attr="title:caztor.frameTitle"></iframe>
+            <div class="caztor-loading" id="caztorLoading" role="status" hidden>
+              <span class="caztor-loading__spinner" aria-hidden="true"></span>
+              <span data-i18n="caztor.loading">Loading the LaTeX editor…</span>
             </div>
-            <a id="linkPdfDirect" href="/api/pdf" target="_blank" class="btn btn--sm" style="white-space: nowrap; font-size: 0.74rem;" data-i18n="pdf.openNewTab">Open the PDF in a new tab ↗</a>
           </div>
 
-          <details id="journalsDetails" class="journals-details" ontoggle="if (this.open) window.refreshJournalsPanel?.()">
-            <summary data-i18n="journals.title">Suggested journals</summary>
-            <div id="journalsPanel"></div>
-          </details>
-
-          <details id="manuscriptQaDetails" class="journals-details" ontoggle="if (this.open) window.refreshManuscriptQa?.()">
-            <summary data-i18n="qa.title">Visual QA of the manuscript</summary>
-            <p class="qa-sub" data-i18n="qa.sub">Measured on the compiled PDF after every compile: text past the text block, figure and table text below 0.70 times the body size, and Overfull boxes.</p>
-            <div id="manuscriptQaPanel"></div>
-          </details>
-
+          <!-- The PDF viewer, in Caztor's place when the LaTeX editor is off or cannot run -->
+          <div id="legacyPdfViewer">
           <div class="pdf-viewer-topbar">
             <div class="pdf-topbar__left">
               <strong class="pdf-doc-title">📄 main.pdf</strong>
@@ -3848,7 +4319,6 @@
                 </div>
               </div>
 
-              <button class="btn btn--sm" id="btnAuditAi" onclick="openStyleRedundancyPanel()" title="Score the writing style and redundancy of the manuscript, 0 to 100, by section" data-i18n-attr="title:pdf.auditAiTitle" data-i18n="pdf.auditAi">✍️ Style &amp; redundancy</button>
               <button class="btn btn--sm" onclick="toggleNativeViewer()" id="btnToggleNative" title="Switch between PDF.js and the browser's native viewer" data-i18n-attr="title:pdf.toggleViewerTitle">Native Viewer</button>
               <a href="/api/pdf" download class="btn btn--sm" title="Download the compiled main.pdf" data-i18n-attr="title:pdf.downloadTitle" data-i18n="pdf.download">⬇ Download</a>
             </div>
@@ -3863,12 +4333,41 @@
             <div id="pdfPagesStack" class="pdf-pages-stack">
               <!-- Continuous vertical multi-page rendering -->
             </div>
-            <iframe id="pdfNativeIframe" class="iframe-viewer" src="about:blank" style="display: none; height: 850px; width: 100%;"></iframe>
+            <iframe id="pdfNativeIframe" class="iframe-viewer" src="about:blank" style="display: none; width: 100%;"></iframe>
           </div>
+          </div>
+
+          <details id="paperReviewDetails" class="journals-details" open ontoggle="if (this.open) window.refreshPaperReview?.()">
+            <summary data-i18n="review.title">Final judge (paper-reviewer)</summary>
+            <div id="paperReviewPanel"></div>
+          </details>
+
+          <details id="journalsDetails" class="journals-details" ontoggle="if (this.open) window.refreshJournalsPanel?.()">
+            <summary data-i18n="journals.title">Suggested journals</summary>
+            <div id="journalsPanel"></div>
+          </details>
+
+          <details id="translationDetails" class="journals-details" ontoggle="if (this.open) window.refreshTranslationPanel?.()">
+            <summary data-i18n="translation.title">Manuscript version (English or Spanish)</summary>
+            <div id="translationPanel"></div>
+          </details>
+
+          <details id="manuscriptQaDetails" class="journals-details" ontoggle="if (this.open) window.refreshManuscriptQa?.()">
+            <summary data-i18n="qa.title">Visual QA of the manuscript</summary>
+            <p class="qa-sub" data-i18n="qa.sub">Measured on the compiled PDF after every compile: text past the text block, figure and table text below 0.70 times the body size, and Overfull boxes.</p>
+            <div id="manuscriptQaPanel"></div>
+          </details>
+
         </div>
 
         <!-- Right column: unified change-control panel -->
         <aside class="pdf-control-panel" id="pdfControlPanel" aria-label="Change control panel" data-i18n-attr="aria-label:changes.panelLabel">
+          <!-- Collapsed, the panel is this handle: it opens the panel and keeps the pending marks in view -->
+          <button type="button" class="control-panel__handle" id="changeControlHandle" onclick="setChangeControlOpen(true)" aria-controls="pdfControlPanel" aria-expanded="false" title="Open the Change Control panel" data-i18n-attr="title:changes.expand">
+            <span class="control-panel__handle-icon" aria-hidden="true">✎</span>
+            <span class="control-panel__handle-label" data-i18n="changes.title">Change Control</span>
+            <span class="badge badge--info control-panel__handle-count" id="changeControlHandleCount" title="Pending Marks" data-i18n-attr="title:changes.pending">0</span>
+          </button>
           <div class="control-panel__header">
             <div class="control-panel__title">
               <div>
@@ -3877,6 +4376,7 @@
               </div>
             </div>
             <span class="badge badge--ok" id="panelStatusBadge" data-i18n="changes.active">ACTIVE</span>
+            <button type="button" class="control-panel__collapse" onclick="setChangeControlOpen(false)" aria-controls="pdfControlPanel" title="Collapse the Change Control panel" data-i18n-attr="title:changes.collapse">⟩</button>
           </div>
 
           <!-- 1. Editorial action buttons -->
@@ -4213,24 +4713,114 @@
     </div>
   </footer>
 
+  <!-- The PDF tab's decisions, free of the DOM (tests/command-center-pdf-tab.test.mjs runs this block in node). -->
+  <script id="pdfTabLogic">
+    window.pdfTabLogic = (function () {
+      'use strict';
+      // The Change Control panel's state per mode, kept in this browser: 'open' or 'collapsed'.
+      const PANEL_KEY = 'papersmith.changeControl.';
+      // The board report's details, kept in this browser: 'open' or 'collapsed' (the default).
+      const BOARD_KEY = 'papersmith.boardStatus';
+      // A ready Caztor frame is not asked for again on a tab visit sooner than this.
+      const CAZTOR_RECHECK_MS = 60000;
+
+      function read(store, key) {
+        try { return store ? store.getItem(key) : null; } catch (_) { return null; }
+      }
+      function write(store, key, value) {
+        try { if (store) store.setItem(key, value); } catch (_) { /* storage blocked: this visit only */ }
+      }
+
+      // Collapsed by default in the editor (its marks act on the viewer's PDF), open in the viewer.
+      function panelOpen(store, mode) {
+        const saved = read(store, PANEL_KEY + mode);
+        if (saved === 'open') return true;
+        if (saved === 'collapsed') return false;
+        return mode !== 'editor';
+      }
+      function rememberPanel(store, mode, open) {
+        write(store, PANEL_KEY + mode, open ? 'open' : 'collapsed');
+      }
+
+      function boardOpen(store) {
+        return read(store, BOARD_KEY) === 'open';
+      }
+      function rememberBoard(store, open) {
+        write(store, BOARD_KEY, open ? 'open' : 'collapsed');
+      }
+
+      // The frame's address: Caztor's page with the per-launch key when the dashboard has one.
+      function caztorFrameUrl(state) {
+        const url = String((state && state.url) || '');
+        if (!state || !state.key) return url;
+        return `${url.replace(/\/+$/, '')}/?k=${encodeURIComponent(state.key)}`;
+      }
+
+      // Caztor's routes sit under /api/terminal, the path the terminal login cookie is scoped to.
+      const CAZTOR_API = '/api/terminal/caztor';
+      const CAZTOR_STOP_API = '/api/terminal/caztor/stop';
+
+      // The answer of POST /api/terminal/caztor as a state: TERMINAL_LOGIN_REQUIRED (403) is a page the
+      // terminal access link has not opened yet; anything else that is not an object is a failure.
+      function caztorReply(status, body) {
+        if (body && body.error === 'TERMINAL_LOGIN_REQUIRED') {
+          return { available: false, locked: true, reason: String(body.reason || '') };
+        }
+        if (!body || typeof body !== 'object') return { available: false, reason: `HTTP ${status}` };
+        return body;
+      }
+
+      // Whether a visit to the tab asks for Caztor again: always when forced (a page load, the switch
+      // turned on, an activation), when no instance runs in the frame, and otherwise once per period,
+      // so a Caztor that died is still restarted.
+      function shouldAskCaztor(opts) {
+        const o = opts || {};
+        if (o.force || !o.active || !o.frameInstance) return true;
+        return (o.now || 0) - (o.askedAt || 0) >= (o.recheckMs || CAZTOR_RECHECK_MS);
+      }
+
+      // The 5 s fallback poll of /api/status: never while the page is hidden; otherwise while the
+      // live channel is down, or after 30 s without a status.
+      function statusPollDue(opts) {
+        const o = opts || {};
+        if (o.hidden) return false;
+        return !o.connected || (o.now || 0) - (o.lastStatusAt || 0) > 30000;
+      }
+
+      // The frame's watch and the reachability probe run only for a visible page and a frame not ready.
+      function caztorTimersMayRun(opts) {
+        const o = opts || {};
+        return !o.hidden && !o.ready && Boolean(o.wanted);
+      }
+
+      return {
+        PANEL_KEY, BOARD_KEY, CAZTOR_RECHECK_MS, CAZTOR_API, CAZTOR_STOP_API,
+        panelOpen, rememberPanel, boardOpen, rememberBoard,
+        caztorFrameUrl, caztorReply, shouldAskCaztor, statusPollDue, caztorTimersMayRun,
+      };
+    })();
+  </script>
+
   <script>
     // Shown only until /api/status answers; built on demand so it follows the language.
     const fallbackPhases = () => [
       { id: "Fase 1", name: t('phases.fallback.1.name'), status: "PENDING", progress: 0.0, agent: "papersmith-cli & harness", gate: "G-ENV", desc: t('phases.fallback.1.desc'), tools: ["bash", "read", "write"], outputs: ["papersmith.yaml", ".papersmith/"] },
       { id: "Fase 2", name: t('phases.fallback.2.name'), status: "PENDING", progress: 0.0, agent: "sota-scout & sota-grapher", gate: "G-SOTA", desc: t('phases.fallback.2.desc'), tools: ["read", "write", "mcp"], outputs: ["sota-pool/atlas.json", "sota-pool/atlas.html"] },
       { id: "Fase 3", name: t('phases.fallback.3.name'), status: "PENDING", progress: 0.0, agent: "paper-ingestion", gate: "G-INGEST", desc: t('phases.fallback.3.desc'), tools: ["read", "write", "bash"], outputs: ["guidance/reference-papers/", "paper/refs.bib"] },
-      { id: "Fase 4", name: t('phases.fallback.4.name'), status: "PENDING", progress: 0.0, agent: "deliberation-publish & mathematical-tutor", gate: "G-PROP", desc: t('phases.fallback.4.desc'), tools: ["read", "write", "deliberate"], outputs: ["proposals/"] },
+      { id: "Fase 4", name: t('phases.fallback.4.name'), status: "PENDING", progress: 0.0, agent: "deliberation-publish & math-tutor", gate: "G-PROP", desc: t('phases.fallback.4.desc'), tools: ["read", "write", "deliberate"], outputs: ["proposals/"] },
       { id: "Fase 5", name: t('phases.fallback.5.name'), status: "PENDING", progress: 0.0, agent: "experimental-deliberation & experimental-validation", gate: "G-EXP-POC", desc: t('phases.fallback.5.desc'), tools: ["read", "write", "validate"], outputs: ["experiments/"] },
-      { id: "Fase 6", name: t('phases.fallback.6.name'), status: "PENDING", progress: 0.0, agent: "contract-auditor & scaffold-builder", gate: "G-SCAFFOLD", desc: t('phases.fallback.6.desc'), tools: ["read", "write"], outputs: ["paper/main.tex", "sections/*.md"] },
-      { id: "Fase 7", name: t('phases.fallback.7.name'), status: "PENDING", progress: 0.0, agent: "declarations-recorder", gate: "G-DECLARATIONS", desc: t('phases.fallback.7.desc'), tools: ["read", "write"], outputs: ["paper/main.tex (declarations)"] },
-      { id: "Fase 8", name: t('phases.fallback.8.name'), status: "PENDING", progress: 0.0, agent: "redactor & style-sampler", gate: "G-WRITING", desc: t('phases.fallback.8.desc'), tools: ["read", "write", "substitute"], outputs: ["paper/main.tex", "sections/"] },
-      { id: "Fase 9", name: t('phases.fallback.9.name'), status: "PENDING", progress: 0.0, agent: "diagram-author & figure-auditor", gate: "G-FIGURES", desc: t('phases.fallback.9.desc'), tools: ["read", "write", "latexmk"], outputs: ["paper/Figures/"] },
-      { id: "Fase 10", name: t('phases.fallback.10.name'), status: "PENDING", progress: 0.0, agent: "latex-compiler", gate: "G-PDF", desc: t('phases.fallback.10.desc'), tools: ["read", "bash"], outputs: ["paper/main.pdf"] },
-      { id: "Fase 11", name: t('phases.fallback.11.name'), status: "PENDING", progress: 0.0, agent: "audit-report & gate-checker", gate: "G-AUDIT", desc: t('phases.fallback.11.desc'), tools: ["read", "bash"], outputs: [".papersmith/audit.json"] }
+      { id: "Fase 6", name: t('phases.fallback.6.name'), status: "PENDING", progress: 0.0, agent: "paper-writing (skeleton)", gate: "G-SCAFFOLD", desc: t('phases.fallback.6.desc'), tools: ["read", "write"], outputs: ["paper/main.tex", "sections/*.md"] },
+      { id: "Fase 7", name: t('phases.fallback.7.name'), status: "PENDING", progress: 0.0, agent: "paper-writing (mark) & insumos-observer", gate: "G-DECLARATIONS", desc: t('phases.fallback.7.desc'), tools: ["read", "write"], outputs: ["paper/main.tex (declarations)"] },
+      { id: "Fase 8", name: t('phases.fallback.8.name'), status: "PENDING", progress: 0.0, agent: "redactor, contract-auditor & section-grounding-auditor", gate: "G-WRITING", desc: t('phases.fallback.8.desc'), tools: ["read", "write", "substitute"], outputs: ["paper/main.tex", "sections/"] },
+      { id: "Fase 9", name: t('phases.fallback.9.name'), status: "PENDING", progress: 0.0, agent: "diagram-author, figure-auditor & figure-visual-reviewer", gate: "G-FIGURES", desc: t('phases.fallback.9.desc'), tools: ["read", "write", "latexmk"], outputs: ["paper/Figures/"] },
+      { id: "Fase 10", name: t('phases.fallback.10.name'), status: "PENDING", progress: 0.0, agent: "pdflatex", gate: "G-PDF", desc: t('phases.fallback.10.desc'), tools: ["read", "bash"], outputs: ["paper/main.pdf"] },
+      { id: "Fase 11", name: t('phases.fallback.11.name'), status: "PENDING", progress: 0.0, agent: "audit-report & smith audit", gate: "G-AUDIT", desc: t('phases.fallback.11.desc'), tools: ["read", "bash"], outputs: [".papersmith/audit.json"] }
     ];
 
     let currentStatus = null;
     let activeTab = 'flow';
+    // The server's live channel (`/api/events`), see startLiveChannel().
+    const liveChannel = { connected: false, everConnected: false, lastStatusAt: 0, timer: null, changed: [], missed: false };
 
     // The theme button names the theme it switches to.
     function renderThemeButton() {
@@ -4256,6 +4846,8 @@
           if (doc && doc.documentElement && doc.URL !== 'about:blank') doc.documentElement.setAttribute('data-theme', theme);
         } catch (_) { /* another origin keeps its own theme */ }
       });
+      // Caztor runs on another origin: it gets the theme as a message.
+      sendThemeToCaztor(theme);
     }
 
     function toggleTheme() {
@@ -4273,19 +4865,85 @@
     renderThemeButton();
     syncFrameThemes(savedTheme);
 
+    // A tab the workspace's paper line hides (data-kinds) opens the pipeline instead.
+    function visibleTab(tabId) {
+      const kind = document.body.dataset.paperKind;
+      const btn = Array.from(document.querySelectorAll('.tab-nav__btn')).find(b => b.getAttribute('onclick')?.includes(`'${tabId}'`));
+      const kinds = btn?.dataset.kinds;
+      return kind && kinds && !kinds.split(/\s+/).includes(kind) ? 'pipeline' : tabId;
+    }
+
+    // The views only the experimental line uses (the SOTA constellation, the
+    // novelty graph) are hidden under any other line's board.
+    function experimentalViewsHidden() {
+      const line = document.body.dataset.paperKind;
+      return Boolean(line) && line !== 'experimental';
+    }
+
+    // Hides, under the board in view, every view whose data-kinds does not
+    // list it, for any registered line (an adopted sheet: no DOM change).
+    let paperKindSheet = null;
+    function applyPaperKindRule(line) {
+      try {
+        if (!paperKindSheet) {
+          paperKindSheet = new CSSStyleSheet();
+          document.adoptedStyleSheets = [...document.adoptedStyleSheets, paperKindSheet];
+        }
+        const name = CSS.escape(line);
+        paperKindSheet.replaceSync(`body[data-paper-kind="${name}"] [data-kinds]:not([data-kinds~="${name}"]) { display: none !important; }`);
+      } catch (_) { /* the static rules still cover the experimental and review lines */ }
+    }
+
+    // The paper line of the workspace (/api/status paper_kind), read on every
+    // poll: `smith kind set` can change it while the dashboard runs. The page
+    // shows the line's board: board_kind when the line has none of its own
+    // (the experimental one, under a notice).
+    function applyPaperKind(kind) {
+      const line = (window.currentStatus && window.currentStatus.board_kind) || kind || 'experimental';
+      if (document.body.dataset.paperKind === line) return;
+      document.body.dataset.paperKind = line;
+      applyPaperKindRule(line);
+      if (experimentalViewsHidden() && (currentGraphKind === 'atlas' || currentGraphKind === 'novelty')) {
+        if (graphFramePath() === 'blank') currentGraphKind = 'cited';
+        else switchGraph('cited');
+      }
+      // Either line may hide the tab in view (the Review tab is the review line's).
+      if (visibleTab(activeTab) !== activeTab) navigateTab(activeTab);
+    }
+
+    // A line with no board of its own (/api/status board_notice): a visible
+    // notice above the panes; nothing is added to the page otherwise.
+    function applyBoardNotice(data) {
+      let note = document.getElementById('boardNotice');
+      if (!data.board_notice) {
+        if (note) note.remove();
+        return;
+      }
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'boardNotice';
+        note.className = 'board-notice';
+        note.setAttribute('role', 'status');
+        document.querySelector('main')?.before(note);
+      }
+      note.textContent = t('board.noBoard', { kind: data.paper_kind || '' });
+    }
+
     function navigateTab(tabId) {
+      tabId = visibleTab(tabId);
       activeTab = tabId;
       window.location.hash = `#${tabId}`;
       document.querySelectorAll('.tab-nav__btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       
-      const targetBtn = Array.from(document.querySelectorAll('.tab-nav__btn')).find(b => b.getAttribute('onclick')?.includes(tabId));
+      // Matched by the quoted id: 'review' is a substring of 'preview'.
+      const targetBtn = Array.from(document.querySelectorAll('.tab-nav__btn')).find(b => b.getAttribute('onclick')?.includes(`'${tabId}'`));
       if (targetBtn) targetBtn.classList.add('active');
       const targetPane = document.getElementById(`pane-${tabId}`);
       if (targetPane) targetPane.classList.add('active');
 
       if (tabId === 'preview') {
-        ensurePdfLoaded();
+        openPdfWorkspace();
         if (document.getElementById('journalsDetails')?.open) window.refreshJournalsPanel?.();
       }
       // The 3D views load the first time their tab is shown, not with the page.
@@ -4305,6 +4963,21 @@
       }
       if (tabId === 'novelty') {
         window.refreshNoveltyPanel?.();
+      }
+      if (tabId === 'papertype') {
+        window.refreshPaperTypePanel?.();
+      }
+      if (tabId === 'idea') {
+        window.refreshIdeaPanel?.();
+      }
+      if (tabId === 'review') {
+        window.refreshReviewPanel?.();
+      }
+      if (tabId === 'revisions') {
+        window.refreshRevisionsPanel?.();
+      }
+      if (tabId === 'study') {
+        window.refreshStudyPanel?.();
       }
       if (tabId === 'novelty') window.showManuscriptGraph?.();
       else window.hideManuscriptGraph?.();
@@ -4562,6 +5235,8 @@
     });
 
     function switchGraph(kind) {
+      // The SOTA constellation and the novelty graph belong to the experimental line.
+      if (experimentalViewsHidden() && (kind === 'atlas' || kind === 'novelty')) kind = 'cited';
       currentGraphKind = kind;
       clearAtlasSelection();
       const btnAtlas = document.getElementById('btnGraphAtlas');
@@ -4900,6 +5575,8 @@
     async function jumpToPdfPage(pageNum) {
       closeDrawer();
       navigateTab('preview');
+      // A page jump needs the viewer: it covers the LaTeX editor, with a way back.
+      peekPdfViewer();
       await ensurePdfLoaded();
       setTimeout(() => {
         scrollToPdfPage(pageNum || 1);
@@ -5704,14 +6381,38 @@
     let lastStatusSignature = '';
     let initialArtifactLoaded = false;
 
+    // The release badge: shown only while /api/status carries `update` (a newer
+    // papersmith-ai on PyPI, read by the server from the CLI's daily cache).
+    function renderUpdateBadge(update) {
+      const badge = document.getElementById('updateBadge');
+      if (!badge) return;
+      if (!update || !update.latest) {
+        badge.hidden = true;
+        badge.textContent = '';
+        badge.removeAttribute('title');
+        return;
+      }
+      badge.textContent = t('update.badge', { latest: update.latest });
+      badge.title = t('update.title', {
+        latest: update.latest, installed: update.installed,
+        command: update.command, workspace: update.workspace_command || 'smith upgrade',
+      });
+      badge.hidden = false;
+    }
+    document.addEventListener('languagechange', () => renderUpdateBadge(currentStatus && currentStatus.update));
+
     async function loadStatus() {
       if (document.hidden) return; // No polling while the tab is in the background
       try {
         const res = await fetch('/api/status');
         if (!res.ok) return;
         const data = await res.json();
+        liveChannel.lastStatusAt = Date.now();
         currentStatus = data;
+        renderUpdateBadge(data.update);
         window.currentStatus = data;
+        applyPaperKind(data.paper_kind);
+        applyBoardNotice(data);
         if (window.phaseRuns) window.phaseRuns.onStatus(data);
         refreshDrawerStatus(data);
 
@@ -5729,6 +6430,10 @@
           totals: data.totals,
           gates: data.gates,
           fases: (data.fases || []).map(f => `${f.id}:${f.status}:${f.progress}:${f.unlocked}:${(f.evidence || []).map(e => e.count + '@' + e.mtime).join(',')}`),
+          // Subphases and stepper steps move without the phase's own status
+          // moving, so they belong to the signature too.
+          sub: (data.fases || []).map(f => JSON.stringify([f.subfases || null, f.steps || null])),
+          proposal: data.active_proposal || null,
           artifacts: (data.artifacts || []).map(a => `${a.rel_path}:${a.size_kb}`),
           sec_count: (data.sections || []).length,
           tel_count: (data.telemetria || []).length
@@ -5781,7 +6486,7 @@
           <div class="totals__chip">${t('totals.words', { n: `<strong>${totals.total_words?.toLocaleString() || 0}</strong>` })}</div>
           <div class="totals__chip">${t('totals.bibtex', { n: `<strong>${totals.bibtex_entries || 0}</strong>` })}</div>
           <div class="totals__chip"><strong>${totals.gates_passed || 0}/${totals.gates_total || 10}</strong> gates</div>
-          <div class="totals__chip"><strong>${totals.total_tokens || '0'}</strong> tokens</div>
+          <div class="totals__chip"><strong>${(data.telemetria || []).some(r => r.tokens != null) ? (totals.total_tokens || '0') : '—'}</strong> tokens</div>
           <div class="totals__chip">${t('totals.pdfPages', { n: `<strong>${totals.pdf_pages || 0}</strong>` })}</div>
         `;
 
@@ -5966,22 +6671,26 @@
         // Render Telemetry
         const teleTbody = document.getElementById('telemetryTableBody');
         teleTbody.innerHTML = '';
-        document.getElementById('teleTotalTokens').textContent = totals.total_tokens || '0';
-        document.getElementById('teleTotalTools').textContent = totals.total_tool_uses?.toLocaleString() || '0';
-        document.getElementById('telePhasesMeasured').textContent = (data.telemetria || []).length;
+        // Only a row that carries numbers was measured; with none, the totals show a dash.
+        const measuredRows = (data.telemetria || []).filter(r => r.tokens != null);
+        document.getElementById('teleTotalTokens').textContent = measuredRows.length ? (totals.total_tokens || '0') : '—';
+        document.getElementById('teleTotalTools').textContent = measuredRows.length ? (totals.total_tool_uses?.toLocaleString() || '0') : '—';
+        document.getElementById('telePhasesMeasured').textContent = measuredRows.length;
         
         (data.telemetria || []).forEach(row => {
           const tr = document.createElement('tr');
           const tokVal = Number(row.tokens);
-          const tokDisplay = !isNaN(tokVal) ? tokVal.toLocaleString() : row.tokens;
+          // A row without numbers (the review steps) shows a dash and says why.
+          const noData = row.tokens == null;
+          const tokDisplay = noData ? '—' : (!isNaN(tokVal) ? tokVal.toLocaleString() : row.tokens);
           tr.innerHTML = `
-            <td><strong>${row.fase}</strong></td>
+            <td><strong>${row.fase}</strong>${row.note ? `<div style="color: var(--text-dim); font-size: 0.72rem;">${escapeHtml(row.note)}</div>` : ''}</td>
             <td><code>${row.gate}</code></td>
             <td><span class="badge badge--ok">${row.veredicto}</span></td>
             <td>${row.fecha}</td>
             <td><strong>${tokDisplay}</strong></td>
-            <td>${row.tool_uses}</td>
-            <td>${row.duracion}</td>
+            <td>${row.tool_uses == null ? '—' : row.tool_uses}</td>
+            <td>${row.duracion == null ? '—' : row.duracion}</td>
           `;
           teleTbody.appendChild(tr);
         });
@@ -6022,13 +6731,18 @@
     // The venue whose compiled PDF is shown instead of the canonical one
     // (journals-panel.js toggles it); null shows paper/main.pdf.
     let pdfVenueSlug = null;
+    // The translation shown instead (translation-panel.js toggles it): 'es'
+    // shows paper/translations/es/main.pdf; null keeps the English manuscript.
+    let pdfTranslation = null;
     function pdfUrl(query) {
-      const url = `/api/pdf?${query}${pdfVenueSlug ? `&venue=${encodeURIComponent(pdfVenueSlug)}` : ''}`;
+      const url = `/api/pdf?${query}${pdfVenueSlug ? `&venue=${encodeURIComponent(pdfVenueSlug)}` : ''}`
+        + `${!pdfVenueSlug && pdfTranslation ? `&translation=${encodeURIComponent(pdfTranslation)}` : ''}`;
       // The read-only snapshot (snapshot.js) maps it to its file; live, unchanged.
       return window.psRewrite ? window.psRewrite(url) : url;
     }
     function setPdfVenue(slug) {
       pdfVenueSlug = slug || null;
+      if (pdfVenueSlug) pdfTranslation = null;
       const direct = document.getElementById('linkPdfDirect');
       if (direct) direct.href = pdfVenueSlug ? `/api/pdf?venue=${encodeURIComponent(pdfVenueSlug)}` : '/api/pdf';
       const title = document.querySelector('.pdf-doc-title');
@@ -6036,8 +6750,29 @@
       const native = document.getElementById('pdfNativeIframe');
       if (native && isNativePdfViewer) native.src = pdfUrl(`t=${Date.now()}`);
       if (pdfDoc) initPdfViewer(true);
+      // Only the viewer shows a journal version: it covers the LaTeX editor, with a way back.
+      if (pdfVenueSlug) showViewerOverEditor();
     }
     window.setPdfVenue = setPdfVenue;
+    function setPdfTranslation(lang) {
+      pdfTranslation = lang || null;
+      // One alternative document at a time: the translation replaces a venue view.
+      if (pdfTranslation) pdfVenueSlug = null;
+      const direct = document.getElementById('linkPdfDirect');
+      if (direct) direct.href = pdfTranslation ? `/api/pdf?translation=${encodeURIComponent(pdfTranslation)}` : '/api/pdf';
+      const title = document.querySelector('.pdf-doc-title');
+      if (title) title.textContent = pdfTranslation ? `📄 translations/${pdfTranslation}/main.pdf` : '📄 main.pdf';
+      const native = document.getElementById('pdfNativeIframe');
+      if (native && isNativePdfViewer) native.src = pdfUrl(`t=${Date.now()}`);
+      if (pdfDoc) initPdfViewer(true);
+      // Only the viewer shows a translation: it covers the LaTeX editor, with a way back.
+      if (pdfTranslation) showViewerOverEditor();
+    }
+    window.setPdfTranslation = setPdfTranslation;
+    // Brings the viewer into sight when it just replaced the LaTeX editor (the panel asking sits below).
+    function showViewerOverEditor() {
+      if (peekPdfViewer()) document.getElementById('pdfTabToolbar')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
 
     let currentSelectedText = '';
     let currentSelectedPage = 1;
@@ -6064,7 +6799,7 @@
       const iframe = document.getElementById('pdfNativeIframe');
       iframe.style.display = 'block';
       if (iframe.getAttribute('src') === 'about:blank') iframe.src = `/api/pdf?t=${Date.now()}`;
-      if (pdfVenueSlug) iframe.src = pdfUrl(`t=${Date.now()}`);
+      if (pdfVenueSlug || pdfTranslation) iframe.src = pdfUrl(`t=${Date.now()}`);
     }
 
     function ensurePdfLoaded() {
@@ -6087,8 +6822,10 @@
       const previous = lastPdfToken;
       lastPdfToken = token;
       if (previous === null) { loadedPdfToken = token; return; }
-      // The token follows the canonical build; the venue view reloads when it is toggled.
-      if (pdfVenueSlug) return;
+      // The token follows the canonical build; the venue and translation views reload when toggled.
+      if (pdfVenueSlug || pdfTranslation) return;
+      // Caztor shows the PDF it compiles itself (the viewer shown over it reloads as usual).
+      if (caztorShown()) return;
       if (!token || token === loadedPdfToken) return;
       const native = document.getElementById('pdfNativeIframe');
       if (native && isNativePdfViewer) native.src = `/api/pdf?v=${token}`;
@@ -6484,8 +7221,15 @@
         }
         const quickEl = document.getElementById('selectionActionsQuick');
         if (quickEl) quickEl.style.display = 'flex';
+        showSelectionCard(text, currentSelectedPage);
+      }
+    }
 
-        // Update the selection card in the side change-control panel
+    // The selection card of the side change-control panel.
+    function showSelectionCard(text, page) {
+        // A selection made while the panel is collapsed shows on its handle.
+        const handle = document.getElementById('changeControlHandle');
+        if (handle && document.getElementById('pdfControlPanel')?.classList.contains('is-collapsed')) handle.classList.add('has-selection');
         const emptyState = document.getElementById('selectionEmptyState');
         const activeState = document.getElementById('selectionActiveState');
         const quoteEl = document.getElementById('selectedQuoteText');
@@ -6495,7 +7239,7 @@
         if (emptyState) emptyState.style.display = 'none';
         if (activeState) activeState.style.display = 'flex';
         if (quoteEl) quoteEl.textContent = `"${text}"`;
-        if (pageBadge) pageBadge.textContent = t('pdf.pageShort', { page: currentSelectedPage });
+        if (pageBadge) pageBadge.textContent = t('pdf.pageShort', { page });
         if (countEl) {
           const words = text.split(/\s+/).filter(Boolean).length;
           countEl.textContent = words === 1 ? t('pdf.oneWord') : t('pdf.words', { n: words });
@@ -6504,7 +7248,6 @@
         if (riskBadge) riskBadge.style.display = 'none';
         const clichesEl = document.getElementById('selectionAiCliches');
         if (clichesEl) clichesEl.style.display = 'none';
-      }
     }
 
     function clearSelectionNotice() {
@@ -6525,6 +7268,7 @@
         if (riskBadge) riskBadge.style.display = 'none';
         const clichesEl = document.getElementById('selectionAiCliches');
         if (clichesEl) clichesEl.style.display = 'none';
+        document.getElementById('changeControlHandle')?.classList.remove('has-selection');
       }
     }
 
@@ -6581,6 +7325,11 @@
     }
 
     function renderStyleRedundancy(data) {
+      // A manuscript with no written blocks has no score: say so instead of printing "undefined".
+      if (!Number.isFinite(data.score)) {
+        return `<p class="exp-empty">${t('styleRedundancy.noScore', { blocks: data.blocks_analyzed || 0 })}</p>
+          <p style="font-size: 0.78rem; color: var(--text-dim);">${t('styleRedundancy.scale')}</p>`;
+      }
       const band = styleBand(data.score);
       const sections = (data.sections || []).map(s => `
         <li style="margin-bottom: 0.55rem;">
@@ -6603,7 +7352,7 @@
         </div>
         ${styleBar(data.score)}
         <p style="font-size: 0.78rem; color: var(--text-dim);">${t('styleRedundancy.scale')}</p>
-        <p style="font-size: 0.8rem; color: var(--text-secondary);">${t('styleRedundancy.summary', { blocks: data.blocks_analyzed, redundancy: data.redundancy_count })}</p>
+        <p style="font-size: 0.8rem; color: var(--text-secondary);">${t('styleRedundancy.summary', { blocks: data.blocks_analyzed || 0, redundancy: data.redundancy_count || 0 })}</p>
         <h4 style="margin: 0.8rem 0 0.4rem; font-size: 0.9rem; color: var(--accent);">${t('styleRedundancy.sections')}</h4>
         <ul style="list-style: none; padding: 0; margin: 0;">${sections || `<li class="exp-empty">${t('styleRedundancy.noSections')}</li>`}</ul>
         <h4 style="margin: 0.8rem 0 0.4rem; font-size: 0.9rem; color: var(--accent);">${t('styleRedundancy.findings')}</h4>
@@ -6713,7 +7462,7 @@
 
     // Keyboard shortcuts for instant page navigation
     document.addEventListener('keydown', (e) => {
-      if (activeTab !== 'preview') return;
+      if (activeTab !== 'preview' || caztorShown()) return;
       const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea') return;
 
@@ -7103,6 +7852,11 @@
       if (sidebarBadge) sidebarBadge.textContent = count;
       const btnBadge = document.getElementById('sidebarBtnCount');
       if (btnBadge) btnBadge.textContent = count;
+      // The pending marks stay in view with the Change Control panel collapsed.
+      ['toolbarMarksCount', 'changeControlHandleCount'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = count;
+      });
 
       updateUnmarkControlsUI();
 
@@ -7200,9 +7954,18 @@
         }
 
         // Execution successful
+        const executed = queuedAnnotations;
         queuedAnnotations = [];
         selectedAnnotIds.clear();
         renderAnnotationsTray();
+
+        // With Caztor, the annotations become a message in its chat box, for the operator to send.
+        if (caztorActive() && sendToCaztorChat(annotationsPrompt(executed))) {
+          showToast(t('annot.sentToChat', { n: executed.length }));
+          loadExecutionHistory();
+          loadStatus();
+          return;
+        }
 
         // Populate summary modal
         const s = result.summary || {};
@@ -7257,6 +8020,455 @@
       } catch (e) {
         console.warn("Error loading the annotation history:", e);
       }
+    }
+
+    // ---- Caztor: the LaTeX editor of this tab, a sidecar the dashboard starts (caztor.py) ----
+    let caztorState = null;
+    let caztorOrigin = null;
+    let caztorRequest = null;
+    // When the dashboard last asked for Caztor (POST /api/terminal/caztor): see pdfTabLogic.shouldAskCaztor.
+    let caztorAskedAt = 0;
+    // The frame key the frame was loaded with: a new key (or instance) loads the frame again.
+    let caztorFrameKey = '';
+    // The viewer shown over a running Caztor (a journal version, a translation, a page jump); the
+    // toolbar's "Back to the LaTeX editor" returns to it.
+    let pdfViewerPeek = false;
+    // The frame's watch: Caztor says `caztor:ready` once its page loads. A frame that stays silent (the server
+    // died, the port was not reachable yet, or Caztor refused this origin) asks for Caztor again and reloads.
+    const CAZTOR_READY_SECONDS = 12;
+    const CAZTOR_RETRIES = 2;
+    let caztorReady = false;
+    let caztorRetries = 0;
+    let caztorWatch = null;
+    // A watch that came due while the page was hidden starts again when the page is shown.
+    let caztorWatchPaused = false;
+
+    function whenVisible() {
+      if (!document.hidden) return Promise.resolve();
+      return new Promise((resolve) => {
+        const shown = () => {
+          if (document.hidden) return;
+          document.removeEventListener('visibilitychange', shown);
+          resolve();
+        };
+        document.addEventListener('visibilitychange', shown);
+      });
+    }
+
+    // A server just started can take a moment to be reachable from this browser (an SSH tunnel or the WSL
+    // relay notices a new port late): the frame loads once a request reaches it, so the browser never shows
+    // its "refused to connect" page. A tunnel that never reaches it still loads the frame, and the watch retries.
+    // The probe stops once the frame no longer wants this address (`still`), and waits while the page is hidden.
+    const CAZTOR_PROBE_SECONDS = 20;
+    async function waitUntilReachable(url, still) {
+      let deadline = Date.now() + CAZTOR_PROBE_SECONDS * 1000;
+      while (Date.now() < deadline) {
+        if (still && !still()) return false;
+        if (document.hidden) {
+          const left = deadline - Date.now();
+          await whenVisible();
+          deadline = Date.now() + left;
+          continue;
+        }
+        try {
+          await fetch(url, { mode: 'no-cors', cache: 'no-store' });
+          return true;
+        } catch (_) {
+          await new Promise((resolve) => setTimeout(resolve, 250));
+        }
+      }
+      return false;
+    }
+
+    function showCaztorLoading(shown) {
+      const loading = document.getElementById('caztorLoading');
+      if (loading) loading.hidden = !shown;
+    }
+
+    // The notice under the toolbar; `activate` adds the CLI assistant's Activate button (terminal access).
+    function showCaztorNotice(text, options) {
+      const notice = document.getElementById('caztorNotice');
+      if (!notice) return;
+      notice.textContent = text;
+      notice.hidden = false;
+      if (!(options && options.activate) || typeof window.smithTerminalActivate !== 'function') return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn--xs';
+      button.textContent = t('cli.activateButton');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const info = await window.smithTerminalActivate();
+          if (info && info.authorized) await openPdfWorkspace({ force: true });
+        } catch (_) { /* the CLI assistant says why in its own status line */ }
+        button.disabled = false;
+      });
+      notice.append(' ', button);
+    }
+
+    function watchCaztorFrame() {
+      clearTimeout(caztorWatch);
+      caztorReady = false;
+      caztorWatchPaused = false;
+      caztorWatch = setTimeout(() => {
+        caztorWatch = null;
+        if (caztorReady || !caztorEnabled() || !caztorActive()) return;
+        // A browser may hold back a hidden page's frame: its silence counts once the page is shown again.
+        if (!pdfTabLogic.caztorTimersMayRun({ hidden: document.hidden, ready: caztorReady, wanted: true })) {
+          caztorWatchPaused = true;
+          return;
+        }
+        if (caztorRetries >= CAZTOR_RETRIES) {
+          showCaztorLoading(false);
+          showCaztorNotice(t('caztor.noAnswer'));
+          return;
+        }
+        caztorRetries += 1;
+        document.getElementById('caztorFrame').dataset.instance = '';
+        openPdfWorkspace({ force: true });
+      }, CAZTOR_READY_SECONDS * 1000);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || !caztorWatchPaused) return;
+      caztorWatchPaused = false;
+      if (!caztorReady && caztorEnabled() && caztorActive()) watchCaztorFrame();
+    });
+
+    function caztorActive() {
+      return !!(caztorState && caztorState.available && caztorOrigin);
+    }
+    // Caztor on screen: running, and not covered by the viewer.
+    function caztorShown() {
+      return caztorActive() && !pdfViewerPeek;
+    }
+    // The tab's mode, also while Caztor is being asked for: the editor unless it is off, refused or covered.
+    function pdfTabMode() {
+      if (!caztorEnabled() || pdfViewerPeek) return 'viewer';
+      if (caztorState && !caztorActive()) return 'viewer';
+      return 'editor';
+    }
+
+    // Shows Caztor when it runs, otherwise the PDF viewer with the reason. Asked on a page load and when
+    // the switch is turned on; on a later visit only when no Caztor runs in the frame, or once a minute
+    // (pdfTabLogic.shouldAskCaztor): the server restarts a Caztor that died, and one that was installed
+    // or built meanwhile is picked up.
+    // The operator's choice of the LaTeX editor, kept in this browser; on unless turned off.
+    const CAZTOR_ENABLED_KEY = 'papersmith.caztorEnabled';
+    function caztorEnabled() {
+      try { return localStorage.getItem(CAZTOR_ENABLED_KEY) !== 'off'; } catch (_) { return true; }
+    }
+
+    // On shows Caztor (starting it); off shows the PDF viewer and stops Caztor.
+    async function setCaztorEnabled(enabled) {
+      try { localStorage.setItem(CAZTOR_ENABLED_KEY, enabled ? 'on' : 'off'); } catch (_) { /* this visit only */ }
+      const toggle = document.getElementById('caztorToggle');
+      if (toggle) toggle.checked = enabled;
+      if (enabled) {
+        pdfViewerPeek = false;
+        await openPdfWorkspace({ force: true });
+        return;
+      }
+      showPdfViewer();
+      try {
+        await fetch(pdfTabLogic.CAZTOR_STOP_API, { method: 'POST' });
+      } catch (_) { /* a dashboard that is gone has no Caztor left to stop */ }
+    }
+    window.setCaztorEnabled = setCaztorEnabled;
+    { const toggle = document.getElementById('caztorToggle'); if (toggle) toggle.checked = caztorEnabled(); }
+
+    // The editor or the viewer, as the state says, and the Change Control panel as the mode remembers it.
+    function applyPdfWorkspaceMode() {
+      const editor = caztorShown();
+      const host = document.getElementById('caztorHost');
+      const legacy = document.getElementById('legacyPdfViewer');
+      const back = document.getElementById('btnBackToEditor');
+      if (host) host.hidden = !editor;
+      if (legacy) legacy.hidden = editor;
+      if (back) back.hidden = !(pdfViewerPeek && caztorActive());
+      const pane = document.getElementById('pane-preview');
+      const mode = pdfTabMode();
+      if (pane && pane.dataset.pdfMode !== mode) {
+        pane.dataset.pdfMode = mode;
+        applyChangeControlState();
+      }
+    }
+
+    // The viewer over Caztor for what only the viewer shows (a journal version, a translation, a page
+    // jump); Caztor keeps running behind it. True when the editor was on screen.
+    function peekPdfViewer() {
+      if (!caztorEnabled()) return false;
+      const wasEditor = caztorShown();
+      pdfViewerPeek = true;
+      applyPdfWorkspaceMode();
+      ensurePdfLoaded();
+      return wasEditor;
+    }
+    function backToCaztorEditor() {
+      pdfViewerPeek = false;
+      applyPdfWorkspaceMode();
+      if (!caztorActive()) openPdfWorkspace({ force: true });
+    }
+    window.backToCaztorEditor = backToCaztorEditor;
+
+    // ---- the Change Control panel: collapsible, its state remembered per mode in this browser ----
+    function changeControlStore() {
+      try { return window.localStorage; } catch (_) { return null; }
+    }
+    function applyChangeControlState() {
+      const panel = document.getElementById('pdfControlPanel');
+      if (!panel) return;
+      const open = pdfTabLogic.panelOpen(changeControlStore(), pdfTabMode());
+      panel.classList.toggle('is-collapsed', !open);
+      document.getElementById('btnToggleChangeControl')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) document.getElementById('changeControlHandle')?.classList.remove('has-selection');
+    }
+    function setChangeControlOpen(open) {
+      pdfTabLogic.rememberPanel(changeControlStore(), pdfTabMode(), open);
+      applyChangeControlState();
+      if (open) document.querySelector('#pdfControlPanel .control-panel__collapse')?.focus();
+      else document.getElementById('changeControlHandle')?.focus();
+    }
+    function toggleChangeControl() {
+      const panel = document.getElementById('pdfControlPanel');
+      setChangeControlOpen(Boolean(panel && panel.classList.contains('is-collapsed')));
+    }
+    window.setChangeControlOpen = setChangeControlOpen;
+    window.toggleChangeControl = toggleChangeControl;
+
+    // The PDF viewer in place of Caztor, whose frame is emptied so a stopped server is not left on screen.
+    function showPdfViewer() {
+      clearTimeout(caztorWatch);
+      caztorWatchPaused = false;
+      showCaztorLoading(false);
+      caztorRetries = 0;
+      caztorReady = false;
+      caztorState = null;
+      caztorOrigin = null;
+      caztorAskedAt = 0;
+      caztorFrameKey = '';
+      pdfViewerPeek = false;
+      const frame = document.getElementById('caztorFrame');
+      if (frame) {
+        frame.dataset.instance = '';
+        frame.src = 'about:blank';
+      }
+      document.getElementById('caztorNotice').hidden = true;
+      applyPdfWorkspaceMode();
+      ensurePdfLoaded();
+    }
+
+    // options.force asks even when the frame already runs Caztor (page load, switch on, activation, retry).
+    async function openPdfWorkspace(options) {
+      const toggle = document.getElementById('caztorToggle');
+      if (toggle) toggle.checked = caztorEnabled();
+      if (!caztorEnabled()) {
+        showPdfViewer();
+        return;
+      }
+      const frame = document.getElementById('caztorFrame');
+      if (!pdfTabLogic.shouldAskCaztor({
+        force: Boolean(options && options.force), active: caztorActive(),
+        frameInstance: frame ? frame.dataset.instance : '', askedAt: caztorAskedAt, now: Date.now(),
+      })) {
+        applyPdfWorkspaceMode();
+        return;
+      }
+      if (!caztorRequest) caztorRequest = requestCaztor().finally(() => { caztorRequest = null; });
+      const state = await caztorRequest;
+      if (!state.available) ensurePdfLoaded();
+    }
+
+    async function requestCaztor() {
+      let state;
+      // The first start on a machine may download Caztor's programs: say so while the request runs.
+      if (document.getElementById('caztorHost')?.hidden && !pdfViewerPeek) showCaztorNotice(t('caztor.preparing'));
+      caztorAskedAt = Date.now();
+      try {
+        const response = await fetch(pdfTabLogic.CAZTOR_API, { method: 'POST' });
+        let body = null;
+        try { body = await response.json(); } catch (_) { body = null; }
+        state = pdfTabLogic.caztorReply(response.status, body);
+      } catch (err) {
+        state = { available: false, reason: err.message };
+      }
+      // Turned off while it was starting: the viewer stays, and the server just started is stopped.
+      if (!caztorEnabled()) {
+        fetch(pdfTabLogic.CAZTOR_STOP_API, { method: 'POST' }).catch(() => {});
+        return { available: false, reason: 'off' };
+      }
+      caztorState = state;
+      const notice = document.getElementById('caztorNotice');
+      const frame = document.getElementById('caztorFrame');
+      if (state.available && state.url) {
+        caztorOrigin = new URL(state.url).origin;
+        // A new instance has a new launch token (and a new frame key), so the frame loads again even at
+        // the same address.
+        const instance = `${state.url}#${state.instance ?? ''}`;
+        const key = String(state.key || '');
+        if (frame.dataset.instance !== instance || caztorFrameKey !== key) {
+          frame.dataset.instance = instance;
+          caztorFrameKey = key;
+          frame.src = 'about:blank';
+          caztorReady = false;
+          showCaztorLoading(true);
+          notice.hidden = true;
+          applyPdfWorkspaceMode();
+          const wanted = () => caztorEnabled() && frame.dataset.instance === instance && caztorFrameKey === key;
+          // Probe the address the frame will load: without the key Caztor answers 401, which the console logs.
+          await waitUntilReachable(pdfTabLogic.caztorFrameUrl(state), wanted);
+          // Turned off, or another instance asked for, while waiting.
+          if (!wanted()) return state;
+          // With a frame key (a dashboard whose terminal is enabled), only this frame gets Caztor's page token.
+          frame.src = pdfTabLogic.caztorFrameUrl(state);
+          watchCaztorFrame();
+        }
+        notice.hidden = true;
+        applyPdfWorkspaceMode();
+      } else {
+        caztorOrigin = null;
+        pdfViewerPeek = false;
+        applyPdfWorkspaceMode();
+        if (state.locked) {
+          // The terminal access link was not opened in this browser: the same hint as the CLI assistant.
+          const reason = String(state.reason).replace(/[.\s]+$/, '');
+          showCaztorNotice(`${t('caztor.locked', { reason })} ${t('cli.activateBanner')}`, { activate: true });
+        } else {
+          showCaztorNotice(t('caztor.unavailable', { reason: state.reason || '' }));
+        }
+      }
+      return state;
+    }
+
+    // The Change Control panel as the tab's starting mode remembers it (the editor, unless switched off).
+    applyChangeControlState();
+
+    // The heights the PDF tab's CSS fits the editor and the viewer in: the sticky header (none when it
+    // scrolls away, on a phone), the tab's toolbar and the viewer's top bar.
+    (function trackPdfTabHeights() {
+      const root = document.documentElement;
+      const topbar = document.querySelector('header.topbar');
+      const toolbar = document.getElementById('pdfTabToolbar');
+      const viewerBar = document.querySelector('#legacyPdfViewer .pdf-viewer-topbar');
+      const measure = () => {
+        if (topbar) {
+          const sticky = getComputedStyle(topbar).position === 'sticky';
+          root.style.setProperty('--topbar-h', `${sticky ? Math.ceil(topbar.getBoundingClientRect().height) : 0}px`);
+        }
+        // A hidden element measures 0: its last height stays.
+        [[toolbar, '--pdf-toolbar-h'], [viewerBar, '--pdf-viewer-topbar-h']].forEach(([el, name]) => {
+          const height = el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+          if (height > 0) root.style.setProperty(name, `${height}px`);
+        });
+      };
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(measure);
+        [topbar, toolbar, viewerBar].forEach((el) => { if (el) observer.observe(el); });
+      }
+      window.addEventListener('resize', measure);
+    })();
+
+    // The board's report (board-refresh.js draws it above the tabs) collapses to its title line; a toggle
+    // beside the close button shows the rest, and the choice is kept in this browser.
+    (function foldBoardStatus() {
+      const box = document.getElementById('boardStatus');
+      if (!box) return;
+      const store = () => { try { return window.localStorage; } catch (_) { return null; } };
+      function apply() {
+        const head = box.querySelector('.board-status__head');
+        const details = box.querySelector('.board-status__lines, .board-status__missing');
+        let toggle = box.querySelector('[data-board-toggle]');
+        if (!head || !details) {
+          if (toggle) toggle.remove();
+          box.classList.remove('is-collapsed');
+          return;
+        }
+        const open = pdfTabLogic.boardOpen(store());
+        if (!toggle) {
+          toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'board-status__toggle';
+          toggle.setAttribute('data-board-toggle', '');
+          head.insertBefore(toggle, head.querySelector('.board-status__close'));
+        }
+        const key = open ? 'board.collapse' : 'board.expand';
+        box.classList.toggle('is-collapsed', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('data-i18n', key);
+        toggle.textContent = t(key);
+      }
+      // board-refresh.js replaces the report's children on every report.
+      if (typeof MutationObserver === 'function') new MutationObserver(apply).observe(box, { childList: true });
+      box.addEventListener('click', (event) => {
+        if (!event.target.closest || !event.target.closest('[data-board-toggle]')) return;
+        pdfTabLogic.rememberBoard(store(), box.classList.contains('is-collapsed'));
+        apply();
+      });
+      apply();
+    })();
+
+    // A selection in Caztor's PDF fills the change-control panel, as a selection in the viewer does.
+    window.addEventListener('message', (event) => {
+      if (!caztorOrigin || event.origin !== caztorOrigin) return;
+      const frame = document.getElementById('caztorFrame');
+      if (!frame || event.source !== frame.contentWindow) return;
+      const data = event.data;
+      // Caztor listens now: give it the dashboard's theme.
+      if (data && data.type === 'caztor:ready') {
+        // Ready: the watch and its retries stop until another instance loads.
+        caztorReady = true;
+        caztorRetries = 0;
+        caztorWatchPaused = false;
+        showCaztorLoading(false);
+        clearTimeout(caztorWatch);
+        caztorWatch = null;
+        document.getElementById('caztorNotice').hidden = true;
+        sendThemeToCaztor(document.documentElement.getAttribute('data-theme') || 'dark');
+        return;
+      }
+      if (!data || data.type !== 'caztor:pdf-selection' || typeof data.text !== 'string') return;
+      const text = data.text.trim();
+      if (!text) return;
+      currentSelectedText = text;
+      currentSelectedPage = Number.isInteger(data.page) && data.page > 0 ? data.page : 1;
+      // Caztor's page geometry is not this page's: marks are listed, not drawn.
+      savedSelectedRangeRects = null;
+      showSelectionCard(text, currentSelectedPage);
+    });
+
+    function sendThemeToCaztor(theme) {
+      let origin;
+      // The page applies its theme before this script declares the Caztor state: nothing to send yet then.
+      try { origin = caztorOrigin; } catch (_) { return; }
+      const frame = document.getElementById('caztorFrame');
+      if (!frame || !frame.contentWindow || !origin) return;
+      frame.contentWindow.postMessage({ type: 'caztor:theme', theme: theme === 'light' ? 'light' : 'dark' }, origin);
+    }
+
+    function sendToCaztorChat(text) {
+      const frame = document.getElementById('caztorFrame');
+      if (!frame || !frame.contentWindow || !caztorOrigin) return false;
+      frame.contentWindow.postMessage({ type: 'caztor:compose', text }, caztorOrigin);
+      return true;
+    }
+
+    // The instruction for Caztor's assistant. It is a message to an agent, so it stays in English.
+    function annotationsPrompt(annotations) {
+      const lines = [
+        'Apply these editorial annotations, made on the compiled PDF, to the LaTeX sources of this paper (paper/main.tex and the files it includes).',
+        'Find each quoted passage in the sources; the PDF text can differ from the LaTeX by hyphenation, ligatures and macros.',
+        'Keep every `%% paper-writing` marker line unchanged, then recompile.',
+        '',
+      ];
+      annotations.forEach((ann, index) => {
+        const where = `page ${ann.page || '?'}`;
+        const quote = JSON.stringify(ann.text || '');
+        if (ann.type === 'strikethrough') lines.push(`${index + 1}. DELETE (${where}): ${quote}`);
+        else if (ann.type === 'humanize') lines.push(`${index + 1}. REWRITE more naturally, same meaning and citations (${where}): ${quote}`);
+        else lines.push(`${index + 1}. COMMENT (${where}): ${quote}\n   Instruction: ${ann.comment || ''}`);
+      });
+      return lines.join('\n');
     }
 
     function showToast(msg) {
@@ -7315,16 +8527,105 @@
         // The gates tab merged into the pipeline; old links still land on it.
         navigateTab('pipeline');
         document.getElementById('gatesPanel')?.scrollIntoView();
-      } else if (hash && ['pipeline', 'flow', 'modelo', 'experiments', 'novelty', 'sections', 'historia', 'telemetria', 'doctor', 'atlas', 'preview', 'artifacts'].includes(hash)) {
+      } else if (hash && ['pipeline', 'flow', 'review', 'study', 'idea', 'modelo', 'experiments', 'novelty', 'sections', 'historia', 'telemetria', 'doctor', 'atlas', 'preview', 'artifacts'].includes(hash)) {
         navigateTab(hash);
       }
       loadStatus();
-      // Polling every 5 seconds for live status
-      setInterval(loadStatus, 5000);
+      // Live channel: the server watches the workspace and pushes an event
+      // when a phase's evidence changes on disk, so the board and the tab in
+      // view refresh by themselves. Polling stays as the fallback: every 5 s
+      // while the channel is down, every 30 s while it is up.
+      startLiveChannel();
+      // A hidden page does not poll; the visibilitychange handler refreshes it when shown.
+      setInterval(() => {
+        if (pdfTabLogic.statusPollDue({
+          hidden: document.hidden, connected: liveChannel.connected,
+          lastStatusAt: liveChannel.lastStatusAt, now: Date.now(),
+        })) loadStatus();
+      }, 5000);
     });
+
+    // The panel each tab shows, refreshed when the workspace changes while it is in view.
+    const LIVE_TAB_REFRESH = {
+      flow: () => window.refreshAgentsPanel?.(),
+      experiments: () => { window.refreshExperimentsPanel?.(); window.refreshExperimentsTutor?.(); },
+      novelty: () => window.refreshNoveltyPanel?.(),
+      review: () => window.refreshReviewPanel?.(),
+      revisions: () => window.refreshRevisionsPanel?.(),
+      study: () => window.refreshStudyPanel?.(),
+      idea: () => window.refreshIdeaPanel?.(),
+      historia: () => window.refreshAiHistoryPanel?.(),
+      doctor: () => { window.refreshDoctorPanel?.(); window.refreshKeysPanel?.(); },
+      modelo: () => { refreshModelData(); window.refreshMathPanel?.(); },
+      preview: () => {
+        if (document.getElementById('paperReviewDetails')?.open) window.refreshPaperReview?.();
+        if (document.getElementById('journalsDetails')?.open) window.refreshJournalsPanel?.();
+      },
+    };
+    function applyLiveChange() {
+      if (document.hidden) {
+        liveChannel.missed = true; // refreshed by the visibilitychange handler
+        return; // the changed paths stay queued for that refresh
+      }
+      const changed = liveChannel.changed.splice(0);
+      lastStatusSignature = '';
+      loadStatus();
+      // The tab in view refreshes now; any other tab refreshes when it is
+      // opened (navigateTab).
+      LIVE_TAB_REFRESH[activeTab]?.();
+      if (currentLoadedArtifactPath && changed.includes(currentLoadedArtifactPath)) {
+        loadArtifact(currentLoadedArtifactPath);
+      }
+    }
+
+    // After "Update board": repaint the status, the tab in view and the graph
+    // frame, whose files the refresh has just rewritten.
+    window.reloadBoardViews = function reloadBoardViews() {
+      lastStatusSignature = '';
+      loadStatus();
+      LIVE_TAB_REFRESH[activeTab]?.();
+      const frame = document.getElementById('graphIframe');
+      if (frame && frame.getAttribute('src')) {
+        const src = frame.getAttribute('src').replace(/([?&])v=\d+/, '$1v=' + Date.now());
+        frame.src = src.includes('v=') ? src : src + (src.includes('?') ? '&' : '?') + 'v=' + Date.now();
+      }
+    };
+
+    function scheduleLiveChange(changed) {
+      liveChannel.changed.push(...(changed || []));
+      clearTimeout(liveChannel.timer);
+      liveChannel.timer = setTimeout(applyLiveChange, 250);
+    }
+
+    function startLiveChannel() {
+      if (!window.EventSource) return;
+      const source = new EventSource('/api/events');
+      source.addEventListener('ready', () => {
+        // After a reconnect, whatever changed while the stream was down is
+        // refreshed once, as if it had been announced.
+        const reconnected = liveChannel.everConnected;
+        liveChannel.connected = true;
+        liveChannel.everConnected = true;
+        if (reconnected) scheduleLiveChange([]);
+      });
+      source.addEventListener('state_update', (e) => {
+        let changed = [];
+        try { changed = JSON.parse(e.data).changed || []; } catch (_) { /* a malformed frame still refreshes */ }
+        scheduleLiveChange(changed);
+      });
+      source.addEventListener('health_update', () => scheduleLiveChange([]));
+      // EventSource reconnects by itself; until it does, the 5 s poll runs.
+      source.onerror = () => { liveChannel.connected = false; };
+    }
+    window.liveChannel = liveChannel;
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
+        if (liveChannel.missed) {
+          liveChannel.missed = false;
+          applyLiveChange();
+          return;
+        }
         loadStatus();
       }
     });

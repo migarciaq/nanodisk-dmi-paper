@@ -7,10 +7,15 @@ stretch: fidelity
 
 # Implementation — the replication stretch
 
-Skill: `.claude/skills/proposal-implementation/SKILL.md`. Load it and follow it.
-Every rule about isolation, layout and verification is there and none is
-repeated here. This file adds only what replicating a method from its paper
-needs on top of it.
+Skill: `.claude/skills/proposal-implementation/SKILL.md`. Read its core, then
+only the slices below; never load the whole skill. Every rule about isolation,
+layout and verification is in the core and those slices, and none is repeated
+here. This file adds only what replicating a method from its paper needs on
+top of it.
+
+Section reference: `.claude/skills/proposal-implementation/references/hard-rules.md`. Read it before writing or verifying any code: every hard rule of this skill, isolation included.
+Section reference: `.claude/skills/proposal-implementation/references/layout.md`. Read it before adopting or writing code into the target: the layout it must land in.
+Section reference: `.claude/skills/proposal-implementation/references/refusals.md`. Read it when a command refuses, to learn how that refusal is cleared.
 
 Its per-state sections live beside it: each `Stage reference:` line in
 `SKILL.md` names the file, `references/next-step-<nextStep>.md`, that holds
@@ -91,7 +96,12 @@ Four acts, in this order. Each one's product is what the next one reads.
 1. **Plan.** Read the ingested paper whole, then its lineage: the two or three
    cited papers its method actually depends on (the block it extends, the loss
    it borrows, the encoding it reuses), when they are ingested under
-   `guidance/`. Name a cited paper you needed and could not read as a gap
+   `guidance/`. To find where the ingested papers define a block, a loss or
+   an encoding, run `python skills/paper-ingestion/scripts/guidance_index.py
+   search "<terms>" --json` (MCP `papersmith.guidance_search`) and read the
+   matched section with `pdf_fragment.py` (MCP `papersmith.ingest_fragment`);
+   a hit is a candidate only, and the verbatim-quote verifiers still decide
+   whether a quote holds. Name a cited paper you needed and could not read as a gap
    rather than filling it in. Write down the modules the method decomposes
    into, the data shapes at every boundary (batch, channels, time, features,
    classes), and the configuration the paper declares — all mapped onto the

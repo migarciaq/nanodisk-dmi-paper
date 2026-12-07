@@ -1,45 +1,17 @@
 ---
 name: experimental-implementation
-description: "Trigger: turn the latest experiments protocol into working Python against a target repository, run its declared measurements, and verify an existing implementation's layout and revision fidelity against both the experiments protocol and the mathematical proposal it answers to. Isolated venv, keyless, fail-closed. The second host on the shared implementation engine (change `the-second-skill-the-seam-was-for`, slice A; change `the-second-document-verified-on-its-own-terms`, slice C) -- two declared documents, each verified on its own claim vocabulary, zero engine bytes."
+description: "Trigger: turn the latest experiments protocol into working Python in a target repository, run its declared measurements, and verify layout and fidelity against the protocol and the proposal. Isolated venv, keyless, fail-closed."
 ---
 
 # Experimental Implementation
+
+**Scope.** Turn the latest experiments protocol into working Python against a target repository, run its declared measurements, and verify an existing implementation's layout and revision fidelity against both the experiments protocol and the mathematical proposal it answers to. Isolated venv, keyless, fail-closed. The second host on the shared implementation engine (change `the-second-skill-the-seam-was-for`, slice A; change `the-second-document-verified-on-its-own-terms`, slice C) -- two declared documents, each verified on its own claim vocabulary, zero engine bytes.
 
 Turn the current experiments revision (`experiments/experiments-<slug>-vNN.md`)
 into Python that runs, in a target repository, and prove it: complete runs whose
 own record agrees with what the protocol says.
 
-## Scope: two documents, each verified on its own terms
-
-This skill is the SECOND host built on the shared implementation engine
-(`_core/implementation/engine/implementation_engine.py`) -- the same engine
-`proposal-implementation` already serves, changed by **zero bytes** to add this
-domain. Everything here is a profile
-(`skills/experimental-implementation/impl_profile.py`), a byte-identical
-launcher copy, this doctrine, two agents, and this skill's own sealed corpus.
-
-**Two declared documents, each with its own claim vocabulary.** `documents[0]`
-is `experiments/`, label `experiments` -- the experiments document this skill
-originally verified alone (change `the-second-skill-the-seam-was-for`, slice
-A). `documents[1]` is `proposals/`, label `proposal` -- the mathematical
-proposal this protocol answers to, added by change
-`the-second-document-verified-on-its-own-terms` (slice C). Document 0 declares
-no per-document overlay and keeps resolving from the top-level scalars below,
-byte-identical to slice A; document 1 declares its own complete overlay (all
-five leaves: `claim_key`, `locus_key`, `remedy_locus_key`, `notation_keys`,
-`citation_pattern`), matching `proposal-implementation`'s own established
-`equations` vocabulary for this domain -- never inheriting document 0's
-`experiments` vocabulary by omission.
-
-`verify`'s `fidelity.fidelityByDocument` now reports one independent status per
-document, each derived from that document's own claim-key module scope: a
-module implementing document 0's claims can drift while document 1 stays
-clean, and the reverse. A finding may name either or both documents
-(`"document": "experiments"`, `"document": ["experiments", "proposal"]`, ...);
-each named document's citations are matched against that document's OWN
-`citation_pattern`, never a pattern shared across both. Cross-document
-agreement (a single verdict combining both documents) and a successor composer
-remain follow-on changes (B, D), not built here.
+Section reference: `references/documents.md`. Read it before acting on what `verify` reports per document: the two declared documents, each verified on its own claim vocabulary, and `fidelityByDocument`.
 
 ## This domain's own claim vocabulary
 
@@ -72,87 +44,7 @@ document's claim key it implements (`"experiments"` for document 0,
 invariant listed there needs a matching test under `tests/`, exactly as the
 sibling's own doctrine requires for its own claim key.
 
-## How an experiment is located: one convention, shared
-
-`verify`'s per-section drift (`fidelity.drift[].changedSections`) speaks in
-experiment ids too: an experiment heading's `[exp:<id>]` is its section label
-(`documents[0].section_heading.marker` in this skill's profile), and a legacy `## N`
-heading reads through the engine's shared section-label convention
-(`skills/_core/conventions/sections.json`). Inside a legacy block both ids
-move together (`## 1` wrapping `[exp:E1]` reports `1` and `E1`). A module's
-`__provenance__["sections"]` names those ids.
-
-`experimental-deliberation` writes the experiments document, and this skill
-reads it, so both read the same convention from one file:
-`skills/_core/conventions/experiments.json` (the identifier class, the
-declaration marker `exp`, the citation marker `tests`, and the prose form
-`(Exp. <id>)`). Edit it there, never in either skill.
-
-- **Canonical form.** An experiment is a heading of any level carrying its
-  declaration, `## Experiment [exp:E1] — labelled-budget sweep`. Its block runs
-  to the next heading of the same or a higher level, so `### Protocol` under
-  it belongs to it. A finding names it as `"experiments": ["E1"]`; `compose`
-  replaces exactly that block.
-- **Legacy forms, still read.** Before 0.14.0 this skill knew only a bare
-  `## N` heading, so published revisions carry either `## N` alone or `## N`
-  wrapping a `### Experiment [exp:EN]` heading. Both keep reading; no managed
-  revision is rewritten. A legacy `## N` block declares `N` and every
-  `[exp:<id>]` nested in it, and the two ids name the same experiment
-  (`block_locator.block_aliases`): a finding citing `1` and one citing `E1`
-  reach the same block, and `compose` accepts a replacement carrying both. A
-  replacement carrying two separate experiments still refuses
-  `AMBIGUOUS_REMEDY_TAG`.
-- **Crossings into the proposal are a separate form.** `[claims:N]` cites
-  the proposal's `\tag{N}` and is resolved by `agree`'s crossing check
-  against the proposal, never against this document's own experiments.
-
-## Sharing `__implementation__` with `proposal-implementation`
-
-On a target both implementation skills work on, `src/<Package>/__init__.py`
-holds one `__implementation__`, and its `revision` names one revision per
-document label: `{"proposal": "r03.md", "experiments": "experiments-<slug>-v02.md"}`.
-This skill reads only `experiments` (its document 0); the sibling reads only
-`proposal`. A bare string still means this skill's experiments revision,
-exactly as before 0.14.0. Bound to a single proposal filename, this skill's
-`verify` used to look for that family under `experiments/`, find nothing and
-report `fidelity: unknown`. A mapping with no `experiments` entry reads as an
-unanswered revision, never as the proposal's name. The details, and the
-`undeclared` cases, are in `proposal-implementation`'s SKILL.md under "The
-implementation declaration".
-
-Under the keyed form, a module bound to the proposal's lineage is the sibling's
-to judge: `verify` lists it in `fidelity.otherLineageModules` and keeps it out
-of `staleModules` and the headline `fidelity.status`, while
-`fidelityByDocument` still judges it under `proposal`. Before 0.14.0 it read
-"bound to an older revision" here, so the headline drifted while every entry of
-`fidelityByDocument` read `ok`.
-
-## `Data/` is demandable, per product folder
-
-`documents[0]`'s own `dataset_marker` leaf (`**Dataset:**`) makes a
-declared dataset demandable: when the bound experiments revision carries
-a line-leading `**Dataset:** ...` declaration -- the same marker
-`experimental-deliberation`'s own preservation rule already enforces on
-this domain's documents -- `verify` reports `{Name}/Data` in
-`missingDirs` until that folder exists, exactly as it already does for
-`Notebooks/`, `Results/` and `Models/`. Presence only: which files
-constitute the dataset is out of scope, matching the other three
-categories.
-
-The demand is **per product folder, never at the repository root**, for
-three reasons:
-
-1. A run binds to **one method** -- `--name` already carries that
-   binding, and the data is the data that method's own experiments use.
-2. The same repository's data may not apply to a **different method**
-   living beside it under the same clone.
-3. A later paper may move the repository to a **different area
-   entirely**, whose data is not this one's.
-
-A document declaring no dataset (`dataset_marker: None`, as `documents[1]`
--- the mathematical proposal -- always does) changes nothing: `Data/`
-stays undemanded for that document, exactly as before this capability
-existed.
+Section reference: `references/locating-experiments.md`. Read it before writing or judging a module's `__provenance__` sections, or acting on what `verify` reports about them: how an experiment is located, the shared `__implementation__`, and when `Data/` is demanded.
 
 ## The Results layout the dashboard reads
 
@@ -169,6 +61,7 @@ relative to the product folder `<Name>/`. One folder per experiment (`Results/e1
 | `Results/summary.json`, or `Results/<experiment>/summary.json` | The run's headline numbers | One JSON object; a `summary.json` deeper than one experiment folder is not read. |
 | `Results/significance*.json` | The significance table | A JSON list of objects with the keys `comparison`, `test`, `statistic`, `p_value`, `p_adjusted`, `correction`, `effect_size`, `effect_size_name`, `ci_low`, `ci_high`, `n` and `alpha`. |
 | `Results/significance*.json` (optional keys) | Which hypothesis a row tests | Each row may also carry `hypothesis` (the id in the protocol's hypothesis matrix) and `experiment` (its `[exp:E#]`); the panel reads and shows them, and the discussion's `significance:<comparison>` evidence resolves against the row's `comparison`. |
+| `Results/illustrative/**`, or `Results/<experiment>/illustrative/**` | The raw material of the illustrative results (see [Recording the illustrative results](#recording-the-illustrative-results)) | `json`, `csv` or `npz` files, one per declared artefact. The panel does not show them; the figures drawn from them land under `figures/`. |
 | `Results/qualitative/**` | Qualitative, interpretability and explainability figures | `png`, `svg`, `jpg` or `pdf` files (saliency or attribution maps, attention, embeddings, error cases). The panel shows them in their own gallery, never among the generic figures. |
 | `Results/discussion.json` | The results discussion | One JSON object, schema 1, written by `discussion_cli.py scaffold` and completed from the results on disk; see [After the runs](#after-the-runs-the-results-discussion). |
 
@@ -177,6 +70,30 @@ experiments revision declares (see `experimental-deliberation`'s **Choosing
 the significance test by experiment type**); the instrumentation stage is not
 closed for an experiment whose declared significance table has nowhere to
 land.
+
+### Recording the illustrative results
+
+The bound revision declares, per experiment, the illustrative artefacts its
+Results show before any aggregate metric (`experimental-deliberation`'s
+**Declaring the illustrative results**, items (a)-(d)). A figure is drawn
+from what the run kept, so the runs record that raw material under
+`Results/`, for every item the protocol declares:
+
+| Declared item | What the run records | Where | Drawn with |
+| --- | --- | --- | --- |
+| (b) A new or modified loss or regularizer | Per-term loss histories: one numeric series per term, plus the total, per epoch or step | Extra columns in `Results/history*` (for example `loss_data`, `loss_physics`, `loss`) | `loss_terms_plot(ax, steps, terms, *, log=True)`; a term named `total` is drawn as the total |
+| (c) Time series, regression and similar | Representative input windows, predictions, targets, comparator predictions and bands, on the declared examples of the toy set and of the declared real or semi-synthetic dataset | `Results/illustrative/` (one file per example: input times and values, output times, target, one prediction per model, and a (low, high) band per model that has one, with the band method and its number of samples) | `forecast_plot(ax, t_input, y_input, t_output, target, predictions, *, bands=None)` |
+| (a) The improved representation | Representation snapshots: the declared internal quantity (field, residual, attention, feature map) on the declared examples, at the declared stage | `Results/illustrative/` (a 2-D array per snapshot, with its row and column labels) | `heatmap_plot(ax, matrix, *, x_labels=None, y_labels=None, colorbar=True)`, or `line_plot` for a 1-D quantity |
+| (d) Classification, clustering and similar | 2-D embeddings with labels at the declared key points (already projected, with the projection and its seed), confusion counts, ROC points (fpr, tpr and the AUC) | `Results/illustrative/` | `embedding_plot(ax, coords, labels)`, `confusion_matrix_plot(ax, matrix, labels, *, normalize=False)`, `roc_plot(ax, curves)` |
+
+Record them during the run that produces the aggregate numbers, on the same
+seeds and checkpoints, never in a later run tuned to look better. The
+helpers live in the shipped `assets/kit/ps_figures.py` beside the chart
+helpers below; they draw only from the arrays given (no UMAP or t-SNE
+dependency: project the embedding in the experiment and pass the 2-D
+coordinates). Save each figure with `save_figure` under `figures/`. The
+instrumentation stage is not closed for an experiment whose declared
+illustrative artefact has no recorded raw material.
 
 ### Figures that enter the manuscript
 
@@ -194,6 +111,13 @@ fig, ax = plt.subplots()                               # already the printed siz
 ax.plot(...); ax.set_xlabel(...); ax.set_ylabel(...)  # no set_title, no suptitle
 save_figure(fig, "Results/figures/accuracy.pdf", png_preview=True)
 ```
+
+Methods and Results prefer data figures over tables (about 60 % figures):
+draw the usual result figures with the kit's chart helpers,
+`interval_plot` (dot-and-whisker or forest), `grouped_bars`,
+`distribution_plot` (violin or box) and `line_plot` (with optional bands).
+The illustrative results have their own helpers (see
+[Recording the illustrative results](#recording-the-illustrative-results)).
 
 - **PDF with embedded text.** The manuscript copy is a vector PDF (TrueType
   fonts embedded, `pdf.fonttype 42`); a PNG is only a preview. `place`
@@ -418,8 +342,9 @@ remote run:
    rather than moving.
 
 The details live in `skills/remote-execution/SKILL.md`, **The
-session-chain rule** and **Sessions, checkpoints and resume**, and
-`skills/remote-parallelism/SKILL.md`.
+session-chain rule**, in
+`skills/remote-execution/references/sessions.md`, **Sessions,
+checkpoints and resume**, and `skills/remote-parallelism/SKILL.md`.
 
 A job that reads a public dataset declares it with `generate-job
 --input-dataset <owner>/<slug>` (repeatable). A pushed kernel is a
@@ -430,7 +355,7 @@ unsupported`. Either way the runner exports `FORGE_INPUT_DATASETS` before the
 entrypoint, a JSON object mapping each ref to its mounted directory or to
 null: the target reads the mounted directory when there is one and downloads
 the dataset only when the value is null. The details live in
-`skills/remote-execution/SKILL.md`, **Job inputs**.
+`skills/remote-execution/references/job-inputs.md`, **Job inputs**.
 
 ## The hyperparameter search step
 
@@ -458,9 +383,9 @@ has not been through this skill yet.
 
 ## Flow A -- first pass
 
-This domain ships no `assets/kit/` (`materialize --stage scaffold` is
-unavailable, above), so a target's scaffold is hand-written, not
-materialized. Everything else follows the sibling's own first-pass shape,
+This domain ships no scaffold kit: its `assets/kit/` holds only the figure
+helper `ps_figures.py` (`materialize --stage scaffold` is unavailable,
+above), so a target's scaffold is hand-written, not materialized. Everything else follows the sibling's own first-pass shape,
 narrowed to what this domain actually has:
 
 1. Clone the target repository under `implementations/<repo>/`, then `env`
@@ -550,12 +475,12 @@ narrowed to what this domain actually has:
    declares `"remedy_in_prose": True` with `remedy_experiments` empty and no
    `remedy_block`: it is never asked for a block and always defers, as
    `prose-remedy` (the shared engine's rule, stated in full in
-   `proposal-implementation`'s own SKILL.md).
+   `proposal-implementation`'s `references/hard-rules.md`).
 6. Once the deliberation publishes a successor revision, this skill's own
    part is done -- what remains is reaching a **test submission**, and
    `remote-execution`'s own commands answer it exactly as they do for the
    sibling: `probe`'s `nextStep` names which one, and
-   [the sibling's own remote-execution seam table](../proposal-implementation/SKILL.md#the-remote-execution-seam--which-subcommand-answers-which-reported-state)
+   [the sibling's own remote-execution seam table](../proposal-implementation/references/remote-seam.md#the-remote-execution-seam--which-subcommand-answers-which-reported-state)
    names which subcommand answers which reported state. Nothing here
    re-documents that table or re-asks its own gate; this skill drives the
    same shared scripts (`REMOTE_EXECUTION_CLI_SCRIPT` et al., already
@@ -577,7 +502,7 @@ python skills/_core/results/discussion_cli.py status   --product implementations
 4. **Repeat `check` until the status is `complete`.** `invalid` lists errors to fix (a verdict outside the enum, evidence that does not exist, a `significance:` that matches no row); `draft` means valid with a hypothesis or the novelty still `pending`. Fix the file, never the check.
 5. **Declare the two new outputs** in the benchmark's `records` (`Results/discussion.json`, `Results/qualitative`), or `verify` reports them under `undeclaredRecords`.
 6. **Classify the findings** (the judge-reviewer; the G-NOVELTY approval refuses
-   `JUDGE_REVIEW_OWED` without it)**:** the paper-reviewer's **`contribution_type`**: once `check` reports `complete`, hand the product's `Results/discussion.json` to the `paper-reviewer` agent in its findings mode (or run that stretch inline from `.claude/agents/paper-reviewer.md` when it cannot be spawned), copy the `contribution_type` object it returns (`{"type": <General | Theory | Use-Inspired | Concept & Feasibility | Negative Results>, "why": <at most 600 characters>, "affinity": {<each of the five types>: {"score": <integer 0-100>, "why": <at most 300 characters>}}}`) verbatim into the discussion's top level, and run `check` again; an unknown type, an empty `why`, or an affinity that misses a type, leaves 0-100 or does not put the chosen type on top is `invalid`. The Novelty & Findings tab shows it right after the hypotheses matrix. Never pick the type yourself.
+   `JUDGE_REVIEW_OWED` without it)**:** the paper-reviewer's **`contribution_type`**: once `check` reports `complete`, hand the product's `Results/discussion.json` to the `paper-reviewer` agent in its findings mode (or run that stretch inline from `.claude/agents/paper-reviewer.md` when it cannot be spawned), copy the `contribution_type` object it returns (`{"type": <General | Theory | Use-Inspired | Concept & Feasibility | Negative Results>, "why": <at most 600 characters>, "affinity": {<each of the five types>: {"score": <integer 0-100>, "why": <at most 300 characters>}}}`) verbatim into the discussion's top level, record beside it `"contribution_type_protocol"` set to the discussion's `protocol` (the board flags a type judged on an older protocol as stale), and run `check` again; an unknown type, an empty `why`, or an affinity that misses a type, leaves 0-100 or does not put the chosen type on top is `invalid`. The Novelty & Findings tab shows it right after the hypotheses matrix. Never pick the type yourself.
 
 ## Entry command
 
@@ -622,13 +547,15 @@ sibling's launcher, never this one: run this skill's commands through its own
 
 ## Which commands are not available yet, and why
 
-This domain ships no `assets/kit/` at all (measured this session: the kit
-sibling ships is ~99% general machinery, and copying ~2,000 lines to change the
-~20 that are not would be the exact duplication the operator refused for the
-CLI, one directory over). Consequence, stated rather than discovered:
+This domain ships no scaffold kit: its `assets/kit/` holds only the figure
+helper `ps_figures.py` (measured this session: the kit the sibling ships is
+~99% general machinery, and copying ~2,000 lines to change the ~20 that are
+not would be the exact duplication the operator refused for the CLI, one
+directory over). Consequence, stated rather than discovered:
 
 - **`materialize --stage scaffold`** and any other stage that copies kit
-  destinations reads `assets/kit/`, which this skill does not ship. A target
+  destinations reads a scaffold kit from `assets/kit/`, which this skill does
+  not ship (its `assets/kit/` holds only `ps_figures.py`). A target
   scaffolded under this domain needs its object-to-module map approved and
   written by hand, or from a kit a later change adds.
 - **A target the sibling scaffolded carries the sibling's seal**,
@@ -675,14 +602,7 @@ validates it there, or approves it explicitly in the conversation (then run
 `experiment-diagrams validate` with the operator's words); nothing of the
 product is launched remotely (`DIAGRAM_NOT_VALIDATED`) until then.
 
-## What this skill has not written down
-
-Same as the sibling, and settled the same way: `.implementation/` is a required
-`.gitignore` entry, so neither a launch authorization nor a deliberation record
-reaches a clone. **Settled by the operator on 2026-09-14: that is correct and
-the ledger is not split.** What the forge needs to do its own work stays home;
-the reasoning behind the agreements travels in the paper. Do not re-raise it as
-an open gap -- see the sibling's own section for the full wording.
+Section reference: `references/settled.md`. Read it only when somebody proposes splitting the `.implementation/` ledger: it records why the operator settled that, and nothing in it is a step.
 
 ## Non-negotiable isolation
 
@@ -697,7 +617,8 @@ domain-specific one.
 
 - `references/usage.md` -- this skill's own checklist-holder obligations
   (declared filename, create-on-absent, write-refusal-into-an-undeclared-
-  holder). This skill ships no `assets/kit/`, so the sibling's own worked
+  holder). This skill ships no scaffold kit (its `assets/kit/` holds only
+  the figure helper `ps_figures.py`), so the sibling's own worked
   invocations and kit-asset sections do not apply here; see
   [`proposal-implementation/references/usage.md`](../proposal-implementation/references/usage.md)
   for those.

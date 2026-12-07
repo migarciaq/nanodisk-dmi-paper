@@ -1,9 +1,11 @@
 ---
 name: journal-finder
-description: "Trigger: the paper has a title and an abstract and the operator wants journals worth sending it to, in a quartile range they choose (`/journal-finder Q1-Q2 [--oa-only] [--max-apc <usd>] [--limit N]`). Runs a bounded OpenAlex search for works like the paper (Ai2's Asta picks them first when its key is set; free Crossref, Europe PMC and DOAJ fallbacks when OpenAlex is unavailable), ranks the journals that published them with quartile (SCImago SJR when imported, a labelled OpenAlex proxy, else unknown), open-access state, APC, h-index and a review-time estimate, then reads each shortlisted journal's aims and scope and writes `paper/journal-candidates.md`. Never submits, never contacts an editor, never invents a quartile, impact factor, APC or acceptance rate."
+description: "Trigger: find journals for a paper with a title and abstract, by SJR quartile (`/journal-finder Q1-Q2 [--oa-only] [--max-apc <usd>]`) or Colombian Publindex (`--scope national`), with review time and languages. Never invents a quartile."
 ---
 
 # Journal finder
+
+**Scope.** The paper has a title and an abstract and the operator wants journals worth sending it to, in a quartile range they choose (`/journal-finder Q1-Q2 [--oa-only] [--max-apc <usd>] [--limit N]`), or Colombian A1/A2/B journals of Publindex (`/journal-finder --scope national`), with submission-to-publication time and whether they take Spanish and English. Runs a bounded OpenAlex search for works like the paper (Ai2's Asta picks them first when its key is set; free Crossref, Europe PMC and DOAJ fallbacks when OpenAlex is unavailable), ranks the journals that published them with quartile (SCImago SJR when imported, a labelled OpenAlex proxy, else unknown), open-access state, APC, h-index and a review-time estimate, then reads each shortlisted journal's aims and scope and writes `paper/journal-candidates.md`. Never submits, never contacts an editor, never invents a quartile, impact factor, APC or acceptance rate.
 
 A paper is ready to leave the lab when its text is settled; where it goes is a
 separate decision, and it deserves evidence rather than a hunch. This skill
@@ -16,7 +18,16 @@ submitted, and no editor is contacted.
 
 ```
 /journal-finder Q1-Q2 [--oa-only] [--max-apc <usd>] [--max-review-days N] [--limit N] [--source auto|asta|openalex|crossref] [--include-unknown-quartile]
+/journal-finder --scope national [--categories A1-B] [--limit N]
 ```
+
+Both scopes accept `--refine-top N` (default 5, `0` turns it off, max 10): the
+second stage described in "Second stage: similar papers in the top journals".
+
+`--scope international` (the default) is everything below: journals found
+through OpenAlex and ranked by SJR quartile. `--scope national` ranks the
+Colombian journals of the IBN - Publindex list instead; see
+"National scope (Publindex)".
 
 The quartile argument is a single quartile (`Q1`) or an ascending contiguous
 range (`Q2-Q3`, `Q1-Q4`), case-insensitive. The default `--limit` is 15, the
@@ -28,7 +39,7 @@ maximum 50.
 | --- | --- | --- |
 | Title, abstract, keywords | `paper/main.tex` (`\title`, the `abstract` environment, `\keywords`, a `keyword` or `IEEEkeywords` block or a `Keywords:` line); else the title and abstract files under `paper/sections/` | `PAPER_ABSENT`: write the title and the abstract first |
 | Quartile range | the argument of `/journal-finder` | `QUARTILE_RANGE_INVALID` |
-| SJR file | `~/.cache/papersmith/sjr/scimagojr-<year>.csv`, imported once with `sjr-import` (or the dashboard's upload) | not an error: the quartile becomes the `openalex-proxy` approximation, labelled as such |
+| SJR file | the snapshot this skill ships, `skills/journal-finder/data/scimagojr-<year>.csv.gz` (copied into every workspace by `smith init`), or a newer `~/.cache/papersmith/sjr/scimagojr-<year>.csv` imported with `sjr-import` (or the dashboard's upload) | not an error: the quartile becomes the `openalex-proxy` approximation, labelled as such |
 | Contact email | `PAPERSMITH_CONTACT_EMAIL`, optional | requests go out without it; it is never hard-coded (Crossref's polite pool uses it as `mailto`) |
 | OpenAlex key | smith ui's Doctor → API keys, `smith keys set openalex` or `OPENALEX_API_KEY`, optional but advised | keyless OpenAlex is a small demo allowance; see "Get an OpenAlex key" |
 | Asta key | smith ui's Doctor → API keys, `smith keys set asta` or `ASTA_API_KEY`, optional | Asta (Ai2) is not queried at all; `--source asta` refuses `NETWORK_UNAVAILABLE` |
@@ -54,6 +65,12 @@ maximum 50.
      published there, shared topics) as the evidence of fit.
    - *Scope risks*: what the scope page excludes or emphasises that the paper
      does not match.
+   - *Style match* (the top `query.refinement.top` journals): the paper's
+     profile from `query.refinement.paper` beside the journal's
+     `refinement.shares`, the `refinement.dimensions` that agree or not, and the
+     sampled articles (`refinement.works`: title, year, DOI and their reading).
+     Read at least two of those articles' abstracts and say whether they are
+     really like the paper: the profile is lexical, never a verdict.
    - *OA and APC*: copied from the JSON; `apc_usd: null` reads "APC not
      published", never a guess (a DOAJ price in another currency is in
      `doaj.apc_max` and is never converted).
@@ -80,6 +97,7 @@ Run from the workspace root. One JSON object on stdout per call; a refusal is
 
 ```
 python3 skills/journal-finder/scripts/journal_cli.py search --workspace . --quartiles Q1-Q2 [--oa-only] [--max-apc N] [--max-review-days N] [--limit N] [--source auto|asta|openalex|crossref] [--include-unknown-quartile] [--sjr <csv>] [--out <path>] [--no-cache]
+python3 skills/journal-finder/scripts/journal_cli.py search --workspace . --scope national [--categories A1-B] [--limit N] [--out <path>]
 python3 skills/journal-finder/scripts/journal_cli.py sjr-import --file <path> [--year YYYY]
 python3 skills/journal-finder/scripts/journal_cli.py status --workspace .
 ```
@@ -118,6 +136,108 @@ null), `candidates`, `excluded_count`, `excluded_reasons`, `notes`,
 `similar_works_count`, `similar_works`, `cited_in_paper_count`, `topics`, `quartile`, `quartile_source`, `sjr` or
 `proxy`, `is_oa`, `is_in_doaj`, `apc_usd`, `doaj`, `h_index`,
 `mean_citedness_2yr`, `review_time`, `sources` and `flags`.
+
+### National scope (Publindex)
+
+`--scope national` reads no network. It ranks the journals of the national
+classification Colombia's Ministry of Science publishes as **IBN - Publindex**
+(https://scienti.minciencias.gov.co/publindex/#/revistasPublindex/clasificacion),
+bundled as `skills/journal-finder/data/publindex-ibn.json` (the 2026-II list of
+resolution 0707-2026, valid until 2026-12-31: 515 journals, A1 12, A2 30, B 132,
+C 199, RC 142; `PAPERSMITH_PUBLINDEX_FILE` points at another file). Each
+journal carries its name, ISSNs, publishing institutions, website, Publindex
+category and editorial scope, its OpenAlex record found by ISSN (`openalex`:
+id, open-access and DOAJ state, APC, h-index, main topics with subfield and
+field), a survey of its own website (`review_time`) and, for A1, A2 and B,
+the languages it receives (`languages`). A maintainer
+refreshes the file from the public Publindex API with
+`python scripts/fetch-publindex.py --resolution <number>` when the Ministry
+publishes a new classification, then surveys the websites again with
+`python scripts/fetch-publindex-review-times.py` and records the languages
+with `python scripts/fetch-publindex-languages.py`; when `valid_until` has
+passed, the output carries a note saying so.
+
+The website survey reads, per journal, up to 12 recent articles of its Open
+Journal Systems archive and measures the days from submission
+(`DC.Date.dateSubmitted`, or a printed "Recibido/Received" date) to
+publication (`citation_publication_date` / `DC.Date.issued`): the median,
+p25 and p75 with `n`, so it includes revision rounds and production time
+and is longer than the international submission-to-acceptance estimate. It
+also quotes, with their URL, the sentences the journal publishes about its
+own review or publication times (`declared`). A site that cannot be reached
+or carries no dates keeps its `status` (`unreachable`, `no-dates`,
+`not-ojs`, `no-website`) and is never guessed.
+
+- **Categories.** The national match ranks the A1, A2 and B journals only;
+  C and RC (*reconocida*, recognized but not classified) stay in the data file
+  as base information but are never ranked. `--categories` is one category or
+  an ascending range of `A1`, `A2`, `B`, case-insensitive; the default `A1-B`
+  keeps all three. Journals outside the range, C and RC included, are counted
+  in `excluded_reasons.category_range`.
+- **Topic.** A journal is ranked only when it is on the paper's topic. The
+  paper's OpenAlex subfield profile comes from one `group_by=
+  primary_topic.subfield.id` works query per facet phrase (at most four, an
+  application phrase counting double), recorded in `query.subfields` and
+  cached in `paper/.journal-subfields.json` under a digest of the phrases, so
+  a later national search needs no network. A journal is on topic when the
+  paper cites it, or when its `subfield_affinity` (the mean over its OpenAlex
+  topics of the paper's share of each topic's subfield, weighted by how rare
+  that subfield is in the list: Education, carried by a third of the
+  journals, weighs little) reaches 25% of the best journal's. When OpenAlex
+  does not answer and nothing is cached, a note says so and the gate falls
+  back to the lexical match: at least two distinct paper terms (by stem, so
+  *classification* and *classify* are one) in the journal's name, scope or
+  topics. Off-topic journals are counted in `excluded_reasons.off_topic` and
+  never listed; the list may hold fewer journals than `--limit`.
+- **Fit.** `fit_score = 0.5 * subfield_affinity + 0.3 * topic_overlap + 0.2 *
+  cited_in_paper`, each in 0..1 and divided by its maximum over the journals
+  on topic. `topic_overlap` is a lexical
+  match of the paper's terms (`query.terms`) with the journal's name and
+  editorial scope and with the English names of its OpenAlex topics, subfields
+  and fields: English and Spanish cognates are spelled alike before comparing
+  (*classification* / *clasificación*) and two words match when they share a
+  prefix of 75% of the shorter one (short words match exactly); terms that
+  few journals share weigh more. Each
+  candidate lists its `matched_terms`. `cited_in_paper` counts the paper's
+  `refs.bib` entries whose journal name is the journal's. A component that is
+  zero for every journal drops out, as on the international path.
+- **Output.** The same `paper/journal-candidates.json` (the latest search of
+  either scope; each search at the default path also keeps its own
+  `paper/journal-candidates-<scope>.json`, which the dashboard shows for the
+  scope it is on and `venue select` also reads), with `scope:
+  "national"`, `source: "publindex"`, `publindex` (`period`, `resolution`,
+  `valid_until`, `file`) and `quartiles` holding the categories kept. Each
+  candidate has `id: "publindex:<id>"`, `quartile: null`,
+  `quartile_source: "publindex"`, `publindex.category`, `scope`, `topics`,
+  `sources: ["publindex"]`, the OpenAlex `openalex_id`, `is_oa`,
+  `is_in_doaj`, `apc_usd` and `h_index`, and `review_time` from the website
+  survey: `source: "journal-website"` with `basis:
+  "submission-to-publication"`, `n`, `median_days`, `p25_days`, `p75_days`
+  and the `declared` quotes, or `source: "none"` (with `survey_status`) when
+  fewer than five articles were dated, or `survey_status:
+  "implausible-dates"` (with `measured_median_days`) when the median is under
+  30 days: such a journal loaded its articles into OJS after accepting them,
+  so the dates do not measure its review. The markdown writes it as
+  "submission to publication, measured on n articles of the journal's site"
+  and quotes `declared` with its URL.
+- **Languages.** Each candidate carries `languages`: `accepts` (language
+  codes), `basis` (`declared` when the journal's own about, submissions or
+  author-guidelines pages say which languages it receives, quoted in
+  `declared` with their URL; `published` when it says nothing and the codes
+  are the languages of at least 10% of its OpenAlex works of the last three
+  years, shown in `published`; `unknown` otherwise), and `spanish` /
+  `english` (true, false, or null when unknown). The markdown writes
+  `languages.accepts` with its basis and never claims a language the journal
+  did not declare or publish in.
+- **Refusals.** The international options (`--quartiles`, `--oa-only`,
+  `--max-apc`, `--max-review-days`, `--source`, `--include-unknown-quartile`,
+  `--sjr`) refuse `FILTER_INVALID` under `--scope national`, and
+  `--categories` refuses it under `--scope international`.
+
+The markdown reads each journal's scope from its own website as in the flow
+above, writes the Publindex category with its period ("Publindex A2,
+IBN 2026-II"), and never presents a category as an SJR quartile or the lexical
+fit as evidence that the journal publishes similar work.
 
 ### Providers and the fallback chain
 
@@ -282,6 +402,50 @@ A failing cited-venue lookup never fails the search: the signal degrades and
 never presents a journal that appears only through a citation as one that
 publishes similar work.
 
+### Second stage: similar papers in the top journals
+
+The first stage ranks every journal by `fit_score` (the name, scope and topics
+of the journal, the similar works and the paper's references, per scope). The
+second stage then reads, for each of the first `--refine-top N` journals (5 by
+default; `PAPERSMITH_JOURNAL_REFINE_TOP` sets the default), up to 10 of its
+articles of the last 6 years from OpenAlex
+(`/works?filter=primary_location.source.id:<id>,type:article` with the paper's
+key phrases as an OR search; when none matches, its latest articles,
+`refinement.status: "latest"`), and compares their research profile with the
+paper's.
+
+- **Profiles** (`skills/journal-finder/scripts/research_profile.py`): English
+  and Spanish cue phrases counted over a title and abstract with accents
+  folded. `approach` quantitative, qualitative or mixed; `ai` true or false;
+  `kind` general, theory, use-inspired, concept or review; `math`
+  mathematical, moderate or descriptive; `unclear` when no cue appears. The
+  paper's `kind` comes from its recorded `contribution_type`
+  (`.papersmith/model_spec.json`) when there is one, and its `math` from the
+  density of LaTeX math in its body (display environments and inline
+  formulas per 1000 words: >= 8 mathematical, >= 2 moderate) when the body has
+  at least 100 words (`kind_basis`, `math_basis`, `math_density`).
+- **`style_match`** (0..1): per dimension, the share of sampled articles that
+  agree with the paper (mixed against quantitative or qualitative, and
+  adjacent math levels, count half), plus `topic`, the share of articles that
+  contain at least two of the paper's terms; weights `topic` 0.3, `approach`
+  0.2, `kind` 0.2, `math` 0.15, `ai` 0.15, rescaled over the dimensions the
+  paper reads clearly (`refinement.active`).
+- **Order**: `refined_score = 0.5 * fit_score / best fit_score of the top + 0.5
+  * style_match`; the top N are re-ordered by it and `rank` follows. A journal
+  with no OpenAlex record, no article or no answer (`status` `no-record`,
+  `none`, `unavailable`) has `refined_score: null` and keeps its first-stage
+  place; only the refined journals trade places, among the places they held.
+  `fit_score` is never changed, and the journals below the top N keep their
+  order.
+- **Where it is**: `query.refinement` (`top`, `applied`, `paper`, `weights`,
+  `formula`, `sampled`, `unavailable`) and, on each refined candidate,
+  `refinement` (`status`, `works_sampled`, `shares`, `dimensions`, `active`,
+  `style_match`, `works`) and `refined_score`. It costs one or two OpenAlex
+  calls per journal (cached); when OpenAlex already failed this search (the
+  international `fallback.used`, or the national subfield profile it did not
+  answer) the stage is skipped with a note, and a journal's failed sample
+  never fails the search.
+
 ### Calls, the cache and the OpenAlex budget
 
 `api_calls` reports how many HTTP requests the search made and how many it
@@ -316,7 +480,7 @@ two happened and never retries in a loop.
 
 ### Where the quartile comes from
 
-- **`sjr`**: the SCImago file the operator imported, matched by any ISSN
+- **`sjr`**: the SCImago file in use (the bundled snapshot or the operator's import), matched by any ISSN
   (hyphens ignored, never by title). The best quartile decides the range
   filter; the per-category quartiles and the SJR value ride along.
 - **`unknown`**: no SJR row and no OpenAlex proxy (OpenAlex unavailable, or it
@@ -329,10 +493,15 @@ two happened and never retries in a loop.
   quartile; every place that shows it says so.
 
 scimagojr.com sits behind a browser challenge, so this skill never scrapes it.
-The operator downloads the CSV once from
+The skill ships a gzip snapshot of that CSV in `data/scimagojr-<year>.csv.gz`
+(`smith init` and `smith upgrade` copy it with the skill). To use a newer
+year, the operator downloads the CSV from
 https://www.scimagojr.com/journalrank.php ("Download data") and runs
-`sjr-import`. The latest imported year is used, and a file older than two
-years adds a note to the output.
+`sjr-import`. The newest year wins, an imported file wins a tie with the
+snapshot, and the output's `sjr.source` says which one was used (`bundled`,
+`imported` or `explicit` for `--sjr`). A file older than two years adds a note
+to the output. `PAPERSMITH_SJR_BUNDLED_DIR` points at another snapshot folder;
+set empty, it disables the snapshot.
 
 ### Review-time estimate
 
@@ -345,7 +514,11 @@ history (NCBI etiquette: `tool=papersmith`, the contact email and
 `NCBI_API_KEY` when set, at most three requests per second), then
 `source: "none"`. Fewer than five dated articles also reads as `none`, with
 `n` kept. It estimates submission-to-acceptance and includes revision rounds;
-it is **not** the time to first decision, and the markdown says so.
+it is **not** the time to first decision, and the markdown says so. Over the
+same articles it also reports submission to online publication (Crossref
+`first_online`, PubMed `epublish`) as `publication_median_days`,
+`publication_p25_days`, `publication_p75_days` and `publication_n`; with
+fewer than five such dates the median is `null` and `publication_n` is kept.
 
 ## Refusals
 
@@ -355,7 +528,9 @@ it is **not** the time to first decision, and the markdown says so.
 | `PAPER_ABSENT` | no title and no abstract can be read | send the operator to write them; never search on a topic they typed instead |
 | `NETWORK_UNAVAILABLE` | `--source openalex`: OpenAlex cannot be reached within the bounded retries and deadline, or its daily quota is spent (the message gives the wait and names `OPENALEX_API_KEY`); `auto`/`crossref`: the fallback providers could not be reached either; the total deadline passed | report it and point to the OpenAlex key guide; never fall back to remembered journals |
 | `SJR_FILE_INVALID` | the CSV lacks `Title`, `Issn`, `SJR`, `SJR Best Quartile`, `Categories` or `Publisher`, is empty, or has no year | say which column is missing and point to the download page |
-| `FILTER_INVALID` | `--limit`, `--max-apc` or `--max-review-days` is not a valid number | correct the flag |
+| `FILTER_INVALID` | `--limit`, `--max-apc` or `--max-review-days` is not a valid number, or an option of one scope was given with the other | correct the flag |
+| `CATEGORY_RANGE_INVALID` | `--categories` is not `A1`, `A2`, `B` or an ascending range of them (C and RC are not ranked) | ask for a valid range; never guess one |
+| `PUBLINDEX_DATA_INVALID` | the Publindex list cannot be read or a journal lacks its name or category | rebuild it with `scripts/fetch-publindex.py`; never edit it by hand |
 | `WORKSPACE_ABSENT` | `--workspace` is not a directory | fix the path |
 | `CANDIDATES_UNREADABLE` | `status` found a `journal-candidates.json` that is not valid | re-run `search`; never repair it by hand |
 | `USAGE` | a flag or verb the CLI does not know | read the usage above |
