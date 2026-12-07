@@ -127,10 +127,10 @@
  "pool_sha256": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05",
  "computed_at": "2026-12-04T15:56:36Z",
  "agreed": "lab-simulation",
- "agreed_variant": "modelling-simulation",
- "agreed_by": "operator",
- "agreed_at": "2026-12-04T16:04:57Z",
+ "agreed_variant": null,
+ "agreed_by": "Maria",
+ "agreed_at": "2026-12-07T16:42:11Z",
  "agreed_idea_sha256": "6a568ef0d4aae8b5b7fa03f149a63c411048d934f621c13dc297c4a39ececb2c",
- "agreed_rationale": "Classical Monte Carlo study of a confined nanodisk model whose novelty is the regimes it reveals; the operator's base draft enters through draft evaluation.",
+ "agreed_rationale": "smith kind set",
  "agreed_stale": false
 }
