@@ -4,20 +4,18 @@ Synthetic dataset produced by the operator's CPU Monte Carlo code (Fortran, `Nan
 
 ## Sources
 
-- Slice A: https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm (MIT license, version 1, 21.9 GB, 56 point folders).
-- Slice B: https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp (shared with the operator's account, 91.8 GB, 195 point folders under `Medidas nanodiscos/S1` to `S9`, plus top-level snapshot files and the owner's processing scripts).
+- Slice A: https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm [verified: 2026-11-12] (MIT license, version 1, 21.9 GB, 56 point folders).
+- Slice B: https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp [verified: 2026-11-12] (shared with the operator's account, 91.8 GB, 195 point folders under `Medidas nanodiscos/S1` to `S9`, plus top-level snapshot files and the owner's processing scripts).
 
 ## Model
 
 Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units (written R = 20), N = 5 layers, open boundaries, no periodic boundary in z. The energy the code evaluates:
 
 - exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV;
-- bulk-type DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij;
+- DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij;
 - cubic magnetocrystalline anisotropy +K_an ((S_x S_y)^2 + (S_y S_z)^2 + (S_z S_x)^2) on bulk sites only (inner layers 2-4, off the lateral edge; surface anisotropy K_anS = 0), so K_an > 0 favours the cube axes;
 - Zeeman term -H_ex (sin(gamma) S_z + cos(gamma) S_x), gamma being the field angle in degrees from the layer plane;
 - no dipolar interaction (k_D = 0).
-
-With the field along z or zero, a global rotation of every spin by pi/2 about z maps this Hamiltonian onto the interfacial-DMI one, D (z x r_ij); energy, specific heat, abs(M), the susceptibility of abs(M) and the topological charge are identical for both forms (proposal r09, Eq. 3).
 
 ## Protocol
 

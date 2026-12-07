@@ -126,36 +126,36 @@
         }
       ]
     },
-    "source_revision": "r13"
+    "source_revision": "r14"
   },
   "contribution_type": {
     "type": "Use-Inspired",
-    "why": "r11 frames a real device-design problem: the unknown thermal survival windows of chiral textures in confined five-layer nanodisks (EF3), and it builds a task-specific model (bulk/interfacial DMI equivalence Ec. 3, interior-only cubic anisotropy, cooling protocol 20 K to 0.1 K) to answer it. H3 (the double chi peak is a texture rearrangement, tested with Berg-Luscher Q and kappa) is a diagnostic claim inside that applied study, not a general method, theorem or negative result.",
+    "why": "r14 poses an applied problem: the \"uncharacterized finite-temperature stability of chiral textures\" in \"confined five-layer cylindrical nanodisks\", where imaging is \"costly and limited\" and studies of confined textures \"do not follow M(T) and chi(T)\". It answers with a device-specific model (R = 20, interior-only cubic anisotropy, DMI \"along the bond, as the code evaluates it\", a 20 K to 0.1 K cooling protocol) and a diagnostic route (Berg-Luscher Q, kappa, Q(z)) to tell a texture rearrangement from a phase transition (H3). Its limits are stated openly: no dipolar term, a single radius, and states \"selected by the cooling protocol, not equilibrium ground states\". That fits a use-inspired simulation study, not a theorem, a general method or a failed-result analysis.",
     "affinity": [
       {
         "type": "General",
         "score": 35,
-        "reason": "Fits partly: H1-H4 over the observables M(T), chi(T), Q and kappa read like a general empirical study. r11 states a single radius R=20, one fixed J and no SOTA benchmark, so it lacks the comparative claim a General paper needs."
+        "reason": "H1-H4 over M(T), chi(T), Q and kappa read like a general empirical study. But r14 has one radius, one fixed J and no comparative benchmark claim, so it lacks what a General paper needs."
       },
       {
         "type": "Theory",
-        "score": 15,
-        "reason": "Only Ec. 3 (bulk-to-interfacial equivalence by a pi/2 rotation) is a derivation, and it is a supporting identity. The hypotheses are all numerical-simulation claims with no theorem or proof."
+        "score": 10,
+        "reason": "r14 contains no derivation or proof. Eq. 1 is the Hamiltonian and Eq. 2 is a definition of D_ij 'as the code evaluates it'. Every hypothesis is a numerical-simulation claim."
       },
       {
         "type": "Use-Inspired",
-        "score": 78,
-        "reason": "The nanodisk device setting is explicit: confinement, edge sites and DC3 (imaging is costly). r11 contributes a measurement route (M, chi, Q, kappa) with stated modelling limits, namely no dipolar term, one radius, and states set by the cooling protocol rather than equilibrium."
+        "score": 80,
+        "reason": "The nanodisk setting is explicit: confinement, edge spins twisted by the DMI, 'costly and limited' imaging, and 'thermal survival windows ... remain unknown'. The model is built for this case and stays honest about its limits (no dipolar term, one radius, cooling-protocol states)."
       },
       {
         "type": "Concept & Feasibility",
-        "score": 30,
-        "reason": "The Q and kappa diagnostic for separating texture rearrangement from phase transition is a concept, and the pilot is said to show Q about 0 while kappa grows smoothly. r11 treats it as a tool for a full study, not an idea shown to work only at pilot scale."
+        "score": 25,
+        "reason": "Using Q and kappa to separate a rearrangement from a transition is a conceptual tool. r14 presents it as a pillar (C2) of a full study, not as an idea shown to work only at pilot scale."
       },
       {
         "type": "Negative Results",
-        "score": 25,
-        "reason": "H3 denies a phase transition at the chi double peak, which is partly a null claim. It is a hypothesis awaiting verification, not a surprising result established by deeper analysis of a failed expectation, and H1, H2 and H4 are positive."
+        "score": 20,
+        "reason": "H3 says the apparent double chi peak is 'not accompanied by a change of Q', which is partly a null claim. It is a hypothesis awaiting test, not a surprising result grounded in analysis of a failed run, and H1, H2 and H4 are positive."
       }
     ]
   },
@@ -239,5 +239,5 @@
       }
     ]
   },
-  "contribution_type_revision": "r13"
+  "contribution_type_revision": "r14"
 }

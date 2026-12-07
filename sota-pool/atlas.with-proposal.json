@@ -3456,7 +3456,7 @@
      "label": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with DMI",
      "detail": "The proposal",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with Dzyaloshinskii-Moriya interaction",
       "retrieved": "2026-12-07"
      }
@@ -3469,7 +3469,7 @@
      "label": "Confined five-layer nanodisks with DMI",
      "detail": "Application-domain framing",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "a confined cylindrical disk of radius R = 20 lattice units made of N = 5 ferromagnetic layers",
       "retrieved": "2026-12-07"
      }
@@ -3482,7 +3482,7 @@
      "label": "Sequential-cooling Metropolis Monte Carlo of a classical Heisenberg model",
      "detail": "Computational framing",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "The thermodynamic response is sampled with Metropolis updates along a sequential cooling protocol",
       "retrieved": "2026-12-07"
      }
@@ -3495,7 +3495,7 @@
      "label": "Uncharacterized finite-temperature stability of confined chiral textures",
      "detail": "The central problem",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "The problem is the uncharacterized finite-temperature stability of chiral textures",
       "retrieved": "2026-12-07"
      }
@@ -3508,7 +3508,7 @@
      "label": "Thermal survival windows of confined chiral textures",
      "detail": "Where it lands",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "the thermal survival windows of confined textures remain unknown",
       "retrieved": "2026-12-07"
      }
@@ -3521,7 +3521,7 @@
      "label": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures",
      "detail": "Family",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "Monte Carlo studies of DMI chiral textures use extended periodic lattices",
       "retrieved": "2026-12-07"
      }
@@ -3534,7 +3534,7 @@
      "label": "Double chi peak as texture rearrangement, not a phase transition",
      "detail": "What it adds",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "the apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition",
       "retrieved": "2026-12-07"
      }
@@ -3547,7 +3547,7 @@
      "label": "M(T) and chi(T) along cooling in a confined disk",
      "detail": "Pillar C1",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "the magnetization $M(T)$ and the susceptibility $\\chi(T)$ along the cooling protocol",
       "retrieved": "2026-12-07"
      }
@@ -3560,7 +3560,7 @@
      "label": "Interior Q, kappa and Q(z) replace visual classification",
      "detail": "Pillar C2",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "which separate a texture rearrangement from a thermodynamic phase transition",
       "retrieved": "2026-12-07"
      }
@@ -3573,7 +3573,7 @@
      "label": "Confinement ratio L_DMI/R, bare edge sites and field angle",
      "detail": "Pillar C3",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "the ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, the bare edge sites that carry no anisotropy, and the field angle $\\gamma$",
       "retrieved": "2026-12-07"
      }
@@ -3586,7 +3586,7 @@
      "label": "Expected: six texture classes selected by cooling",
      "detail": "Expected result",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "The low-temperature states are grouped into six texture classes",
       "retrieved": "2026-12-07"
      }
@@ -3599,7 +3599,7 @@
      "label": "The disk boundary sets the interior texture",
      "detail": "Expected conclusion",
      "evidence": {
-      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md",
+      "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md",
       "quote": "the disk boundary, where broken circular symmetry lets the DMI twist the edge spins, determines the texture adopted in the disk interior",
       "retrieved": "2026-12-07"
      }
