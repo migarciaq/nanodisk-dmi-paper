@@ -1,0 +1,20 @@
+{
+  "identifier": "10.1016/j.commatsci.2024.113137",
+  "resolver": "openalex",
+  "metadata_digest": "76865ae9397a258ccb0411e14fa8d9b0904b8d80a85b44967c7a5aea19728ba0",
+  "title": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+  "doi": "https://doi.org/10.1016/j.commatsci.2024.113137",
+  "year": 2024,
+  "full_text_url": "https://arxiv.org/pdf/2404.14711",
+  "authors": [
+    "Gildas Diguet",
+    "Benjamin Ducharne",
+    "Sahbi El Hog",
+    "Fumitake Kato",
+    "Hiroshi Koibuchi",
+    "Tetsuya Uchimoto",
+    "H. T. Diep"
+  ],
+  "venue": "Computational Materials Science",
+  "abstract": null
+}

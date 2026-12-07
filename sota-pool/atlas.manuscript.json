@@ -1,0 +1,272 @@
+{
+  "cite_source": "none",
+  "extra_systems": [],
+  "generated_from": {
+    "atlas.json": "897cb80d86f37a8490f907e01fc3135bd03a391aaadac3d5954fa9459d87d94b",
+    "candidates.json": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05",
+    "evidence": null,
+    "main.tex": null,
+    "refs.bib": null
+  },
+  "schema": "papersmith.atlas-manuscript/v1",
+  "summary": {
+    "cited_keys": 0,
+    "cited_systems": 0,
+    "extra_cited": 0,
+    "systems_total": 25,
+    "uncited_systems": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13",
+      "s14",
+      "s15",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s20",
+      "s21",
+      "s22",
+      "s23",
+      "s24",
+      "s25"
+    ]
+  },
+  "systems": [
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s01",
+      "matches": [],
+      "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s02",
+      "matches": [],
+      "title": "Anomalous magnetoentropic response of skrymion crystals"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s03",
+      "matches": [],
+      "title": "Interplay of electric and magnetic fields in skyrmion phases of the classical Heisenberg model on a square lattice"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s04",
+      "matches": [],
+      "title": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s05",
+      "matches": [],
+      "title": "B–T phase diagram of Pd/Fe/Ir(111) computed with parallel tempering Monte Carlo"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s06",
+      "matches": [],
+      "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s07",
+      "matches": [],
+      "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s08",
+      "matches": [],
+      "title": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s09",
+      "matches": [],
+      "title": "Influence of Dzyaloshinskii–Moriya interaction and perpendicular anisotropy on spin waves propagation in stripe domain patterns and spin spirals"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s10",
+      "matches": [],
+      "title": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s11",
+      "matches": [],
+      "title": "Effects of interlayer exchange on collapse mechanisms and stability of magnetic skyrmions"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s12",
+      "matches": [],
+      "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s13",
+      "matches": [],
+      "title": "Robustness of the Skyrmion Phase in a Frustrated Heisenberg Antiferromagnetic Layer against Lattice Imperfections and Nanometric Domain Sizes"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s14",
+      "matches": [],
+      "title": "Stability and dynamics of magnetic skyrmions in FM/AFM heterostructures"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s15",
+      "matches": [],
+      "title": "Engineering skyrmion from spin spiral in transition metal multilayers"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s16",
+      "matches": [],
+      "title": "Electric-field driven stability control of skyrmions in an ultrathin transition-metal film"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s17",
+      "matches": [],
+      "title": "Measuring interfacial Dzyaloshinskii-Moriya interaction in ultrathin magnetic films"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s18",
+      "matches": [],
+      "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s19",
+      "matches": [],
+      "title": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s20",
+      "matches": [],
+      "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s21",
+      "matches": [],
+      "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s22",
+      "matches": [],
+      "title": "Solid-Liquid Transition in a Skyrmion Matter"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s23",
+      "matches": [],
+      "title": "Polyhexatic and Polycrystalline States of Skyrmion Lattices"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s24",
+      "matches": [],
+      "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s25",
+      "matches": [],
+      "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
+    }
+  ]
+}

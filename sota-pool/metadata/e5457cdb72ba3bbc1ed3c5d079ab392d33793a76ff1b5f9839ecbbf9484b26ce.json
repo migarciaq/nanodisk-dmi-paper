@@ -1,0 +1,15 @@
+{
+  "identifier": "10.21105/joss.07589",
+  "resolver": "openalex",
+  "metadata_digest": "e5457cdb72ba3bbc1ed3c5d079ab392d33793a76ff1b5f9839ecbbf9484b26ce",
+  "title": "CUDA-METRO: Parallel Metropolis Monte Carlo for 2D Atomistic Spin Texture Simulation",
+  "doi": "https://doi.org/10.21105/joss.07589",
+  "year": 2025,
+  "full_text_url": "https://joss.theoj.org/papers/10.21105/joss.07589.pdf",
+  "authors": [
+    "Arkavo Hait",
+    "Santanu Mahapatra"
+  ],
+  "venue": "The Journal of Open Source Software",
+  "abstract": null
+}

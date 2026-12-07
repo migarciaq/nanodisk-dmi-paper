@@ -1,0 +1,20 @@
+{
+  "identifier": "2308.16199",
+  "resolver": "arxiv",
+  "metadata_digest": "01d49b7f7f2df704438add421da04c4c33ffb24eefcf566298e3fc4306560b33",
+  "title": "Finsler Geometry Modeling and Monte Carlo Study on Geometrically Confined Skyrmions in Nanodots",
+  "doi": null,
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2308.16199v2",
+  "authors": [
+    "Gildas Diguet",
+    "Benjamin Ducharne",
+    "Sahbi El Hog",
+    "Fumitake Kato",
+    "Hiroshi Koibuchi",
+    "Tetsuya Uchimoto",
+    "Hung The Diep"
+  ],
+  "venue": "arXiv",
+  "abstract": "Using the Finsler geometry modeling (FG) technique without spontaneous magnetic anisotropy, we numerically study the stability and morphology of geometrically confined skyrmions experimentally observed in nanodots. We find a confinement effect that stabilizes skyrmions for a low external magnetic field without mechanical stresses by decreasing the diameter of the cylindrical lattice and strain effects that cause the sky and vortex to emerge under the zero magnetic field. Moreover, the obtained MC data on the morphological changes are also consistent with the reported experimental data."
+}

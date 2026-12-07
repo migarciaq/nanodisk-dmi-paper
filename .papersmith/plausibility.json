@@ -1,0 +1,8 @@
+{
+ "idea": "Classical extended Heisenberg Monte Carlo of confined cylindrical multilayer nanodisks (R = 20 lattice units, N = 5 ferromagnetic layers) with exchange J fixed at 1 meV per spin pair as the reference transition, Dzyaloshinskii-Moriya interaction K_DM, cubic magnetocrystalline anisotropy K_An, Zeeman field H_ex (and its tilt angle) and temperature T, cooled from 20 K to 0.1 K. The problem is the uncharacterized finite-temperature stability windows of chiral textures (ferromagnetic, skyrmion clusters, helical, labyrinth, conical, target skyrmions) in confined five-layer nanodisks under joint variation of K_DM, K_An, H_ex and T. The hypothesized thermodynamic signature is the splitting of the single susceptibility peak, with matching changes in the magnetization curve, above a DMI threshold D*(K, h), with phases identified by the interior Berg-Luscher topological charge Q, the bond chirality kappa and the layer-resolved charge Q(z), and with the commensurability of the DMI modulation length L_DMI = 2 pi J / D with the disk radius and the field tilt as the confinement mechanisms.",
+ "idea_sha256": "6a568ef0d4aae8b5b7fa03f149a63c411048d934f621c13dc297c4a39ececb2c",
+ "accepted_by": "operator",
+ "accepted_at": "2026-12-04T15:56:36Z",
+ "pool_sha256": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05",
+ "top5": []
+}

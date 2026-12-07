@@ -1,0 +1,25 @@
+{
+  "identifier": "10.1103/PhysRevLett.119.197205",
+  "resolver": "openalex",
+  "metadata_digest": "a20c492a220246df57fc337d4ed4a80a27729bdec67d0a39360696c5ff5e22ab",
+  "title": "Direct Imaging of a Zero-Field Target Skyrmion and Its Polarity Switch in a Chiral Magnetic Nanodisk",
+  "doi": "https://doi.org/10.1103/physrevlett.119.197205",
+  "year": 2017,
+  "full_text_url": "http://link.aps.org/pdf/10.1103/PhysRevLett.119.197205",
+  "authors": [
+    "Fengshan Zheng",
+    "Hang Li",
+    "Shasha Wang",
+    "Dongsheng Song",
+    "Chiming Jin",
+    "Wenshen Wei",
+    "Andr\u00e1s Kov\u00e1cs",
+    "Jiadong Zang",
+    "Mingliang Tian",
+    "Yuheng Zhang",
+    "Haifeng Du",
+    "Rafal E. Dunin\u2010Borkowski"
+  ],
+  "venue": "Physical Review Letters",
+  "abstract": "A target Skyrmion is a flux-closed spin texture that has twofold degeneracy and is promising as a binary state in next generation universal memories. Although its formation in nanopatterned chiral magnets has been predicted, its observation has remained challenging. Here, we use off-axis electron holography to record images of target Skyrmions in a 160-nm-diameter nanodisk of the chiral magnet FeGe. We compare experimental measurements with numerical simulations, demonstrate switching between two stable degenerate target Skyrmion ground states that have opposite polarities and rotation senses, and discuss the observed switching mechanism."
+}

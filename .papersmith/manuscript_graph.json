@@ -21,6 +21,31 @@
       "to": "hypothesis:H4"
     },
     {
+      "from": "hypothesis:exp-E1",
+      "rel": "tested_in",
+      "to": "experiment:E1"
+    },
+    {
+      "from": "hypothesis:exp-E2",
+      "rel": "tested_in",
+      "to": "experiment:E2"
+    },
+    {
+      "from": "hypothesis:exp-E3",
+      "rel": "tested_in",
+      "to": "experiment:E3"
+    },
+    {
+      "from": "hypothesis:exp-E4",
+      "rel": "tested_in",
+      "to": "experiment:E4"
+    },
+    {
+      "from": "hypothesis:exp-E5",
+      "rel": "tested_in",
+      "to": "experiment:E5"
+    },
+    {
       "from": "topic",
       "rel": "frames",
       "to": "problem"
@@ -39,16 +64,57 @@
       "from": "problem",
       "rel": "decomposes_into",
       "to": "pillar:P4"
+    },
+    {
+      "from": "experiment:E1",
+      "rel": "yields",
+      "to": "finding:H1",
+      "verdict": "inconclusive"
+    },
+    {
+      "from": "finding:H1",
+      "rel": "summarized_in",
+      "to": "conclusion:discussion-summary"
+    },
+    {
+      "from": "experiment:E2",
+      "rel": "yields",
+      "to": "finding:H2",
+      "verdict": "inconclusive"
+    },
+    {
+      "from": "experiment:E3",
+      "rel": "yields",
+      "to": "finding:H3",
+      "verdict": "inconclusive"
+    },
+    {
+      "from": "finding:H3",
+      "rel": "summarized_in",
+      "to": "conclusion:discussion-summary"
+    },
+    {
+      "from": "experiment:E4",
+      "rel": "yields",
+      "to": "finding:H4",
+      "verdict": "inconclusive"
+    },
+    {
+      "from": "experiment:E5",
+      "rel": "yields",
+      "to": "finding:H5",
+      "verdict": "inconclusive"
     }
   ],
   "generated_from": {
-    ".papersmith/model_spec.json": "7d7c4202af70afab25d3af3abe624b820025d38ed4c02d98216c086c4ee8cdad",
-    "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v01.md": "47f68c8312d2b9606ceb269ca64ccc07ccff0d59e3b2b3de8e28648d6c477e10",
-    "papersmith.yaml": "1c51f69ca649b0cfff521f1a7bf644ecd6f6f04ecefca45611ffd06f2bb0bee5",
-    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md": "8d4be23087951363046e8137479125b9c5a24209e3bf12de3c9a6db2fa07e273",
-    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json": "e89356e1ae35f085c47eb7b2a6eb90da5acf9d610c118ebb2614eaaee00bd280",
-    "sota-pool/atlas.json": "2e9f037e91f40b7be86d817e4b14ea9aafe8ba4aaea4d0d306dcb674d2b8a677",
-    "sota-pool/candidates.json": "570096f8237d64d2f4620ee8bd7494a5d41c6c4db015be7d0b2396a29e0f8430"
+    ".papersmith/model_spec.json": "5c1ee8ffe5e907de3aa679b427c76271ef9f11334cf96ad92908bb82ff364420",
+    "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
+    "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json": "f31732ea2ddd7f6b3d2a4fada8ce65fed07f6d98afc9832b562a959a0b0025b9",
+    "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
+    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md": "7d6eb268d32c05e046d37b9d544af6cd3cdfee2da06cc3dda8fa152c334b6465",
+    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json": "62f3a5655c8ddc47c7a5b391d45da622aa8a7b75d71aa7d5d6d03369e92c14ff",
+    "sota-pool/atlas.json": "897cb80d86f37a8490f907e01fc3135bd03a391aaadac3d5954fa9459d87d94b",
+    "sota-pool/candidates.json": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05"
   },
   "nodes": [
     {
@@ -72,7 +138,7 @@
       "paper_blocks": [],
       "source": {
         "locator": "planet prob (slot problem)",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
@@ -81,13 +147,13 @@
     },
     {
       "contribution": "c_split",
-      "detail": "C_v and chi peak splitting at fixed radius R = 20",
+      "detail": "$C_v$ and $\\chi$ peak splitting at fixed radius $R = 20$. Above $D^*(K, h)$ the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures (helical, skyrmion and labyrinth states).",
       "id": "pillar:P1",
       "label": "Thermodynamic signature",
       "paper_blocks": [],
       "source": {
         "locator": "pillars[0]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
@@ -96,13 +162,13 @@
     },
     {
       "contribution": "c_dstar",
-      "detail": "D*(K, h) at R = 20",
+      "detail": "The threshold $D^*(K, h)$ at $R = 20$. The DMI threshold for peak splitting is mapped against cubic anisotropy $K$ and field $h$ at a single disk radius, so finite-size effects are not separated from confinement.",
       "id": "pillar:P2",
       "label": "Confinement threshold",
       "paper_blocks": [],
       "source": {
         "locator": "pillars[1]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
@@ -111,13 +177,13 @@
     },
     {
       "contribution": "c_method",
-      "detail": "GPU (JAX) vs CPU under the identical cooling protocol, after an equivalence check",
+      "detail": "GPU (JAX) vs CPU under the identical cooling protocol, after an equivalence check. The JAX implementation (checkerboard sublattice updates, batched replicas, parameter sets across GPUs) is first checked to reproduce the CPU observables within statistical error, then compared in wall-clock time and cost versus number of runs and spins, with each implementation's numerical precision reported.",
       "id": "pillar:P4",
       "label": "Computational cost",
       "paper_blocks": [],
       "source": {
         "locator": "pillars[2]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
@@ -132,11 +198,12 @@
       "pillar": "P1",
       "source": {
         "locator": "hypotheses[0]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
       },
+      "title": "Peak splitting above $D^*$",
       "type": "hypothesis"
     },
     {
@@ -147,11 +214,12 @@
       "pillar": "P2",
       "source": {
         "locator": "hypotheses[1]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
       },
+      "title": "Dependence of $D^*$ on $K$ and $h$",
       "type": "hypothesis"
     },
     {
@@ -162,11 +230,12 @@
       "pillar": "P2",
       "source": {
         "locator": "hypotheses[2]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
       },
       "status": {
         "state": "present"
       },
+      "title": "Qualitative morphology agreement",
       "type": "hypothesis"
     },
     {
@@ -177,7 +246,78 @@
       "pillar": "P4",
       "source": {
         "locator": "hypotheses[3]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "title": "GPU-CPU equivalence",
+      "type": "hypothesis"
+    },
+    {
+      "detail": "below D* the susceptibility and specific heat show one peak; above D* they show two or more.",
+      "id": "hypothesis:exp-E1",
+      "label": "below D* the susceptibility and specific heat show one peak; above D* they show two or more.",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E1] Hypothesis",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "D* changes monotonically with K_an at H_ex = 0 and with H_ex at K_an = 0.05.",
+      "id": "hypothesis:exp-E2",
+      "label": "D* changes monotonically with K_an at H_ex = 0 and with H_ex at K_an = 0.05.",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E2] Hypothesis",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "each resolved peak lies within its own bootstrap interval of a jump in the topological charge Q(T) or of the onset of the chirality kappa(T).",
+      "id": "hypothesis:exp-E3",
+      "label": "each resolved peak lies within its own bootstrap interval of a jump in the topological charge Q(T) or of the onset of the chirality kappa(T).",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E3] Hypothesis",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "the GPU implementation reproduces the CPU observables within statistical error at equal attempts per spin (H4); part B, the cost comparison, runs only if part A is supported.",
+      "id": "hypothesis:exp-E4",
+      "label": "the GPU implementation reproduces the CPU observables within statistical error at equal attempts per spin (H4); part B, the cost comparison, runs only if part A is supported.",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E4] Hypothesis",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "hypothesis"
+    },
+    {
+      "detail": "after mapping k_DM/J to physical length scales, the simulated textures qualitatively reproduce morphologies observed in nanodisks (H3); the comparison illustrates and does not test.",
+      "id": "hypothesis:exp-E5",
+      "label": "after mapping k_DM/J to physical length scales, the simulated textures qualitatively reproduce morphologies observed in nanodisks (H3); the comparison illustrates and does not test.",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E5] Hypothesis",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
       },
       "status": {
         "state": "present"
@@ -224,7 +364,7 @@
       "paper_blocks": [],
       "source": {
         "locator": "\\tag{1}",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md"
       },
       "status": {
         "state": "present"
@@ -233,13 +373,13 @@
     },
     {
       "concept_kind": "equation",
-      "detail": "\\mathbf{D}_{ij} = D \\left( \\hat{\\mathbf{z}} \\times \\hat{\\mathbf{r}}_{ij} \\right)",
+      "detail": "\\mathbf{D}_{ij} = -D \\, \\hat{\\mathbf{r}}_{ij}",
       "id": "novelty_concept:proposal-2",
       "label": "(2) Model Hamiltonian",
       "paper_blocks": [],
       "source": {
         "locator": "\\tag{2}",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md"
       },
       "status": {
         "state": "present"
@@ -247,75 +387,276 @@
       "type": "novelty_concept"
     },
     {
-      "detail": "",
-      "id": "experiment:missing",
-      "label": "",
+      "concept_kind": "equation",
+      "detail": "\\mathcal{H}_{\\mathrm{bulk}}\\left[ \\mathcal{R} \\mathbf{S} \\right] = \\mathcal{H}_{\\mathrm{int}}\\left[ \\mathbf{S} \\right]",
+      "id": "novelty_concept:proposal-3",
+      "label": "(3) Model Hamiltonian",
       "paper_blocks": [],
       "source": {
-        "locator": "",
-        "path": ""
+        "locator": "\\tag{3}",
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md"
       },
       "status": {
-        "phase": "experimental-deliberation (experiments/experiments-*-vNN.md)",
-        "reason": "no experiments protocol and no fact experimental-design",
-        "state": "missing"
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "detail": "Hypothesis: below D* the susceptibility and specific heat show one peak; above D* they show two or more.; Success criterion: in each row, the lower bracketing re-run point shows exactly one resolved tier-2 susceptibility peak and the upper one shows two or more, with the same pattern in the specific heat, and the tier-1 count is one at every grid value below D*_grid and two or more from D*_grid upward.",
+      "id": "experiment:E1",
+      "label": "Peak splitting and the threshold D*",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E1]",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
       },
       "type": "experiment"
     },
     {
-      "detail": "",
-      "id": "finding:missing",
-      "label": "",
+      "detail": "Hypothesis: D* changes monotonically with K_an at H_ex = 0 and with H_ex at K_an = 0.05.; Success criterion: for each parameter, the Holm-adjusted Kendall tau-b p-value is below alpha and the grid intervals of D* at the lowest and highest parameter values do not overlap.",
+      "id": "experiment:E2",
+      "label": "Dependence of D* on anisotropy and field",
       "paper_blocks": [],
       "source": {
-        "locator": "",
-        "path": ""
+        "locator": "[exp:E2]",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
       },
       "status": {
-        "phase": "proposal-implementation / experimental-implementation (Results/discussion.json)",
-        "reason": "no Results/discussion.json with hypotheses yet",
-        "state": "missing"
+        "state": "present"
       },
-      "type": "finding"
+      "type": "experiment"
     },
     {
-      "detail": "",
-      "id": "conclusion:missing",
-      "label": "",
+      "detail": "Hypothesis: each resolved peak lies within its own bootstrap interval of a jump in the topological charge Q(T) or of the onset of the chirality kappa(T).; Success criterion: every resolved peak from E1 aligns with a Q jump or a kappa onset within its bootstrap interval.",
+      "id": "experiment:E3",
+      "label": "Texture assignment of each peak",
       "paper_blocks": [],
       "source": {
-        "locator": "",
-        "path": ""
+        "locator": "[exp:E3]",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
       },
       "status": {
-        "phase": "paper-writing (conclusions.concl-block-*)",
-        "reason": "no conclusions.concl-block-* written and no discussion summary (paper/main.tex does not exist yet)",
-        "state": "missing"
+        "state": "present"
+      },
+      "type": "experiment"
+    },
+    {
+      "detail": "Hypothesis: the GPU implementation reproduces the CPU observables within statistical error at equal attempts per spin (H4); part B, the cost comparison, runs only if part A is supported.; Success criterion: every compared quantity of part A passes TOST within its declared margin after Holm adjustment.",
+      "id": "experiment:E4",
+      "label": "GPU versus CPU equivalence and cost",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E4]",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "experiment"
+    },
+    {
+      "detail": "Hypothesis: after mapping k_DM/J to physical length scales, the simulated textures qualitatively reproduce morphologies observed in nanodisks (H3); the comparison illustrates and does not test.; Success criterion: the compared features are present at matching diameter-to-period ratio in both simulation and the primary reference.",
+      "id": "experiment:E5",
+      "label": "Qualitative comparison with imaged nanodisks",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E5]",
+        "path": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "experiment"
+    },
+    {
+      "detail": "below D* the susceptibility and specific heat show one peak; above D* they show two or more.; Observed: Row K_an = 0.05: tier 1 gives D*_grid = 0.10 with bracket 0.05 / 0.10 and a non-monotone count. Tier 2 with 8 runs: k_DM = 0.05 has 3 chi candidates of which one resolves (14.3 K, fraction 0.999, T interval 14.3-14.5 K) and 2 do not (11.9 K, 0.52; 13.4 K, 0.71); k_DM = 0.10 has 3 chi candidates (6.4, 11.8, 14.3 K; fractions 0.57-0.67), none resolved. C_v: one candidate per point (14.0 and 14.5 K), neither resolved (0.49, 0.67). The consistency check fails narrowly at both points (10-15 percent of temperatures away from the peaks outside the band, threshold 10 percent), with the stored curves on the 10000/5001 protocol and the re-runs on 12000/6001.",
+      "discussion_ids": [
+        "H1"
+      ],
+      "discussion_status": "complete",
+      "experiment": "E1",
+      "experiments": [
+        "E1"
+      ],
+      "id": "finding:H1",
+      "label": "H1: inconclusive",
+      "observed": "Row K_an = 0.05: tier 1 gives D*_grid = 0.10 with bracket 0.05 / 0.10 and a non-monotone count. Tier 2 with 8 runs: k_DM = 0.05 has 3 chi candidates of which one resolves (14.3 K, fraction 0.999, T interval 14.3-14.5 K) and 2 do not (11.9 K, 0.52; 13.4 K, 0.71); k_DM = 0.10 has 3 chi candidates (6.4, 11.8, 14.3 K; fractions 0.57-0.67), none resolved. C_v: one candidate per point (14.0 and 14.5 K), neither resolved (0.49, 0.67). The consistency check fails narrowly at both points (10-15 percent of temperatures away from the peaks outside the band, threshold 10 percent), with the stored curves o",
+      "outcome": "inconclusive",
+      "paper_blocks": [],
+      "source": {
+        "locator": "hypotheses[0]",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "finding",
+      "unmapped": true,
+      "verdict": "inconclusive"
+    },
+    {
+      "detail": "D* changes monotonically with K_an at H_ex = 0 and with H_ex at K_an = 0.05.; Observed: Only one row was re-run, so no trend can be tested. Tier 1 alone, descriptive: of 18 rows, 12 have a non-monotone chi peak count in k_DM and 7 show no threshold (no grid value with two or more tier-1 peaks).",
+      "discussion_ids": [
+        "H2"
+      ],
+      "discussion_status": "complete",
+      "experiment": "E2",
+      "experiments": [
+        "E2"
+      ],
+      "id": "finding:H2",
+      "label": "H2: inconclusive",
+      "observed": "Only one row was re-run, so no trend can be tested. Tier 1 alone, descriptive: of 18 rows, 12 have a non-monotone chi peak count in k_DM and 7 show no threshold (no grid value with two or more tier-1 peaks).",
+      "outcome": "inconclusive",
+      "paper_blocks": [],
+      "source": {
+        "locator": "hypotheses[1]",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "finding",
+      "unmapped": true,
+      "verdict": "inconclusive"
+    },
+    {
+      "detail": "each resolved peak lies within its own bootstrap interval of a jump in the topological charge Q(T) or of the onset of the chirality kappa(T).; Observed: The one resolved peak (chi, k_DM = 0.05, 14.3 K) coincides with no Q jump: the layer-mean Q(T) stays near 0 with its band containing 0 at almost every temperature at both points. kappa(T) grows smoothly on cooling with no sharp onset (k_DM = 0.10: 0.016 at 20 K to 0.048 at 0.1 K; k_DM = 0.05: 0.007 to 0.023 near 4-6 K, then 0.015 at 0.1 K). Final states at 0.1 K: k_DM = 0.05, 7/8 ferromagnetic (Wilson 0.53-0.98), 1/8 non-uniform; k_DM = 0.10, 8/8 non-uniform with |M| 0.59-0.74 and kappa about 0.05 (Wilson 0.68-1.00); no run ends with |Q| >= 0.5, so no skyrmion.",
+      "discussion_ids": [
+        "H3"
+      ],
+      "discussion_status": "complete",
+      "experiment": "E3",
+      "experiments": [
+        "E3"
+      ],
+      "id": "finding:H3",
+      "label": "H3: inconclusive",
+      "observed": "The one resolved peak (chi, k_DM = 0.05, 14.3 K) coincides with no Q jump: the layer-mean Q(T) stays near 0 with its band containing 0 at almost every temperature at both points. kappa(T) grows smoothly on cooling with no sharp onset (k_DM = 0.10: 0.016 at 20 K to 0.048 at 0.1 K; k_DM = 0.05: 0.007 to 0.023 near 4-6 K, then 0.015 at 0.1 K). Final states at 0.1 K: k_DM = 0.05, 7/8 ferromagnetic (Wilson 0.53-0.98), 1/8 non-uniform; k_DM = 0.10, 8/8 non-uniform with |M| 0.59-0.74 and kappa about 0.05 (Wilson 0.68-1.00); no run ends with |Q| >= 0.5, so no skyrmion.",
+      "outcome": "inconclusive",
+      "paper_blocks": [],
+      "source": {
+        "locator": "hypotheses[2]",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "finding",
+      "unmapped": true,
+      "verdict": "inconclusive"
+    },
+    {
+      "detail": "the GPU implementation reproduces the CPU observables within statistical error at equal attempts per spin (H4); part B, the cost comparison, runs only if part A is supported.; Observed: Not part of the proof of concept: the pilot ran only the CPU re-runs of one row.",
+      "discussion_ids": [
+        "H4"
+      ],
+      "discussion_status": "complete",
+      "experiment": "E4",
+      "experiments": [
+        "E4"
+      ],
+      "id": "finding:H4",
+      "label": "H4: inconclusive",
+      "observed": "Not part of the proof of concept: the pilot ran only the CPU re-runs of one row.",
+      "outcome": "inconclusive",
+      "paper_blocks": [],
+      "source": {
+        "locator": "hypotheses[3]",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "finding",
+      "unmapped": true,
+      "verdict": "inconclusive"
+    },
+    {
+      "detail": "after mapping k_DM/J to physical length scales, the simulated textures qualitatively reproduce morphologies observed in nanodisks (H3); the comparison illustrates and does not test.; Observed: Not part of the proof of concept: no mapping to physical length scales or imaged nanodisks was made.",
+      "discussion_ids": [
+        "H5"
+      ],
+      "discussion_status": "complete",
+      "experiment": "E5",
+      "experiments": [
+        "E5"
+      ],
+      "id": "finding:H5",
+      "label": "H5: inconclusive",
+      "observed": "Not part of the proof of concept: no mapping to physical length scales or imaged nanodisks was made.",
+      "outcome": "inconclusive",
+      "paper_blocks": [],
+      "source": {
+        "locator": "hypotheses[4]",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "finding",
+      "unmapped": true,
+      "verdict": "inconclusive"
+    },
+    {
+      "detail": "a numerical, not visual, link between thermodynamic peaks and topological textures in a confined five-layer DMI nanodisk; Observed: Partially, as a pilot: the instruments the claim needs exist and run end to end (per-run peaks with bootstrap resolution over whole runs, per-temperature Q and kappa written inside the CPU code, final-state textures), which the stored database cannot provide; but at 8 runs a single peak resolves and it aligns with no Q jump, so the link itself is not yet shown and remains undecided until the 100-run re-runs.",
+      "discussion_status": "complete",
+      "experiment": "",
+      "experiments": [],
+      "id": "finding:novelty",
+      "label": "novelty: partially_justified",
+      "observed": "Partially, as a pilot: the instruments the claim needs exist and run end to end (per-run peaks with bootstrap resolution over whole runs, per-temperature Q and kappa written inside the CPU code, final-state textures), which the stored database cannot provide; but at 8 runs a single peak resolves and it aligns with no Q jump, so the link itself is not yet shown and remains undecided until the 100-run re-runs.",
+      "outcome": "supported",
+      "paper_blocks": [],
+      "source": {
+        "locator": "novelty",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "finding",
+      "verdict": "partially_justified"
+    },
+    {
+      "detail": "Proof-of-concept pilot, descriptive only: tier 1 over 170 stored points of the CPU database and a reduced tier 2 on the slice-B row K_an = 0.05, H_ex = 0 at the tier-1 bracket k_DM = 0.05 / 0.10, 8 seeded runs per point re-run on Kaggle CPU (reproduced byte for byte by a relaunch). The pipeline runs end to end: calibrated peak rule, bootstrap resolution over whole runs, consistency band, per-temperature Q and kappa, final-state textures. At 8 runs only one tier-2 peak resolves (chi at k_DM = 0.05, 14.3 K); no hypothesis can be decided at this scale and every verdict is inconclusive.",
+      "fallback": true,
+      "id": "conclusion:discussion-summary",
+      "label": "Proof-of-concept pilot, descriptive only: tier 1 over 170 stored points of the CPU database and a reduced tier 2 on the slice-B row K_an = 0.05, H_ex = 0 at the tier-1 bracket k_DM = 0.05 / 0.10, 8 seeded runs per point re-run on Kaggle CPU (reproduced byte for byte by a relaunch).",
+      "paper_blocks": [],
+      "source": {
+        "locator": "summary",
+        "path": "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json"
+      },
+      "status": {
+        "state": "present"
       },
       "type": "conclusion"
     }
   ],
+  "protocol": "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md",
   "schema": "papersmith.manuscript-graph/v1",
   "summary": {
     "counts": {
       "base_concept": 0,
-      "conclusion": 0,
-      "experiment": 0,
-      "finding": 0,
-      "hypothesis": 4,
-      "novelty_concept": 2,
+      "conclusion": 1,
+      "experiment": 5,
+      "finding": 6,
+      "hypothesis": 9,
+      "novelty_concept": 3,
       "pillar": 3,
       "problem": 1,
       "sota": 0,
       "topic": 1
     },
-    "edges": 8,
+    "edges": 20,
     "missing": [
       "sota",
-      "base_concept",
-      "experiment",
-      "finding",
-      "conclusion"
+      "base_concept"
     ]
-  }
+  },
+  "superseded": []
 }

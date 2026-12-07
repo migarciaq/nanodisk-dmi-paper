@@ -1,0 +1,15 @@
+{
+  "identifier": "10.1038/s41598-023-28271-2",
+  "resolver": "openalex",
+  "metadata_digest": "946d9619bd5b68707c993cb3dbe0a95183f3d4420cda7e79d51d53e3908a9a90",
+  "title": "Influence of Dzyaloshinskii\u2013Moriya interaction and perpendicular anisotropy on spin waves propagation in stripe domain patterns and spin spirals",
+  "doi": "https://doi.org/10.1038/s41598-023-28271-2",
+  "year": 2023,
+  "full_text_url": "https://www.nature.com/articles/s41598-023-28271-2.pdf",
+  "authors": [
+    "Pawe\u0142 Gruszecki",
+    "Jan Kisielewski"
+  ],
+  "venue": "Scientific Reports",
+  "abstract": "Texture-based magnonics focuses on the utilization of spin waves in magnetization textures to process information. Using micromagnetic simulations, we study how (1) the dynamic magnetic susceptibility, (2) dispersion relations, and (3) the equilibrium magnetic configurations in periodic magnetization textures in a ultrathin ferromagnetic film in remanence depend on the values of the Dzyaloshinskii-Moriya interaction and the perpendicular magnetocrystalline anisotropy. We observe that for large Dzyaloshinskii-Moriya interaction values, spin spirals with periods of tens of nanometers are the preferred state; for small Dzyaloshinskii-Moriya interaction values and large anisotropies, stripe domain patterns with over a thousand times larger period are preferable. We observe and explain the selectivity of the excitation of resonant modes by a linearly polarized microwave field. We study the propagation of spin waves along and perpendicular to the direction of the periodicity. For propagation along the direction of the periodicity, we observe a bandgap that closes and reopens, which is accompanied by a swap in the order of the bands. For waves propagating in the perpendicular direction, some modes can be used for unidirectional channeling of spin waves. Overall, our findings are promising in sensing and signal processing applications and explain the fundamental properties of periodic magnetization textures."
+}

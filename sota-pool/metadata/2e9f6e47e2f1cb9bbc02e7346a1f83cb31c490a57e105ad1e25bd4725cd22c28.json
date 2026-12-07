@@ -1,0 +1,17 @@
+{
+  "identifier": "10.1002/aelm.202200162",
+  "resolver": "openalex",
+  "metadata_digest": "2e9f6e47e2f1cb9bbc02e7346a1f83cb31c490a57e105ad1e25bd4725cd22c28",
+  "title": "XPEEM and MFM Imaging of Ferroic Materials",
+  "doi": "https://doi.org/10.1002/aelm.202200162",
+  "year": 2022,
+  "full_text_url": "https://doi.org/10.1002/aelm.202200162",
+  "authors": [
+    "M. Ghidini",
+    "Francesco Maccherozzi",
+    "Sarnjeet S. Dhesi",
+    "N. D. Mathur"
+  ],
+  "venue": "Advanced Electronic Materials",
+  "abstract": "The authors describe and compare two complementary techniques that are habitually used to image ferromagnetic and ferroelectric materials with sub\u2010micron spatial resolutions (typically 50 nm, at best 10 nm). The first technique is variable\u2010temperature photoemission electron microscopy with magnetic/antiferromagnetic/polar contrast from circularly/linearly polarized incident X\u2010rays (XPEEM). The second technique is magnetic force microscopy (MFM). Focusing mainly on the authors\u2019 own work, but not exclusively, published/unpublished XPEEM and MFM images of ferroic domains and complex magnetic textures (involving vortices and phase separation) are presented. Highlights include the use of two XPEEM images to create 2D vector maps of in\u2010plane (IP) magnetization, and the use of imaging to detect electrically driven local reversals of magnetization. The brief and simple descriptions of XPEEM and MFM should be useful for beginners seeking to employ these techniques in order to understand and harness ferroic materials."
+}

@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1103/revmodphys.94.035005",
+  "resolver": "openalex",
+  "metadata_digest": "880269f1ab233d535da4614b84b1a6e1ab8d844666a390b3fe3804f83a172a5d",
+  "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures",
+  "doi": "https://doi.org/10.1103/revmodphys.94.035005",
+  "year": 2022,
+  "full_text_url": "https://arxiv.org/pdf/2102.10464",
+  "authors": [
+    "Cynthia J. O. Reichhardt",
+    "Cynthia J. Olson Reichhardt",
+    "M. V. Milo\u0161ev\u0131\u0107"
+  ],
+  "venue": "Reviews of Modern Physics",
+  "abstract": "The study of skyrmions has grown as they have been realized in topologically stable spin-textured magnetic excitations. This overview treats magnetic skyrmions and skyrmion assemblies using a particle-based approach to describe a system in which the energy scales of the skyrmion-skyrmion interactions, sample disorder, temperature, and drive magnitude compete. Pinning and dynamic e\ufb00ects of skyrmions interacting with disordered or ordered substrates are of technological importance for skyrmion applications. Analogs to vortices in type-II superconductors, charge density waves, and colloidal particles are presented."
+}

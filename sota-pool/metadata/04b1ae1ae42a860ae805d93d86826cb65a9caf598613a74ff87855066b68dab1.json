@@ -1,0 +1,17 @@
+{
+  "identifier": "arxiv:2308.07487",
+  "resolver": "arxiv",
+  "metadata_digest": "04b1ae1ae42a860ae805d93d86826cb65a9caf598613a74ff87855066b68dab1",
+  "title": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core",
+  "doi": null,
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2308.07487v1",
+  "authors": [
+    "Hongwei Chen",
+    "Shiyang Chen",
+    "Joshua J. Turner",
+    "Adrian Feiguin"
+  ],
+  "venue": "arXiv",
+  "abstract": "In atomistic spin dynamics simulations, the time cost of constructing the space- and time-displaced pair correlation function in real space increases quadratically as the number of spins $N$, leading to significant computational effort. The GEMM subroutine can be adopted to accelerate the calculation of the dynamical spin-spin correlation function, but the computational cost of simulating large spin systems ($>40000$ spins) on CPUs remains expensive. In this work, we perform the simulation on the graphics processing unit (GPU), a hardware solution widely used as an accelerator for scientific computing and deep learning. We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both. To hide memory latency, we fuse the element-wise operation into the GEMM kernel using $\\mathtt{CUTLASS}$ that can improve the performance by 26% $\\sim$ 33% compared to implementation based on $\\mathtt{cuBLAS}$. Furthermore, we perform the on-the-fly calculation in the epilogue of the GEMM subroutine to avoid saving intermediate results on global memory, which makes the large-scale atomistic spin dynamics simulation feasible and affordable."
+}

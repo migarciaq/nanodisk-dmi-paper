@@ -1,0 +1,20 @@
+{
+  "identifier": "2404.14711",
+  "resolver": "arxiv",
+  "metadata_digest": "b4c4c6e42e19aa94a0e3b120d67c0b56bcef1b0ec8817cbb5659a23a8fa5faf3",
+  "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses",
+  "doi": null,
+  "year": 2024,
+  "full_text_url": "https://arxiv.org/pdf/2404.14711v1",
+  "authors": [
+    "G. Diguet",
+    "B. Ducharne",
+    "S. El Hog",
+    "F. Kato",
+    "H. Koibuchi",
+    "T. Uchimoto",
+    "H. T. Diep"
+  ],
+  "venue": "arXiv",
+  "abstract": "We numerically study the stability and morphology of geometrically confined skyrmions in nanodots using Finsler geometry (FG) modeling technique. The FG model dynamically implements anisotropies in ferromagnetic interaction, Dzyaloshinskii-Moriya interaction, and magneto-elastic coupling in response to mechanical stresses. Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field. This surface effect is enhanced by radial stresses, which significantly reduce the surface DMI compared to the bulk DMI. The radial stresses also alter the interactions to be anisotropic. Owing to these position- and direction-dependent interactions, incomplete skyrmions emerge at the center of the nanodots under the tensile stress. In addition to the incomplete skyrmions, target skyrmions are observed under the compressive stress. Our numerical results indicate that the strain-enhanced surface effect and the strain-induced interaction anisotropies suitably explain the skyrmion stability in nanodots with zero magnetic field."
+}

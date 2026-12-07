@@ -1,0 +1,17 @@
+{
+  "identifier": "10.1103/physrevb.105.014414",
+  "resolver": "openalex",
+  "metadata_digest": "089306592cde4cd22179ec59073a297ca9362e5d8a95f67956b9013a4271e648",
+  "title": "Effects of interlayer exchange on collapse mechanisms and stability of magnetic skyrmions",
+  "doi": "https://doi.org/10.1103/physrevb.105.014414",
+  "year": 2022,
+  "full_text_url": "https://arxiv.org/pdf/2108.07109",
+  "authors": [
+    "Hendrik Schrautzer",
+    "Stephan von Malottki",
+    "Pavel F. Bessarab",
+    "Stefan G. Heinze"
+  ],
+  "venue": "Physical review. B./Physical review. B",
+  "abstract": "Despite the great success of realizing magnetic skyrmions in multilayers even at room temperature, little is known about their thermal stability. This study presents the rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling. The results outline a comprehensive picture of thermal stability of skyrmions in magnetic multilayers and reveal an unexpected scaling relation between the number of layers and the energy barrier."
+}

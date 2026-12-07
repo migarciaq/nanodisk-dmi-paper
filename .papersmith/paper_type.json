@@ -1,0 +1,136 @@
+{
+ "scores": [
+  {
+   "type": "applied-ai",
+   "status": "available",
+   "line": "experimental",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "deep learning",
+    "algorithm",
+    "propos",
+    "model"
+   ],
+   "variant": null
+  },
+  {
+   "type": "review",
+   "status": "available",
+   "line": "review",
+   "score": 25,
+   "raw": 0.75,
+   "matched": [],
+   "pool_matched": [
+    "systematic",
+    "literature",
+    "review"
+   ],
+   "variant": null
+  },
+  {
+   "type": "observational-measurement",
+   "status": "available",
+   "line": "observational-measurement",
+   "score": 17,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "agreement",
+    "composite"
+   ],
+   "variant": null
+  },
+  {
+   "type": "experiment-intervention",
+   "status": "available",
+   "line": "experiment-intervention",
+   "score": 0,
+   "raw": 0.0,
+   "matched": [],
+   "pool_matched": [],
+   "variant": null
+  },
+  {
+   "type": "qualitative-participatory",
+   "status": "available",
+   "line": "qualitative-participatory",
+   "score": 17,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "qualitative",
+    "scenario"
+   ],
+   "variant": null
+  },
+  {
+   "type": "hardware",
+   "status": "available",
+   "line": "hardware",
+   "score": 17,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "hardware",
+    "device"
+   ],
+   "variant": null
+  },
+  {
+   "type": "lab-simulation",
+   "status": "available",
+   "line": "lab-simulation",
+   "score": 100,
+   "raw": 3.0,
+   "matched": [
+    "monte carlo",
+    "heisenberg"
+   ],
+   "pool_matched": [
+    "monte carlo",
+    "hamiltonian",
+    "heisenberg",
+    "simulation",
+    "thin film",
+    "ising"
+   ],
+   "variant": "modelling-simulation"
+  },
+  {
+   "type": "data-resource",
+   "status": "available",
+   "line": "data-resource",
+   "score": 8,
+   "raw": 0.25,
+   "matched": [],
+   "pool_matched": [
+    "challenge"
+   ],
+   "variant": null
+  },
+  {
+   "type": "restructured-draft",
+   "status": "available",
+   "line": "restructure",
+   "score": 0,
+   "raw": 0.0,
+   "matched": [],
+   "pool_matched": [],
+   "variant": null
+  }
+ ],
+ "suggested": "lab-simulation",
+ "confidence": "high",
+ "idea_sha256": "6a568ef0d4aae8b5b7fa03f149a63c411048d934f621c13dc297c4a39ececb2c",
+ "pool_sha256": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05",
+ "computed_at": "2026-12-04T15:56:36Z",
+ "agreed": "lab-simulation",
+ "agreed_variant": "modelling-simulation",
+ "agreed_by": "operator",
+ "agreed_at": "2026-12-04T16:04:57Z",
+ "agreed_idea_sha256": "6a568ef0d4aae8b5b7fa03f149a63c411048d934f621c13dc297c4a39ececb2c",
+ "agreed_rationale": "Classical Monte Carlo study of a confined nanodisk model whose novelty is the regimes it reveals; the operator's base draft enters through draft evaluation.",
+ "agreed_stale": false
+}

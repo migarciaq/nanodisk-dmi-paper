@@ -1,0 +1,20 @@
+{
+  "identifier": "10.1088/1367-2630/ab348e",
+  "resolver": "openalex",
+  "metadata_digest": "4e2d5e3470ea70f52b632f1dbf0821257bac0a5bcf6fa872697b941661c691e1",
+  "title": "Field-tuned spin excitation spectrum of k\u03c0 skyrmion",
+  "doi": "https://doi.org/10.1088/1367-2630/ab348e",
+  "year": 2019,
+  "full_text_url": "https://iopscience.iop.org/article/10.1088/1367-2630/ab348e/pdf",
+  "authors": [
+    "Chengkun Song",
+    "Yunxu Ma",
+    "Chendong Jin",
+    "Jinshuai Wang",
+    "Haiyan Xia",
+    "Jianbo Wang",
+    "Qingfang Liu"
+  ],
+  "venue": "New Journal of Physics",
+  "abstract": "We study spin wave excitation modes of k\u03c0 skyrmion (k = 1, 2, 3) in a magnetic nanodot under an external magnetic field along the z direction using micromagnetic simulations based on the Landau\u2013Lifshitz\u2013Gilbert equation. We find that a transition of k\u03c0 skyrmion to other skyrmion-like structures appears under some critical external fields, the corresponding spin wave excitations are simulated for each state under magnetic field. For skyrmion, the frequencies of excitation modes increases and then decreases with the low frequency mode splitting at a critical magnetic field. In addition to the well-known two in-plane rotation modes and an out-of-plane breathing mode of skyrmion, more excitation modes are found with a higher k (k = 2, 3). The excitation modes vary as a function of magnetic field, and the excitation frequencies for different modes exhibit a rapid or slight change depending on the field-induced change of magnetization profile. Our study indicates the rich spin wave excitations for k\u03c0 skyrmion and opens up the possibility for theoretical or experimental investigation of magnonics application."
+}

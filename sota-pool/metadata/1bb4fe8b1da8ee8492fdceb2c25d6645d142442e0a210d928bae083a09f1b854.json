@@ -1,0 +1,17 @@
+{
+  "identifier": "10.1016/j.jocs.2024.102357",
+  "resolver": "openalex",
+  "metadata_digest": "1bb4fe8b1da8ee8492fdceb2c25d6645d142442e0a210d928bae083a09f1b854",
+  "title": "Kernel fusion in atomistic spin dynamics simulations on Nvidia GPUs using tensor core",
+  "doi": "https://doi.org/10.1016/j.jocs.2024.102357",
+  "year": 2024,
+  "full_text_url": "https://www.sciencedirect.com/science/article/am/pii/S1877750324001509",
+  "authors": [
+    "Hongwei Chen",
+    "Shiyang Chen",
+    "Joshua J. Turner",
+    "Adrian E. Feiguin"
+  ],
+  "venue": "Journal of Computational Science",
+  "abstract": null
+}

@@ -1,101 +1,108 @@
 {
-  "title": "Finite-temperature chiral crossovers in exchange-coupled multilayer nanodisks with Dzyaloshinskii-Moriya interaction",
+  "title": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with Dzyaloshinskii-Moriya interaction",
   "target_journal": "unspecified",
   "authors": "No author assigned",
-  "trl": "Phase 4 complete (proposal r10)",
-  "executive_summary": "A classical extended Heisenberg model on a confined disk of radius $R = 20$ made of $N = 5$ exchange-coupled ferromagnetic layers, with interfacial DMI $D$, cubic anisotropy $K$ and Zeeman field $h$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. The proposal predicts that above a threshold $D^*(K, h)$ the single specific-heat and susceptibility peak splits into a sequence of peaks tied to chiral textures, and compares a validated JAX GPU implementation with the CPU one in cost.",
+  "trl": "Phase 4 complete (proposal r13)",
+  "executive_summary": "A classical extended Heisenberg model on a confined cylindrical disk of radius $R = 20$ made of $N = 5$ ferromagnetic layers, with fixed exchange $J = 1$ meV, bulk-type DMI $K_{DM}$, interior-only cubic anisotropy $K_{An}$ and a Zeeman field $H_{ex}$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. Magnetization, susceptibility and interior topological observables test whether the double susceptibility peak marks a texture rearrangement rather than a phase transition, and how edge vortices and confinement select six texture classes.",
   "novelty": {
-    "problem_statement": "Unassigned specific-heat and susceptibility peak structure of finite-temperature chiral crossovers in confined multilayer nanodisks with interfacial Dzyaloshinskii-Moriya interaction",
+    "problem_statement": "Uncharacterized finite-temperature stability of chiral textures (isolated skyrmions, skyrmion clusters, helical, labyrinth and mixed edge states) in confined five-layer cylindrical nanodisks under joint variation of $K_{DM}$, $K_{An}$, $H_{ex}$ and $T$ at fixed exchange $J$",
     "pillars": [
       {
-        "id": "P1",
-        "name": "Thermodynamic signature",
-        "badge": "P1",
+        "id": "C1",
+        "name": "Thermal observables",
+        "badge": "C1",
         "color": "#38bdf8",
-        "summary": "$C_v$ and $\\chi$ peak splitting at fixed radius $R = 20$.",
-        "details": "Above $D^*(K, h)$ the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures (helical, skyrmion and labyrinth states)."
+        "summary": "$M(T)$ and $\\chi(T)$ along a 20 K to 0.1 K cooling, averaged over 100 runs.",
+        "details": "Magnetization and susceptibility per parameter set locate where the ordering crossover changes shape as $K_{DM}$, $K_{An}$ and $H_{ex}$ vary at fixed $J$ = 1 meV.",
+        "contribution": "c_obs"
       },
       {
-        "id": "P2",
-        "name": "Confinement threshold",
-        "badge": "P2",
+        "id": "C2",
+        "name": "Topological diagnostics",
+        "badge": "C2",
         "color": "#a78bfa",
-        "summary": "The threshold $D^*(K, h)$ at $R = 20$.",
-        "details": "The DMI threshold for peak splitting is mapped against cubic anisotropy $K$ and field $h$ at a single disk radius, so finite-size effects are not separated from confinement."
+        "summary": "Interior Berg-Luscher charge $Q$, scalar chirality $\\kappa$ and layer-resolved $Q(z)$.",
+        "details": "Topological observables computed away from the edge separate a texture rearrangement from a thermodynamic phase transition and replace visual classification.",
+        "contribution": "c_topo"
       },
       {
-        "id": "P4",
-        "name": "Computational cost",
-        "badge": "P4",
+        "id": "C3",
+        "name": "Confinement and field geometry",
+        "badge": "C3",
         "color": "#34d399",
-        "summary": "GPU (JAX) vs CPU under the identical cooling protocol, after an equivalence check.",
-        "details": "The JAX implementation (checkerboard sublattice updates, batched replicas, parameter sets across GPUs) is first checked to reproduce the CPU observables within statistical error, then compared in wall-clock time and cost versus number of runs and spins, with each implementation's numerical precision reported."
+        "summary": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$.",
+        "details": "The disk radius against the helical period, the bare edge sites and the field angle set which texture class fits inside the nanodisk.",
+        "contribution": "c_conf"
       }
     ],
     "hypotheses": [
       {
         "id": "H1",
-        "title": "Peak splitting above $D^*$",
-        "statement": "Above $D^*(K, h)$ at $R = 20$ the single $C_v$ and $\\chi$ peak splits into a sequence of peaks associated with chiral textures.",
-        "status": "Proposed (pillar P1); untested",
-        "evidence": "Proposal r08, research concept and central hypothesis.",
+        "title": "The disk boundary sets the interior texture",
+        "statement": "The disk boundary, where broken circular symmetry lets the DMI twist the edge spins, determines the texture adopted in the disk interior.",
+        "status": "Proposed (pillar C3)",
+        "evidence": "Draft v01, Conclusions; reworded in r12 to what the literature supports (no edge vortices).",
         "pillars": [
-          "P1"
-        ]
+          "C3"
+        ],
+        "experiments": []
       },
       {
         "id": "H2",
-        "title": "Dependence of $D^*$ on $K$ and $h$",
-        "statement": "The threshold $D^*$ depends on the cubic anisotropy $K$ and the field $h$.",
-        "status": "Proposed (pillar P2); untested",
-        "evidence": "Proposal r08, overlay hypotheses.",
+        "title": "DMI threshold for modulated textures",
+        "statement": "Above a DMI threshold $D^*(K_{An}, H_{ex})$ the second-order ferromagnetic ordering gives way to modulated chiral textures on cooling.",
+        "status": "Proposed (pillar C1); stated in draft v01",
+        "evidence": "Draft v01, Results.",
         "pillars": [
-          "P2"
-        ]
+          "C1"
+        ],
+        "experiments": []
       },
       {
         "id": "H3",
-        "title": "Qualitative morphology agreement",
-        "statement": "After mapping $D/J$ to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
-        "status": "Proposed (pillar P2); untested",
-        "evidence": "Proposal r08, research concept and central hypothesis.",
+        "title": "Double chi peak is a texture rearrangement",
+        "statement": "The apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition.",
+        "status": "Proposed (pillars C1, C2); pilot shows $Q \\approx 0$ while $\\kappa$ grows smoothly",
+        "evidence": "Draft v01, Results; operator decision 2026-12-05.",
         "pillars": [
-          "P2"
-        ]
+          "C2"
+        ],
+        "experiments": []
       },
       {
         "id": "H4",
-        "title": "GPU-CPU equivalence",
-        "statement": "The GPU implementation reproduces the CPU observables within statistical error under the identical protocol.",
-        "status": "Proposed (pillar P4); untested",
-        "evidence": "Proposal r08, research concept and central hypothesis.",
+        "title": "Cubic anisotropy attenuates edge effects",
+        "statement": "Cubic magnetocrystalline anisotropy, acting only on interior sites, attenuates edge effects without changing the texture class.",
+        "status": "Proposed (pillar C3); stated in draft v01",
+        "evidence": "Draft v01, Results; code Nanodisk14DM.f95 applies $K_{An}$ to interior sites only.",
         "pillars": [
-          "P4"
-        ]
+          "C3"
+        ],
+        "experiments": []
       }
     ],
     "problem_tree": {
       "central": {
-        "text": "Unassigned specific-heat and susceptibility peak structure of finite-temperature chiral crossovers in confined multilayer nanodisks with interfacial Dzyaloshinskii-Moriya interaction"
+        "text": "Uncharacterized finite-temperature stability of chiral textures (isolated skyrmions, skyrmion clusters, helical, labyrinth and mixed edge states) in confined five-layer cylindrical nanodisks under joint variation of $K_{DM}$, $K_{An}$, $H_{ex}$ and $T$ at fixed exchange $J$"
       },
       "causes": [
         {
           "id": "DC1",
-          "text": "Finite-temperature studies of DMI chiral phases mostly treat bulk or periodic films, so edge and confinement effects on the crossover peaks of nanodisks stay uncharacterized."
+          "text": "Monte Carlo studies of DMI chiral textures use extended periodic lattices, which remove the curved boundary, the edge symmetry breaking and the finite thickness of a confined nanodisk."
         },
         {
           "id": "DC2",
-          "text": "The dependence of the chiral-texture threshold on cubic anisotropy and applied field remains unmapped in exchange-coupled multilayer stacks."
+          "text": "Studies of confined chiral textures are micromagnetic at zero or fixed temperature and do not follow $M(T)$ and $\\chi(T)$ along a cooling protocol under joint variation of DMI, anisotropy and field."
         },
         {
           "id": "DC3",
-          "text": "Many-replica Metropolis cooling on CPUs is too costly to resolve fine temperature steps across many runs and parameter sets."
+          "text": "Experimental imaging of confined chiral textures (LTEM, SP-STM, MFM, XPEEM) is costly and offers limited temperature-resolved access to nanodisks."
         }
       ],
       "effects": [
         {
           "id": "EF1",
-          "text": "Ambiguous identification of helical, skyrmion and labyrinth regimes from thermodynamic measurements on nanodisks.",
+          "text": "Structure in $\\chi(T)$ is read as a phase transition without topological evidence that a texture actually changed.",
           "caused_by": [
             "DC1",
             "DC2"
@@ -103,7 +110,7 @@
         },
         {
           "id": "EF2",
-          "text": "Coarse phase diagrams in D, K and h for designing nanodisk skyrmion devices.",
+          "text": "Chiral states in nanodisks are classified only by visual inspection of spin snapshots.",
           "caused_by": [
             "DC2",
             "DC3"
@@ -111,42 +118,44 @@
         },
         {
           "id": "EF3",
-          "text": "Limited statistical averaging and parameter coverage in atomistic finite-temperature simulations.",
+          "text": "Thermal survival windows of confined chiral textures in the DMI-anisotropy-field space remain unknown for device design.",
           "caused_by": [
+            "DC1",
             "DC3"
           ]
         }
       ]
-    }
+    },
+    "source_revision": "r13"
   },
   "contribution_type": {
     "type": "Use-Inspired",
-    "why": "The r09 change is a correctness fix tied to a physical use case: Eq. 2 now matches the bulk-type DMI evaluated by the CPU code, and Eq. 3 is a short exact rotation identity (pi/2 about z) linking it to the interfacial form, not a new theorem. H1 (peak splitting above D*(K,h) at R=20) and H3 (textures match multilayer nanodisk morphologies) target confined multilayer nanodisks with standard Heisenberg+DMI+cubic-K physics, so the type stays Use-Inspired.",
+    "why": "r11 frames a real device-design problem: the unknown thermal survival windows of chiral textures in confined five-layer nanodisks (EF3), and it builds a task-specific model (bulk/interfacial DMI equivalence Ec. 3, interior-only cubic anisotropy, cooling protocol 20 K to 0.1 K) to answer it. H3 (the double chi peak is a texture rearrangement, tested with Berg-Luscher Q and kappa) is a diagnostic claim inside that applied study, not a general method, theorem or negative result.",
     "affinity": [
       {
-        "type": "Use-Inspired",
-        "score": 82,
-        "reason": "Real physical use case (confined 5-layer DMI nanodisks); design fits it via CPU/JAX Monte Carlo and a stored cooling protocol; H3 ties to observed morphologies. Domain terms need explaining for an ML reader."
-      },
-      {
         "type": "General",
-        "score": 40,
-        "reason": "Fits the generic criteria of method, experiments and comparison (CPU vs JAX GPU), but no new ML method or broad benchmark is proposed."
-      },
-      {
-        "type": "Concept & Feasibility",
-        "score": 38,
-        "reason": "Single radius R=20 and a protocol-selected texture set make it partly exploratory, but the claims are scoped to a concrete system rather than a new approach to a problem."
+        "score": 35,
+        "reason": "Fits partly: H1-H4 over the observables M(T), chi(T), Q and kappa read like a general empirical study. r11 states a single radius R=20, one fixed J and no SOTA benchmark, so it lacks the comparative claim a General paper needs."
       },
       {
         "type": "Theory",
-        "score": 22,
-        "reason": "Eq. 3 is an exact equivalence proved in a few lines, but it is a consistency check on the Hamiltonian, not a new proof technique or theorem."
+        "score": 15,
+        "reason": "Only Ec. 3 (bulk-to-interfacial equivalence by a pi/2 rotation) is a derivation, and it is a supporting identity. The hypotheses are all numerical-simulation claims with no theorem or proof."
+      },
+      {
+        "type": "Use-Inspired",
+        "score": 78,
+        "reason": "The nanodisk device setting is explicit: confinement, edge sites and DC3 (imaging is costly). r11 contributes a measurement route (M, chi, Q, kappa) with stated modelling limits, namely no dipolar term, one radius, and states set by the cooling protocol rather than equilibrium."
+      },
+      {
+        "type": "Concept & Feasibility",
+        "score": 30,
+        "reason": "The Q and kappa diagnostic for separating texture rearrangement from phase transition is a concept, and the pilot is said to show Q about 0 while kappa grows smoothly. r11 treats it as a tool for a full study, not an idea shown to work only at pilot scale."
       },
       {
         "type": "Negative Results",
-        "score": 5,
-        "reason": "No hypothesis is reported unsupported; the proposal predicts a positive splitting and texture match, with no deeper negative analysis."
+        "score": 25,
+        "reason": "H3 denies a phase transition at the chi double peak, which is partly a null claim. It is a hypothesis awaiting verification, not a surprising result established by deeper analysis of a failed expectation, and H1, H2 and H4 are positive."
       }
     ]
   },
@@ -163,16 +172,16 @@
             "desc": "Nearest-neighbour exchange within and between layers (vertical neighbours), $J = 1$ meV."
           },
           {
-            "name": "Interfacial DMI $D$",
-            "desc": "$\\mathbf{D}_{ij} = D(\\hat{\\mathbf{z}} \\times \\hat{\\mathbf{r}}_{ij})$, equal in every layer."
+            "name": "Bulk-type DMI $K_{DM}$",
+            "desc": "$\\mathbf{D}_{ij} = -K_{DM}\\hat{\\mathbf{r}}_{ij}$ on in-plane bonds, equivalent to the interfacial form for a field along $\\hat{\\mathbf{z}}$ (Ec. 3)."
           },
           {
-            "name": "Cubic anisotropy $K$",
-            "desc": "Acts on bulk sites only; surface sites carry none."
+            "name": "Cubic anisotropy $K_{An}$",
+            "desc": "Acts on interior sites only; edge and cap sites carry none."
           },
           {
-            "name": "Zeeman field $h$",
-            "desc": "External field coupling to every spin."
+            "name": "Zeeman field $H_{ex}$",
+            "desc": "Field at angle $\\gamma$ from the layer plane coupling to every spin."
           }
         ]
       },
@@ -188,7 +197,7 @@
           },
           {
             "name": "Sweeps",
-            "desc": "20,000 sweeps per temperature, first 10,000 discarded."
+            "desc": "10,000 sweeps per temperature averaged from sweep 5,001 (12,000 at some points); one sweep is 2,205 single-site attempts."
           },
           {
             "name": "Runs",
@@ -200,34 +209,35 @@
         "name": "Layer 3: Observables",
         "color": "#f59e0b",
         "tag": "Measurements",
-        "description": "Thermodynamic and topological observables at a single radius $R = 20$.",
+        "description": "Thermal and topological observables at a single radius $R = 20$.",
         "nodes": [
           {
-            "name": "Energy, $C_v$, $\\chi$",
-            "desc": "Peak structure tests H1 and H2."
+            "name": "$M(T)$ and $\\chi(T)$",
+            "desc": "Ordering crossover and double peak; test H2 and H3."
           },
           {
-            "name": "Topological charge and chirality",
-            "desc": "Identify helical, skyrmion and labyrinth textures."
+            "name": "Interior $Q$, $\\kappa$, $Q(z)$",
+            "desc": "Separate texture rearrangements from phase transitions (H3) and classify six texture classes."
           }
         ]
       },
       {
-        "name": "Layer 4: Implementation",
+        "name": "Layer 4: Confinement",
         "color": "#34d399",
-        "tag": "CPU / GPU",
-        "description": "CPU reference results and a JAX GPU implementation of the same Hamiltonian and protocol.",
+        "tag": "Geometry",
+        "description": "Confinement and field geometry that select the texture class.",
         "nodes": [
           {
-            "name": "CPU implementation",
-            "desc": "Produces the reported results."
+            "name": "$L_{DMI}/R$",
+            "desc": "Helical period $2\\pi J/D$ against the disk radius."
           },
           {
-            "name": "JAX GPU implementation",
-            "desc": "Checkerboard updates, batched replicas; validated against CPU (H4) before the cost comparison."
+            "name": "Edge vortices",
+            "desc": "Bare edge sites and broken symmetry set the interior texture (H1, H4)."
           }
         ]
       }
     ]
-  }
+  },
+  "contribution_type_revision": "r13"
 }

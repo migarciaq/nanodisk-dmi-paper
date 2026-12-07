@@ -1,0 +1,305 @@
+{
+  "system": {
+    "id": "proposal",
+    "title": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with DMI",
+    "planets": [
+      {
+        "id": "sun",
+        "slot": "sun",
+        "orbit": 0,
+        "provenance": "stated",
+        "label": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with DMI",
+        "detail": "The proposal",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with Dzyaloshinskii-Moriya interaction",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "app",
+        "slot": "topic_app",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Confined five-layer nanodisks with DMI",
+        "detail": "Application-domain framing",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "a confined cylindrical disk of radius R = 20 lattice units made of N = 5 ferromagnetic layers",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "ai",
+        "slot": "topic_ai",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Sequential-cooling Metropolis Monte Carlo of a classical Heisenberg model",
+        "detail": "Computational framing",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "The thermodynamic response is sampled with Metropolis updates along a sequential cooling protocol",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "prob",
+        "slot": "problem",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Uncharacterized finite-temperature stability of confined chiral textures",
+        "detail": "The central problem",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "The problem is the uncharacterized finite-temperature stability of chiral textures",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "appl",
+        "slot": "application",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Thermal survival windows of confined chiral textures",
+        "detail": "Where it lands",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "the thermal survival windows of confined textures remain unknown",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "fam",
+        "slot": "family",
+        "orbit": 2,
+        "provenance": "grouped",
+        "label": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures",
+        "detail": "Family",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "Monte Carlo studies of DMI chiral textures use extended periodic lattices",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "nov",
+        "slot": "novelty",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Double chi peak as texture rearrangement, not a phase transition",
+        "detail": "What it adds",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "the apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "c_obs",
+        "slot": "contribution",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "M(T) and chi(T) along cooling in a confined disk",
+        "detail": "Pillar C1",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "the magnetization $M(T)$ and the susceptibility $\\chi(T)$ along the cooling protocol",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "c_topo",
+        "slot": "contribution",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Interior Q, kappa and Q(z) replace visual classification",
+        "detail": "Pillar C2",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "which separate a texture rearrangement from a thermodynamic phase transition",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "c_conf",
+        "slot": "contribution",
+        "orbit": 1,
+        "provenance": "stated",
+        "label": "Confinement ratio L_DMI/R, bare edge sites and field angle",
+        "detail": "Pillar C3",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "the ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, the bare edge sites that carry no anisotropy, and the field angle $\\gamma$",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "res",
+        "slot": "result",
+        "orbit": 3,
+        "provenance": "stated",
+        "label": "Expected: six texture classes selected by cooling",
+        "detail": "Expected result",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "The low-temperature states are grouped into six texture classes",
+          "retrieved": "2026-12-07"
+        }
+      },
+      {
+        "id": "con",
+        "slot": "conclusion",
+        "orbit": 3,
+        "provenance": "stated",
+        "label": "Edge vortices set the interior texture",
+        "detail": "Expected conclusion",
+        "evidence": {
+          "origin": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md",
+          "quote": "broken symmetry at the disk boundary lets the DMI form edge vortices that determine the texture adopted in the disk interior",
+          "retrieved": "2026-12-07"
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "from": "c_obs",
+      "to_system": "s01",
+      "to": "nov",
+      "rel": "extends"
+    },
+    {
+      "from": "c_conf",
+      "to_system": "s06",
+      "to": "nov",
+      "rel": "extends"
+    },
+    {
+      "from": "c_conf",
+      "to_system": "s18",
+      "to": "nov",
+      "rel": "extends"
+    },
+    {
+      "from": "c_topo",
+      "to_system": "s25",
+      "to": "nov",
+      "rel": "extends"
+    },
+    {
+      "from": "nov",
+      "to_system": "s02",
+      "to": "nov",
+      "rel": "about"
+    },
+    {
+      "from": "prob",
+      "to_system": "s06",
+      "to": "prob",
+      "rel": "about"
+    },
+    {
+      "from": "prob",
+      "to_system": "s01",
+      "to": "prob",
+      "rel": "about"
+    },
+    {
+      "from": "fam",
+      "to_system": "s06",
+      "to": "fam",
+      "rel": "shares-family-with"
+    }
+  ],
+  "pillars": [
+    {
+      "id": "C1",
+      "label": "Thermal observables",
+      "detail": "$M(T)$ and $\\chi(T)$ along a 20 K to 0.1 K cooling, averaged over 100 runs.",
+      "contribution": "c_obs"
+    },
+    {
+      "id": "C2",
+      "label": "Topological diagnostics",
+      "detail": "Interior Berg-Luscher charge $Q$, scalar chirality $\\kappa$ and layer-resolved $Q(z)$.",
+      "contribution": "c_topo"
+    },
+    {
+      "id": "C3",
+      "label": "Confinement and field geometry",
+      "detail": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$.",
+      "contribution": "c_conf"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Broken symmetry at the disk boundary lets the DMI form edge vortices that determine the texture adopted in the disk interior.",
+      "pillar": "C3",
+      "experiments": []
+    },
+    {
+      "id": "H2",
+      "statement": "Above a DMI threshold $D^*(K_{An}, H_{ex})$ the second-order ferromagnetic ordering gives way to modulated chiral textures on cooling.",
+      "pillar": "C1",
+      "experiments": []
+    },
+    {
+      "id": "H3",
+      "statement": "The apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition.",
+      "pillar": "C2",
+      "experiments": []
+    },
+    {
+      "id": "H4",
+      "statement": "Cubic magnetocrystalline anisotropy, acting only on interior sites, attenuates edge effects without changing the texture class.",
+      "pillar": "C3",
+      "experiments": []
+    }
+  ],
+  "problem_tree": {
+    "central": {
+      "text": "Uncharacterized finite-temperature stability of chiral textures (isolated skyrmions, skyrmion clusters, helical, labyrinth and mixed edge states) in confined five-layer cylindrical nanodisks under joint variation of $K_{DM}$, $K_{An}$, $H_{ex}$ and $T$ at fixed exchange $J$"
+    },
+    "causes": [
+      {
+        "id": "DC1",
+        "text": "Monte Carlo studies of DMI chiral textures use extended periodic lattices, which remove the curved boundary, the edge symmetry breaking and the finite thickness of a confined nanodisk."
+      },
+      {
+        "id": "DC2",
+        "text": "Studies of confined chiral textures are micromagnetic at zero or fixed temperature and do not follow $M(T)$ and $\\chi(T)$ along a cooling protocol under joint variation of DMI, anisotropy and field."
+      },
+      {
+        "id": "DC3",
+        "text": "Experimental imaging of confined chiral textures (LTEM, SP-STM, MFM, XPEEM) is costly and offers limited temperature-resolved access to nanodisks."
+      }
+    ],
+    "effects": [
+      {
+        "id": "EF1",
+        "text": "Structure in $\\chi(T)$ is read as a phase transition without topological evidence that a texture actually changed.",
+        "caused_by": [
+          "DC1",
+          "DC2"
+        ]
+      },
+      {
+        "id": "EF2",
+        "text": "Chiral states in nanodisks are classified only by visual inspection of spin snapshots.",
+        "caused_by": [
+          "DC2",
+          "DC3"
+        ]
+      },
+      {
+        "id": "EF3",
+        "text": "Thermal survival windows of confined chiral textures in the DMI-anisotropy-field space remain unknown for device design.",
+        "caused_by": [
+          "DC1",
+          "DC3"
+        ]
+      }
+    ]
+  }
+}

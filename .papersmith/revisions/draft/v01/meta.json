@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "filename": "Borrador.docx",
+  "bytes": 15736722,
+  "sha256": "6ad5aebe03148afbbc3aef133c8f0cce87917d622252a85c0927194af0993fcf",
+  "uploaded_at": "2026-12-04T16:05:50+00:00",
+  "text_status": "ok",
+  "excerpt": "**Computational Study of Magnetic Phase transitions in Nanodisk with Dzyaloshinskii-Moriya interaction**\n\n$`H = \\sum_{i = 1}^{n}\\sum_{j \\in 1n,2n,3n}^{}J_{ij}{\\ S}_{i} \\cdot S_{j} + \\sum_{i = 1}^{n}\\ \\sum_{j \\in 1n,2n,3n}^{}K_{DMz_{ij}} \\cdot \\left( S_{i} \\times S_{j} \\right) + \\sum_{i = 1}^{n}h_{Ex} \\cdot S_{i} + \\sum_{i = 1}^{n}K_{An}\\left( \\alpha_{1}^{2}\\alpha_{1}^{2} + \\alpha_{1}^{2}\\alpha_{1}",
+  "format": "docx"
+}
