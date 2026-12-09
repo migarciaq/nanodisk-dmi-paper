@@ -2,7 +2,7 @@
   "title": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with Dzyaloshinskii-Moriya interaction",
   "target_journal": "unspecified",
   "authors": "No author assigned",
-  "trl": "Phase 4 complete (proposal r13)",
+  "trl": "Phase 5 in progress (proposal r14; study protocol v01 approved)",
   "executive_summary": "A classical extended Heisenberg model on a confined cylindrical disk of radius $R = 20$ made of $N = 5$ ferromagnetic layers, with fixed exchange $J = 1$ meV, bulk-type DMI $K_{DM}$, interior-only cubic anisotropy $K_{An}$ and a Zeeman field $H_{ex}$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. Magnetization, susceptibility and interior topological observables test whether the double susceptibility peak marks a texture rearrangement rather than a phase transition, and how edge vortices and confinement select six texture classes.",
   "novelty": {
     "problem_statement": "Uncharacterized finite-temperature stability of chiral textures (isolated skyrmions, skyrmion clusters, helical, labyrinth and mixed edge states) in confined five-layer cylindrical nanodisks under joint variation of $K_{DM}$, $K_{An}$, $H_{ex}$ and $T$ at fixed exchange $J$",
