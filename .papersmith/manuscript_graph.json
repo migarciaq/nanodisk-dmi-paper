@@ -1,22 +1,22 @@
 {
   "edges": [
     {
-      "from": "pillar:P1",
+      "from": "pillar:C3",
       "rel": "predicts",
       "to": "hypothesis:H1"
     },
     {
-      "from": "pillar:P2",
+      "from": "pillar:C1",
       "rel": "predicts",
       "to": "hypothesis:H2"
     },
     {
-      "from": "pillar:P2",
+      "from": "pillar:C2",
       "rel": "predicts",
       "to": "hypothesis:H3"
     },
     {
-      "from": "pillar:P4",
+      "from": "pillar:C3",
       "rel": "predicts",
       "to": "hypothesis:H4"
     },
@@ -53,17 +53,17 @@
     {
       "from": "problem",
       "rel": "decomposes_into",
-      "to": "pillar:P1"
+      "to": "pillar:C1"
     },
     {
       "from": "problem",
       "rel": "decomposes_into",
-      "to": "pillar:P2"
+      "to": "pillar:C2"
     },
     {
       "from": "problem",
       "rel": "decomposes_into",
-      "to": "pillar:P4"
+      "to": "pillar:C3"
     },
     {
       "from": "experiment:E1",
@@ -107,14 +107,14 @@
     }
   ],
   "generated_from": {
-    ".papersmith/model_spec.json": "5c1ee8ffe5e907de3aa679b427c76271ef9f11334cf96ad92908bb82ff364420",
+    ".papersmith/model_spec.json": "efdf4cb289f3d565d516393e170537bfba72e6fdf7d8423f4dfdee58d2afbbb2",
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json": "f31732ea2ddd7f6b3d2a4fada8ce65fed07f6d98afc9832b562a959a0b0025b9",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
-    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md": "7d6eb268d32c05e046d37b9d544af6cd3cdfee2da06cc3dda8fa152c334b6465",
-    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json": "62f3a5655c8ddc47c7a5b391d45da622aa8a7b75d71aa7d5d6d03369e92c14ff",
-    "sota-pool/atlas.json": "897cb80d86f37a8490f907e01fc3135bd03a391aaadac3d5954fa9459d87d94b",
-    "sota-pool/candidates.json": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05"
+    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
+    "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json": "32958422fc37bf1502240b3266d6c4925a6608de243416a30bcd0ef0314acfcc",
+    "sota-pool/atlas.json": "009085e8d0b525fb63b100f0274ac2488eff232b7edf8d343fe2aae2a77e9e8e",
+    "sota-pool/candidates.json": "0859810b4c1e95db1596fb2c969216f426b711de94457a92cd12edd4b9a5af07"
   },
   "nodes": [
     {
@@ -132,13 +132,13 @@
       "type": "topic"
     },
     {
-      "detail": "Problem faced",
+      "detail": "The central problem",
       "id": "problem",
-      "label": "Finite-size crossover signatures of chiral textures",
+      "label": "Uncharacterized finite-temperature stability of confined chiral textures",
       "paper_blocks": [],
       "source": {
         "locator": "planet prob (slot problem)",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
@@ -146,14 +146,14 @@
       "type": "problem"
     },
     {
-      "contribution": "c_split",
-      "detail": "$C_v$ and $\\chi$ peak splitting at fixed radius $R = 20$. Above $D^*(K, h)$ the single specific-heat and susceptibility peak of the ferromagnetic ordering crossover splits into a sequence of peaks associated with chiral textures (helical, skyrmion and labyrinth states).",
-      "id": "pillar:P1",
-      "label": "Thermodynamic signature",
+      "contribution": "c_obs",
+      "detail": "$M(T)$ and $\\chi(T)$ along a 20 K to 0.1 K cooling, averaged over 100 runs. Magnetization and susceptibility per parameter set locate where the ordering crossover changes shape as $K_{DM}$, $K_{An}$ and $H_{ex}$ vary at fixed $J$ = 1 meV.",
+      "id": "pillar:C1",
+      "label": "Thermal observables",
       "paper_blocks": [],
       "source": {
         "locator": "pillars[0]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
@@ -161,14 +161,14 @@
       "type": "pillar"
     },
     {
-      "contribution": "c_dstar",
-      "detail": "The threshold $D^*(K, h)$ at $R = 20$. The DMI threshold for peak splitting is mapped against cubic anisotropy $K$ and field $h$ at a single disk radius, so finite-size effects are not separated from confinement.",
-      "id": "pillar:P2",
-      "label": "Confinement threshold",
+      "contribution": "c_topo",
+      "detail": "Interior Berg-Luscher charge $Q$, scalar chirality $\\kappa$ and layer-resolved $Q(z)$. Topological observables computed away from the edge separate a texture rearrangement from a thermodynamic phase transition and replace visual classification.",
+      "id": "pillar:C2",
+      "label": "Topological diagnostics",
       "paper_blocks": [],
       "source": {
         "locator": "pillars[1]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
@@ -176,14 +176,14 @@
       "type": "pillar"
     },
     {
-      "contribution": "c_method",
-      "detail": "GPU (JAX) vs CPU under the identical cooling protocol, after an equivalence check. The JAX implementation (checkerboard sublattice updates, batched replicas, parameter sets across GPUs) is first checked to reproduce the CPU observables within statistical error, then compared in wall-clock time and cost versus number of runs and spins, with each implementation's numerical precision reported.",
-      "id": "pillar:P4",
-      "label": "Computational cost",
+      "contribution": "c_conf",
+      "detail": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$. The disk radius against the helical period, the bare edge sites and the field angle set which texture class fits inside the nanodisk.",
+      "id": "pillar:C3",
+      "label": "Confinement and field geometry",
       "paper_blocks": [],
       "source": {
         "locator": "pillars[2]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
@@ -191,67 +191,67 @@
       "type": "pillar"
     },
     {
-      "detail": "Above D*(K, h) at R = 20 the single C_v and chi peak splits into a sequence of peaks associated with chiral textures.",
+      "detail": "The disk boundary, where broken circular symmetry lets the DMI twist the edge spins, determines the texture adopted in the disk interior.",
       "id": "hypothesis:H1",
-      "label": "Above D*(K, h) at R = 20 the single C_v and chi peak splits into a sequence of peaks associated with chiral textures.",
+      "label": "The disk boundary, where broken circular symmetry lets the DMI twist the edge spins, determines the texture adopted in the disk interior.",
       "paper_blocks": [],
-      "pillar": "P1",
+      "pillar": "C3",
       "source": {
         "locator": "hypotheses[0]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
       },
-      "title": "Peak splitting above $D^*$",
+      "title": "The disk boundary sets the interior texture",
       "type": "hypothesis"
     },
     {
-      "detail": "The threshold D* depends on the cubic anisotropy K and the field h.",
+      "detail": "Above a DMI threshold $D^*(K_{An}, H_{ex})$ the second-order ferromagnetic ordering gives way to modulated chiral textures on cooling.",
       "id": "hypothesis:H2",
-      "label": "The threshold D* depends on the cubic anisotropy K and the field h.",
+      "label": "Above a DMI threshold $D^*(K_{An}, H_{ex})$ the second-order ferromagnetic ordering gives way to modulated chiral textures on cooling.",
       "paper_blocks": [],
-      "pillar": "P2",
+      "pillar": "C1",
       "source": {
         "locator": "hypotheses[1]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
       },
-      "title": "Dependence of $D^*$ on $K$ and $h$",
+      "title": "DMI threshold for modulated textures",
       "type": "hypothesis"
     },
     {
-      "detail": "After mapping D/J to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
+      "detail": "The apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition.",
       "id": "hypothesis:H3",
-      "label": "After mapping D/J to physical length scales, simulated textures qualitatively reproduce morphologies observed in multilayer nanodisks.",
+      "label": "The apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition.",
       "paper_blocks": [],
-      "pillar": "P2",
+      "pillar": "C2",
       "source": {
         "locator": "hypotheses[2]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
       },
-      "title": "Qualitative morphology agreement",
+      "title": "Double chi peak is a texture rearrangement",
       "type": "hypothesis"
     },
     {
-      "detail": "The GPU implementation reproduces the CPU observables within statistical error under the identical protocol.",
+      "detail": "Cubic magnetocrystalline anisotropy, acting only on interior sites, attenuates edge effects without changing the texture class.",
       "id": "hypothesis:H4",
-      "label": "The GPU implementation reproduces the CPU observables within statistical error under the identical protocol.",
+      "label": "Cubic magnetocrystalline anisotropy, acting only on interior sites, attenuates edge effects without changing the texture class.",
       "paper_blocks": [],
-      "pillar": "P4",
+      "pillar": "C3",
       "source": {
         "locator": "hypotheses[3]",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.sky.json"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json"
       },
       "status": {
         "state": "present"
       },
-      "title": "GPU-CPU equivalence",
+      "title": "Cubic anisotropy attenuates edge effects",
       "type": "hypothesis"
     },
     {
@@ -364,7 +364,7 @@
       "paper_blocks": [],
       "source": {
         "locator": "\\tag{1}",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md"
       },
       "status": {
         "state": "present"
@@ -379,22 +379,7 @@
       "paper_blocks": [],
       "source": {
         "locator": "\\tag{2}",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "novelty_concept"
-    },
-    {
-      "concept_kind": "equation",
-      "detail": "\\mathcal{H}_{\\mathrm{bulk}}\\left[ \\mathcal{R} \\mathbf{S} \\right] = \\mathcal{H}_{\\mathrm{int}}\\left[ \\mathbf{S} \\right]",
-      "id": "novelty_concept:proposal-3",
-      "label": "(3) Model Hamiltonian",
-      "paper_blocks": [],
-      "source": {
-        "locator": "\\tag{3}",
-        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md"
+        "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md"
       },
       "status": {
         "state": "present"
@@ -646,7 +631,7 @@
       "experiment": 5,
       "finding": 6,
       "hypothesis": 9,
-      "novelty_concept": 3,
+      "novelty_concept": 2,
       "pillar": 3,
       "problem": 1,
       "sota": 0,

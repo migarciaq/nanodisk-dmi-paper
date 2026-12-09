@@ -629,6 +629,90 @@
       "rel": "shares-family-with",
       "to": "fam",
       "to_system": "s04"
+    },
+    {
+      "from": "nov",
+      "from_system": "s26",
+      "rel": "addresses",
+      "to": "prob",
+      "to_system": "s26"
+    },
+    {
+      "from": "res",
+      "from_system": "s26",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "s26"
+    },
+    {
+      "from": "con",
+      "from_system": "s26",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "s26"
+    },
+    {
+      "from": "nov",
+      "from_system": "s27",
+      "rel": "addresses",
+      "to": "prob",
+      "to_system": "s27"
+    },
+    {
+      "from": "res",
+      "from_system": "s27",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "s27"
+    },
+    {
+      "from": "con",
+      "from_system": "s27",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "s27"
+    },
+    {
+      "from": "nov",
+      "from_system": "s28",
+      "rel": "addresses",
+      "to": "prob",
+      "to_system": "s28"
+    },
+    {
+      "from": "res",
+      "from_system": "s28",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "s28"
+    },
+    {
+      "from": "con",
+      "from_system": "s28",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "s28"
+    },
+    {
+      "from": "fam",
+      "from_system": "s27",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "s26"
+    },
+    {
+      "from": "sun",
+      "from_system": "s27",
+      "rel": "supports",
+      "to": "sun",
+      "to_system": "s26"
+    },
+    {
+      "from": "fam",
+      "from_system": "s28",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "s06"
     }
   ],
   "pool": "sota-pool/candidates.json",
@@ -3708,6 +3792,375 @@
         }
       ],
       "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
+    },
+    {
+      "id": "s26",
+      "planets": [
+        {
+          "detail": "The paper",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "Here we present a systematic study of the stability and ordering of these low-temperature magnetic states.",
+            "retrieved": "2026-12-07"
+          },
+          "id": "sun",
+          "label": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Application-domain framing",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "B20 cubic helimagnets",
+            "retrieved": "2026-12-07"
+          },
+          "id": "app",
+          "label": "B20 cubic helimagnets",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Computational framing",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "We discuss these results in the frame of the phenomenological theory introduced by Dzyaloshinskii",
+            "retrieved": "2026-12-07"
+          },
+          "id": "ai",
+          "label": "We discuss these results in the frame of the phenomenologic…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Problem faced",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "in an attempt to reach a quantitative description of the experimental findings",
+            "retrieved": "2026-12-07"
+          },
+          "id": "prob",
+          "label": "in an attempt to reach a quantitative description of the ex…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Where it lands",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "B20 cubic helimagnets exhibiting a tilted spiral and skyrmion phase at low temperatures",
+            "retrieved": "2026-12-07"
+          },
+          "id": "appl",
+          "label": "B20 cubic helimagnets exhibiting a tilted spiral and skyrmi…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "application"
+        },
+        {
+          "detail": "Family",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "family of B20 cubic helimagnets",
+            "retrieved": "2026-12-07"
+          },
+          "id": "fam",
+          "label": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Novelty",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "up to higher temperatures than reported so far",
+            "retrieved": "2026-12-07"
+          },
+          "id": "nov",
+          "label": "up to higher temperatures than reported so far",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Result",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "We find that the anisotropy constants, which are the drivers behind the observed behavior, exhibit a pronounced temperature dependence.",
+            "retrieved": "2026-12-07"
+          },
+          "id": "res",
+          "label": "We find that the anisotropy constants, which are the driver…",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "Conclusion",
+          "evidence": {
+            "origin": "10.1103/physrevresearch.5.033033",
+            "quote": "a strong cubic anisotropy induces an abrupt appearance of the tilted spirals out of the conical state and enhances the stability of skyrmions",
+            "retrieved": "2026-12-07"
+          },
+          "id": "con",
+          "label": "a strong cubic anisotropy induces an abrupt appearance of t…",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
+    },
+    {
+      "id": "s27",
+      "planets": [
+        {
+          "detail": "The paper",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "We revisit the phenomenological Dzyaloshinskii framework",
+            "retrieved": "2026-12-07"
+          },
+          "id": "sun",
+          "label": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Application-domain framing",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "describing magnetization processes in bulk chiral magnets",
+            "retrieved": "2026-12-07"
+          },
+          "id": "app",
+          "label": "describing magnetization processes in bulk chiral magnets",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Computational framing",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "By mapping characteristic anisotropy-dependent parameters in the theoretical phase diagrams",
+            "retrieved": "2026-12-07"
+          },
+          "id": "ai",
+          "label": "By mapping characteristic anisotropy-dependent parameters i…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Problem faced",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "we provide guidelines for connecting theory with experiment",
+            "retrieved": "2026-12-07"
+          },
+          "id": "prob",
+          "label": "we provide guidelines for connecting theory with experiment",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Where it lands",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "for estimating the cubic anisotropy constant",
+            "retrieved": "2026-12-07"
+          },
+          "id": "appl",
+          "label": "for estimating the cubic anisotropy constant",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "application"
+        },
+        {
+          "detail": "Family",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "the phenomenological Dzyaloshinskii framework",
+            "retrieved": "2026-12-07"
+          },
+          "id": "fam",
+          "label": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Novelty",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases",
+            "retrieved": "2026-12-07"
+          },
+          "id": "nov",
+          "label": "magnetocrystalline cubic anisotropy reshapes the phase diag…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Result",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "the phase diagrams feature stable skyrmion pockets for both signs of the anisotropy constant",
+            "retrieved": "2026-12-07"
+          },
+          "id": "res",
+          "label": "the phase diagrams feature stable skyrmion pockets for both…",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "Conclusion",
+          "evidence": {
+            "origin": "10.1103/645q-nz7t",
+            "quote": "these theoretical findings establish a quantitative framework for predicting and interpreting skyrmion stability in other cubic helimagnets as well",
+            "retrieved": "2026-12-07"
+          },
+          "id": "con",
+          "label": "these theoretical findings establish a quantitative framewo…",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "title": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment"
+    },
+    {
+      "id": "s28",
+      "planets": [
+        {
+          "detail": "The paper",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "The authors describe and compare two complementary techniques that are habitually used to image ferromagnetic and ferroelectric materials",
+            "retrieved": "2026-12-07"
+          },
+          "id": "sun",
+          "label": "XPEEM and MFM Imaging of Ferroic Materials",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Application-domain framing",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "image ferromagnetic and ferroelectric materials",
+            "retrieved": "2026-12-07"
+          },
+          "id": "app",
+          "label": "image ferromagnetic and ferroelectric materials",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Computational framing",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "magnetic force microscopy (MFM)",
+            "retrieved": "2026-12-07"
+          },
+          "id": "ai",
+          "label": "magnetic force microscopy (MFM)",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Problem faced",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "in order to understand and harness ferroic materials",
+            "retrieved": "2026-12-07"
+          },
+          "id": "prob",
+          "label": "in order to understand and harness ferroic materials",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Where it lands",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "The brief and simple descriptions of XPEEM and MFM should be useful for beginners",
+            "retrieved": "2026-12-07"
+          },
+          "id": "appl",
+          "label": "The brief and simple descriptions of XPEEM and MFM should b…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "application"
+        },
+        {
+          "detail": "Family",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "ferroic domains and complex magnetic textures",
+            "retrieved": "2026-12-07"
+          },
+          "id": "fam",
+          "label": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Novelty",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "the use of imaging to detect electrically driven local reversals of magnetization",
+            "retrieved": "2026-12-07"
+          },
+          "id": "nov",
+          "label": "the use of imaging to detect electrically driven local reve…",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Result",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "Highlights include the use of two XPEEM images to create 2D vector maps of in",
+            "retrieved": "2026-12-07"
+          },
+          "id": "res",
+          "label": "Highlights include the use of two XPEEM images to create 2D…",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "Conclusion",
+          "evidence": {
+            "origin": "10.1002/aelm.202200162",
+            "quote": "should be useful for beginners seeking to employ these techniques",
+            "retrieved": "2026-12-07"
+          },
+          "id": "con",
+          "label": "should be useful for beginners seeking to employ these tech…",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "title": "XPEEM and MFM Imaging of Ferroic Materials"
     }
   ]
 }

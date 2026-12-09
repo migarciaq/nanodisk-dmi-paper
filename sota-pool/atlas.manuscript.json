@@ -2,8 +2,8 @@
   "cite_source": "none",
   "extra_systems": [],
   "generated_from": {
-    "atlas.json": "897cb80d86f37a8490f907e01fc3135bd03a391aaadac3d5954fa9459d87d94b",
-    "candidates.json": "2af47bf58379d45968ee6e533b985282350b4d86586e600b80928ac3a9878b05",
+    "atlas.json": "009085e8d0b525fb63b100f0274ac2488eff232b7edf8d343fe2aae2a77e9e8e",
+    "candidates.json": "0859810b4c1e95db1596fb2c969216f426b711de94457a92cd12edd4b9a5af07",
     "evidence": null,
     "main.tex": null,
     "refs.bib": null
@@ -13,7 +13,7 @@
     "cited_keys": 0,
     "cited_systems": 0,
     "extra_cited": 0,
-    "systems_total": 25,
+    "systems_total": 28,
     "uncited_systems": [
       "s01",
       "s02",
@@ -39,7 +39,10 @@
       "s22",
       "s23",
       "s24",
-      "s25"
+      "s25",
+      "s26",
+      "s27",
+      "s28"
     ]
   },
   "systems": [
@@ -267,6 +270,33 @@
       "id": "s25",
       "matches": [],
       "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s26",
+      "matches": [],
+      "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s27",
+      "matches": [],
+      "title": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment"
+    },
+    {
+      "blocks": [],
+      "cite_keys": [],
+      "cited": false,
+      "claims": [],
+      "id": "s28",
+      "matches": [],
+      "title": "XPEEM and MFM Imaging of Ferroic Materials"
     }
   ]
 }
