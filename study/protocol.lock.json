@@ -1,9 +1,19 @@
 {
   "schema": 1,
   "gate": "G-STUDY-PROTOCOL",
-  "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v01.md",
-  "sha256": "92854679d3394c2d1245da1b4a358d0d098824877fe9130dd8063b7877d31f7a",
+  "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+  "sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd",
   "approved_by": "Maria",
   "approved_at": "2026-12-07T22:21:14Z",
-  "amendments": []
+  "amendments": [
+    {
+      "by": "Maria",
+      "at": "2026-12-09T16:39:17Z",
+      "reason": "Runs move to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to the Fortran code",
+      "from_revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v01.md",
+      "from_sha256": "92854679d3394c2d1245da1b4a358d0d098824877fe9130dd8063b7877d31f7a",
+      "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+      "sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd"
+    }
+  ]
 }

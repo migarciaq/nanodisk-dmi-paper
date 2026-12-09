@@ -8,6 +8,14 @@
       "reason": "Numerical simulation; no human or animal subjects",
       "protocol_revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v01.md",
       "protocol_sha256": "92854679d3394c2d1245da1b4a358d0d098824877fe9130dd8063b7877d31f7a"
+    },
+    {
+      "by": "Maria",
+      "at": "2026-12-09T16:39:53Z",
+      "status": "not-applicable",
+      "reason": "Numerical simulation; no human or animal subjects",
+      "protocol_revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+      "protocol_sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd"
     }
   ]
 }
