@@ -82,3 +82,6 @@ backup/protocol/
 
 # Operator drafts kept out of guidance/ (not ingested, not versioned)
 drafts/
+
+# Zenodo deposit package (built locally, uploaded by the operator)
+/deposit/
