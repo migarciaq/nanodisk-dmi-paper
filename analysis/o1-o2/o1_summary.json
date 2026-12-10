@@ -1,0 +1,10 @@
+{
+ "points_tested": 101,
+ "maxima_tested": 136,
+ "B": 10000,
+ "topological_change": 13,
+ "texture_rearrangement": 123,
+ "resolved_maxima": 8,
+ "resolved_topological_change": 0,
+ "window_cut": 4
+}
