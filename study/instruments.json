@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "history": [
+    {
+      "by": "Maria",
+      "at": "2026-12-10T15:47:23Z",
+      "id": "sck151-T",
+      "model": "spin-colour-kernel 1.5.1 (temperature axis)",
+      "serial": "2b841b5",
+      "resolution": {
+        "value": 0.1,
+        "unit": "K"
+      },
+      "stated_uncertainty": null,
+      "calibration_certificate": "analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)",
+      "calibrated": "2026-12-10",
+      "due": "2027-12-10"
+    },
+    {
+      "by": "Maria",
+      "at": "2026-12-10T15:47:23Z",
+      "id": "sck151",
+      "model": "spin-colour-kernel 1.5.1",
+      "serial": "2b841b5",
+      "resolution": {
+        "value": 1.2e-07,
+        "unit": "1"
+      },
+      "stated_uncertainty": null,
+      "calibration_certificate": "analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)",
+      "calibrated": "2026-12-10",
+      "due": "2027-12-10"
+    }
+  ]
+}
