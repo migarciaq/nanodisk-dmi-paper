@@ -1,0 +1,32 @@
+[
+ {
+  "id": "E-protocol",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md; analysis/log.jsonl (no schedule study)",
+  "quote": "Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units (written R = 20), N = 5 layers ... the disk input radius 20.3 over 5 layers gives the same 6,525 sites; Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K; log outcomes G-CALIBRATION, O1, O2, O3, model-verification, none of which varies the sweeps per temperature or the temperature step"
+ },
+ {
+  "id": "E-nanodots",
+  "regime": "resolution",
+  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024, DOI 10.1016/j.commatsci.2024.113137)",
+  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
+ },
+ {
+  "id": "E-tk",
+  "regime": "none",
+  "source": "analysis/o2-tk/tk_budget.csv and tk_budget.py; analysis/o1-o2/o1_delta_q.csv",
+  "quote": "136 maxima; resolved False 128, True 8; u_A counts only the resamples that put a peak within +-0.2 K of the centre (bootstrap_peaks), so for an unresolved maximum (fraction < 0.95) it is conditional on detection and underestimates the scatter; u_B 0.0289 K; u_A > u_B in 134 of the 136 rows"
+ },
+ {
+  "id": "E-conv",
+  "regime": "none",
+  "source": "analysis/model-verification/model_verification_tables.json and convergence_o1_direction_summary.json (log entries A0035-A0038)",
+  "quote": "resolved_n50: cases 160, within_0p2K 159; unresolved_n50: cases 2560, within_1K 2062; n50: topological_cases 260, topological_kept 193, texture_cases 2460, texture_to_topological 133; o1_delta_q.csv: texture rearrangement 123, topological change 13"
+ },
+ {
+  "id": "E-cal",
+  "regime": "none",
+  "source": "analysis/g-calibration/compare_fortran.txt and fortran_errors.py (log entries A0001-A0004); r-calibration table",
+  "quote": "|Tchi_s-Tchi_f| median/max 0.4 6.2; Fortran stores run means only; T of chi peak: not assessable (no reference uncertainty); no analytical solution or benchmark case in the log"
+ }
+]

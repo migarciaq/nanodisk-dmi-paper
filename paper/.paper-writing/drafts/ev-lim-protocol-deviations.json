@@ -1,0 +1,50 @@
+[
+ {
+  "id": "E-lock",
+  "regime": "none",
+  "source": "study/protocol.lock.json (python skills/_core/empirical/study_cli.py protocol status --root .)",
+  "quote": "gate G-STUDY-PROTOCOL; revision protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md sha256 1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd; approved_at 2026-12-07T22:21:14Z; amendments: 1, at 2026-12-09T16:39:17Z, from_revision ...-v01.md from_sha256 92854679d3394c2d1245da1b4a358d0d098824877fe9130dd8063b7877d31f7a, reason: Runs move to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to the Fortran code; state current"
+ },
+ {
+  "id": "E-diff",
+  "regime": "none",
+  "source": "diff of protocol/...-v01.md and protocol/...-v02.md",
+  "quote": "the two revisions differ only in the Design line (sweep schedule), the added section 'Simulation engine (amendment v02)' and the Changes entry; research question, outcomes O1-O3, eligibility, sample size, primary model, missing data and multiplicity lines are identical"
+ },
+ {
+  "id": "E-commit",
+  "regime": "none",
+  "source": "implementations/Nanodiscos git log -- tools/kaggle/sck_campaign/jobs",
+  "quote": "aec577f 2026-12-09 22:53:42 -0500 feat(kaggle): add the protocol v02 GPU campaign builder for 112 grid points over two accounts"
+ },
+ {
+  "id": "E-protocol",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md, section 'Simulation engine (amendment v02)'",
+  "quote": "Two differences are declared: sites are updated in a two-colour checkerboard order instead of random site selection, and every run of a grid point starts from its own random state with its own seed."
+ },
+ {
+  "id": "E-inst",
+  "regime": "none",
+  "source": "python skills/_core/measurement/measure_cli.py instrument status --root .",
+  "quote": "sck151 and sck151-T: calibrated 2026-12-10, due 2027-12-10, calibration current; past_due []"
+ },
+ {
+  "id": "E-grid",
+  "regime": "none",
+  "source": "analysis/model-verification/model_verification_tables.json (log entries A0037-A0038)",
+  "quote": "grid_points 112; series A 49, B 63; complete_points 112; runs_per_point [100]; temperatures [200]; engine ['1.5.1 2b841b5']; distinct_seeds 112"
+ },
+ {
+  "id": "E-script",
+  "regime": "none",
+  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/analyse_o1_o2.py",
+  "quote": "Choices the protocol leaves open, stated here: every tier-2 peak is tested (the resolved flag is reported beside it); when T_k + 0.5 K exceeds 20 K the window is cut at 20 K and the row is flagged. ... A maximum is a texture rearrangement when the Holm-adjusted p >= 0.05 (the interval contains 0) and |dQ_k| < 0.5"
+ },
+ {
+  "id": "E-log",
+  "regime": "none",
+  "source": "python skills/_core/empirical/analysis_cli.py status --root . and analysis/log.jsonl",
+  "quote": "plan_entries ['primary-model', 'missing-data', 'multiplicity']; G-CALIBRATION exploratory 2 and model-verification exploratory 3, warnings OUTCOME_NOT_IN_PROTOCOL; A0011-A0012 borderline_table.py outcome O1 label confirmatory plan_entry None; A0013-A0014 m0_branches.py outcome O3 label confirmatory plan_entry None"
+ }
+]

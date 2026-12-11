@@ -310,9 +310,11 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block discussion.d-implications end
 
 \section{Limitations}\label{sec:limitations}
-%% paper-writing block limitations.lim-reported begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-reported begin sha256=b127f16fa1f6a7ee3902f3b8bafb5c3446d35b79fc89bb1a14821ee4edf3bcda
+The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.
 %% paper-writing block limitations.lim-reported end
-%% paper-writing block limitations.lim-protocol-deviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-protocol-deviations begin sha256=98dc313520368b10d594d4640bb7132b0adeda09228310634e5b69462c036e9d
+The study departs from the protocol locked on 7 December 2026 through one amendment, made on 9 December 2026, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code. The amendment declares two departures from that code, a two-colour checkerboard update order and a random state and seed of its own for every run. The two revisions keep the same outcomes, sample size, primary model and multiplicity correction, so the primary observable O1 never changed. The campaign jobs were built from scripts committed after the amendment. No instrument was used past its calibration due date. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open: every peak of $\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value. The log labels the calibration and model-verification analyses exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
@@ -565,7 +567,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=207b9066d026e533dab275b76357b3fb92022f76d17f1ffc4de05c03d9242e5c
+%% paper-writing provenance begin sha256=83957460dd617c9970c5e378bf022b77907217c4f6415b5763fc7575f2880145
 %% {
 %%   "records": [
 %%     {
@@ -700,6 +702,20 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
 %%       "generation": 21,
 %%       "written": "2026-12-11T21:35:02.702554+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-reported",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
+%%       "contract_sha256": "29189e262878007d49bba743c44687b8d9d8ac4cec26ae1edfebecebb5cf35f0",
+%%       "generation": 21,
+%%       "written": "2026-12-11T21:54:50.290273+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-protocol-deviations",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
+%%       "contract_sha256": "29189e262878007d49bba743c44687b8d9d8ac4cec26ae1edfebecebb5cf35f0",
+%%       "generation": 21,
+%%       "written": "2026-12-11T21:54:50.972517+00:00"
 %%     }
 %%   ]
 %% }

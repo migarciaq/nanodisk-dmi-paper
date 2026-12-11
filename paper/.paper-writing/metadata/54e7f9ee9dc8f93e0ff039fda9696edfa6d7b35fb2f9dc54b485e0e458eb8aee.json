@@ -1,0 +1,26 @@
+{
+  "identifier": "10.1103/PhysRevApplied.22.024036",
+  "resolver": "openalex",
+  "metadata_digest": "54e7f9ee9dc8f93e0ff039fda9696edfa6d7b35fb2f9dc54b485e0e458eb8aee",
+  "title": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots",
+  "doi": "https://doi.org/10.1103/physrevapplied.22.024036",
+  "year": 2024,
+  "full_text_url": "https://arxiv.org/pdf/2312.05801",
+  "authors": [
+    "Alexander Kang\u2010Jun Toh",
+    "McCoy W. Lim",
+    "T. S. Suraj",
+    "Xiaoye Chen",
+    "Hang Khume Tan",
+    "Royston J. J. Lim",
+    "Xuan Cheng",
+    "Nelson C. B. Lim",
+    "Sherry Lee Koon Yap",
+    "Durgesh Kumar",
+    "S. N. Piramanayagam",
+    "Pin Ho",
+    "Anjan Soumyanarayanan"
+  ],
+  "venue": "Physical Review Applied",
+  "abstract": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest due to their relevance to magnetic tunnel junction (MTJ) devices for memory and unconventional computing applications. However, existing skyrmionic nanostructures built using conventional metallic or oxide multilayer nanodots are unable to concurrently fulfill the requirements of nanoscale skyrmion stability and all-electrical readout and manipulation. Here, we develop a few-repeat hybrid multilayer platform consisting of metallic $[\\mathrm{Pt}/\\mathrm{Co}\\mathrm{B}/\\mathrm{Ir}{]}_{3}$ and oxide [$\\mathrm{Pt}/\\mathrm{Co}\\mathrm{B}/\\mathrm{Mg}\\mathrm{O}$] components that are coupled to evolve together as a single, composite stack. Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes. Meanwhile, skyrmion multiplets are also stabilized by small bias fields. Crucially, we observe higher-order ``target'' skyrmions with varying magnetization rotations in moderately sized, low-anisotropy nanodots. These results provide a viable route to realize robust skyrmionic MTJs and alternative possibilities for multistate skyrmionic device concepts."
+}

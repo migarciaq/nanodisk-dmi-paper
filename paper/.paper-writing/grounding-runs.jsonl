@@ -20,3 +20,5 @@
 {"timestamp": "2026-12-11T21:24:33.891797+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T21:35:02.120750+00:00", "block_id": "back-matter.bm-data-availability", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T21:35:02.706438+00:00", "block_id": "back-matter.bm-code-availability", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T21:54:50.292741+00:00", "block_id": "limitations.lim-reported", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T21:54:50.975866+00:00", "block_id": "limitations.lim-protocol-deviations", "status": "unmeasured", "subjects": 0}

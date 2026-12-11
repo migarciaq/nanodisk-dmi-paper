@@ -1,0 +1,14 @@
+{
+  "identifier": "10.1063/5.0172657",
+  "resolver": "openalex",
+  "metadata_digest": "0a3688ceed6aadc435e0d6df8037285e20e2465b9931d903662aff9caaf7b8b7",
+  "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
+  "doi": "https://doi.org/10.1063/5.0172657",
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2308.08447",
+  "authors": [
+    "Serban Lepadatu"
+  ],
+  "venue": "Journal of Applied Physics",
+  "abstract": "It is shown that micromagnetic and atomistic spin dynamics simulations can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU. While interactions that depend on neighboring spins, such as exchange interactions, may be implemented efficiently by transferring data between GPUs using halo regions or direct memory accesses, implementing the long-range demagnetizing interaction is the main difficulty in achieving good performance scaling, where the data transfer rate between GPUs is a significant bottleneck. A multi-GPU convolution algorithm is developed here, which relies on single-GPU FFTs executed in parallel. It is shown that even for micromagnetic simulations where the demagnetizing interaction computation time dominates, good performance scaling may be achieved, with speedup factors up to 1.8, 2.5, and 3.1, for two, three, and four GPUs, respectively. The code developed here can be used for any number of GPUs in parallel, with performance scaling strongly dependent on the inter-GPU data transfer rate and connection topology. This is further improved in micromagnetic simulations, which include a spin transport solver, obtaining speedup factors up to 1.96, 2.8, and 3.7, for two, three, and four GPUs, respectively. The best case scenario is obtained for atomistic simulations, where the demagnetizing interaction is implemented with spin-averaged cells. Using a single workstation with four GPUs, it is shown that atomistic spin dynamics simulations with up to 1 \u00d7 109 spins and atomistic Monte Carlo simulations with up to 2 \u00d7 109 spins are possible, with near-ideal performance scaling."
+}

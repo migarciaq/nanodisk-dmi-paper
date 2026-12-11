@@ -1,0 +1,37 @@
+{
+ "latex": "The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.\n",
+ "bindings": [
+  {
+   "sentence": "The restrictions below bound what we report.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "First, every run used one disk size, so the classification of the maxima and the textures hold for that size only.",
+   "binding": "evidence:E-protocol"
+  },
+  {
+   "sentence": "Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found.",
+   "binding": "evidence:E-nanodots"
+  },
+  {
+   "sentence": "Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured.",
+   "binding": "evidence:E-protocol"
+  },
+  {
+   "sentence": "Third, 128 of the 136 maxima of $\\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter.",
+   "binding": "evidence:E-tk"
+  },
+  {
+   "sentence": "With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K.",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count.",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "Fifth, the engine was checked only against the Fortran curves; its $\\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.",
+   "binding": "evidence:E-cal"
+  }
+ ]
+}
