@@ -31,3 +31,7 @@
 {"timestamp": "2026-12-11T22:44:44.241928+00:00", "block_id": "discussion.d-interpretation", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T22:47:35.033036+00:00", "block_id": "conclusions.concl-answers", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T22:48:06.547637+00:00", "block_id": "conclusions.concl-future", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T22:51:58.002327+00:00", "block_id": "abstract.abs-background-objectives", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T22:51:58.700719+00:00", "block_id": "abstract.abs-methods", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T22:51:59.415608+00:00", "block_id": "abstract.abs-conclusions", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T22:52:27.542520+00:00", "block_id": "abstract.abs-results", "status": "unmeasured", "subjects": 0}

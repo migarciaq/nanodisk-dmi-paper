@@ -1,0 +1,14 @@
+[
+ {
+  "id": "E-impl",
+  "regime": "none",
+  "source": "paper/main.tex block discussion.d-implications",
+  "quote": "In this disk most maxima of chi(T), 123 of the 136, came with no change of the interior topological charge beyond the decision rule, so a susceptibility maximum alone does not mark a topological transition here"
+ },
+ {
+  "id": "E-lim",
+  "regime": "none",
+  "source": "paper/main.tex block limitations.lim-reported",
+  "quote": "every run used one disk size; no study of the sweeps per temperature or of the 0.1 K cooling step was run, so incomplete equilibration at low temperature is not excluded"
+ }
+]

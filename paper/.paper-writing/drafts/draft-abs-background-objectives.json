@@ -1,0 +1,13 @@
+{
+ "latex": "Magnetic skyrmions in multilayers are studied for memory and computing devices, but it is unknown whether a maximum of the susceptibility during cooling marks a change of topology. We asked whether the interior topological charge of a five-layer nanodisk changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.\n",
+ "bindings": [
+  {
+   "sentence": "Magnetic skyrmions in multilayers are studied for memory and computing devices, but it is unknown whether a maximum of the susceptibility during cooling marks a change of topology.",
+   "binding": "evidence:E-intro"
+  },
+  {
+   "sentence": "We asked whether the interior topological charge of a five-layer nanodisk changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.",
+   "binding": "evidence:E-protocol"
+  }
+ ]
+}

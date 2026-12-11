@@ -1,0 +1,13 @@
+{
+ "latex": "Of 136 susceptibility maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, with dimensionless charge changes from $-1.34$ (95\\,\\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91). None of the 13 occurred at the eight maxima located within $\\pm 0.2$~K in 95\\,\\% of resamples.\n",
+ "bindings": [
+  {
+   "sentence": "Of 136 susceptibility maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, with dimensionless charge changes from $-1.34$ (95\\,\\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91).",
+   "binding": "evidence:E-o1"
+  },
+  {
+   "sentence": "None of the 13 occurred at the eight maxima located within $\\pm 0.2$~K in 95\\,\\% of resamples.",
+   "binding": "evidence:E-o1"
+  }
+ ]
+}

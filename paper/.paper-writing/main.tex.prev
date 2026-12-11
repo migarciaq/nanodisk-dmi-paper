@@ -20,13 +20,16 @@
 %% paper-writing block title-and-keywords.title end
 \maketitle
 \begin{abstract}
-%% paper-writing block abstract.abs-background-objectives begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-background-objectives begin sha256=4fb2f63634eed5d7b53aa03c3ac630c7e57648355fdaa113cdc23b58da15c076
+Magnetic skyrmions in multilayers are studied for memory and computing devices, but it is unknown whether a maximum of the susceptibility during cooling marks a change of topology. We asked whether the interior topological charge of a five-layer nanodisk changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.
 %% paper-writing block abstract.abs-background-objectives end
-%% paper-writing block abstract.abs-methods begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-methods begin sha256=246da52a0e00ef56443a80b4d67dcafb93031d5ac1b816aab5074a2da178cc01
+We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a locked protocol. The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.
 %% paper-writing block abstract.abs-methods end
 %% paper-writing block abstract.abs-results begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block abstract.abs-results end
-%% paper-writing block abstract.abs-conclusions begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-conclusions begin sha256=aa3cc2d795a0cc4da9b1f635435a3184b1b2d26b49dd36fa32aad0cd76a3f382
+The simulations covered one disk size and a single cooling schedule, so incomplete equilibration is not excluded. Within these bounds, a susceptibility maximum alone does not mark a topological transition in this disk.
 %% paper-writing block abstract.abs-conclusions end
 \end{abstract}
 %% paper-writing block title-and-keywords.keywords begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -336,7 +339,8 @@ The study departs from the protocol locked on 7 December 2026 through one amendm
 %% paper-writing block conclusions.concl-answers begin sha256=1e51c04e24487be79bebbf1d91cf0851048c86798b39848337a5501d2461ae65
 For the disk and the grid of the locked protocol, the interior topological charge stayed constant across most maxima of $\chi(T)$: 123 of the 136 maxima were texture rearrangements and 13 were topological changes, the largest in magnitude being $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$~meV and $K_{\mathrm{DM}} = 1$~meV. The grid points showed up to four maxima of $\chi(T)$ between 2.7~K and 19.8~K, eight of them resolved, such as $T_1 = 14.40 \pm 0.12$~K ($k = 1.97$, 95\,\% level) at zero field and DMI with $K_{\mathrm{An1}} = 0.30$~meV. The low-temperature magnetization fell as the DMI grew, and at $K_{\mathrm{DM}} = 1$~meV in series~A it rose with the field from $M_0 = 0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level).
 %% paper-writing block conclusions.concl-answers end
-%% paper-writing block conclusions.concl-future begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block conclusions.concl-future begin sha256=34dde49509a9ca3299044b7bb4d1c22e1e8bde30f53e3be63e310949179cb92a
+Three of the five limitations point to a next step. Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\cite{nanodots2024}. Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\cite{lepadatu2023}, would make it affordable. Because most maxima of $\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget.
 %% paper-writing block conclusions.concl-future end
 
 \section*{Back matter}
@@ -599,7 +603,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=de99ccd03c2b3541ef7e6b47da1ee0007dc4f17222849a96577da4ac0758cb97
+%% paper-writing provenance begin sha256=25743e1b4ae1e3ececd28bf4bb44a5d4ee9ff0502ae5188e1bf8b20c1bc37ead
 %% {
 %%   "records": [
 %%     {
@@ -804,6 +808,34 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
 %%       "generation": 22,
 %%       "written": "2026-12-11T22:47:35.030937+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-future",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:48:06.545395+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-background-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:51:57.999438+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-methods",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:51:58.697266+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-conclusions",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:51:59.412133+00:00"
 %%     }
 %%   ]
 %% }

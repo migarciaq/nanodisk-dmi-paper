@@ -1,0 +1,13 @@
+{
+ "latex": "We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a locked protocol. The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.\n",
+ "bindings": [
+  {
+   "sentence": "We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a locked protocol.",
+   "binding": "evidence:E-protocol"
+  },
+  {
+   "sentence": "The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.",
+   "binding": "evidence:E-methods"
+  }
+ ]
+}

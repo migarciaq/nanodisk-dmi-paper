@@ -1,0 +1,13 @@
+{
+ "latex": "The simulations covered one disk size and a single cooling schedule, so incomplete equilibration is not excluded. Within these bounds, a susceptibility maximum alone does not mark a topological transition in this disk.\n",
+ "bindings": [
+  {
+   "sentence": "The simulations covered one disk size and a single cooling schedule, so incomplete equilibration is not excluded.",
+   "binding": "evidence:E-lim"
+  },
+  {
+   "sentence": "Within these bounds, a susceptibility maximum alone does not mark a topological transition in this disk.",
+   "binding": "evidence:E-impl"
+  }
+ ]
+}

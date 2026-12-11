@@ -1,165 +1,6 @@
 {
-  "canonical_sha256": "7432b8f6baa3391d826cb4b44f98da2ed868db20a790d4e59323dd5f3c6e0abc",
+  "canonical_sha256": "251ebc4149e8f76b1e16fcb38b9700cce98f8120f82488ed255433dd4b01fc2c",
   "findings": [
-    {
-      "basis": "structure",
-      "blocks": [
-        "back-matter.bm-author-contributions",
-        "back-matter.bm-funding",
-        "back-matter.bm-data-availability",
-        "back-matter.bm-code-availability",
-        "back-matter.bm-conflicts-of-interest",
-        "back-matter.bm-supplementary-materials",
-        "back-matter.bm-ai-use-declaration"
-      ],
-      "id": "missing-declaration:ai-use",
-      "kind": "missing-declaration",
-      "message": "the venue requires a ai-use declaration and no written block carries it",
-      "resolved_by": "text-change",
-      "severity": "blocker",
-      "smith": {
-        "written": false
-      },
-      "subject": "ai-use",
-      "venue": {
-        "id": "ai-use",
-        "quote": "Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript.",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "back-matter.bm-author-contributions",
-        "back-matter.bm-funding",
-        "back-matter.bm-data-availability",
-        "back-matter.bm-code-availability",
-        "back-matter.bm-conflicts-of-interest",
-        "back-matter.bm-supplementary-materials",
-        "back-matter.bm-ai-use-declaration"
-      ],
-      "id": "missing-declaration:author-contributions",
-      "kind": "missing-declaration",
-      "message": "the venue requires a author-contributions declaration and no written block carries it",
-      "resolved_by": "text-change",
-      "severity": "blocker",
-      "smith": {
-        "written": false
-      },
-      "subject": "author-contributions",
-      "venue": {
-        "id": "author-contributions",
-        "quote": "You must supply an Author Contribution Statement as described in the Author responsibilities section of our Editorial and Publishing Policies.",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "back-matter.bm-author-contributions",
-        "back-matter.bm-funding",
-        "back-matter.bm-data-availability",
-        "back-matter.bm-code-availability",
-        "back-matter.bm-conflicts-of-interest",
-        "back-matter.bm-supplementary-materials",
-        "back-matter.bm-ai-use-declaration"
-      ],
-      "id": "missing-declaration:conflicts",
-      "kind": "missing-declaration",
-      "message": "the venue requires a conflicts declaration and no written block carries it",
-      "resolved_by": "text-change",
-      "severity": "blocker",
-      "smith": {
-        "written": false
-      },
-      "subject": "conflicts",
-      "venue": {
-        "id": "conflicts",
-        "quote": "You must supply a competing interests statement. If there is no conflict of interest, you should include a statement declaring this.",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "back-matter.bm-author-contributions",
-        "back-matter.bm-funding",
-        "back-matter.bm-data-availability",
-        "back-matter.bm-code-availability",
-        "back-matter.bm-conflicts-of-interest",
-        "back-matter.bm-supplementary-materials",
-        "back-matter.bm-ai-use-declaration"
-      ],
-      "id": "missing-declaration:data-availability",
-      "kind": "missing-declaration",
-      "message": "the venue requires a data-availability declaration and no written block carries it",
-      "resolved_by": "text-change",
-      "severity": "blocker",
-      "smith": {
-        "written": false
-      },
-      "subject": "data-availability",
-      "venue": {
-        "id": "data-availability",
-        "quote": "You must include a Data Availability Statement in all submitted manuscripts (at the end of the main text, before the References section)",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "back-matter.bm-author-contributions",
-        "back-matter.bm-funding",
-        "back-matter.bm-data-availability",
-        "back-matter.bm-code-availability",
-        "back-matter.bm-conflicts-of-interest",
-        "back-matter.bm-supplementary-materials",
-        "back-matter.bm-ai-use-declaration"
-      ],
-      "id": "missing-declaration:funding",
-      "kind": "missing-declaration",
-      "message": "the venue requires a funding declaration and no written block carries it",
-      "resolved_by": "text-change",
-      "severity": "blocker",
-      "smith": {
-        "written": false
-      },
-      "subject": "funding",
-      "venue": {
-        "id": "funding",
-        "quote": "Please include all funders and carefully check the correctness of the grant or contribution numbers.",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "back-matter.bm-author-contributions",
-        "back-matter.bm-funding",
-        "back-matter.bm-data-availability",
-        "back-matter.bm-code-availability",
-        "back-matter.bm-conflicts-of-interest",
-        "back-matter.bm-supplementary-materials",
-        "back-matter.bm-ai-use-declaration"
-      ],
-      "id": "missing-section:back-matter",
-      "kind": "missing-section",
-      "message": "the venue requires a 'Acknowledgements, Author contributions, Data availability statement, Additional Information' section and the manuscript has no written block for it",
-      "resolved_by": "operator-decision",
-      "severity": "blocker",
-      "smith": {
-        "contract": true,
-        "written": false
-      },
-      "subject": "back-matter",
-      "venue": {
-        "id": "back-matter",
-        "quote": "Acknowledgements (optional) Author contributions Data availability statement (mandatory) Additional Information (including a Competing Interests Statement)",
-        "required": true,
-        "title": "Acknowledgements, Author contributions, Data availability statement, Additional Information",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
     {
       "basis": "structure",
       "blocks": [],
@@ -773,6 +614,51 @@
       }
     },
     {
+      "basis": "measured",
+      "blocks": [
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap",
+        "introduction.intro-objectives",
+        "methods.m-design",
+        "methods.m-model-definition",
+        "methods.m-protocol",
+        "methods.m-observables",
+        "methods.m-replicates-grid",
+        "methods.m-calibration",
+        "methods.m-uncertainty",
+        "methods.m-analysis",
+        "results.r-calibration",
+        "results.r-model-verification",
+        "results.r-observables",
+        "results.r-uncertainty-budgets",
+        "results.r-parameter-sweeps",
+        "discussion.d-key-results",
+        "discussion.d-interpretation",
+        "discussion.d-validity-range",
+        "discussion.d-implications",
+        "limitations.lim-reported",
+        "limitations.lim-protocol-deviations",
+        "conclusions.concl-answers",
+        "conclusions.concl-future"
+      ],
+      "id": "over-limit:main_text_words",
+      "kind": "over-limit",
+      "message": "the manuscript measures 6996 for main_text_words; the venue's maximum is 4500",
+      "resolved_by": "text-change",
+      "severity": "major",
+      "smith": {
+        "unit": "count",
+        "value": 6996
+      },
+      "subject": "main_text_words",
+      "venue": {
+        "max": 4500,
+        "min": null,
+        "quote": "The main text should be no more than 4,500 words (not including Abstract, Methods, References and figure legends)",
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
+    {
       "basis": "structure",
       "blocks": [],
       "id": "class-mismatch:document-class",
@@ -801,8 +687,43 @@
       }
     },
     {
+      "basis": "structure",
+      "blocks": [
+        "limitations.lim-reported",
+        "limitations.lim-protocol-deviations"
+      ],
+      "id": "extra-section:limitations",
+      "kind": "extra-section",
+      "message": "smith writes a 'limitations' section the venue's structure does not list; the build keeps it after the venue's sections",
+      "resolved_by": "operator-decision",
+      "severity": "minor",
+      "smith": {
+        "contract": true,
+        "written": true
+      },
+      "subject": "limitations",
+      "venue": {
+        "quote": null,
+        "sections": [
+          "back-matter",
+          "conclusions",
+          "discussion",
+          "introduction",
+          "methods",
+          "references",
+          "results"
+        ],
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
+    {
       "basis": "contract",
-      "blocks": [],
+      "blocks": [
+        "abstract.abs-background-objectives",
+        "abstract.abs-methods",
+        "abstract.abs-results",
+        "abstract.abs-conclusions"
+      ],
       "id": "over-limit:abstract_words:contract",
       "kind": "over-limit",
       "message": "smith's contract lets abstract_words reach 300; the venue's maximum is 200",
@@ -822,6 +743,52 @@
       }
     },
     {
+      "basis": "contract",
+      "blocks": [
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap",
+        "introduction.intro-objectives",
+        "methods.m-design",
+        "methods.m-model-definition",
+        "methods.m-protocol",
+        "methods.m-observables",
+        "methods.m-replicates-grid",
+        "methods.m-calibration",
+        "methods.m-uncertainty",
+        "methods.m-analysis",
+        "results.r-calibration",
+        "results.r-model-verification",
+        "results.r-observables",
+        "results.r-uncertainty-budgets",
+        "results.r-parameter-sweeps",
+        "discussion.d-key-results",
+        "discussion.d-interpretation",
+        "discussion.d-validity-range",
+        "discussion.d-implications",
+        "limitations.lim-reported",
+        "limitations.lim-protocol-deviations",
+        "conclusions.concl-answers",
+        "conclusions.concl-future"
+      ],
+      "id": "over-limit:main_text_words:contract",
+      "kind": "over-limit",
+      "message": "smith's contract lets main_text_words reach 7250; the venue's maximum is 4500",
+      "resolved_by": "operator-decision",
+      "severity": "minor",
+      "smith": {
+        "conflict": false,
+        "max": 7250,
+        "min": 3180
+      },
+      "subject": "main_text_words",
+      "venue": {
+        "max": 4500,
+        "min": null,
+        "quote": "The main text should be no more than 4,500 words (not including Abstract, Methods, References and figure legends)",
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
+    {
       "basis": "structure",
       "blocks": [],
       "id": "reference-style-mismatch:reference-style",
@@ -836,26 +803,6 @@
       "venue": {
         "bst": "sn-nature",
         "quote": "At Scientific Reports, we use the standard Nature referencing style.",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "measured",
-      "blocks": [],
-      "id": "undecidable:abstract_words",
-      "kind": "undecidable",
-      "message": "abstract_words could not be measured: the manuscript has no written block for it",
-      "resolved_by": "operator-decision",
-      "severity": "minor",
-      "smith": {
-        "blocks": [],
-        "value": null
-      },
-      "subject": "abstract_words",
-      "venue": {
-        "max": 200,
-        "min": null,
-        "quote": "The abstract should be no more than 200 words",
         "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
       }
     },
@@ -950,15 +897,15 @@
       }
     }
   ],
-  "generated_at": "2026-12-11T15:52:03.231345+00:00",
+  "generated_at": "2026-12-11T22:52:27.848834+00:00",
   "measurements": {
-    "abstract_words": null,
+    "abstract_words": 200,
     "figures": 4,
     "keywords": null,
-    "main_text_words": 2466,
+    "main_text_words": 6996,
     "pages": null,
-    "references": 0,
-    "tables": 5,
+    "references": 12,
+    "tables": 7,
     "title_words": null
   },
   "needs_plan": true,
@@ -969,8 +916,12 @@
   "smith": {
     "bibliography_style": "unsrtnat",
     "content_sections": [
+      "introduction",
       "methods",
-      "results"
+      "results",
+      "discussion",
+      "limitations",
+      "conclusions"
     ],
     "contract_sections": [
       "title-and-keywords",
@@ -1002,9 +953,9 @@
     ]
   },
   "summary": {
-    "blocker": 6,
-    "major": 34,
-    "minor": 8,
-    "total": 48
+    "blocker": 0,
+    "major": 35,
+    "minor": 9,
+    "total": 44
   }
 }
