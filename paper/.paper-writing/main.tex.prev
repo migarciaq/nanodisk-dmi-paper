@@ -304,7 +304,8 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block discussion.d-key-results end
 %% paper-writing block discussion.d-interpretation begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block discussion.d-interpretation end
-%% paper-writing block discussion.d-validity-range begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-validity-range begin sha256=6a58e47b61895ac2c2d77f0cdf76ee7a67f22148fc8278b4b4f0cf3ee4b3bd7c
+The results hold for the model and the grid of the locked protocol: a classical Heisenberg disk of input radius 20.3 lattice units over five layers with open boundaries, $J = 1$~meV, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$, and $K_{\mathrm{An1}}$ from 0 to 0.45~meV on interior sites, cooled from 20~K to 0.1~K in steps of 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect of field and anisotropy away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, and every run used the same disk and the same cooling schedule. A statement about another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is therefore an extrapolation, and Monte Carlo studies of nanodots show that the dot size alone can change which confined textures appear~\cite{nanodots2024}.
 %% paper-writing block discussion.d-validity-range end
 %% paper-writing block discussion.d-implications begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block discussion.d-implications end
@@ -313,7 +314,8 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block limitations.lim-reported begin sha256=b127f16fa1f6a7ee3902f3b8bafb5c3446d35b79fc89bb1a14821ee4edf3bcda
 The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.
 %% paper-writing block limitations.lim-reported end
-%% paper-writing block limitations.lim-protocol-deviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-protocol-deviations begin sha256=98dc313520368b10d594d4640bb7132b0adeda09228310634e5b69462c036e9d
+The study departs from the protocol locked on 7 December 2026 through one amendment, made on 9 December 2026, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code. The amendment declares two departures from that code, a two-colour checkerboard update order and a random state and seed of its own for every run. The two revisions keep the same outcomes, sample size, primary model and multiplicity correction, so the primary observable O1 never changed. The campaign jobs were built from scripts committed after the amendment. No instrument was used past its calibration due date. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open: every peak of $\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value. The log labels the calibration and model-verification analyses exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
@@ -566,7 +568,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=c4c4ade803aa9dede12989cfc7188978b1656f3429cc08049dea4bccb2ed59fc
+%% paper-writing provenance begin sha256=55a6fe116f52cd1c0e3e3a402239bc14031ca44f9c9450b56890d610af74c51e
 %% {
 %%   "records": [
 %%     {
@@ -708,6 +710,20 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "29189e262878007d49bba743c44687b8d9d8ac4cec26ae1edfebecebb5cf35f0",
 %%       "generation": 21,
 %%       "written": "2026-12-11T21:54:50.290273+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-protocol-deviations",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
+%%       "contract_sha256": "29189e262878007d49bba743c44687b8d9d8ac4cec26ae1edfebecebb5cf35f0",
+%%       "generation": 21,
+%%       "written": "2026-12-11T21:54:50.972517+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-validity-range",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
+%%       "generation": 21,
+%%       "written": "2026-12-11T22:19:10.378129+00:00"
 %%     }
 %%   ]
 %% }

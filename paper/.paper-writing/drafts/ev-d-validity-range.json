@@ -1,0 +1,14 @@
+[
+ {
+  "id": "E-protocol",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (Design line, reference 'Model' section, amendment v02); run.json of every point",
+  "quote": "series A (field × DMI), H_ex ∈ {0.05, ..., 0.50} × K_DM ∈ {0.05, ..., 1.00} with K_An1 = 0.05 meV; series B (anisotropy × DMI), K_An1 ∈ {0.0, ..., 0.45} × K_DM ∈ {0.0, ..., 1.00} with H_ex = 0; disk of input radius 20.3 lattice units, N = 5 layers, open boundaries; J = 1 meV; cubic anisotropy K_An1 on sites with all six neighbours inside the disk; field along +z (gamma = 90 degrees); no dipolar interaction (k_D = 0); Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K; run.json: periodic [false, false, false], T_step 0.1, thermalization 1690, measurement 1690 for every point"
+ },
+ {
+  "id": "E-nanodots",
+  "regime": "resolution",
+  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024, DOI 10.1016/j.commatsci.2024.113137)",
+  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "E-o1",
+  "regime": "none",
+  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010), reported in results.r-observables",
+  "quote": "136 maxima; texture rearrangement 123, topological change 13; resolved False 128, True 8; none of the 13 topological changes at a resolved maximum; six at K_DM = 1"
+ },
+ {
+  "id": "E-conv",
+  "regime": "none",
+  "source": "analysis/model-verification/convergence_o1_direction_summary.json (log A0035-A0036), reported in results.r-model-verification",
+  "quote": "n50: topological_cases 260, topological_kept 193; the analysis log labels these entries exploratory"
+ },
+ {
+  "id": "E-branches",
+  "regime": "none",
+  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/m0_branches.py output (log A0013-A0014), reported in results.r-parameter-sweeps as descriptive",
+  "quote": "fifteen grid points split into two branches; six in series B at K_DM = 0.10 for K_An1 from 0.10 to 0.45; the analysis is not an entry of the analysis plan and is reported as descriptive"
+ },
+ {
+  "id": "E-cal",
+  "regime": "none",
+  "source": "analysis/g-calibration/compare_fortran.txt and fortran_errors.txt (log A0001-A0004), reported in results.r-calibration",
+  "quote": "|M|(T): median fraction beyond k = 2 of the combined standard error 0.06, chi2 per point median 1.09; Cv peak: dT 95 % interval contains 0 in 100 % of 108 points; chi peak temperature: not assessable (no reference uncertainty); the analysis log labels these entries exploratory; matched 108, no Fortran reference at 4 points; Fortran noise taken as the residual scale of its own curve"
+ }
+]
