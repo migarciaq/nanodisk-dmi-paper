@@ -1,0 +1,34 @@
+{
+ "support": [
+  {
+   "fact": "outcomes",
+   "sentence": "The locked protocol names three outcomes, and we report them under its identifiers O1, O2 and O3.",
+   "verdict": "supported",
+   "span": "**Secondary outcome:** O3 -- magnetization M0 = M(T = 0.1 K) normalized to saturation; time point: 0.1 K"
+  },
+  {
+   "fact": "outcomes",
+   "sentence": "The primary observable, O1, is the interior topological charge $Q$ of Berg and L\\\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs.",
+   "verdict": "supported",
+   "span": "O1 -- interior Berg-L\u00fcscher topological charge Q (sites at distance \u2264 R\u22123 from the axis, averaged over layers), run-averaged"
+  },
+  {
+   "fact": "outcomes",
+   "sentence": "It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\\chi(T)$.",
+   "verdict": "supported",
+   "span": "time point: every temperature step from 20 K to 0.1 K, evaluated across each \u03c7(T) maximum"
+  },
+  {
+   "fact": "outcomes",
+   "sentence": "The first secondary observable, O2, is the number of maxima of $\\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin.",
+   "verdict": "supported",
+   "span": "O2 -- number and temperatures of the maxima of \u03c7(T); time point: full cooling curve 20 K to 0.1 K"
+  },
+  {
+   "fact": "outcomes",
+   "sentence": "The second secondary observable, O3, is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\\mathrm{K})$, normalized to saturation and therefore dimensionless.",
+   "verdict": "undecidable",
+   "span": ""
+  }
+ ]
+}

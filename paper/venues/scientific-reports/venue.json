@@ -1,0 +1,19 @@
+{
+  "candidate_id": null,
+  "journal": {
+    "homepage_url": null,
+    "issn": [
+      "2045-2322"
+    ],
+    "issn_l": null,
+    "name": "Scientific Reports",
+    "publisher": "Springer Nature"
+  },
+  "quartile": null,
+  "quartile_source": null,
+  "review_time": null,
+  "schema": 1,
+  "selected_at": "2026-12-11T14:32:02.776355+00:00",
+  "slug": "scientific-reports",
+  "via": "manual"
+}

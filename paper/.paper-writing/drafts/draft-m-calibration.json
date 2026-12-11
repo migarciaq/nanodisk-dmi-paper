@@ -1,0 +1,65 @@
+{
+ "latex": "The instrument of this study is the simulation engine, spin-colour-kernel 1.5.1, entered twice in the instrument records: once for its dimensionless outputs and once for its temperature axis (Table~\\ref{tab:instruments}). Each record names the commit 2b841b5 in place of a serial number, gives the resolution of the output, and points to its calibration certificate, which is the pair of analysis-log entries A0002 and A0004 that compare the engine with the earlier Fortran code. Both records were calibrated on 10 December 2026, are due on 10 December 2027, and neither was past due when the analyses of the outcomes were run. Neither record states an uncertainty of its own; the uncertainty of the engine outputs is evaluated from the replicates, as described below.\n\nNo analytical solution or benchmark case was reproduced. The known values against which the engine was checked, in log entries made before the first analysis of an outcome, are measured ones: the run-mean curves of the Fortran code Nanodisk14DM that produced the earlier database. Of the 112 grid points, 108 have a Fortran curve with the same field, DMI and anisotropy, and 4 points of series B have none. At each matched point the comparison takes the difference of the $|M|(T)$ curves, the temperatures of the peaks of $C_v(T)$ and $\\chi(T)$ above 1~K, the relation between the two energy curves and the ratio of the two specific heats.\n\nFor the engine, the standard error of each curve comes from the 100 runs, and the uncertainty of the $C_v$ peak temperature from a bootstrap over the runs. The Fortran database stores run means only, so its noise is taken as the residual scale of its own curve, and its $C_v$ peak temperature is given an interval by a parametric bootstrap of a smooth fit with resampled residuals. Both evaluations treat the temperatures of a curve as independent, which the continuous cooling is not. The Fortran code counts each pair term of the specific heat twice, so its $C_v$ is about four times that of the engine; the comparison therefore uses peak temperatures and the ratio of the two curves, not their absolute values. The analysis log labels these calibration analyses exploratory, because the calibration is not an outcome of the locked protocol, and their results are given in the Results.\n\n\\begin{table}[t]\n\\centering\n\\caption{Instrument records of the study. Both entries are the GPU engine spin-colour-kernel 1.5.1, recorded on 10 December 2026; the certificate is the comparison with the Fortran reference curves logged as A0002 and A0004.}\n\\label{tab:instruments}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nField & sck151 & sck151-T \\\\\n\\hline\nModel & spin-colour-kernel 1.5.1 & spin-colour-kernel 1.5.1 \\\\\nOutput & dimensionless outputs & temperature axis \\\\\nSerial (commit) & 2b841b5 & 2b841b5 \\\\\nResolution & $1.2\\times10^{-7}$ & 0.1~K \\\\\nStated uncertainty & none & none \\\\\nCertificate & log entries A0002, A0004 & log entries A0002, A0004 \\\\\nCalibrated & 2026-12-10 & 2026-12-10 \\\\\nDue & 2027-12-10 & 2027-12-10 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n",
+ "bindings": [
+  {
+   "sentence": "The instrument of this study is the simulation engine, spin-colour-kernel 1.5.1, entered twice in the instrument records: once for its dimensionless outputs and once for its temperature axis (Table~\\ref{tab:instruments}).",
+   "binding": "evidence:E-inst"
+  },
+  {
+   "sentence": "Each record names the commit 2b841b5 in place of a serial number, gives the resolution of the output, and points to its calibration certificate, which is the pair of analysis-log entries A0002 and A0004 that compare the engine with the earlier Fortran code.",
+   "binding": "evidence:E-inst"
+  },
+  {
+   "sentence": "Both records were calibrated on 10 December 2026, are due on 10 December 2027, and neither was past due when the analyses of the outcomes were run.",
+   "binding": "evidence:E-inst"
+  },
+  {
+   "sentence": "Neither record states an uncertainty of its own; the uncertainty of the engine outputs is evaluated from the replicates, as described below.",
+   "binding": "evidence:E-inst"
+  },
+  {
+   "sentence": "No analytical solution or benchmark case was reproduced.",
+   "binding": "evidence:E-compare"
+  },
+  {
+   "sentence": "The known values against which the engine was checked, in log entries made before the first analysis of an outcome, are measured ones: the run-mean curves of the Fortran code Nanodisk14DM that produced the earlier database.",
+   "binding": "evidence:E-compare"
+  },
+  {
+   "sentence": "Of the 112 grid points, 108 have a Fortran curve with the same field, DMI and anisotropy, and 4 points of series B have none.",
+   "binding": "evidence:E-compare"
+  },
+  {
+   "sentence": "At each matched point the comparison takes the difference of the $|M|(T)$ curves, the temperatures of the peaks of $C_v(T)$ and $\\chi(T)$ above 1~K, the relation between the two energy curves and the ratio of the two specific heats.",
+   "binding": "evidence:E-compare"
+  },
+  {
+   "sentence": "For the engine, the standard error of each curve comes from the 100 runs, and the uncertainty of the $C_v$ peak temperature from a bootstrap over the runs.",
+   "binding": "evidence:E-errors"
+  },
+  {
+   "sentence": "The Fortran database stores run means only, so its noise is taken as the residual scale of its own curve, and its $C_v$ peak temperature is given an interval by a parametric bootstrap of a smooth fit with resampled residuals.",
+   "binding": "evidence:E-errors"
+  },
+  {
+   "sentence": "Both evaluations treat the temperatures of a curve as independent, which the continuous cooling is not.",
+   "binding": "evidence:E-errors"
+  },
+  {
+   "sentence": "The Fortran code counts each pair term of the specific heat twice, so its $C_v$ is about four times that of the engine; the comparison therefore uses peak temperatures and the ratio of the two curves, not their absolute values.",
+   "binding": "evidence:E-compare"
+  },
+  {
+   "sentence": "The analysis log labels these calibration analyses exploratory, because the calibration is not an outcome of the locked protocol, and their results are given in the Results.",
+   "binding": "evidence:E-log"
+  },
+  {
+   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Instrument records of the study.",
+   "binding": "evidence:E-inst"
+  },
+  {
+   "sentence": "Both entries are the GPU engine spin-colour-kernel 1.5.1, recorded on 10 December 2026; the certificate is the comparison with the Fortran reference curves logged as A0002 and A0004.}\n\\label{tab:instruments}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nField & sck151 & sck151-T \\\\\n\\hline\nModel & spin-colour-kernel 1.5.1 & spin-colour-kernel 1.5.1 \\\\\nOutput & dimensionless outputs & temperature axis \\\\\nSerial (commit) & 2b841b5 & 2b841b5 \\\\\nResolution & $1.2\\times10^{-7}$ & 0.1~K \\\\\nStated uncertainty & none & none \\\\\nCertificate & log entries A0002, A0004 & log entries A0002, A0004 \\\\\nCalibrated & 2026-12-10 & 2026-12-10 \\\\\nDue & 2027-12-10 & 2027-12-10 \\\\\n\\hline\n\\end{tabular}\n\\end{table}",
+   "binding": "evidence:E-inst"
+  }
+ ]
+}

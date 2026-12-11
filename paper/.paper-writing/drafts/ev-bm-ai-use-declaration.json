@@ -1,0 +1,14 @@
+[
+ {
+  "id": "E-models",
+  "regime": "none",
+  "source": "operator statement in conversation, 2026-12-11 (the AI-usage record carries no model or version: 'Tool versions are not recorded; the operator supplies them.')",
+  "quote": "Gemini en Antigravity y Claude Opus en Claude Code"
+ },
+ {
+  "id": "E-agents",
+  "regime": "none",
+  "source": ".papersmith/ai-history/claude-code-*.jsonl (archived Claude Code session transcripts) and git -C implementations/Nanodiscos log -- tools/kaggle/sck_campaign; operator decision in conversation, 2026-12-11, to declare what happened although the AI-usage record reports code_or_experiments_by_agents false",
+  "quote": "session transcripts contain the tool calls that wrote and ran the thirteen scripts of tools/kaggle/sck_campaign (campaign builder, O1/O2/O3 analyses, T_k budgets, Fortran comparison, convergence, figures); Methods block m-design states it"
+ }
+]

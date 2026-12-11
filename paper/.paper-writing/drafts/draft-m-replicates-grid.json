@@ -1,0 +1,37 @@
+{
+  "latex": "The parameter space of the study is spanned by two series of the locked protocol, each crossing the DMI constant $K_{\\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\\ref{tab:grid}). Series~A crosses seven values of the field $H_{\\mathrm{ex}}$ with seven values of $K_{\\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\\mathrm{An1}} = 0.05$~meV, for 49 grid points. Series~B crosses nine values of $K_{\\mathrm{An1}}$ with seven values of $K_{\\mathrm{DM}}$ at zero field, for 63 grid points. In both series the second anisotropy constant and the surface anisotropy are zero.\n\n\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the locked protocol (exchange $J = 1$~meV in every run; $K_{\\mathrm{An2}} = K_{\\mathrm{AnS}} = 0$).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all. Each run is a separate realization of the cooling: it starts from its own random spin state with its own seed, so the runs of a grid point are independent replicates and not repeated readings of one state. The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series. With this choice $Q(T)$ is computed in the same runs as $M(T)$ and $\\chi(T)$, and the new curves can be compared with the reference curves at every grid point.\n",
+  "bindings": [
+    {
+      "sentence": "The parameter space of the study is spanned by two series of the locked protocol, each crossing the DMI constant $K_{\\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\\ref{tab:grid}).",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "Series~A crosses seven values of the field $H_{\\mathrm{ex}}$ with seven values of $K_{\\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\\mathrm{An1}} = 0.05$~meV, for 49 grid points.",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "Series~B crosses nine values of $K_{\\mathrm{An1}}$ with seven values of $K_{\\mathrm{DM}}$ at zero field, for 63 grid points.",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "In both series the second anisotropy constant and the surface anisotropy are zero.",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the locked protocol (exchange $J = 1$~meV in every run; $K_{\\mathrm{An2}} = K_{\\mathrm{AnS}} = 0$).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all.",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "Each run is a separate realization of the cooling: it starts from its own random spin state with its own seed, so the runs of a grid point are independent replicates and not repeated readings of one state.",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series.",
+      "binding": "fact:sample"
+    },
+    {
+      "sentence": "With this choice $Q(T)$ is computed in the same runs as $M(T)$ and $\\chi(T)$, and the new curves can be compared with the reference curves at every grid point.",
+      "binding": "fact:sample"
+    }
+  ]
+}

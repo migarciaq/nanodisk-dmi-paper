@@ -1,0 +1,49 @@
+{
+ "latex": "The locked protocol names three outcomes, and we report them under its identifiers O1, O2 and O3. The primary observable, O1, is the interior topological charge $Q$ of Berg and L\\\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs. It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\\chi(T)$. For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products. The sum divided by $4\\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.\n\nThe first secondary observable, O2, is the number of maxima of $\\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin. We computed $\\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\\langle M^2\\rangle - \\langle |M|\\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports. Only the positions of its maxima enter O2, so $\\chi$ is given in arbitrary units.\n\nThe second secondary observable, O3, is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\\mathrm{K})$, normalized to saturation and therefore dimensionless. For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point are registered under the quantity name M0 with unit 1, one data file per grid point. The outcomes are the same in the initial and the amended revision of the protocol, and no observable was added after the lock.\n",
+ "bindings": [
+  {
+   "sentence": "The locked protocol names three outcomes, and we report them under its identifiers O1, O2 and O3.",
+   "binding": "fact:outcomes"
+  },
+  {
+   "sentence": "The primary observable, O1, is the interior topological charge $Q$ of Berg and L\\\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs.",
+   "binding": "fact:outcomes"
+  },
+  {
+   "sentence": "It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\\chi(T)$.",
+   "binding": "fact:outcomes"
+  },
+  {
+   "sentence": "For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products.",
+   "binding": "evidence:E-q"
+  },
+  {
+   "sentence": "The sum divided by $4\\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.",
+   "binding": "evidence:E-q"
+  },
+  {
+   "sentence": "The first secondary observable, O2, is the number of maxima of $\\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin.",
+   "binding": "fact:outcomes"
+  },
+  {
+   "sentence": "We computed $\\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\\langle M^2\\rangle - \\langle |M|\\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports.",
+   "binding": "evidence:E-chi"
+  },
+  {
+   "sentence": "Only the positions of its maxima enter O2, so $\\chi$ is given in arbitrary units.",
+   "binding": "evidence:E-chi"
+  },
+  {
+   "sentence": "The second secondary observable, O3, is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\\mathrm{K})$, normalized to saturation and therefore dimensionless.",
+   "binding": "fact:outcomes"
+  },
+  {
+   "sentence": "For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point are registered under the quantity name M0 with unit 1, one data file per grid point.",
+   "binding": "evidence:E-m0"
+  },
+  {
+   "sentence": "The outcomes are the same in the initial and the amended revision of the protocol, and no observable was added after the lock.",
+   "binding": "evidence:E-diff"
+  }
+ ]
+}

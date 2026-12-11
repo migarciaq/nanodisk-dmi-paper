@@ -1,0 +1,44 @@
+{
+ "verdicts": [
+  {
+   "bullet": "A table of two columns or two rows whose values a plot, or the sentence, could carry.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A step described that has no record: no protocol field, instrument record, registered data file, analysis-log entry or operator record behind it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A primary observable, factor level, parameter grid or number of replicates that differs from the locked protocol without the amendment that changed it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "Repeated readings of one specimen counted as independent replicates.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An instrument without its calibration certificate and due date, or a correction or constant without its source.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An uncertainty budget that leaves out a component without saying why, or an expanded uncertainty without its coverage factor and level of confidence.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A model parameter without its value, unit and source, or a simulation without its convergence study.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An analysis described as planned that the locked analysis plan does not contain, or no statement of which analyses were confirmatory and which exploratory.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

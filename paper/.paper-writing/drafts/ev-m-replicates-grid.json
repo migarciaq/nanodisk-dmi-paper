@@ -1,0 +1,3 @@
+[
+ {"id": "E-proto", "regime": "none", "source": "protocol v02 Design, Sample size and Sample size justification lines; Simulation engine section", "quote": "series A H_ex {0.05,0.10,0.15,0.20,0.30,0.40,0.50} x K_DM {0.05,0.15,0.20,0.33,0.45,0.60,1.00}, K_An1 = 0.05 meV, K_An2 = K_AnS = 0 (49 points); series B K_An1 {0.0,0.05,0.10,0.15,0.20,0.25,0.30,0.40,0.45} x K_DM {0.0,0.10,0.33,0.45,0.60,0.80,1.00}, H_ex = 0 (63 points); 100 independent runs per grid point over 112 grid points (11,200 runs); every run of a grid point starts from its own random state with its own seed; justification: reproduces the run count and grid of the existing curves"}
+]

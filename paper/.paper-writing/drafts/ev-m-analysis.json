@@ -1,0 +1,32 @@
+[
+ {
+  "id": "E-efron",
+  "regime": "resolution",
+  "source": "guidance/methods/efron-1979/efron-1979.md (cite key efron1979, DOI 10.1214/aos/1176344552)",
+  "quote": "estimate the sampling distribution of some prespecified random variable R(X, F), on the basis of the observed data x"
+ },
+ {
+  "id": "E-aickin",
+  "regime": "resolution",
+  "source": "guidance/methods/aickin-1996/aickin-1996.md (cite key aickin1996, DOI 10.2105/AJPH.86.5.726)",
+  "quote": "First, the Pi values are placed in increasing order. ... each P, is compared with ... a/(n - i + 1) for rejection. Third, starting with the smallest P value, one continues applying these comparisons (from i = 1 and proceeding in order) until the first nonrejection."
+ },
+ {
+  "id": "E-script",
+  "regime": "none",
+  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/analyse_o1_o2.py (run as analysis log entries A0007-A0010)",
+  "quote": "B, SEED, ALPHA, WINDOW, DQ_MAX = 10_000, 20261210, 0.05, 0.5, 0.5; idx = rng.integers(0, Q.shape[0], (B, Q.shape[0])); d = Q[:, i_lo] - Q[:, i_hi]; boots = d[idx].mean(axis=1); p_two = min(1.0, 2 * min(np.mean(boots <= 0), np.mean(boots >= 0))); holm([x['p'] for x in rows]); class = 'texture rearrangement' if a >= ALPHA and abs(row['dQ']) < DQ_MAX else 'topological change'. Docstring: the maxima are the tier-2 peaks of the run mean (bootstrap_peaks, B = 10,000 resamples of whole runs): a peak is resolved when a peak lies within +-0.2 K of it in at least 95 percent of the resamples. Choices the protocol leaves open, stated here: every tier-2 peak is tested (the resolved flag is reported beside it); when T_k + 0.5 K exceeds 20 K the window is cut at 20 K and the row is flagged."
+ },
+ {
+  "id": "E-env",
+  "regime": "none",
+  "source": ".micromamba/envs/papersmith/bin/python -c 'import numpy,sys; print(sys.version, numpy.__version__)' (the interpreter named in the log entries); git -C implementations/Nanodiscos log -1 b1c6e3d",
+  "quote": "3.12.16 2.5.4; b1c6e3d 2026-12-11 06:54:10 -0500 feat(campaign): add run-number convergence, O1 direction and model-verification tables scripts"
+ },
+ {
+  "id": "E-log",
+  "regime": "none",
+  "source": "python skills/_core/empirical/analysis_cli.py status --root .",
+  "quote": "log analysis/log.jsonl, entries 38; outcomes: G-CALIBRATION confirmatory 0 exploratory 2; O3 confirmatory 6; O2 confirmatory 4; O1 confirmatory 4; model-verification exploratory 3; labels: confirmatory 14, exploratory 5; each entry records command, script, inputs and outputs with sha256; warnings: OUTCOME_NOT_IN_PROTOCOL G-CALIBRATION was analysed (2 exploratory entries) but is not an outcome of the locked protocol; OUTCOME_NOT_IN_PROTOCOL model-verification was analysed (3 exploratory entries) but is not an outcome of the locked protocol"
+ }
+]

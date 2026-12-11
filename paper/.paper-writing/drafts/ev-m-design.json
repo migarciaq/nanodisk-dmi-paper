@@ -1,0 +1,32 @@
+[
+ {
+  "id": "E-protocol",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (Design line and section 'Simulation engine (amendment v02)'; lock: python skills/_core/empirical/study_cli.py protocol status --root ., amendment 2026-12-09T16:39:17Z)",
+  "quote": "Design: sequential-cooling Metropolis Monte Carlo of the Hamiltonian of proposal r14 (3,380 full lattice sweeps per temperature, averaged over the last 1,690; this equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each, averaged from step 5,001, of the Fortran code that produced the reference curves), γ = 90°, independent random initial states per run, over two parameter series ... Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units (written R = 20), N = 5 layers, open boundaries, no periodic boundary in z ... J = 1 meV ... K_An2 = K_AnS = 0 ... Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K (200 temperatures) ... The kernel evaluates the same Hamiltonian ... and the field along +z (gamma = 90 degrees) ... Trials draw a new spin direction uniformly on the sphere, as in the Fortran code. Two differences are declared: sites are updated in a two-colour checkerboard order instead of random site selection, and every run of a grid point starts from its own random state with its own seed."
+ },
+ {
+  "id": "E-run",
+  "regime": "none",
+  "source": "implementations/Nanodiscos/Chiral-Crossovers/Data/raw/sck_v02_kaggle/part-*/<point>/run.json",
+  "quote": "model heisenberg; crystal sc; box [41, 41, 5]; periodic [false, false, false]; shape rho <= 20.3; J {1: 1.0}; Ks 0.0; T_max 20.0, T_min 0.1, T_step 0.1; thermalization 1690; measurement 1690; replicas 100; units meV"
+ },
+ {
+  "id": "E-metropolis",
+  "regime": "resolution",
+  "source": "guidance/methods/metropolis-1953/metropolis-1953.md (cite key metropolis1953, DOI 10.1063/1.1699114)",
+  "quote": "If∆E<0, i.e., if the move would bring the system to a state of lower energy, we allow the move and put the particle in its new position. If ∆E>0, we allow the move with probability exp(-∆E/kT)"
+ },
+ {
+  "id": "E-exec",
+  "regime": "none",
+  "source": "point_summary.json of every point (package, commit, gpus); implementations/Nanodiscos/tools/kaggle/sck_campaign/jobs/*/kernel-metadata.json; git -C implementations/Nanodiscos log -- tools/kaggle/sck_campaign/jobs; part-*/log.txt (last time stamp) and file times of the retrieved outputs",
+  "quote": "point_summary: package 1.5.1, commit 2b841b5, gpus ['Tesla T4', 'Tesla T4']; kernel-metadata: enable_gpu true, machine_shape NvidiaTeslaT4; jobs sck-nanodisk-v02-part-1..6; commits: aec577f 2026-12-09 22:53:42 -0500 feat(kaggle): add the protocol v02 GPU campaign builder for 112 grid points over two accounts; 6b7ec65 2026-12-09 23:33:50 -0500 chore(kaggle): run campaign parts 3 and 6 on a third account so all six run at once; part durations 8.75, 8.62, 8.60, 8.65, 8.03, 8.02 h; outputs retrieved 2026-12-10 08:15:46 -0500"
+ },
+ {
+  "id": "E-agents",
+  "regime": "none",
+  "source": ".papersmith/ai-history/claude-code-*.jsonl (archived Claude Code session transcripts, the operator's harness record) and git -C implementations/Nanodiscos log -- tools/kaggle/sck_campaign; operator statement in conversation, 2026-12-11: Claude Opus in Claude Code, Gemini in Antigravity, agents wrote and ran the simulation and analysis code",
+  "quote": "session transcripts contain the tool calls that wrote and ran tools/kaggle/sck_campaign/{build_campaign, analyse_o1_o2, tk_budget, compare_fortran, fortran_errors, convergence_runs, convergence_o1_direction, model_verification_tables, figures_v02, borderline_table, export_m0, export_reference_csv, m0_branches}.py; analysis log entries record script, inputs and outputs with sha256; G-CALIBRATION entries A0001-A0004 precede the first outcome entry A0005; convergence_runs.py: assert np.allclose(... full_dq); convergence_o1_direction.py self-check against convergence_runs.csv agreement totals"
+ }
+]

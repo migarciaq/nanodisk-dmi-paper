@@ -1,0 +1,32 @@
+[
+ {
+  "id": "E-protocol",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (reference section 'Model' of the Fortran database and section 'Simulation engine (amendment v02)'; Design line)",
+  "quote": "Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units (written R = 20), N = 5 layers, open boundaries, no periodic boundary in z. The energy the code evaluates: exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV; DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij; cubic magnetocrystalline anisotropy +K_an ((S_x S_y)^2 + (S_y S_z)^2 + (S_z S_x)^2) ... so K_an > 0 favours the cube axes; Zeeman term -H_ex (sin(gamma) S_z + cos(gamma) S_x), gamma being the field angle in degrees from the layer plane; no dipolar interaction (k_D = 0). Amendment: The kernel evaluates the same Hamiltonian: exchange J over the six nearest neighbours, DMI -K_DM r_ij . (S_i x S_j) on in-plane nearest-neighbour bonds only, cubic anisotropy K_An1 on sites with all six neighbours inside the disk and zero on the surface, and the field along +z (gamma = 90 degrees); the disk input radius 20.3 over 5 layers gives the same 6,525 sites. Trials draw a new spin direction uniformly on the sphere. Design: 3,380 full lattice sweeps per temperature ... this equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each ... of the Fortran code that produced the reference curves; Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K (200 temperatures)"
+ },
+ {
+  "id": "E-run",
+  "regime": "none",
+  "source": "implementations/Nanodiscos/Chiral-Crossovers/Data/raw/sck_v02_kaggle/part-*/<point>/run.json",
+  "quote": "model heisenberg; crystal sc; box [41, 41, 5]; periodic [false, false, false]; coords cylindrical; shape rho <= 20.3; units meV; T_step 0.1; kB 0.086173404"
+ },
+ {
+  "id": "E-summary",
+  "regime": "none",
+  "source": "point_summary.json of every grid point; study/instruments.json",
+  "quote": "package 1.5.1, commit 2b841b5, gpus ['Tesla T4', 'Tesla T4']; instruments sck151 and sck151-T: model spin-colour-kernel 1.5.1, serial 2b841b5"
+ },
+ {
+  "id": "E-conv",
+  "regime": "none",
+  "source": "analysis/model-verification/convergence_runs_summary.json (implementations/Nanodiscos/tools/kaggle/sck_campaign/convergence_runs.py, log entries A0033-A0034); python skills/_core/empirical/analysis_cli.py status --root .",
+  "quote": "n_sub [25, 50]; subsets_per_n 20; points 112; model-verification: confirmatory 0, exploratory 3"
+ },
+ {
+  "id": "E-noschedule",
+  "regime": "none",
+  "source": "analysis/log.jsonl (all entries): no entry varies the sweeps per temperature or the temperature step; protocol Design line",
+  "quote": "log outcomes: G-CALIBRATION, O1, O2, O3, model-verification; the model-verification scripts are convergence_runs.py, convergence_o1_direction.py and model_verification_tables.py, none of which reruns the engine; Design: 3,380 full lattice sweeps per temperature ... equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each ... of the Fortran code"
+ }
+]

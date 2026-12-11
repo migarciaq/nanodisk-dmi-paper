@@ -1,0 +1,15 @@
+{
+  "identifier": "10.2105/AJPH.86.5.726",
+  "resolver": "openalex",
+  "metadata_digest": "3c8d708058a3eb3038503f3ebcc2b4b1ce8a1a3250f5bd137af34808634b1c33",
+  "title": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+  "doi": "https://doi.org/10.2105/ajph.86.5.726",
+  "year": 1996,
+  "full_text_url": "https://ajph.aphapublications.org/doi/pdf/10.2105/AJPH.86.5.726",
+  "authors": [
+    "Mikel G. Aickin",
+    "H Gensler"
+  ],
+  "venue": "American Journal of Public Health",
+  "abstract": "Public health researchers are sometimes required to make adjustments for multiple testing in reporting their results, which reduces the apparent significance of effects and thus reduces statistical power. The Bonferroni procedure is the most widely recommended way of doing this, but another procedure, that of Holm, is uniformly better. Researchers may have neglected Holm's procedure because it has been framed in terms of hypothesis test rejection rather than in terms of P values. An adjustment to P values based on Holm's method is presented in order to promote the method's use in public health research."
+}

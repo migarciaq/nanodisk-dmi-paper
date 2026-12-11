@@ -1,0 +1,69 @@
+{
+ "latex": "The uncertainties follow the GUM~\\cite{jcgm2008}, in which the expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor $k$. Each of the two secondary outcomes has its own budget. The primary outcome has none, because the protocol states its decision rule through a bootstrap confidence interval and not through an expanded uncertainty.\n\nFor O3 the measurement model is direct: $M_0$ at a grid point is the mean of the 100 run values of $|M|$ at 0.1~K, read from the registered per-run table of that point. The measurement core computed one budget for each of the 112 grid points, with two inputs of sensitivity coefficient 1. The type A component is the repeatability, the standard deviation of the 100 run values divided by $\\sqrt{100}$, with 99 degrees of freedom. The type B component is the resolution of the engine output recorded for instrument sck151, $1.2\\times10^{-7}$ (Table~\\ref{tab:instruments}, with its certificate and due date), taken as a rectangular distribution of full width equal to the resolution, so that its standard uncertainty is $1.2\\times10^{-7}/(2\\sqrt{3})$, with infinite degrees of freedom. The two inputs are uncorrelated, since the runs start from independent random states with their own seeds and the resolution does not depend on the run. The combined standard uncertainty is the root sum of squares of the two components, the effective degrees of freedom from the Welch--Satterthwaite formula lie between 99.00 and 99.02 at every point, and the coverage factor is the Student $t$ quantile for a level of confidence of 95\\,\\%, $k = 1.984$. The instrument record of the engine states no uncertainty, so no certificate component enters the budget.\n\nFor O2 the measurand is the temperature $T_k$ of each maximum of $\\chi(T)$, with the model $T_k = T_{\\mathrm{peak}} + \\delta_{\\mathrm{res}}$. The type A component is the standard deviation of the peak temperature over the 10,000 bootstrap resamples of whole runs used to locate the maxima, with $n - 1 = 99$ degrees of freedom. The type B component is the 0.1~K resolution of the temperature axis, recorded for instrument sck151-T (Table~\\ref{tab:instruments}), divided by $2\\sqrt{3}$, that is 0.0289~K, with infinite degrees of freedom. The two are combined in quadrature, the effective degrees of freedom follow from the Welch--Satterthwaite formula, and the expanded uncertainty uses the Student $t$ factor for 95\\,\\% confidence at those degrees of freedom, which ranges from 1.964 to 1.983 over the 136 maxima. The type A component counts only the resamples that place a peak within $\\pm 0.2$~K of the maximum. For the 128 maxima found in fewer than 95\\,\\% of the resamples it is conditional on detection and underestimates the scatter, and each budget row carries a flag that says so.\n",
+ "bindings": [
+  {
+   "sentence": "The uncertainties follow the GUM~\\cite{jcgm2008}, in which the expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor $k$.",
+   "binding": "evidence:E-gum"
+  },
+  {
+   "sentence": "Each of the two secondary outcomes has its own budget.",
+   "binding": "evidence:E-budgets"
+  },
+  {
+   "sentence": "The primary outcome has none, because the protocol states its decision rule through a bootstrap confidence interval and not through an expanded uncertainty.",
+   "binding": "evidence:E-protocol"
+  },
+  {
+   "sentence": "For O3 the measurement model is direct: $M_0$ at a grid point is the mean of the 100 run values of $|M|$ at 0.1~K, read from the registered per-run table of that point.",
+   "binding": "evidence:E-m0"
+  },
+  {
+   "sentence": "The measurement core computed one budget for each of the 112 grid points, with two inputs of sensitivity coefficient 1.",
+   "binding": "evidence:E-m0"
+  },
+  {
+   "sentence": "The type A component is the repeatability, the standard deviation of the 100 run values divided by $\\sqrt{100}$, with 99 degrees of freedom.",
+   "binding": "evidence:E-m0"
+  },
+  {
+   "sentence": "The type B component is the resolution of the engine output recorded for instrument sck151, $1.2\\times10^{-7}$ (Table~\\ref{tab:instruments}, with its certificate and due date), taken as a rectangular distribution of full width equal to the resolution, so that its standard uncertainty is $1.2\\times10^{-7}/(2\\sqrt{3})$, with infinite degrees of freedom.",
+   "binding": "evidence:E-m0"
+  },
+  {
+   "sentence": "The two inputs are uncorrelated, since the runs start from independent random states with their own seeds and the resolution does not depend on the run.",
+   "binding": "evidence:E-protocol"
+  },
+  {
+   "sentence": "The combined standard uncertainty is the root sum of squares of the two components, the effective degrees of freedom from the Welch--Satterthwaite formula lie between 99.00 and 99.02 at every point, and the coverage factor is the Student $t$ quantile for a level of confidence of 95\\,\\%, $k = 1.984$.",
+   "binding": "evidence:E-m0"
+  },
+  {
+   "sentence": "The instrument record of the engine states no uncertainty, so no certificate component enters the budget.",
+   "binding": "evidence:E-inst"
+  },
+  {
+   "sentence": "For O2 the measurand is the temperature $T_k$ of each maximum of $\\chi(T)$, with the model $T_k = T_{\\mathrm{peak}} + \\delta_{\\mathrm{res}}$.",
+   "binding": "evidence:E-tk"
+  },
+  {
+   "sentence": "The type A component is the standard deviation of the peak temperature over the 10,000 bootstrap resamples of whole runs used to locate the maxima, with $n - 1 = 99$ degrees of freedom.",
+   "binding": "evidence:E-tk"
+  },
+  {
+   "sentence": "The type B component is the 0.1~K resolution of the temperature axis, recorded for instrument sck151-T (Table~\\ref{tab:instruments}), divided by $2\\sqrt{3}$, that is 0.0289~K, with infinite degrees of freedom.",
+   "binding": "evidence:E-tk"
+  },
+  {
+   "sentence": "The two are combined in quadrature, the effective degrees of freedom follow from the Welch--Satterthwaite formula, and the expanded uncertainty uses the Student $t$ factor for 95\\,\\% confidence at those degrees of freedom, which ranges from 1.964 to 1.983 over the 136 maxima.",
+   "binding": "evidence:E-tk"
+  },
+  {
+   "sentence": "The type A component counts only the resamples that place a peak within $\\pm 0.2$~K of the maximum.",
+   "binding": "evidence:E-tk"
+  },
+  {
+   "sentence": "For the 128 maxima found in fewer than 95\\,\\% of the resamples it is conditional on detection and underestimates the scatter, and each budget row carries a flag that says so.",
+   "binding": "evidence:E-tk"
+  }
+ ]
+}

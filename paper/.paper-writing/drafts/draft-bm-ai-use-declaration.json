@@ -1,0 +1,21 @@
+{
+ "latex": "During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework (version 0.89.2, \\url{https://github.com/LIAUNAL/papersmith-ai}) and run in Antigravity and Claude Code to set up the workspace, scout the literature, choose the paper type, prepare the deposit, and draft the methods and results. The models were Gemini in Antigravity and Claude Opus in Claude Code. The agents also wrote and ran the simulation and analysis code. The authors reviewed and edited all output at the papersmith approval gates and take full responsibility for this publication.\n",
+ "bindings": [
+  {
+   "sentence": "During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework (version 0.89.2, \\url{https://github.com/LIAUNAL/papersmith-ai}) and run in Antigravity and Claude Code to set up the workspace, scout the literature, choose the paper type, prepare the deposit, and draft the methods and results.",
+   "binding": "declaration:ai-usage"
+  },
+  {
+   "sentence": "The models were Gemini in Antigravity and Claude Opus in Claude Code.",
+   "binding": "evidence:E-models"
+  },
+  {
+   "sentence": "The agents also wrote and ran the simulation and analysis code.",
+   "binding": "evidence:E-agents"
+  },
+  {
+   "sentence": "The authors reviewed and edited all output at the papersmith approval gates and take full responsibility for this publication.",
+   "binding": "declaration:ai-usage"
+  }
+ ]
+}

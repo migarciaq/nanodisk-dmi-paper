@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1063/1.1699114",
+  "resolver": "openalex",
+  "metadata_digest": "c6058b499d431ccf93250a5b322834936b52971520b4e67fd55a475f161ad049",
+  "title": "Equation of State Calculations by Fast Computing Machines",
+  "doi": "https://doi.org/10.1063/1.1699114",
+  "year": 1953,
+  "full_text_url": null,
+  "authors": [
+    "N. Metropolis",
+    "Arianna W. Rosenbluth",
+    "M. N. Rosenbluth",
+    "Augusta H. Teller",
+    "Edward Teller"
+  ],
+  "venue": "The Journal of Chemical Physics",
+  "abstract": "A general method, suitable for fast computing machines, for investigating such properties as equations of state for substances consisting of interacting individual molecules is described. The method consists of a modified Monte Carlo integration over configuration space. Results for the two-dimensional rigid-sphere system have been obtained on the Los Alamos MANIAC and are presented here. These results are compared to the free volume equation of state and to a four-term virial coefficient expansion."
+}
