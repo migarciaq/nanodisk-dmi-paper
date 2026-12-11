@@ -1,0 +1,367 @@
+\documentclass[11pt,onecolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\title{}
+\author{}
+\date{}
+\begin{document}
+%% paper-writing block title-and-keywords.title begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block title-and-keywords.title end
+\maketitle
+\begin{abstract}
+%% paper-writing block abstract.abs-background-objectives begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-background-objectives end
+%% paper-writing block abstract.abs-methods begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-methods end
+%% paper-writing block abstract.abs-results begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-results end
+%% paper-writing block abstract.abs-conclusions begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block abstract.abs-conclusions end
+\end{abstract}
+%% paper-writing block title-and-keywords.keywords begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block title-and-keywords.keywords end
+
+\section{Introduction}\label{sec:introduction}
+%% paper-writing block introduction.intro-context begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-context end
+%% paper-writing block introduction.intro-evidence-gap begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-evidence-gap end
+%% paper-writing block introduction.intro-objectives begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-objectives end
+%% paper-writing block introduction.intro-skeleton begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-skeleton end
+
+\section{Methods}\label{sec:methods}
+%% paper-writing block methods.m-design begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-design end
+%% paper-writing block methods.m-model-definition begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-model-definition end
+%% paper-writing block methods.m-protocol begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-protocol end
+%% paper-writing block methods.m-observables begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-observables end
+%% paper-writing block methods.m-replicates-grid begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-replicates-grid end
+%% paper-writing block methods.m-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-calibration end
+%% paper-writing block methods.m-uncertainty begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-uncertainty end
+%% paper-writing block methods.m-analysis begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-analysis end
+
+\section{Results}\label{sec:results}
+%% paper-writing block results.r-calibration begin sha256=5b9d6b482bb70f5030225f8d6d535599250c83cd834116ba4acc1620b19c7a86
+We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the analysis log labels both comparison entries exploratory. The four points without a reference curve all belong to series~B and were not compared. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget. Table~\ref{tab:calibration} summarizes the checks.
+
+For the run-averaged magnetization curves, the difference at each temperature was divided by the combined standard error of both engines: the median fraction of temperature points beyond two combined standard errors ($k = 2$) was 0.06, and the squared normalized differences had a median of 1.09 per point (interquartile range 0.94--1.32, maximum 3.43). Descriptively, the root-mean-square difference between the two magnetization curves had a median of 0.001 and a maximum of 0.01 in units of the saturation magnetization. For the specific-heat peak temperature, the 95\,\% bootstrap interval of the difference between the engines contained zero at all 108 points. Descriptively, the absolute difference had a median of 0.3~K and a maximum of 1.3~K. The reference database stores run means only, so the reference uncertainties of the magnetization and of the specific-heat peak were estimated from the residual noise of the reference curves; for the susceptibility peak temperature no such estimate was made, and the difference could not be compared with a combined uncertainty. Descriptively, the absolute difference had a median of 0.4~K and exceeded 2~K at eight points, all in series~B with $K_{\mathrm{DM}} \geq 0.33$, with a maximum of 6.2~K. The maxima of $\chi(T)$ reported for the outcomes come from the new runs alone. After this comparison the operator recorded two instrument entries for the engine, the temperature axis with a resolution of 0.1~K and the magnetization with a resolution of $1.2\times10^{-7}$, both calibrated on 2026-12-10 and current until 2027-12-10.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points.}
+\label{tab:calibration}
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Check & Within combined uncertainty & Median & Maximum \\
+\hline
+$|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\
+$T$ of $C_v$ peak, $|\Delta T|$ (K) & 108 of 108 (95\,\% interval contains 0) & 0.3 & 1.3 \\
+$T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\
+\hline
+\end{tabular}
+\end{table}
+%% paper-writing block results.r-calibration end
+%% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-model-verification end
+%% paper-writing block results.r-observables begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-observables end
+%% paper-writing block results.r-uncertainty-budgets begin sha256=73a473287dd8c3119e087fadd2b589c8b5f973542a5dc93d69e77b96d63684a6
+The primary observable, the change $\Delta Q_k$ of the interior topological charge across each maximum of $\chi(T)$, carries the 95\,\% bootstrap confidence interval over runs that the locked analysis plan prescribes, and no GUM budget was computed for it. The two secondary quantities with GUM budgets are the low-temperature magnetization $M_0$ and the temperature $T_k$ of each maximum of $\chi(T)$. Tables~\ref{tab:budget-m0} and~\ref{tab:budget-tk} give the budget of each at the grid point $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$.
+
+For $M_0$, the model is the mean of the 100 run values, with a type~A repeatability component and a type~B component from the magnetization resolution of the engine. At this point $M_0 = 0.997595 \pm 0.000010$ (expanded uncertainty, $k = 1.98$, 95\,\% level, dimensionless). Across the 112 grid points the expanded uncertainty of $M_0$ ranged from $7.4\times10^{-6}$ to 0.021, with a median of $7.5\times10^{-4}$, and the repeatability component dominated at every point.
+
+For $T_k$, the type~A component is the bootstrap standard deviation of the peak temperature and the type~B component is the 0.1~K temperature step of the engine divided by $2\sqrt{3}$. At this point $T_1 = 14.40 \pm 0.12$~K (expanded uncertainty, $k = 1.97$, 95\,\% level). Over the 136 maxima the bootstrap component dominated at 134, and the expanded uncertainty had a median of 0.13~K (range 0.081--0.23~K) for the eight resolved maxima and 0.16~K (range 0.072--0.32~K) for the 128 unresolved ones. For the unresolved maxima the bootstrap component counts only resamples that place the peak within 0.2~K of $T_k$, so their expanded uncertainty is a lower bound. All budgets were computed with the engine calibration current.
+
+\begin{table}[t]
+\centering
+\caption{GUM budget of $M_0$ at $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$ (dimensionless, sensitivity coefficients equal to one).}
+\label{tab:budget-m0}
+\footnotesize
+\begin{tabular}{llcc}
+\hline
+Component & Type & Standard uncertainty & Degrees of freedom \\
+\hline
+Repeatability over 100 runs & A & $5.1\times10^{-6}$ & 99 \\
+Magnetization resolution & B & $3.5\times10^{-8}$ & $\infty$ \\
+Combined, $u_c$ & -- & $5.1\times10^{-6}$ & 99 \\
+Expanded, $U$ ($k = 1.98$) & -- & $1.0\times10^{-5}$ & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{GUM budget of the temperature of the first maximum of $\chi(T)$ at $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$ (in K, sensitivity coefficients equal to one).}
+\label{tab:budget-tk}
+\footnotesize
+\begin{tabular}{llcc}
+\hline
+Component & Type & Standard uncertainty (K) & Degrees of freedom \\
+\hline
+Bootstrap peak temperature & A & 0.051 & 99 \\
+Temperature step & B & 0.029 & $\infty$ \\
+Combined, $u_c$ & -- & 0.058 & 174 \\
+Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
+\hline
+\end{tabular}
+\end{table}
+%% paper-writing block results.r-uncertainty-budgets end
+%% paper-writing block results.r-parameter-sweeps begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-parameter-sweeps end
+
+\section{Discussion}\label{sec:discussion}
+%% paper-writing block discussion.d-key-results begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-key-results end
+%% paper-writing block discussion.d-interpretation begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-interpretation end
+%% paper-writing block discussion.d-validity-range begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-validity-range end
+%% paper-writing block discussion.d-implications begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-implications end
+
+\section{Limitations}\label{sec:limitations}
+%% paper-writing block limitations.lim-reported begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-reported end
+%% paper-writing block limitations.lim-protocol-deviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-protocol-deviations end
+
+\section{Conclusions}\label{sec:conclusions}
+%% paper-writing block conclusions.concl-answers begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block conclusions.concl-answers end
+%% paper-writing block conclusions.concl-future begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block conclusions.concl-future end
+
+\section*{Back matter}
+%% paper-writing block back-matter.bm-author-contributions begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-author-contributions end
+%% paper-writing block back-matter.bm-funding begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-funding end
+%% paper-writing block back-matter.bm-data-availability begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-data-availability end
+%% paper-writing block back-matter.bm-code-availability begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-code-availability end
+%% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-conflicts-of-interest end
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-supplementary-materials end
+%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-ai-use-declaration end
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
+%% paper-writing declarations begin sha256=a36c59f7000c7faac939c5701c90401a475550f4e305e9f3a645f211b09f2601
+%% {
+%%   "generation": 10,
+%%   "records": [
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "methods.m-protocol",
+%%           "fact": "protocol",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ]
+%%         },
+%%         {
+%%           "block": "methods.m-observables",
+%%           "fact": "outcomes",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "results.r-observables",
+%%           "fact": "outcomes",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "methods.m-replicates-grid",
+%%           "fact": "sample",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "methods.m-analysis",
+%%           "fact": "analysis-plan",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd",
+%%       "fixed": true,
+%%       "generation": 1,
+%%       "id": "separation::protocol::study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined::study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-11T01:03:20.670757+00:00",
+%%       "revision": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+%%       "root": "protocol",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "methods.m-protocol",
+%%       "fact": "protocol",
+%%       "fixed": true,
+%%       "generation": 2,
+%%       "id": "methods.m-protocol::protocol",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-11T01:03:24.979428+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima",
+%%         "Reference Sources",
+%%         "Changes"
+%%       ]
+%%     },
+%%     {
+%%       "block": "methods.m-observables",
+%%       "fact": "outcomes",
+%%       "fixed": true,
+%%       "generation": 3,
+%%       "id": "methods.m-observables::outcomes",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-11T01:03:25.234745+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "fact": "outcomes",
+%%       "fixed": true,
+%%       "generation": 4,
+%%       "id": "results.r-observables::outcomes",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-11T01:03:25.465533+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "methods.m-replicates-grid",
+%%       "fact": "sample",
+%%       "fixed": true,
+%%       "generation": 5,
+%%       "id": "methods.m-replicates-grid::sample",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-11T01:03:25.722931+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "methods.m-analysis",
+%%       "fact": "analysis-plan",
+%%       "fixed": true,
+%%       "generation": 6,
+%%       "id": "methods.m-analysis::analysis-plan",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-11T01:03:25.963184+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "83dace9c8fb2c9001d49b41173ddfc91bbf2d51ae821a8629aa845a45fa8f802"
+%%       },
+%%       "fixed": true,
+%%       "generation": 7,
+%%       "id": "protocol",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-11T01:06:00.432080+00:00",
+%%       "resolution": "protocol v02 (locked)"
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "83dace9c8fb2c9001d49b41173ddfc91bbf2d51ae821a8629aa845a45fa8f802"
+%%       },
+%%       "fixed": true,
+%%       "generation": 8,
+%%       "id": "outcomes",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-11T01:06:00.734101+00:00",
+%%       "resolution": "O1 primary; O2, O3 secondary (protocol v02)"
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "83dace9c8fb2c9001d49b41173ddfc91bbf2d51ae821a8629aa845a45fa8f802"
+%%       },
+%%       "fixed": true,
+%%       "generation": 9,
+%%       "id": "sample",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-11T01:06:01.014586+00:00",
+%%       "resolution": "100 runs x 112 grid points (protocol v02)"
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "83dace9c8fb2c9001d49b41173ddfc91bbf2d51ae821a8629aa845a45fa8f802"
+%%       },
+%%       "fixed": true,
+%%       "generation": 10,
+%%       "id": "analysis-plan",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-11T01:06:01.306489+00:00",
+%%       "resolution": "Delta Q_k bootstrap CI, Holm per point (protocol v02)"
+%%     }
+%%   ]
+%% }
+%% paper-writing declarations end
+%% paper-writing provenance begin sha256=bf83772ee3ead90631dbca90adc2e9cd7b86ba069d6f1b6b4e17f1c53e9afad6
+%% {
+%%   "records": [
+%%     {
+%%       "block": "results.r-uncertainty-budgets",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T01:12:34.661836+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-calibration",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T01:18:28.770364+00:00"
+%%     }
+%%   ]
+%% }
+%% paper-writing provenance end

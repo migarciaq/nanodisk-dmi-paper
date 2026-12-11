@@ -75,6 +75,7 @@ backup/protocol/
 # stay ignored.
 !proposals/*
 !experiments/*
+!paper/*
 !sota-pool/*
 !guidance/data-paper/*
 !.proposal-deliberation/
@@ -82,6 +83,7 @@ backup/protocol/
 
 # Operator drafts kept out of guidance/ (not ingested, not versioned)
 drafts/
+!paper/.paper-writing/drafts/
 
 # Zenodo deposit package (built locally, uploaded by the operator)
 /deposit/

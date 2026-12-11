@@ -1,0 +1,7 @@
+{"lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined", "assignments": [
+ {"block": "methods.m-protocol", "fact": "protocol", "sections": ["Study protocol: interior topological charge across the susceptibility maxima", "Reference Sources", "Changes"]},
+ {"block": "methods.m-observables", "fact": "outcomes", "sections": ["Study protocol: interior topological charge across the susceptibility maxima"], "shares": true},
+ {"block": "results.r-observables", "fact": "outcomes", "sections": ["Study protocol: interior topological charge across the susceptibility maxima"], "shares": true},
+ {"block": "methods.m-replicates-grid", "fact": "sample", "sections": ["Study protocol: interior topological charge across the susceptibility maxima"], "shares": true},
+ {"block": "methods.m-analysis", "fact": "analysis-plan", "sections": ["Study protocol: interior topological charge across the susceptibility maxima"], "shares": true}
+]}

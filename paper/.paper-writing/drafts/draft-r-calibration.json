@@ -1,0 +1,57 @@
+{
+ "latex": "We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the analysis log labels both comparison entries exploratory. The four points without a reference curve all belong to series~B and were not compared. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget. Table~\\ref{tab:calibration} summarizes the checks.\n\nFor the run-averaged magnetization curves, the difference at each temperature was divided by the combined standard error of both engines: the median fraction of temperature points beyond two combined standard errors ($k = 2$) was 0.06, and the squared normalized differences had a median of 1.09 per point (interquartile range 0.94--1.32, maximum 3.43). Descriptively, the root-mean-square difference between the two magnetization curves had a median of 0.001 and a maximum of 0.01 in units of the saturation magnetization. For the specific-heat peak temperature, the 95\\,\\% bootstrap interval of the difference between the engines contained zero at all 108 points. Descriptively, the absolute difference had a median of 0.3~K and a maximum of 1.3~K. The reference database stores run means only, so the reference uncertainties of the magnetization and of the specific-heat peak were estimated from the residual noise of the reference curves; for the susceptibility peak temperature no such estimate was made, and the difference could not be compared with a combined uncertainty. Descriptively, the absolute difference had a median of 0.4~K and exceeded 2~K at eight points, all in series~B with $K_{\\mathrm{DM}} \\geq 0.33$, with a maximum of 6.2~K. The maxima of $\\chi(T)$ reported for the outcomes come from the new runs alone. After this comparison the operator recorded two instrument entries for the engine, the temperature axis with a resolution of 0.1~K and the magnetization with a resolution of $1.2\\times10^{-7}$, both calibrated on 2026-12-10 and current until 2027-12-10.\n\n\\begin{table}[t]\n\\centering\n\\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points.}\n\\label{tab:calibration}\n\\footnotesize\n\\begin{tabular}{lccc}\n\\hline\nCheck & Within combined uncertainty & Median & Maximum \\\\\n\\hline\n$|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\\\\n$T$ of $C_v$ peak, $|\\Delta T|$ (K) & 108 of 108 (95\\,\\% interval contains 0) & 0.3 & 1.3 \\\\\n$T$ of $\\chi$ peak, $|\\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n",
+ "bindings": [
+  {
+   "sentence": "We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the analysis log labels both comparison entries exploratory.",
+   "binding": "evidence:E-cal-compare"
+  },
+  {
+   "sentence": "The four points without a reference curve all belong to series~B and were not compared.",
+   "binding": "evidence:E-cal-compare"
+  },
+  {
+   "sentence": "For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "Table~\\ref{tab:calibration} summarizes the checks.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "For the run-averaged magnetization curves, the difference at each temperature was divided by the combined standard error of both engines: the median fraction of temperature points beyond two combined standard errors ($k = 2$) was 0.06, and the squared normalized differences had a median of 1.09 per point (interquartile range 0.94--1.32, maximum 3.43).",
+   "binding": "evidence:E-cal-errors"
+  },
+  {
+   "sentence": "Descriptively, the root-mean-square difference between the two magnetization curves had a median of 0.001 and a maximum of 0.01 in units of the saturation magnetization.",
+   "binding": "evidence:E-cal-compare"
+  },
+  {
+   "sentence": "For the specific-heat peak temperature, the 95\\,\\% bootstrap interval of the difference between the engines contained zero at all 108 points.",
+   "binding": "evidence:E-cal-errors"
+  },
+  {
+   "sentence": "Descriptively, the absolute difference had a median of 0.3~K and a maximum of 1.3~K.",
+   "binding": "evidence:E-cal-compare"
+  },
+  {
+   "sentence": "The reference database stores run means only, so the reference uncertainties of the magnetization and of the specific-heat peak were estimated from the residual noise of the reference curves; for the susceptibility peak temperature no such estimate was made, and the difference could not be compared with a combined uncertainty.",
+   "binding": "evidence:E-cal-errors"
+  },
+  {
+   "sentence": "Descriptively, the absolute difference had a median of 0.4~K and exceeded 2~K at eight points, all in series~B with $K_{\\mathrm{DM}} \\geq 0.33$, with a maximum of 6.2~K.",
+   "binding": "evidence:E-cal-compare"
+  },
+  {
+   "sentence": "The maxima of $\\chi(T)$ reported for the outcomes come from the new runs alone.",
+   "binding": "evidence:E-cal-compare"
+  },
+  {
+   "sentence": "After this comparison the operator recorded two instrument entries for the engine, the temperature axis with a resolution of 0.1~K and the magnetization with a resolution of $1.2\\times10^{-7}$, both calibrated on 2026-12-10 and current until 2027-12-10.",
+   "binding": "evidence:E-cal-instruments"
+  },
+  {
+   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points.}\n\\label{tab:calibration}\n\\footnotesize\n\\begin{tabular}{lccc}\n\\hline\nCheck & Within combined uncertainty & Median & Maximum \\\\\n\\hline\n$|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\\\\n$T$ of $C_v$ peak, $|\\Delta T|$ (K) & 108 of 108 (95\\,\\% interval contains 0) & 0.3 & 1.3 \\\\\n$T$ of $\\chi$ peak, $|\\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\\\\n\\hline\n\\end{tabular}\n\\end{table}",
+   "binding": "evidence:E-cal-compare"
+  }
+ ]
+}

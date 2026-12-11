@@ -1,0 +1,58 @@
+{
+ "protocol": {
+  "satisfied": true,
+  "evidence": [
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Research question:**"
+   ],
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Design:** sequential-cooling Metropolis Monte Carlo"
+   ]
+  ]
+ },
+ "outcomes": {
+  "satisfied": true,
+  "evidence": [
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Primary outcome:** O1 -- interior Berg-Lüscher topological charge Q"
+   ],
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Secondary outcome:** O2 -- number and temperatures of the maxima of χ(T)"
+   ],
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Secondary outcome:** O3 -- magnetization M0 = M(T = 0.1 K) normalized to saturation"
+   ]
+  ]
+ },
+ "sample": {
+  "satisfied": true,
+  "evidence": [
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Sample size:** 100 independent runs per grid point over 112 grid points (11,200 runs)"
+   ],
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Sample size justification:** 100 runs per point over the 112-point grid"
+   ]
+  ]
+ },
+ "analysis-plan": {
+  "satisfied": true,
+  "evidence": [
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Primary model:** for each χ(T) maximum k at each grid point"
+   ],
+   [
+    "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+    "**Multiplicity:** Holm correction across the χ maxima tested within each grid point"
+   ]
+  ]
+ }
+}

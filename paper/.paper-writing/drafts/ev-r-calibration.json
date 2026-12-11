@@ -1,0 +1,20 @@
+[
+ {
+  "id": "E-cal-instruments",
+  "regime": "none",
+  "source": "study/instruments.json (measure_cli status)",
+  "quote": "sck151 and sck151-T: spin-colour-kernel 1.5.1, serial 2b841b5, calibration certificate analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM), calibrated 2026-12-10, due 2027-12-10, calibration current; resolution 0.1 K (temperature axis) and 1.2e-07 (magnetization)"
+ },
+ {
+  "id": "E-cal-compare",
+  "regime": "none",
+  "source": "analysis/g-calibration/compare_fortran.txt (log A0002)",
+  "quote": "matched 108 no Fortran reference: 4 ['B_H0.00_D0.80_K0.45', 'B_H0.00_D0.00_K0.45', 'B_H0.00_D0.33_K0.00', 'B_H0.00_D1.00_K0.45']; dM_rms median/max 0.001 0.01; |TCv_s-TCv_f| median/max 0.3 1.3; |Tchi_s-Tchi_f| median/max 0.4 6.2; rows with |Tchi_s-Tchi_f| > 2 K: 8, all series B with K_DM >= 0.33"
+ },
+ {
+  "id": "E-cal-errors",
+  "regime": "none",
+  "source": "analysis/g-calibration/fortran_errors.txt (log A0004)",
+  "quote": "n 108; chi2 per T point: median 1.09 IQR [0.94 1.32] max 3.43; frac |z|>2: median 0.06; Cv peak: dT CI contains 0 in 100% | median sigma sck 0.29 Fortran 0.36; implementations/Nanodiscos/tools/kaggle/sck_campaign/fortran_errors.py: Fortran stores run means only, Fortran SE estimated from curve-residual noise, z = (mean_sck - Mf)/sqrt(se_s^2 + se_f^2), peak uncertainty computed for Cv only"
+ }
+]
