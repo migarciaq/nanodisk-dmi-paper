@@ -84,7 +84,33 @@ $T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty)
 %% paper-writing block results.r-calibration end
 %% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
-%% paper-writing block results.r-observables begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-observables begin sha256=3ffe6e17d80121feb228425044b8555ce3005ca7a46909735dd5cd02ee3bc888
+We report the outcomes of the locked protocol in its order, beginning with the primary observable. All values in this subsection come from analysis-log entries labelled confirmatory. The primary observable $\Delta Q_k$, the change of the run-averaged interior topological charge across the maximum $k$ of $\chi(T)$, was computed at the 136 maxima found at 101 of the 112 grid points, each with its 95\,\% bootstrap confidence interval over runs from 10\,000 resamples. By the decision rule of the protocol, 123 maxima were classified as texture rearrangements and 13 as topological changes (Fig.~\ref{fig:delta-q-map}). For the texture rearrangements, the median of $|\Delta Q_k|$ was 0.068 and the largest value was 0.46. All 13 topological changes had a confidence interval that excluded zero, and 11 of them also had $|\Delta Q_k| \geq 0.5$. Ten of them lay in series~A and three in series~B, and six lay at $K_{\mathrm{DM}} = 1$. Their values ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$, $K_{\mathrm{DM}} = 1$ to $+0.56$ (0.21 to 0.91) at $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 1$. The smallest topological change, $\Delta Q_k = -0.09$ (95\,\% interval $-0.17$ to $-0.01$), occurred in series~B at $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$. None of the 13 topological changes occurred at a resolved maximum. At four maxima above 19.5~K in series~A, the upper end of the window of $\pm 0.5$~K was cut at the starting temperature of 20~K.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/delta_q_map.pdf}
+\caption{Largest $|\Delta Q_k|$ per grid point, signed, for series~A (left, $K_{\mathrm{An1}} = 0.05$) and series~B (right, $H_{\mathrm{ex}} = 0$); circles mark topological changes and crosses mark points without a maximum of $\chi(T)$.}
+\label{fig:delta-q-map}
+\end{figure}
+
+The secondary observable O2 counts the maxima of $\chi(T)$ and gives their temperatures (Fig.~\ref{fig:chi-maxima}). Of the 112 grid points, 73 showed one maximum, 22 showed two, five showed three and one showed four, for 136 maxima between 2.7~K and 19.8~K. The 11 points without a maximum all lay in series~A at $H_{\mathrm{ex}} \geq 0.30$ and $K_{\mathrm{DM}} \leq 0.60$. Eight maxima were resolved, that is, located within $\pm 0.2$~K in at least 95\,\% of the bootstrap resamples. Six of them lay in series~B at $K_{\mathrm{DM}} = 0$, at temperatures between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \approx 1.97$--1.98, 95\,\% level). The other two lay in series~B at $K_{\mathrm{DM}} = 0.10$, $K_{\mathrm{An1}} = 0.30$, with $T_1 = 13.600 \pm 0.081$~K, and in series~A at $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.20$, with $T_1 = 16.10 \pm 0.23$~K (both $k = 1.97$--1.98, 95\,\% level).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/chi_maxima.pdf}
+\caption{Run-mean $\chi(T)$ over 100 runs with its 95\,\% bootstrap band at three grid points (left to right: series~B with $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$; series~A with $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.45$; series~B with $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$); vertical lines mark $T_k$ (solid when resolved) and grey strips $T_k \pm U$.}
+\label{fig:chi-maxima}
+\end{figure}
+
+The secondary observable O3 is the low-temperature magnetization $M_0 = |M|(T = 0.1$~K$)$, normalized to saturation, with its GUM expanded uncertainty at the 95\,\% level ($k = 1.98$) at each grid point (Fig.~\ref{fig:m0-dmi}). In series~B, $M_0$ stayed between 0.992 and 0.998 at $K_{\mathrm{DM}} = 0$ and fell to at most 0.071 at every point with $K_{\mathrm{DM}} \geq 0.33$. At $K_{\mathrm{DM}} = 0.10$ it was $0.666 \pm 0.006$ at $K_{\mathrm{An1}} = 0$ and $0.967 \pm 0.014$ at $K_{\mathrm{An1}} = 0.45$, where the expanded uncertainties of up to 0.021 were the largest of the grid. In series~A, $M_0$ decreased with $K_{\mathrm{DM}}$ more slowly at higher field: at $K_{\mathrm{DM}} = 1$ it rose from $0.05237 \pm 0.00077$ at $H_{\mathrm{ex}} = 0.05$ to $0.6189 \pm 0.0012$ at $H_{\mathrm{ex}} = 0.50$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/m0_vs_dmi.pdf}
+\caption{$M_0$ versus $K_{\mathrm{DM}}$ for series~A at each $H_{\mathrm{ex}}$ (left) and series~B at each $K_{\mathrm{An1}}$ (right); error bars are the GUM expanded uncertainties at the 95\,\% level, mostly smaller than the markers.}
+\label{fig:m0-dmi}
+\end{figure}
 %% paper-writing block results.r-observables end
 %% paper-writing block results.r-uncertainty-budgets begin sha256=73a473287dd8c3119e087fadd2b589c8b5f973542a5dc93d69e77b96d63684a6
 The primary observable, the change $\Delta Q_k$ of the interior topological charge across each maximum of $\chi(T)$, carries the 95\,\% bootstrap confidence interval over runs that the locked analysis plan prescribes, and no GUM budget was computed for it. The two secondary quantities with GUM budgets are the low-temperature magnetization $M_0$ and the temperature $T_k$ of each maximum of $\chi(T)$. Tables~\ref{tab:budget-m0} and~\ref{tab:budget-tk} give the budget of each at the grid point $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$.
@@ -127,7 +153,42 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 \end{tabular}
 \end{table}
 %% paper-writing block results.r-uncertainty-budgets end
-%% paper-writing block results.r-parameter-sweeps begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-parameter-sweeps begin sha256=a8be5f6533494262ca32856b9a1e66e00e5763bc2a82874a14a2b5de807c8470
+The parameter sweep of the study is the grid of the locked protocol: 49 points of series~A over $H_{\mathrm{ex}}$ and $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0.05$, and 63 points of series~B over $K_{\mathrm{An1}}$ and $K_{\mathrm{DM}}$ at $H_{\mathrm{ex}} = 0$. The confirmatory analyses of the locked analysis plan ran over this grid, and their results are those reported above for O1, O2 and O3. Apart from the comparison with the reference curves, the analysis log labels no analysis exploratory. Two further analyses carry the confirmatory label in the log, with the reason that their outcomes are pre-specified in the protocol; neither is an entry of the locked analysis plan, so we report them as descriptive and draw no confirmatory claim from them.
+
+The first lists the maxima classified as texture rearrangements that lie close to the decision rule, with $|\Delta Q_k| \geq 0.3$ or a Holm-adjusted $p < 0.1$ (Table~\ref{tab:borderline}). Ten maxima met either condition, seven in series~A and three in series~B, and every one of them had a 95\,\% bootstrap interval that contained zero. Two of them lay above 19.5~K, where the window of the primary model was cut at 20~K.
+
+\begin{table}[t]
+\centering
+\caption{Texture rearrangements near the decision rule of the primary model ($|\Delta Q_k| \geq 0.3$ or Holm-adjusted $p < 0.1$); $U$ is the GUM expanded uncertainty at the 95\,\% level ($k = 1.98$), a lower bound for unresolved maxima; descriptive, classification unchanged.}
+\label{tab:borderline}
+\footnotesize
+\begin{tabular}{lcccc}
+\hline
+Grid point & $T_k \pm U$ (K) & $\Delta Q_k$ & 95\,\% interval & Holm $p$ \\
+\hline
+A: $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.20$ & $16.10 \pm 0.23$ & $-0.45$ & $-0.90$ to 0.00 & 0.052 \\
+A: $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.20$ & $18.20 \pm 0.25$ & $-0.35$ & $-0.87$ to 0.16 & 0.187 \\
+A: $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.45$ & $15.40 \pm 0.16$ & 0.39 & $-0.02$ to 0.80 & 0.058 \\
+A: $H_{\mathrm{ex}} = 0.20$, $K_{\mathrm{DM}} = 0.45$ & $17.30 \pm 0.25$ & $-0.33$ & $-0.78$ to 0.11 & 0.144 \\
+A: $H_{\mathrm{ex}} = 0.20$, $K_{\mathrm{DM}} = 0.60$ & $13.40 \pm 0.18$ & $-0.27$ & $-0.55$ to 0.01 & 0.057 \\
+A: $H_{\mathrm{ex}} = 0.30$, $K_{\mathrm{DM}} = 0.15$ & $19.70 \pm 0.13$ & 0.35 & $-0.17$ to 0.87 & 0.189 \\
+A: $H_{\mathrm{ex}} = 0.30$, $K_{\mathrm{DM}} = 0.20$ & $19.80 \pm 0.16$ & 0.46 & $-0.02$ to 0.94 & 0.060 \\
+B: $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0.30$ & $11.00 \pm 0.17$ & $-0.19$ & $-0.39$ to 0.00 & 0.051 \\
+B: $K_{\mathrm{DM}} = 0.80$, $K_{\mathrm{An1}} = 0$ & $4.90 \pm 0.20$ & $-0.03$ & $-0.07$ to 0.00 & 0.068 \\
+B: $K_{\mathrm{DM}} = 0.80$, $K_{\mathrm{An1}} = 0.25$ & $4.60 \pm 0.12$ & 0.04 & 0.00 to 0.07 & 0.053 \\
+\hline
+\end{tabular}
+\end{table}
+
+The second analysis splits the 100 run values of $M_0$ at each grid point into a high and a low branch when the best two-group split has an Ashman separation above 4 and a minority group of at least 5\,\% of the runs, a threshold calibrated by simulation. Fifteen grid points met this rule (Fig.~\ref{fig:m0-branches}). Six of them lay in series~B at $K_{\mathrm{DM}} = 0.10$, for $K_{\mathrm{An1}}$ from 0.10 to 0.45, where the branch means of $M_0$ were 0.76 to 0.99 for the high branch and 0.57 to 0.79 for the low branch. At these six points the interior charge was zero within 0.006 in both branches, and the mean final energy of the low branch exceeded that of the high branch by 5.5 to 35.5 in units of the exchange coupling $J = 1$~meV, a difference that grew with $K_{\mathrm{An1}}$. Four flagged points lay in series~A at $K_{\mathrm{DM}} = 0.45$ and 0.60, where the mean interior charge of the two branches differed by 1.00 to 1.19 and the difference of their mean final energies ranged from $-4.3$ to $+3.2$ in units of $J$, with no common sign. At the remaining five flagged points, all with $K_{\mathrm{DM}} \geq 0.80$, the branch means of $M_0$ differed by at most 0.011. These branch statistics are descriptive, carry no uncertainty budget and leave the GUM budgets of $M_0$ unchanged; they are hypothesis generating.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/m0_branches.pdf}
+\caption{Run values of $M_0$: histograms at three values of $K_{\mathrm{An1}}$ in series~B with $K_{\mathrm{DM}} = 0.10$ (left), and $M_0$ against the layer-mean interior charge $Q$ of each run at three series-A points (right); descriptive.}
+\label{fig:m0-branches}
+\end{figure}
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
@@ -345,7 +406,7 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=bf83772ee3ead90631dbca90adc2e9cd7b86ba069d6f1b6b4e17f1c53e9afad6
+%% paper-writing provenance begin sha256=be79b2b0703b3fff11606bbf1eee21ae3123399726b95d21aa48c101c9b943d9
 %% {
 %%   "records": [
 %%     {
@@ -361,6 +422,20 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 %%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
 %%       "generation": 10,
 %%       "written": "2026-12-11T01:18:28.770364+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T01:26:37.749892+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-parameter-sweeps",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T01:32:04.299455+00:00"
 %%     }
 %%   ]
 %% }

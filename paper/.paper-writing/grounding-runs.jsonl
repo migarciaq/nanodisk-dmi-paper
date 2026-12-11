@@ -2,3 +2,5 @@
 {"timestamp": "2026-12-11T01:12:34.663864+00:00", "block_id": "results.r-uncertainty-budgets", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T01:18:28.772762+00:00", "block_id": "results.r-calibration", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T01:26:37.752131+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T01:32:04.301698+00:00", "block_id": "results.r-parameter-sweeps", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-11T11:51:48.659987+00:00", "block_id": "results.r-model-verification", "status": "unmeasured", "subjects": 0}

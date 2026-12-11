@@ -1,0 +1,14 @@
+{
+ "n25": {
+  "topological_cases": 260,
+  "topological_kept": 179,
+  "texture_cases": 2460,
+  "texture_to_topological": 324
+ },
+ "n50": {
+  "topological_cases": 260,
+  "topological_kept": 193,
+  "texture_cases": 2460,
+  "texture_to_topological": 133
+ }
+}

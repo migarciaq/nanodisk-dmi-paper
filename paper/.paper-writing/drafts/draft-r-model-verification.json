@@ -1,0 +1,49 @@
+{
+ "latex": "The campaign achieved the full grid of the locked protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run of every point is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run in the campaign output is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1 at commit 2b841b5, with a distinct seed per grid point and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code, through the uncertainties of both engines, is reported above (Table~\\ref{tab:calibration}).\n\nConvergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\\chi(T)$ and the class of $\\Delta Q_k$ at every maximum of the full analysis with the decision rule of the protocol (Table~\\ref{tab:convergence}). The analysis log labels these analyses exploratory, and the statistics below are descriptive, with no uncertainty budget.\n\n\\begin{table}[t]\n\\centering\n\\caption{Convergence in the number of runs: 20 random subsets per size of the 100 runs at each of the 112 grid points, compared with the 100-run result; descriptive.}\n\\label{tab:convergence}\n\\footnotesize\n\\begin{tabular}{lcc}\n\\hline\nComparison & 25 runs & 50 runs \\\\\n\\hline\n$M_0$: RMS deviation (predicted by sampling) & 0.0046 (0.0047) & 0.0026 (0.0027) \\\\\n$M_0$: deviation within twice the predicted value & 94.9\\,\\% & 96.0\\,\\% \\\\\nResolved $\\chi$ maxima found within 0.2 K & 153 of 160 & 159 of 160 \\\\\nUnresolved $\\chi$ maxima found within 1 K & 1808 of 2560 & 2062 of 2560 \\\\\nTopological changes kept topological & 179 of 260 & 193 of 260 \\\\\nTexture rearrangements turned topological & 324 of 2460 & 133 of 2460 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nFor $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling without replacement from the 100 runs. Of the 160 subset comparisons at the eight resolved maxima of $\\chi(T)$, a subset maximum lay within 0.2~K at 153 with 25 runs and at 159 with 50, and the largest distance was 0.8~K and 0.3~K. At the unresolved maxima a subset maximum lay within 1~K at 1808 of 2560 comparisons with 25 runs and at 2062 with 50. For O1, the 13 topological changes stayed topological at 179 of 260 comparisons with 25 runs and at 193 with 50, while texture rearrangements became topological at 324 of 2460 comparisons with 25 runs and at 133 with 50.\n",
+ "bindings": [
+  {
+   "sentence": "The campaign achieved the full grid of the locked protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures.",
+   "binding": "evidence:E-grid"
+  },
+  {
+   "sentence": "Every run of every point is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run in the campaign output is missing or failed.",
+   "binding": "evidence:E-grid"
+  },
+  {
+   "sentence": "All points ran on the same engine release, spin-colour-kernel 1.5.1 at commit 2b841b5, with a distinct seed per grid point and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690.",
+   "binding": "evidence:E-grid"
+  },
+  {
+   "sentence": "No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code, through the uncertainties of both engines, is reported above (Table~\\ref{tab:calibration}).",
+   "binding": "evidence:E-cal"
+  },
+  {
+   "sentence": "Convergence was examined in the number of runs only, not in the number of sweeps per temperature.",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\\chi(T)$ and the class of $\\Delta Q_k$ at every maximum of the full analysis with the decision rule of the protocol (Table~\\ref{tab:convergence}).",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "The analysis log labels these analyses exploratory, and the statistics below are descriptive, with no uncertainty budget.",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Convergence in the number of runs: 20 random subsets per size of the 100 runs at each of the 112 grid points, compared with the 100-run result; descriptive.}\n\\label{tab:convergence}\n\\footnotesize\n\\begin{tabular}{lcc}\n\\hline\nComparison & 25 runs & 50 runs \\\\\n\\hline\n$M_0$: RMS deviation (predicted by sampling) & 0.0046 (0.0047) & 0.0026 (0.0027) \\\\\n$M_0$: deviation within twice the predicted value & 94.9\\,\\% & 96.0\\,\\% \\\\\nResolved $\\chi$ maxima found within 0.2 K & 153 of 160 & 159 of 160 \\\\\nUnresolved $\\chi$ maxima found within 1 K & 1808 of 2560 & 2062 of 2560 \\\\\nTopological changes kept topological & 179 of 260 & 193 of 260 \\\\\nTexture rearrangements turned topological & 324 of 2460 & 133 of 2460 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nFor $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling without replacement from the 100 runs.",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "Of the 160 subset comparisons at the eight resolved maxima of $\\chi(T)$, a subset maximum lay within 0.2~K at 153 with 25 runs and at 159 with 50, and the largest distance was 0.8~K and 0.3~K.",
+   "binding": "evidence:E-chi"
+  },
+  {
+   "sentence": "At the unresolved maxima a subset maximum lay within 1~K at 1808 of 2560 comparisons with 25 runs and at 2062 with 50.",
+   "binding": "evidence:E-chi"
+  },
+  {
+   "sentence": "For O1, the 13 topological changes stayed topological at 179 of 260 comparisons with 25 runs and at 193 with 50, while texture rearrangements became topological at 324 of 2460 comparisons with 25 runs and at 133 with 50.",
+   "binding": "evidence:E-o1"
+  }
+ ]
+}

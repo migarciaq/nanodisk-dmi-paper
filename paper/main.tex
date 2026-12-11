@@ -82,7 +82,31 @@ $T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty)
 \end{tabular}
 \end{table}
 %% paper-writing block results.r-calibration end
-%% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-model-verification begin sha256=f3c341497589942599f4667c1d9c654ea25cce655a32864cdef8c8ffb7a556b2
+The campaign achieved the full grid of the locked protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run of every point is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run in the campaign output is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1 at commit 2b841b5, with a distinct seed per grid point and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code, through the uncertainties of both engines, is reported above (Table~\ref{tab:calibration}).
+
+Convergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\chi(T)$ and the class of $\Delta Q_k$ at every maximum of the full analysis with the decision rule of the protocol (Table~\ref{tab:convergence}). The analysis log labels these analyses exploratory, and the statistics below are descriptive, with no uncertainty budget.
+
+\begin{table}[t]
+\centering
+\caption{Convergence in the number of runs: 20 random subsets per size of the 100 runs at each of the 112 grid points, compared with the 100-run result; descriptive.}
+\label{tab:convergence}
+\footnotesize
+\begin{tabular}{lcc}
+\hline
+Comparison & 25 runs & 50 runs \\
+\hline
+$M_0$: RMS deviation (predicted by sampling) & 0.0046 (0.0047) & 0.0026 (0.0027) \\
+$M_0$: deviation within twice the predicted value & 94.9\,\% & 96.0\,\% \\
+Resolved $\chi$ maxima found within 0.2 K & 153 of 160 & 159 of 160 \\
+Unresolved $\chi$ maxima found within 1 K & 1808 of 2560 & 2062 of 2560 \\
+Topological changes kept topological & 179 of 260 & 193 of 260 \\
+Texture rearrangements turned topological & 324 of 2460 & 133 of 2460 \\
+\hline
+\end{tabular}
+\end{table}
+
+For $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling without replacement from the 100 runs. Of the 160 subset comparisons at the eight resolved maxima of $\chi(T)$, a subset maximum lay within 0.2~K at 153 with 25 runs and at 159 with 50, and the largest distance was 0.8~K and 0.3~K. At the unresolved maxima a subset maximum lay within 1~K at 1808 of 2560 comparisons with 25 runs and at 2062 with 50. For O1, the 13 topological changes stayed topological at 179 of 260 comparisons with 25 runs and at 193 with 50, while texture rearrangements became topological at 324 of 2460 comparisons with 25 runs and at 133 with 50.
 %% paper-writing block results.r-model-verification end
 %% paper-writing block results.r-observables begin sha256=3ffe6e17d80121feb228425044b8555ce3005ca7a46909735dd5cd02ee3bc888
 We report the outcomes of the locked protocol in its order, beginning with the primary observable. All values in this subsection come from analysis-log entries labelled confirmatory. The primary observable $\Delta Q_k$, the change of the run-averaged interior topological charge across the maximum $k$ of $\chi(T)$, was computed at the 136 maxima found at 101 of the 112 grid points, each with its 95\,\% bootstrap confidence interval over runs from 10\,000 resamples. By the decision rule of the protocol, 123 maxima were classified as texture rearrangements and 13 as topological changes (Fig.~\ref{fig:delta-q-map}). For the texture rearrangements, the median of $|\Delta Q_k|$ was 0.068 and the largest value was 0.46. All 13 topological changes had a confidence interval that excluded zero, and 11 of them also had $|\Delta Q_k| \geq 0.5$. Ten of them lay in series~A and three in series~B, and six lay at $K_{\mathrm{DM}} = 1$. Their values ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$, $K_{\mathrm{DM}} = 1$ to $+0.56$ (0.21 to 0.91) at $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 1$. The smallest topological change, $\Delta Q_k = -0.09$ (95\,\% interval $-0.17$ to $-0.01$), occurred in series~B at $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$. None of the 13 topological changes occurred at a resolved maximum. At four maxima above 19.5~K in series~A, the upper end of the window of $\pm 0.5$~K was cut at the starting temperature of 20~K.
@@ -153,7 +177,42 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 \end{tabular}
 \end{table}
 %% paper-writing block results.r-uncertainty-budgets end
-%% paper-writing block results.r-parameter-sweeps begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-parameter-sweeps begin sha256=a8be5f6533494262ca32856b9a1e66e00e5763bc2a82874a14a2b5de807c8470
+The parameter sweep of the study is the grid of the locked protocol: 49 points of series~A over $H_{\mathrm{ex}}$ and $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0.05$, and 63 points of series~B over $K_{\mathrm{An1}}$ and $K_{\mathrm{DM}}$ at $H_{\mathrm{ex}} = 0$. The confirmatory analyses of the locked analysis plan ran over this grid, and their results are those reported above for O1, O2 and O3. Apart from the comparison with the reference curves, the analysis log labels no analysis exploratory. Two further analyses carry the confirmatory label in the log, with the reason that their outcomes are pre-specified in the protocol; neither is an entry of the locked analysis plan, so we report them as descriptive and draw no confirmatory claim from them.
+
+The first lists the maxima classified as texture rearrangements that lie close to the decision rule, with $|\Delta Q_k| \geq 0.3$ or a Holm-adjusted $p < 0.1$ (Table~\ref{tab:borderline}). Ten maxima met either condition, seven in series~A and three in series~B, and every one of them had a 95\,\% bootstrap interval that contained zero. Two of them lay above 19.5~K, where the window of the primary model was cut at 20~K.
+
+\begin{table}[t]
+\centering
+\caption{Texture rearrangements near the decision rule of the primary model ($|\Delta Q_k| \geq 0.3$ or Holm-adjusted $p < 0.1$); $U$ is the GUM expanded uncertainty at the 95\,\% level ($k = 1.98$), a lower bound for unresolved maxima; descriptive, classification unchanged.}
+\label{tab:borderline}
+\footnotesize
+\begin{tabular}{lcccc}
+\hline
+Grid point & $T_k \pm U$ (K) & $\Delta Q_k$ & 95\,\% interval & Holm $p$ \\
+\hline
+A: $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.20$ & $16.10 \pm 0.23$ & $-0.45$ & $-0.90$ to 0.00 & 0.052 \\
+A: $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.20$ & $18.20 \pm 0.25$ & $-0.35$ & $-0.87$ to 0.16 & 0.187 \\
+A: $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.45$ & $15.40 \pm 0.16$ & 0.39 & $-0.02$ to 0.80 & 0.058 \\
+A: $H_{\mathrm{ex}} = 0.20$, $K_{\mathrm{DM}} = 0.45$ & $17.30 \pm 0.25$ & $-0.33$ & $-0.78$ to 0.11 & 0.144 \\
+A: $H_{\mathrm{ex}} = 0.20$, $K_{\mathrm{DM}} = 0.60$ & $13.40 \pm 0.18$ & $-0.27$ & $-0.55$ to 0.01 & 0.057 \\
+A: $H_{\mathrm{ex}} = 0.30$, $K_{\mathrm{DM}} = 0.15$ & $19.70 \pm 0.13$ & 0.35 & $-0.17$ to 0.87 & 0.189 \\
+A: $H_{\mathrm{ex}} = 0.30$, $K_{\mathrm{DM}} = 0.20$ & $19.80 \pm 0.16$ & 0.46 & $-0.02$ to 0.94 & 0.060 \\
+B: $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0.30$ & $11.00 \pm 0.17$ & $-0.19$ & $-0.39$ to 0.00 & 0.051 \\
+B: $K_{\mathrm{DM}} = 0.80$, $K_{\mathrm{An1}} = 0$ & $4.90 \pm 0.20$ & $-0.03$ & $-0.07$ to 0.00 & 0.068 \\
+B: $K_{\mathrm{DM}} = 0.80$, $K_{\mathrm{An1}} = 0.25$ & $4.60 \pm 0.12$ & 0.04 & 0.00 to 0.07 & 0.053 \\
+\hline
+\end{tabular}
+\end{table}
+
+The second analysis splits the 100 run values of $M_0$ at each grid point into a high and a low branch when the best two-group split has an Ashman separation above 4 and a minority group of at least 5\,\% of the runs, a threshold calibrated by simulation. Fifteen grid points met this rule (Fig.~\ref{fig:m0-branches}). Six of them lay in series~B at $K_{\mathrm{DM}} = 0.10$, for $K_{\mathrm{An1}}$ from 0.10 to 0.45, where the branch means of $M_0$ were 0.76 to 0.99 for the high branch and 0.57 to 0.79 for the low branch. At these six points the interior charge was zero within 0.006 in both branches, and the mean final energy of the low branch exceeded that of the high branch by 5.5 to 35.5 in units of the exchange coupling $J = 1$~meV, a difference that grew with $K_{\mathrm{An1}}$. Four flagged points lay in series~A at $K_{\mathrm{DM}} = 0.45$ and 0.60, where the mean interior charge of the two branches differed by 1.00 to 1.19 and the difference of their mean final energies ranged from $-4.3$ to $+3.2$ in units of $J$, with no common sign. At the remaining five flagged points, all with $K_{\mathrm{DM}} \geq 0.80$, the branch means of $M_0$ differed by at most 0.011. These branch statistics are descriptive, carry no uncertainty budget and leave the GUM budgets of $M_0$ unchanged; they are hypothesis generating.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/m0_branches.pdf}
+\caption{Run values of $M_0$: histograms at three values of $K_{\mathrm{An1}}$ in series~B with $K_{\mathrm{DM}} = 0.10$ (left), and $M_0$ against the layer-mean interior charge $Q$ of each run at three series-A points (right); descriptive.}
+\label{fig:m0-branches}
+\end{figure}
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
@@ -371,7 +430,7 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=45261dc837e451a6369d98b59957d9eb9bb8846d4e7125feeef1415e72f9e2d3
+%% paper-writing provenance begin sha256=f6469844b35c9c9996833b4566237f6b772ef053f9ddffa9b71e6368e0a894bd
 %% {
 %%   "records": [
 %%     {
@@ -394,6 +453,20 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 %%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
 %%       "generation": 10,
 %%       "written": "2026-12-11T01:26:37.749892+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-parameter-sweeps",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T01:32:04.299455+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-model-verification",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T11:51:48.657674+00:00"
 %%     }
 %%   ]
 %% }

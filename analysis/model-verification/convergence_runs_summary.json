@@ -1,0 +1,33 @@
+{
+ "n_sub": [
+  25,
+  50
+ ],
+ "subsets_per_n": 20,
+ "B_sub": 1000,
+ "B_peak": 200,
+ "seed": 20261211,
+ "points": 112,
+ "n25": {
+  "m0_rms_dev": 0.004637232864450802,
+  "m0_rms_pred": 0.004660115882282987,
+  "m0_frac_within_2pred": 0.9491071428571428,
+  "n_max_same_frac": 0.640625,
+  "max_found_frac": 0.981985294117647,
+  "max_dist_median_K": 0.3,
+  "max_dist_p95_K": 9.0,
+  "max_within_0p2K_frac": 0.4773493073755148,
+  "o1_class_agree_frac": 0.8511029411764706
+ },
+ "n50": {
+  "m0_rms_dev": 0.002589281371083723,
+  "m0_rms_pred": 0.002690519159090933,
+  "m0_frac_within_2pred": 0.9602678571428571,
+  "n_max_same_frac": 0.7401785714285715,
+  "max_found_frac": 0.9863970588235295,
+  "max_dist_median_K": 0.2,
+  "max_dist_p95_K": 5.6,
+  "max_within_0p2K_frac": 0.5982109578829669,
+  "o1_class_agree_frac": 0.9264705882352942
+ }
+}

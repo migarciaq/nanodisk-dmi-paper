@@ -1,0 +1,49 @@
+{
+ "verdicts": [
+  {
+   "bullet": "A table of two columns or two rows whose values a plot, or the sentence, could carry.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A value with no registered data file, budget or analysis-log entry behind it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A calibration check against known values not reported, or a failed one left out.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A confirmatory claim supported by an entry the analysis log labels exploratory, or an exploratory sweep not labelled exploratory.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A simulated value called measured.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A primary observable other than the locked protocol's, or a planned observable silently left out.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: r-sample-characterization, r-model-verification] A variant block (`r-sample-characterization`, `r-model-verification`) written in a workspace of another variant.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

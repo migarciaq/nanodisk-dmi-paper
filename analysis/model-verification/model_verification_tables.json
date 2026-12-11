@@ -1,0 +1,53 @@
+{
+ "grid_points": 112,
+ "series": {
+  "A": 49,
+  "B": 63
+ },
+ "complete_points": 112,
+ "runs_per_point": [
+  100
+ ],
+ "temperatures": [
+  200
+ ],
+ "engine": [
+  "1.5.1 2b841b5"
+ ],
+ "distinct_seeds": 112,
+ "chi_max_convergence": {
+  "resolved_n25": {
+   "cases": 160,
+   "found": 160,
+   "within_0p2K": 153,
+   "within_0p5K": 159,
+   "within_1K": 160,
+   "max_K": 0.8
+  },
+  "resolved_n50": {
+   "cases": 160,
+   "found": 160,
+   "within_0p2K": 159,
+   "within_0p5K": 160,
+   "within_1K": 160,
+   "max_K": 0.3
+  },
+  "unresolved_n25": {
+   "cases": 2560,
+   "found": 2511,
+   "within_0p2K": 1122,
+   "within_0p5K": 1483,
+   "within_1K": 1808,
+   "max_K": 11.7
+  },
+  "unresolved_n50": {
+   "cases": 2560,
+   "found": 2523,
+   "within_0p2K": 1446,
+   "within_0p5K": 1762,
+   "within_1K": 2062,
+   "max_K": 11.0
+  }
+ },
+ "incomplete": []
+}
