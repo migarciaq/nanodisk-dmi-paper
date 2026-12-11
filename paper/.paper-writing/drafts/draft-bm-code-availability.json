@@ -1,0 +1,9 @@
+{
+ "latex": "The code that produced the reported numbers, the Nanodiscos repository at commit b1c6e3d, is in the same record, \\url{https://doi.org/10.5281/zenodo.25098904}, checked 2026-12-11.\n",
+ "bindings": [
+  {
+   "sentence": "The code that produced the reported numbers, the Nanodiscos repository at commit b1c6e3d, is in the same record, \\url{https://doi.org/10.5281/zenodo.25098904}, checked 2026-12-11.",
+   "binding": "declaration:repository-url"
+  }
+ ]
+}
