@@ -1,0 +1,20 @@
+[
+ {
+  "id": "E-o1",
+  "regime": "none",
+  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010, confirmatory), results.r-observables",
+  "quote": "136 maxima; texture rearrangement 123, topological change 13; dQ = -1.34 (95 % interval -1.67 to -0.99) at H_ex = 0.40, K_DM = 1; range -1.34 to +0.56"
+ },
+ {
+  "id": "E-o2",
+  "regime": "none",
+  "source": "analysis/o1-o2 and analysis/o2-tk/tk_budget.csv (log A0007-A0008, A0015-A0016, confirmatory), results.r-observables and r-uncertainty-budgets",
+  "quote": "up to four maxima per point (one point with four); 136 maxima between 2.7 K and 19.8 K; eight resolved; at H_ex = 0, K_DM = 0, K_An1 = 0.30: T_1 = 14.40 +- 0.12 K (k = 1.97, 95 %)"
+ },
+ {
+  "id": "E-o3",
+  "regime": "none",
+  "source": "study/uncertainty/M0.json (log A0005-A0006, confirmatory), results.r-observables",
+  "quote": "series B: at most 0.071 for K_DM >= 0.33 against 0.992-0.998 at K_DM = 0; series A: M0 decreased with K_DM; at K_DM = 1: 0.05237 +- 0.00077 at H_ex = 0.05 to 0.6189 +- 0.0012 at H_ex = 0.50 (k = 1.98, 95 %)"
+ }
+]

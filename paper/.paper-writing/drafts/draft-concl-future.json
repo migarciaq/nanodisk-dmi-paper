@@ -1,0 +1,21 @@
+{
+ "latex": "Three of the five limitations point to a next step. Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}. Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\\cite{lepadatu2023}, would make it affordable. Because most maxima of $\\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget.\n",
+ "bindings": [
+  {
+   "sentence": "Three of the five limitations point to a next step.",
+   "binding": "evidence:E-lim"
+  },
+  {
+   "sentence": "Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}.",
+   "binding": "evidence:E-nano"
+  },
+  {
+   "sentence": "Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\\cite{lepadatu2023}, would make it affordable.",
+   "binding": "evidence:E-gpu"
+  },
+  {
+   "sentence": "Because most maxima of $\\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget.",
+   "binding": "evidence:E-alb"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "verdicts": [
+  {
+   "bullet": "A new claim, a new number, or a number that differs from the results.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An objective without its answer, or a conclusion drawn from an exploratory analysis.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A value without its uncertainty, or a conclusion beyond the range the study covered.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A future direction that answers no limitation, or one without a reference that supports it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A closing appeal (*further research is needed*) in place of a direction.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

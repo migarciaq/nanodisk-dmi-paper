@@ -310,7 +310,12 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block discussion.d-key-results begin sha256=1107acfc4d04a13d6fa2bbf957ab69d54b5adbf10b23378c575bed7f3593c857
 The research question is answered by O1: of the 136 maxima of $\chi(T)$, found at 101 of the 112 grid points, 123 were texture rearrangements and 13 were topological changes, so in this disk the interior charge stayed constant across most maxima, as a rearrangement of the texture predicts. The topological changes ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), six of them lay at $K_{\mathrm{DM}} = 1$, and none occurred at a resolved maximum. For O2, the grid points showed up to four maxima between 2.7~K and 19.8~K, and eight of them were resolved, six at $K_{\mathrm{DM}} = 0$ between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \approx 1.97$--1.98, 95\,\% level). For O3, $M_0$ stayed between 0.992 and 0.998 at $K_{\mathrm{DM}} = 0$ in series~B and fell to at most 0.071 for $K_{\mathrm{DM}} \geq 0.33$, while in series~A at $K_{\mathrm{DM}} = 1$ it rose with the field from $0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level). These results come from analyses that the log labels confirmatory; the convergence study in the number of runs and the comparison with the Fortran code are exploratory.
 %% paper-writing block discussion.d-key-results end
-%% paper-writing block discussion.d-interpretation begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-interpretation begin sha256=bb56209695cfa822e83af7c15ed55af37e7d698b3890f208eea2d54f7cbf1b75
+The introduction left open whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge. For the disk and the grid of this study the answer is mostly negative, since 123 of the 136 maxima of $\chi(T)$ carried no change of the interior charge beyond the decision rule. The answer closes the gap only in part, because it holds for one disk size and for two lines of the parameter space, as the limitations state.
+
+The studies named in the introduction report no value that can be set against ours through both uncertainties, because each simulated a different system, so the comparisons below are qualitative. In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\cite{banerjee2026}. Our disk also showed more than one maximum of $\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern and not a measured value. In FeGe nanocylinders, the topological charge falls from near unity to zero across a critical field angle~\cite{saavedra2026}. Across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other. In small thin plates, Monte Carlo simulations trace the confinement of skyrmions at low field to a Dzyaloshinskii--Moriya coupling that vanishes on the boundary surfaces~\cite{confinement2023}. In our model that coupling acts on the in-plane nearest-neighbour bonds of every layer and only the anisotropy vanishes on the surface, so the textures we report are confined without that mechanism. The confined skyrmions of the Finsler-geometry nanodots were obtained with the temperature held at a single low value~\cite{nanodots2024}, which leaves no temperature to compare with our maxima. The three-dimensional Heisenberg model with that interaction was studied in the thermodynamic limit~\cite{albuquerque2024}, whereas our disk is a small confined element far from that limit, and we did not quantify how its finite size moves the maxima.
+
+Alternatives to a genuinely constant charge remain. The window of $\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K. Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.
 %% paper-writing block discussion.d-interpretation end
 %% paper-writing block discussion.d-validity-range begin sha256=6a58e47b61895ac2c2d77f0cdf76ee7a67f22148fc8278b4b4f0cf3ee4b3bd7c
 The results hold for the model and the grid of the locked protocol: a classical Heisenberg disk of input radius 20.3 lattice units over five layers with open boundaries, $J = 1$~meV, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$, and $K_{\mathrm{An1}}$ from 0 to 0.45~meV on interior sites, cooled from 20~K to 0.1~K in steps of 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect of field and anisotropy away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, and every run used the same disk and the same cooling schedule. A statement about another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is therefore an extrapolation, and Monte Carlo studies of nanodots show that the dot size alone can change which confined textures appear~\cite{nanodots2024}.
@@ -328,7 +333,8 @@ The study departs from the protocol locked on 7 December 2026 through one amendm
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
-%% paper-writing block conclusions.concl-answers begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block conclusions.concl-answers begin sha256=1e51c04e24487be79bebbf1d91cf0851048c86798b39848337a5501d2461ae65
+For the disk and the grid of the locked protocol, the interior topological charge stayed constant across most maxima of $\chi(T)$: 123 of the 136 maxima were texture rearrangements and 13 were topological changes, the largest in magnitude being $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$~meV and $K_{\mathrm{DM}} = 1$~meV. The grid points showed up to four maxima of $\chi(T)$ between 2.7~K and 19.8~K, eight of them resolved, such as $T_1 = 14.40 \pm 0.12$~K ($k = 1.97$, 95\,\% level) at zero field and DMI with $K_{\mathrm{An1}} = 0.30$~meV. The low-temperature magnetization fell as the DMI grew, and at $K_{\mathrm{DM}} = 1$~meV in series~A it rose with the field from $M_0 = 0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level).
 %% paper-writing block conclusions.concl-answers end
 %% paper-writing block conclusions.concl-future begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block conclusions.concl-future end
@@ -593,7 +599,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=e462d9933dcc6404b091f0af7ba2c46f4dad3d1a44da068cfe5caf472b92aa2c
+%% paper-writing provenance begin sha256=de99ccd03c2b3541ef7e6b47da1ee0007dc4f17222849a96577da4ac0758cb97
 %% {
 %%   "records": [
 %%     {
@@ -784,6 +790,20 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
 %%       "generation": 22,
 %%       "written": "2026-12-11T22:43:32.988860+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-interpretation",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:44:44.239541+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-answers",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:47:35.030937+00:00"
 %%     }
 %%   ]
 %% }

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "E-nano",
+  "regime": "resolution",
+  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024)",
+  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
+ },
+ {
+  "id": "E-gpu",
+  "regime": "resolution",
+  "source": "guidance/introduction/2308.08447/2308.08447.md (cite key lepadatu2023)",
+  "quote": "can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU"
+ },
+ {
+  "id": "E-alb",
+  "regime": "resolution",
+  "source": "guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC.md (cite key albuquerque2024)",
+  "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
+ },
+ {
+  "id": "E-lim",
+  "regime": "none",
+  "source": "limitations.lim-reported (written)",
+  "quote": "every run used one disk size; no study of the sweeps per temperature or of the 0.1 K cooling step; 128 of the 136 maxima unresolved, type A dominates the T_k budget in 134 of 136"
+ }
+]
