@@ -43,7 +43,8 @@ The closest studies each simulate part of this problem. The three-dimensional He
 
 These studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.
 %% paper-writing block introduction.intro-evidence-gap end
-%% paper-writing block introduction.intro-objectives begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-objectives begin sha256=2c980c85d0b96101e2182ee30fe5d9c84646c388d0edddf95fb8eee224921752
+We set out to answer the research question of the locked protocol: in a confined five-layer cylindrical nanodisk with Dzyaloshinskii--Moriya interaction, a cubic anisotropy restricted to interior sites and a fixed exchange coupling $J = 1$~meV, does the interior topological charge change across the maxima of $\chi(T)$ during cooling from 20~K to 0.1~K, as a phase transition would require, or does it stay constant, as a rearrangement of the texture predicts? The primary observable, O1, is the change of the interior Berg--L\"uscher topological charge across each maximum of $\chi(T)$, with the charge taken at sites no farther than $R - 3$ from the disk axis and averaged over the layers and the runs. The secondary observables are O2, the number and temperatures of the maxima of $\chi(T)$ over the whole cooling curve, and O3, the magnetization at 0.1~K normalized to saturation. The two outcomes of the research question, a change of the charge or a constant charge at each maximum, were set down in the protocol before any run of the GPU campaign, and the protocol states no other hypothesis.
 %% paper-writing block introduction.intro-objectives end
 %% paper-writing block introduction.intro-skeleton begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block introduction.intro-skeleton end
@@ -306,7 +307,8 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
-%% paper-writing block discussion.d-key-results begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-key-results begin sha256=1107acfc4d04a13d6fa2bbf957ab69d54b5adbf10b23378c575bed7f3593c857
+The research question is answered by O1: of the 136 maxima of $\chi(T)$, found at 101 of the 112 grid points, 123 were texture rearrangements and 13 were topological changes, so in this disk the interior charge stayed constant across most maxima, as a rearrangement of the texture predicts. The topological changes ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), six of them lay at $K_{\mathrm{DM}} = 1$, and none occurred at a resolved maximum. For O2, the grid points showed up to four maxima between 2.7~K and 19.8~K, and eight of them were resolved, six at $K_{\mathrm{DM}} = 0$ between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \approx 1.97$--1.98, 95\,\% level). For O3, $M_0$ stayed between 0.992 and 0.998 at $K_{\mathrm{DM}} = 0$ in series~B and fell to at most 0.071 for $K_{\mathrm{DM}} \geq 0.33$, while in series~A at $K_{\mathrm{DM}} = 1$ it rose with the field from $0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level). These results come from analyses that the log labels confirmatory; the convergence study in the number of runs and the comparison with the Fortran code are exploratory.
 %% paper-writing block discussion.d-key-results end
 %% paper-writing block discussion.d-interpretation begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block discussion.d-interpretation end
@@ -591,7 +593,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=104391e677eb404debaf207db828513b72e1d99969b00211d9ca27c618c36451
+%% paper-writing provenance begin sha256=e462d9933dcc6404b091f0af7ba2c46f4dad3d1a44da068cfe5caf472b92aa2c
 %% {
 %%   "records": [
 %%     {
@@ -768,6 +770,20 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
 %%       "generation": 22,
 %%       "written": "2026-12-11T22:29:10.250367+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:30:28.884128+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-key-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:43:32.988860+00:00"
 %%     }
 %%   ]
 %% }

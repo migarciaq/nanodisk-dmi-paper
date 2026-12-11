@@ -1,0 +1,26 @@
+[
+ {
+  "id": "E-o1",
+  "regime": "none",
+  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010, confirmatory), reported in results.r-observables",
+  "quote": "136 maxima at 101 of 112 grid points; texture rearrangement 123, topological change 13; topological changes from dQ = -1.34 (95 % interval -1.67 to -0.99) at H_ex 0.40, K_DM 1 to +0.56 (0.21 to 0.91) at H_ex 0.15, K_DM 1; six at K_DM = 1; none at a resolved maximum; window_cut at four maxima above 19.5 K"
+ },
+ {
+  "id": "E-o2",
+  "regime": "none",
+  "source": "analysis/o1-o2/o2_chi_maxima.csv and analysis/o2-tk/tk_budget.csv (log A0007-A0008, A0015-A0016, confirmatory), reported in results.r-observables",
+  "quote": "73 points with one maximum, 22 with two, five with three, one with four; 136 maxima between 2.7 K and 19.8 K; eight resolved, six in series B at K_DM = 0 between 14.3 K and 14.5 K with U from 0.098 K to 0.21 K (k 1.97-1.98, 95 %)"
+ },
+ {
+  "id": "E-o3",
+  "regime": "none",
+  "source": "study/uncertainty/M0.json (log A0005-A0006, confirmatory), reported in results.r-observables",
+  "quote": "series B: M0 between 0.992 and 0.998 at K_DM = 0, at most 0.071 for K_DM >= 0.33; series A at K_DM = 1: 0.05237 +- 0.00077 at H_ex = 0.05 to 0.6189 +- 0.0012 at H_ex = 0.50 (k = 1.98, 95 %)"
+ },
+ {
+  "id": "E-log",
+  "regime": "none",
+  "source": "python skills/_core/empirical/analysis_cli.py status --root .",
+  "quote": "O1, O2, O3 confirmatory; G-CALIBRATION exploratory; model-verification exploratory"
+ }
+]

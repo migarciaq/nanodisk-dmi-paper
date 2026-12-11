@@ -1,0 +1,69 @@
+{
+ "latex": "The introduction left open whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge. For the disk and the grid of this study the answer is mostly negative, since 123 of the 136 maxima of $\\chi(T)$ carried no change of the interior charge beyond the decision rule. The answer closes the gap only in part, because it holds for one disk size and for two lines of the parameter space, as the limitations state.\n\nThe studies named in the introduction report no value that can be set against ours through both uncertainties, because each simulated a different system, so the comparisons below are qualitative. In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\\cite{banerjee2026}. Our disk also showed more than one maximum of $\\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern and not a measured value. In FeGe nanocylinders, the topological charge falls from near unity to zero across a critical field angle~\\cite{saavedra2026}. Across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other. In small thin plates, Monte Carlo simulations trace the confinement of skyrmions at low field to a Dzyaloshinskii--Moriya coupling that vanishes on the boundary surfaces~\\cite{confinement2023}. In our model that coupling acts on the in-plane nearest-neighbour bonds of every layer and only the anisotropy vanishes on the surface, so the textures we report are confined without that mechanism. The confined skyrmions of the Finsler-geometry nanodots were obtained with the temperature held at a single low value~\\cite{nanodots2024}, which leaves no temperature to compare with our maxima. The three-dimensional Heisenberg model with that interaction was studied in the thermodynamic limit~\\cite{albuquerque2024}, whereas our disk is a small confined element far from that limit, and we did not quantify how its finite size moves the maxima.\n\nAlternatives to a genuinely constant charge remain. The window of $\\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K. Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.\n",
+ "bindings": [
+  {
+   "sentence": "The introduction left open whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge.",
+   "binding": "fact:gap"
+  },
+  {
+   "sentence": "For the disk and the grid of this study the answer is mostly negative, since 123 of the 136 maxima of $\\chi(T)$ carried no change of the interior charge beyond the decision rule.",
+   "binding": "evidence:E-o1"
+  },
+  {
+   "sentence": "The answer closes the gap only in part, because it holds for one disk size and for two lines of the parameter space, as the limitations state.",
+   "binding": "evidence:E-scope"
+  },
+  {
+   "sentence": "The studies named in the introduction report no value that can be set against ours through both uncertainties, because each simulated a different system, so the comparisons below are qualitative.",
+   "binding": "evidence:E-systems"
+  },
+  {
+   "sentence": "In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\\cite{banerjee2026}.",
+   "binding": "evidence:E-ban"
+  },
+  {
+   "sentence": "Our disk also showed more than one maximum of $\\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern and not a measured value.",
+   "binding": "evidence:E-o2"
+  },
+  {
+   "sentence": "In FeGe nanocylinders, the topological charge falls from near unity to zero across a critical field angle~\\cite{saavedra2026}.",
+   "binding": "evidence:E-saa"
+  },
+  {
+   "sentence": "Across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other.",
+   "binding": "evidence:E-o1"
+  },
+  {
+   "sentence": "In small thin plates, Monte Carlo simulations trace the confinement of skyrmions at low field to a Dzyaloshinskii--Moriya coupling that vanishes on the boundary surfaces~\\cite{confinement2023}.",
+   "binding": "evidence:E-conf"
+  },
+  {
+   "sentence": "In our model that coupling acts on the in-plane nearest-neighbour bonds of every layer and only the anisotropy vanishes on the surface, so the textures we report are confined without that mechanism.",
+   "binding": "evidence:E-model"
+  },
+  {
+   "sentence": "The confined skyrmions of the Finsler-geometry nanodots were obtained with the temperature held at a single low value~\\cite{nanodots2024}, which leaves no temperature to compare with our maxima.",
+   "binding": "evidence:E-nano"
+  },
+  {
+   "sentence": "The three-dimensional Heisenberg model with that interaction was studied in the thermodynamic limit~\\cite{albuquerque2024}, whereas our disk is a small confined element far from that limit, and we did not quantify how its finite size moves the maxima.",
+   "binding": "evidence:E-alb"
+  },
+  {
+   "sentence": "Alternatives to a genuinely constant charge remain.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "The window of $\\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K.",
+   "binding": "evidence:E-o1"
+  },
+  {
+   "sentence": "Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs.",
+   "binding": "evidence:E-conv"
+  },
+  {
+   "sentence": "Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.",
+   "binding": "evidence:E-noschedule"
+  }
+ ]
+}

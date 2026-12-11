@@ -1,0 +1,74 @@
+[
+ {
+  "id": "E-o1",
+  "regime": "none",
+  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010, confirmatory), reported in results.r-observables",
+  "quote": "136 maxima at 101 of 112 grid points; texture rearrangement 123, topological change 13; topological changes from dQ = -1.34 (95 % interval -1.67 to -0.99) at H_ex 0.40, K_DM 1 to +0.56 (0.21 to 0.91) at H_ex 0.15, K_DM 1; six at K_DM = 1; none at a resolved maximum; window_cut at four maxima above 19.5 K"
+ },
+ {
+  "id": "E-o2",
+  "regime": "none",
+  "source": "analysis/o1-o2/o2_chi_maxima.csv and analysis/o2-tk/tk_budget.csv (log A0007-A0008, A0015-A0016, confirmatory), reported in results.r-observables",
+  "quote": "73 points with one maximum, 22 with two, five with three, one with four; 136 maxima between 2.7 K and 19.8 K; eight resolved, six in series B at K_DM = 0 between 14.3 K and 14.5 K with U from 0.098 K to 0.21 K (k 1.97-1.98, 95 %)"
+ },
+ {
+  "id": "E-scope",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (Design line); limitations.lim-reported",
+  "quote": "series A (field × DMI) at K_An1 = 0.05 meV; series B (anisotropy × DMI) at H_ex = 0; disk of input radius 20.3, 5 layers; Primary model: ... ΔQ_k = ⟨Q⟩(T_k − 0.5 K) − ⟨Q⟩(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs"
+ },
+ {
+  "id": "E-ban",
+  "regime": "discovery",
+  "source": "guidance/introduction/2604.04104/2604.04104.md (cite key banerjee2026)",
+  "quote": "shows how the double-peaked specific heat profiles changes in presence of DMI"
+ },
+ {
+  "id": "E-saa",
+  "regime": "discovery",
+  "source": "guidance/discussion/JMMM-642-173916-Saavedra-FeGe-nanocylinders/JMMM-642-173916-Saavedra-FeGe-nanocylinders.md (cite key saavedra2026)",
+  "quote": "Topological charge analysis confirms that below the critical angle, slices exhibit values near unity, while above it, the topological character vanishes"
+ },
+ {
+  "id": "E-nano",
+  "regime": "discovery",
+  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024)",
+  "quote": "The temperature is fixed to 𝑇 =0.5 in all simulations"
+ },
+ {
+  "id": "E-alb",
+  "regime": "discovery",
+  "source": "guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC.md (cite key albuquerque2024)",
+  "quote": "has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
+ },
+ {
+  "id": "E-conv",
+  "regime": "none",
+  "source": "analysis/model-verification/convergence_o1_direction_summary.json (log A0035-A0036, exploratory)",
+  "quote": "n50: texture_cases 2460, texture_to_topological 133"
+ },
+ {
+  "id": "E-noschedule",
+  "regime": "none",
+  "source": "analysis/log.jsonl; methods.m-model-definition",
+  "quote": "no entry varies the sweeps per temperature or the temperature step"
+ },
+ {
+  "id": "E-systems",
+  "regime": "none",
+  "source": "the ingested papers of the four studies named in the introduction (guidance/introduction/2604.04104, guidance/discussion/JMMM-642-173916-Saavedra-FeGe-nanocylinders, guidance/discussion/2404.14711, guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC) and introduction.intro-evidence-gap",
+  "quote": "2D XY ferromagnet on a square lattice (Monte Carlo); FeGe nanocylinders 50 nm long, 50-100 nm diameter (micromagnetic, MuMax3, field angles 1-91 degrees); Finsler-geometry nanodots at fixed T = 0.5; 3D Heisenberg model with DMI on a simple cubic lattice in the thermodynamic limit"
+ },
+ {
+  "id": "E-conf",
+  "regime": "discovery",
+  "source": "guidance/introduction/1-s2.0-S0304885323004687-main/1-s2.0-S0304885323004687-main.md (cite key confinement2023)",
+  "quote": "zero Dzyaloshinskii–Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+ },
+ {
+  "id": "E-model",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md, section 'Simulation engine (amendment v02)'; methods.m-model-definition",
+  "quote": "DMI -K_DM r_ij . (S_i x S_j) on in-plane nearest-neighbour bonds only, cubic anisotropy K_An1 on sites with all six neighbours inside the disk and zero on the surface"
+ }
+]
