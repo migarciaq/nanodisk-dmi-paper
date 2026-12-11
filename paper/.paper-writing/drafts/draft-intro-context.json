@@ -1,0 +1,29 @@
+{
+ "latex": "Magnetic skyrmions stabilized in multilayer nanostructures are studied for magnetic tunnel junction devices in memory and unconventional computing~\\cite{toh2024}. When such textures are confined to a small element, the confinement lowers the magnetic field needed to form a skyrmion~\\cite{confinement2023}. In a nanodot, which textures are stable is set by an extended Heisenberg Hamiltonian that combines symmetric exchange, the Dzyaloshinskii--Moriya interaction, magnetocrystalline anisotropy and the Zeeman field~\\cite{hamiltonian2026}.\n\nAt finite temperature, for the three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction, Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour of the bulk system~\\cite{albuquerque2024}. In a two-dimensional XY ferromagnet, the same interaction changes the double-peaked profile of the specific heat~\\cite{banerjee2026}. In FeGe nanocylinders, micromagnetic simulations show that the topological charge separates skyrmion-mediated magnetization reversal from a trivial helical mode~\\cite{saavedra2026}.\n",
+ "bindings": [
+  {
+   "sentence": "Magnetic skyrmions stabilized in multilayer nanostructures are studied for magnetic tunnel junction devices in memory and unconventional computing~\\cite{toh2024}.",
+   "binding": "evidence:E-toh"
+  },
+  {
+   "sentence": "When such textures are confined to a small element, the confinement lowers the magnetic field needed to form a skyrmion~\\cite{confinement2023}.",
+   "binding": "evidence:E-conf"
+  },
+  {
+   "sentence": "In a nanodot, which textures are stable is set by an extended Heisenberg Hamiltonian that combines symmetric exchange, the Dzyaloshinskii--Moriya interaction, magnetocrystalline anisotropy and the Zeeman field~\\cite{hamiltonian2026}.",
+   "binding": "evidence:E-ham"
+  },
+  {
+   "sentence": "At finite temperature, for the three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction, Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour of the bulk system~\\cite{albuquerque2024}.",
+   "binding": "evidence:E-alb"
+  },
+  {
+   "sentence": "In a two-dimensional XY ferromagnet, the same interaction changes the double-peaked profile of the specific heat~\\cite{banerjee2026}.",
+   "binding": "evidence:E-ban"
+  },
+  {
+   "sentence": "In FeGe nanocylinders, micromagnetic simulations show that the topological charge separates skyrmion-mediated magnetization reversal from a trivial helical mode~\\cite{saavedra2026}.",
+   "binding": "evidence:E-saa"
+  }
+ ]
+}

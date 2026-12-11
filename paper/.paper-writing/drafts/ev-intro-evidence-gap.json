@@ -1,0 +1,32 @@
+[
+ {
+  "id": "E-alb",
+  "regime": "discovery",
+  "source": "guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC.md (cite key albuquerque2024)",
+  "quote": "The three-dimensional classical Heisenberg model on a simple cubic lattice with Dzyaloshinskii-Moriya (DM) interactions between nearest-neighbors in all directions has been studied using Monte Carlo simulations ... to obtain the thermodynamic behavior of the system in the thermodynamic limit"
+ },
+ {
+  "id": "E-ban",
+  "regime": "discovery",
+  "source": "guidance/introduction/2604.04104/2604.04104.md (cite key banerjee2026)",
+  "quote": "We conduct a detailed Monte Carlo study of such model in a square lattice"
+ },
+ {
+  "id": "E-conf",
+  "regime": "discovery",
+  "source": "guidance/introduction/1-s2.0-S0304885323004687-main/1-s2.0-S0304885323004687-main.md (cite key confinement2023)",
+  "quote": "zero Dzyaloshinskii–Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+ },
+ {
+  "id": "E-nano",
+  "regime": "discovery",
+  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024)",
+  "quote": "We numerically study the stability and morphology of geometrically confined skyrmions in nanodots using Finsler geometry (FG) modeling technique ... incomplete skyrmions emerge ... target skyrmions are observed ... The temperature is fixed to 𝑇 =0.5 in all simulations"
+ },
+ {
+  "id": "E-saa",
+  "regime": "discovery",
+  "source": "guidance/discussion/JMMM-642-173916-Saavedra-FeGe-nanocylinders/JMMM-642-173916-Saavedra-FeGe-nanocylinders.md (cite key saavedra2026)",
+  "quote": "using micromagnetic simulations based on the Landau-Lifshitz-Gilbert equation in MuMax3 ... subjected to fields applied at angles from 1◦ to 91◦ relative to the cylinder axis ... Topological charge analysis"
+ }
+]

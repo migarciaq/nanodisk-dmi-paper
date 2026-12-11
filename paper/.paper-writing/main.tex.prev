@@ -33,9 +33,15 @@
 %% paper-writing block title-and-keywords.keywords end
 
 \section{Introduction}\label{sec:introduction}
-%% paper-writing block introduction.intro-context begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-context begin sha256=7663b61e506f05653f67e0971dd544a9950eec292a69401d17a37b227d145b9b
+Magnetic skyrmions stabilized in multilayer nanostructures are studied for magnetic tunnel junction devices in memory and unconventional computing~\cite{toh2024}. When such textures are confined to a small element, the confinement lowers the magnetic field needed to form a skyrmion~\cite{confinement2023}. In a nanodot, which textures are stable is set by an extended Heisenberg Hamiltonian that combines symmetric exchange, the Dzyaloshinskii--Moriya interaction, magnetocrystalline anisotropy and the Zeeman field~\cite{hamiltonian2026}.
+
+At finite temperature, for the three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction, Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour of the bulk system~\cite{albuquerque2024}. In a two-dimensional XY ferromagnet, the same interaction changes the double-peaked profile of the specific heat~\cite{banerjee2026}. In FeGe nanocylinders, micromagnetic simulations show that the topological charge separates skyrmion-mediated magnetization reversal from a trivial helical mode~\cite{saavedra2026}.
 %% paper-writing block introduction.intro-context end
-%% paper-writing block introduction.intro-evidence-gap begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-evidence-gap begin sha256=8a1fdfc30eea8367dc2839d4139204be2bad2328ea61090a4b0dcb561bd6c97c
+The closest studies each simulate part of this problem. The three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction on a simple cubic lattice has been studied with Monte Carlo simulations aimed at the thermodynamic limit~\cite{albuquerque2024}, that is, at the bulk rather than at a confined element. A Monte Carlo study of the XY ferromagnet with the same interaction was carried out on a square lattice~\cite{banerjee2026}, a planar model without layers or lateral boundaries. Monte Carlo simulations of small thin plates trace the confinement effect to a vanishing Dzyaloshinskii--Moriya coupling on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. Monte Carlo simulations of nanodots based on Finsler geometry map confined, incomplete and target skyrmions with the temperature fixed at a single low value~\cite{nanodots2024}. The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis~\cite{saavedra2026}, so the topological charge there is followed across field angles, not across temperatures.
+
+These studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.
 %% paper-writing block introduction.intro-evidence-gap end
 %% paper-writing block introduction.intro-objectives begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block introduction.intro-objectives end
@@ -307,7 +313,8 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block discussion.d-validity-range begin sha256=6a58e47b61895ac2c2d77f0cdf76ee7a67f22148fc8278b4b4f0cf3ee4b3bd7c
 The results hold for the model and the grid of the locked protocol: a classical Heisenberg disk of input radius 20.3 lattice units over five layers with open boundaries, $J = 1$~meV, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$, and $K_{\mathrm{An1}}$ from 0 to 0.45~meV on interior sites, cooled from 20~K to 0.1~K in steps of 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect of field and anisotropy away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, and every run used the same disk and the same cooling schedule. A statement about another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is therefore an extrapolation, and Monte Carlo studies of nanodots show that the dot size alone can change which confined textures appear~\cite{nanodots2024}.
 %% paper-writing block discussion.d-validity-range end
-%% paper-writing block discussion.d-implications begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block discussion.d-implications begin sha256=7907a73cd2c704be43ec1030f337b6b43f9c7e10c7e018fe7150123f9989e43b
+In this disk most maxima of $\chi(T)$, 123 of the 136, came with no change of the interior topological charge beyond the decision rule, so a susceptibility maximum alone does not mark a topological transition here, and a study that uses the maxima of $\chi(T)$ as phase boundaries in a confined nanodisk should test the charge across them. The 13 topological changes occurred at unresolved maxima, six of them at $K_{\mathrm{DM}} = 1$, and in the exploratory convergence study with 50 of the 100 runs only 193 of their 260 subset classifications stayed topological, so a firm map of where the topology changes would need more runs per point at large DMI than the 100 used here. At six points of series~B with $K_{\mathrm{DM}} = 0.10$ the run values of $M_0$ split into two branches, a descriptive finding that suggests reporting branch statistics next to run means where cooling ends in more than one state. Finally, in the exploratory comparison at 108 of the 112 grid points, the magnetization curves of the two engines differed by more than two combined standard errors at a median of 0.06 of the temperature points, and the 95\,\% interval of the difference in specific-heat peak temperature contained zero at every point, with the reference uncertainties estimated from the residual noise of the Fortran curves; this supports the use of the GPU engine for these two observables of this model, while for the peak temperatures of $\chi(T)$ no such agreement was shown.
 %% paper-writing block discussion.d-implications end
 
 \section{Limitations}\label{sec:limitations}
@@ -354,9 +361,9 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=db72e8ea7ffec8c66e96f62b20e08951b86e6368d18d6dc0ff36bbd740eab727
+%% paper-writing declarations begin sha256=714ae76b74e8949db043f147a2fde8c783b3e4649fae725a512d139501888343
 %% {
-%%   "generation": 21,
+%%   "generation": 22,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -564,11 +571,27 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "kind": "declaration",
 %%       "recorded": "2026-12-11T21:33:42.189258+00:00",
 %%       "value": "https://doi.org/10.5281/zenodo.25098904 (Zenodo record, published and open; checked 2026-12-11). It holds the code snapshot of the Nanodiscos repository at commit b1c6e3d, the raw output of the v02 campaign (spin-colour-kernel 1.5.1, commit 2b841b5), the Fortran reference data and the study records."
+%%     },
+%%     {
+%%       "condition": {
+%%         "ignore": [
+%%           "scientific-reports"
+%%         ],
+%%         "path": "paper/venues",
+%%         "type": "directory-empty-except"
+%%       },
+%%       "declined": true,
+%%       "fixed": true,
+%%       "generation": 22,
+%%       "id": "skeleton",
+%%       "kind": "fact",
+%%       "reason": "Scientific Reports fixes the section order, so a roadmap paragraph is redundant",
+%%       "recorded": "2026-12-11T22:25:02.704123+00:00"
 %%     }
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=55a6fe116f52cd1c0e3e3a402239bc14031ca44f9c9450b56890d610af74c51e
+%% paper-writing provenance begin sha256=104391e677eb404debaf207db828513b72e1d99969b00211d9ca27c618c36451
 %% {
 %%   "records": [
 %%     {
@@ -724,6 +747,27 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
 %%       "generation": 21,
 %%       "written": "2026-12-11T22:19:10.378129+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-implications",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
+%%       "generation": 21,
+%%       "written": "2026-12-11T22:20:12.442929+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-context",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:26:51.059061+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-evidence-gap",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:29:10.250367+00:00"
 %%     }
 %%   ]
 %% }

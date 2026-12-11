@@ -1,0 +1,33 @@
+{
+ "latex": "The closest studies each simulate part of this problem. The three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction on a simple cubic lattice has been studied with Monte Carlo simulations aimed at the thermodynamic limit~\\cite{albuquerque2024}, that is, at the bulk rather than at a confined element. A Monte Carlo study of the XY ferromagnet with the same interaction was carried out on a square lattice~\\cite{banerjee2026}, a planar model without layers or lateral boundaries. Monte Carlo simulations of small thin plates trace the confinement effect to a vanishing Dzyaloshinskii--Moriya coupling on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}. Monte Carlo simulations of nanodots based on Finsler geometry map confined, incomplete and target skyrmions with the temperature fixed at a single low value~\\cite{nanodots2024}. The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis~\\cite{saavedra2026}, so the topological charge there is followed across field angles, not across temperatures.\n\nThese studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.\n",
+ "bindings": [
+  {
+   "sentence": "The closest studies each simulate part of this problem.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "The three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction on a simple cubic lattice has been studied with Monte Carlo simulations aimed at the thermodynamic limit~\\cite{albuquerque2024}, that is, at the bulk rather than at a confined element.",
+   "binding": "evidence:E-alb"
+  },
+  {
+   "sentence": "A Monte Carlo study of the XY ferromagnet with the same interaction was carried out on a square lattice~\\cite{banerjee2026}, a planar model without layers or lateral boundaries.",
+   "binding": "evidence:E-ban"
+  },
+  {
+   "sentence": "Monte Carlo simulations of small thin plates trace the confinement effect to a vanishing Dzyaloshinskii--Moriya coupling on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}.",
+   "binding": "evidence:E-conf"
+  },
+  {
+   "sentence": "Monte Carlo simulations of nanodots based on Finsler geometry map confined, incomplete and target skyrmions with the temperature fixed at a single low value~\\cite{nanodots2024}.",
+   "binding": "evidence:E-nano"
+  },
+  {
+   "sentence": "The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis~\\cite{saavedra2026}, so the topological charge there is followed across field angles, not across temperatures.",
+   "binding": "evidence:E-saa"
+  },
+  {
+   "sentence": "These studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.",
+   "binding": "structural"
+  }
+ ]
+}

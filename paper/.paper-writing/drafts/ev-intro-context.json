@@ -1,0 +1,38 @@
+[
+ {
+  "id": "E-toh",
+  "regime": "discovery",
+  "source": "guidance/introduction/2312.05801/2312.05801.md (cite key toh2024)",
+  "quote": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest due to their relevance to magnetic tunnel junction (MTJ) devices for memory and unconventional computing applications"
+ },
+ {
+  "id": "E-conf",
+  "regime": "discovery",
+  "source": "guidance/introduction/1-s2.0-S0304885323004687-main/1-s2.0-S0304885323004687-main.md (cite key confinement2023)",
+  "quote": "This confinement effect decreases the magnetic field necessary for skyrmion formation"
+ },
+ {
+  "id": "E-ham",
+  "regime": "discovery",
+  "source": "guidance/introduction/1-s2.0-S0264127526013912-main/1-s2.0-S0264127526013912-main.md (cite key hamiltonian2026)",
+  "quote": "Magnetic nanodots host topological spin textures whose stability is dictated by an extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshinskii–Moriya interaction, magnetocrystalline anisotropy, and the Zeeman field"
+ },
+ {
+  "id": "E-alb",
+  "regime": "discovery",
+  "source": "guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC.md (cite key albuquerque2024)",
+  "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
+ },
+ {
+  "id": "E-ban",
+  "regime": "discovery",
+  "source": "guidance/introduction/2604.04104/2604.04104.md (cite key banerjee2026)",
+  "quote": "shows how the double-peaked specific heat profiles changes in presence of DMI"
+ },
+ {
+  "id": "E-saa",
+  "regime": "discovery",
+  "source": "guidance/discussion/JMMM-642-173916-Saavedra-FeGe-nanocylinders/JMMM-642-173916-Saavedra-FeGe-nanocylinders.md (cite key saavedra2026)",
+  "quote": "Topological charge analysis confirms that below the critical angle, slices exhibit values near unity, while above it, the topological character vanishes"
+ }
+]

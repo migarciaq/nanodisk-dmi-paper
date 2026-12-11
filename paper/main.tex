@@ -33,11 +33,18 @@
 %% paper-writing block title-and-keywords.keywords end
 
 \section{Introduction}\label{sec:introduction}
-%% paper-writing block introduction.intro-context begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-context begin sha256=7663b61e506f05653f67e0971dd544a9950eec292a69401d17a37b227d145b9b
+Magnetic skyrmions stabilized in multilayer nanostructures are studied for magnetic tunnel junction devices in memory and unconventional computing~\cite{toh2024}. When such textures are confined to a small element, the confinement lowers the magnetic field needed to form a skyrmion~\cite{confinement2023}. In a nanodot, which textures are stable is set by an extended Heisenberg Hamiltonian that combines symmetric exchange, the Dzyaloshinskii--Moriya interaction, magnetocrystalline anisotropy and the Zeeman field~\cite{hamiltonian2026}.
+
+At finite temperature, for the three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction, Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour of the bulk system~\cite{albuquerque2024}. In a two-dimensional XY ferromagnet, the same interaction changes the double-peaked profile of the specific heat~\cite{banerjee2026}. In FeGe nanocylinders, micromagnetic simulations show that the topological charge separates skyrmion-mediated magnetization reversal from a trivial helical mode~\cite{saavedra2026}.
 %% paper-writing block introduction.intro-context end
-%% paper-writing block introduction.intro-evidence-gap begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-evidence-gap begin sha256=8a1fdfc30eea8367dc2839d4139204be2bad2328ea61090a4b0dcb561bd6c97c
+The closest studies each simulate part of this problem. The three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction on a simple cubic lattice has been studied with Monte Carlo simulations aimed at the thermodynamic limit~\cite{albuquerque2024}, that is, at the bulk rather than at a confined element. A Monte Carlo study of the XY ferromagnet with the same interaction was carried out on a square lattice~\cite{banerjee2026}, a planar model without layers or lateral boundaries. Monte Carlo simulations of small thin plates trace the confinement effect to a vanishing Dzyaloshinskii--Moriya coupling on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. Monte Carlo simulations of nanodots based on Finsler geometry map confined, incomplete and target skyrmions with the temperature fixed at a single low value~\cite{nanodots2024}. The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis~\cite{saavedra2026}, so the topological charge there is followed across field angles, not across temperatures.
+
+These studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.
 %% paper-writing block introduction.intro-evidence-gap end
-%% paper-writing block introduction.intro-objectives begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.intro-objectives begin sha256=2c980c85d0b96101e2182ee30fe5d9c84646c388d0edddf95fb8eee224921752
+We set out to answer the research question of the locked protocol: in a confined five-layer cylindrical nanodisk with Dzyaloshinskii--Moriya interaction, a cubic anisotropy restricted to interior sites and a fixed exchange coupling $J = 1$~meV, does the interior topological charge change across the maxima of $\chi(T)$ during cooling from 20~K to 0.1~K, as a phase transition would require, or does it stay constant, as a rearrangement of the texture predicts? The primary observable, O1, is the change of the interior Berg--L\"uscher topological charge across each maximum of $\chi(T)$, with the charge taken at sites no farther than $R - 3$ from the disk axis and averaged over the layers and the runs. The secondary observables are O2, the number and temperatures of the maxima of $\chi(T)$ over the whole cooling curve, and O3, the magnetization at 0.1~K normalized to saturation. The two outcomes of the research question, a change of the charge or a constant charge at each maximum, were set down in the protocol before any run of the GPU campaign, and the protocol states no other hypothesis.
 %% paper-writing block introduction.intro-objectives end
 %% paper-writing block introduction.intro-skeleton begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block introduction.intro-skeleton end
@@ -355,9 +362,9 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=db72e8ea7ffec8c66e96f62b20e08951b86e6368d18d6dc0ff36bbd740eab727
+%% paper-writing declarations begin sha256=714ae76b74e8949db043f147a2fde8c783b3e4649fae725a512d139501888343
 %% {
-%%   "generation": 21,
+%%   "generation": 22,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -565,11 +572,27 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "kind": "declaration",
 %%       "recorded": "2026-12-11T21:33:42.189258+00:00",
 %%       "value": "https://doi.org/10.5281/zenodo.25098904 (Zenodo record, published and open; checked 2026-12-11). It holds the code snapshot of the Nanodiscos repository at commit b1c6e3d, the raw output of the v02 campaign (spin-colour-kernel 1.5.1, commit 2b841b5), the Fortran reference data and the study records."
+%%     },
+%%     {
+%%       "condition": {
+%%         "ignore": [
+%%           "scientific-reports"
+%%         ],
+%%         "path": "paper/venues",
+%%         "type": "directory-empty-except"
+%%       },
+%%       "declined": true,
+%%       "fixed": true,
+%%       "generation": 22,
+%%       "id": "skeleton",
+%%       "kind": "fact",
+%%       "reason": "Scientific Reports fixes the section order, so a roadmap paragraph is redundant",
+%%       "recorded": "2026-12-11T22:25:02.704123+00:00"
 %%     }
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=161f8d3f82a021a65e4d8b59dc0524f2b18655a90237c6451c4b28aef603f665
+%% paper-writing provenance begin sha256=56b92ece9629a37edc6cf07264075120cf2246874fcb3ca9f2761956118276ac
 %% {
 %%   "records": [
 %%     {
@@ -732,6 +755,27 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
 %%       "generation": 21,
 %%       "written": "2026-12-11T22:20:12.442929+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-context",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:26:51.059061+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-evidence-gap",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:29:10.250367+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-11T22:30:28.884128+00:00"
 %%     }
 %%   ]
 %% }

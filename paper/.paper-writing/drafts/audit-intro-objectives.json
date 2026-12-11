@@ -1,0 +1,44 @@
+{
+ "verdicts": [
+  {
+   "bullet": "A claim of the background without a citation that holds it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A result of this study reported in the introduction: results belong to the results section.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A gap stated as a lack (*few studies have examined*) without naming the closest studies and what each leaves open.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An objective, observable or hypothesis that the locked protocol does not state, or a primary observable other than the protocol's.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A hypothesis presented as prespecified when it was formed after the results were seen.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "Contributions given as a numbered or bulleted list instead of the objectives paragraph.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A roadmap that names a section that does not exist, or skips one.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A citation used as the subject of a sentence.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}
