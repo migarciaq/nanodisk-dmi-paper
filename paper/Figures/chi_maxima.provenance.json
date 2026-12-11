@@ -1,0 +1,5 @@
+{
+  "run": "analysis/log.jsonl A0026",
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}

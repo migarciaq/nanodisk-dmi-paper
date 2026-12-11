@@ -61,23 +61,23 @@
 %% paper-writing block methods.m-analysis end
 
 \section{Results}\label{sec:results}
-%% paper-writing block results.r-calibration begin sha256=6efa05c1806946332b308c844088ac8a3ddb21e5831c3ac7c13a0377f3828d5c
-We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the analysis log labels both comparison entries exploratory. The four points without a reference curve all belong to series~B and were not compared. Table~\ref{tab:calibration} summarizes the checks.
+%% paper-writing block results.r-calibration begin sha256=5b9d6b482bb70f5030225f8d6d535599250c83cd834116ba4acc1620b19c7a86
+We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the analysis log labels both comparison entries exploratory. The four points without a reference curve all belong to series~B and were not compared. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget. Table~\ref{tab:calibration} summarizes the checks.
 
-The root-mean-square difference between the run-averaged magnetization curves of the two engines over the cooling curve had a median of 0.001 and a maximum of 0.01 across the compared points. Weighted by the standard errors of both engines, the squared differences per temperature point had a median of 1.09 (interquartile range 0.94--1.32, maximum 3.43), and a median fraction of 0.06 of the temperature points lay more than two standard errors apart. The specific-heat peak temperatures differed by a median of 0.3~K and at most 1.3~K, and the 95\,\% bootstrap interval of the difference contained zero at all 108 points. The susceptibility peak temperatures differed by a median of 0.4~K and by more than 2~K at eight points, all in series~B with $K_{\mathrm{DM}} \geq 0.33$, where the largest difference was 6.2~K. The maxima of $\chi(T)$ reported for the outcomes come from the new runs alone. After this comparison the operator recorded two instrument entries for the engine, the temperature axis with a resolution of 0.1~K and the magnetization with a resolution of $1.2\times10^{-7}$, both calibrated on 2026-12-10 and current until 2027-12-10.
+For the run-averaged magnetization curves, the difference at each temperature was divided by the combined standard error of both engines: the median fraction of temperature points beyond two combined standard errors ($k = 2$) was 0.06, and the squared normalized differences had a median of 1.09 per point (interquartile range 0.94--1.32, maximum 3.43). Descriptively, the root-mean-square difference between the two magnetization curves had a median of 0.001 and a maximum of 0.01 in units of the saturation magnetization. For the specific-heat peak temperature, the 95\,\% bootstrap interval of the difference between the engines contained zero at all 108 points. Descriptively, the absolute difference had a median of 0.3~K and a maximum of 1.3~K. The reference database stores run means only, so the reference uncertainties of the magnetization and of the specific-heat peak were estimated from the residual noise of the reference curves; for the susceptibility peak temperature no such estimate was made, and the difference could not be compared with a combined uncertainty. Descriptively, the absolute difference had a median of 0.4~K and exceeded 2~K at eight points, all in series~B with $K_{\mathrm{DM}} \geq 0.33$, with a maximum of 6.2~K. The maxima of $\chi(T)$ reported for the outcomes come from the new runs alone. After this comparison the operator recorded two instrument entries for the engine, the temperature axis with a resolution of 0.1~K and the magnetization with a resolution of $1.2\times10^{-7}$, both calibrated on 2026-12-10 and current until 2027-12-10.
 
 \begin{table}[t]
 \centering
-\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; the last column counts the points whose 95\,\% bootstrap interval of the difference excludes zero ($C_v$) or whose difference exceeds 2~K ($\chi$).}
+\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points.}
 \label{tab:calibration}
 \footnotesize
 \begin{tabular}{lccc}
 \hline
-Check & Median & Maximum & Points flagged \\
+Check & Within combined uncertainty & Median & Maximum \\
 \hline
-$|M|(T)$ RMS difference & 0.001 & 0.01 & -- \\
-$T$ of $C_v$ peak, $|\Delta T|$ (K) & 0.3 & 1.3 & 0 \\
-$T$ of $\chi$ peak, $|\Delta T|$ (K) & 0.4 & 6.2 & 8 \\
+$|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\
+$T$ of $C_v$ peak, $|\Delta T|$ (K) & 108 of 108 (95\,\% interval contains 0) & 0.3 & 1.3 \\
+$T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\
 \hline
 \end{tabular}
 \end{table}
@@ -345,22 +345,22 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=5caf226c9d7562e2f6716ef4b35ddd117c0912e027879f02b52f506178d995cd
+%% paper-writing provenance begin sha256=bf83772ee3ead90631dbca90adc2e9cd7b86ba069d6f1b6b4e17f1c53e9afad6
 %% {
 %%   "records": [
-%%     {
-%%       "block": "results.r-calibration",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 10,
-%%       "written": "2026-12-11T01:08:00.148920+00:00"
-%%     },
 %%     {
 %%       "block": "results.r-uncertainty-budgets",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
 %%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
 %%       "generation": 10,
 %%       "written": "2026-12-11T01:12:34.661836+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-calibration",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 10,
+%%       "written": "2026-12-11T01:18:28.770364+00:00"
 %%     }
 %%   ]
 %% }
