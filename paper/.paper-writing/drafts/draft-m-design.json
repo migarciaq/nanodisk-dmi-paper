@@ -1,12 +1,12 @@
 {
- "latex": "The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\\mathrm{ex}}$, the DMI constant $K_{\\mathrm{DM}}$ and the cubic anisotropy $K_{\\mathrm{An1}}$, all in meV and crossed in the two series of Table~\\ref{tab:grid}, whose values are set by the locked protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, a zero second and surface anisotropy, the field along $+z$ ($\\gamma = 90^\\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.\n\nThe updates follow the Metropolis method~\\cite{metropolis1953}, which accepts a trial move that lowers the energy and accepts one that raises it by $\\Delta E$ with probability $\\exp(-\\Delta E/k_{\\mathrm{B}}T)$. A trial move draws a new direction for one spin uniformly on the unit sphere, as in the Fortran code of the earlier database. The protocol amendment of 9 December 2026 declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed. The same amendment sets the 3,380 sweeps per temperature to equal, in single-spin update attempts, the 10,000 Monte Carlo steps of 2,205 attempts each of the Fortran runs, whose averages start at step 5,001.\n\nThe runs were executed with the GPU engine spin-colour-kernel 1.5.1 (commit 2b841b5) in six Kaggle notebook jobs spread over three accounts, each job on two NVIDIA Tesla T4 GPUs. The jobs were built from the campaign scripts committed on 9 December 2026, last changed at 23:33 (UTC$-5$), each ran for 8.0 to 8.8~h, and their outputs were retrieved on 10 December 2026 at 08:15 (UTC$-5$). The campaign scripts that built and launched these jobs, and the analysis scripts that turn their output into the tables and figures reported here, were written and run by AI agents (Claude Opus in Claude Code) at the direction of the authors. Their output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded in the log with the hashes of its script, inputs and outputs, and the convergence scripts check their own totals against the results of the full set of runs. The design is that of the locked protocol in its amended revision v02.\n",
+ "latex": "The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\\mathrm{ex}}$, the DMI constant $K_{\\mathrm{DM}}$ and the cubic anisotropy $K_{\\mathrm{An1}}$, all in meV and crossed in the two series of Table~\\ref{tab:grid}, whose values are set by the locked protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, the field along $+z$ ($\\gamma = 90^\\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.\n\nThe updates follow the Metropolis method~\\cite{metropolis1953}, which accepts a trial move that lowers the energy and accepts one that raises it by $\\Delta E$ with probability $\\exp(-\\Delta E/k_{\\mathrm{B}}T)$. A trial move draws a new direction for one spin uniformly on the unit sphere, as in the Fortran code of the earlier database. The protocol amendment declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed. The same amendment sets the 3,380 sweeps per temperature to equal, in single-spin update attempts, the 10,000 Monte Carlo steps of 2,205 attempts each of the Fortran runs, whose averages start at step 5,001.\n\nThe runs were executed with the GPU engine spin-colour-kernel 1.5.1 in six Kaggle notebook jobs spread over three accounts, each job on two NVIDIA Tesla T4 GPUs. Each job ran for 8.0 to 8.8~h. The simulation-campaign and analysis code was written and run with the assistance of AI tools (Claude) under the authors' direction. Its output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded in the log with the hashes of its code, inputs and outputs, and the convergence analyses check their own totals against the results of the full set of runs.\n",
  "bindings": [
   {
    "sentence": "The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\\mathrm{ex}}$, the DMI constant $K_{\\mathrm{DM}}$ and the cubic anisotropy $K_{\\mathrm{An1}}$, all in meV and crossed in the two series of Table~\\ref{tab:grid}, whose values are set by the locked protocol.",
    "binding": "evidence:E-protocol"
   },
   {
-   "sentence": "Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, a zero second and surface anisotropy, the field along $+z$ ($\\gamma = 90^\\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule.",
+   "sentence": "Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, the field along $+z$ ($\\gamma = 90^\\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule.",
    "binding": "evidence:E-protocol"
   },
   {
@@ -30,7 +30,7 @@
    "binding": "evidence:E-protocol"
   },
   {
-   "sentence": "The protocol amendment of 9 December 2026 declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed.",
+   "sentence": "The protocol amendment declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed.",
    "binding": "evidence:E-protocol"
   },
   {
@@ -38,24 +38,20 @@
    "binding": "evidence:E-protocol"
   },
   {
-   "sentence": "The runs were executed with the GPU engine spin-colour-kernel 1.5.1 (commit 2b841b5) in six Kaggle notebook jobs spread over three accounts, each job on two NVIDIA Tesla T4 GPUs.",
+   "sentence": "The runs were executed with the GPU engine spin-colour-kernel 1.5.1 in six Kaggle notebook jobs spread over three accounts, each job on two NVIDIA Tesla T4 GPUs.",
    "binding": "evidence:E-exec"
   },
   {
-   "sentence": "The jobs were built from the campaign scripts committed on 9 December 2026, last changed at 23:33 (UTC$-5$), each ran for 8.0 to 8.8~h, and their outputs were retrieved on 10 December 2026 at 08:15 (UTC$-5$).",
+   "sentence": "Each job ran for 8.0 to 8.8~h.",
    "binding": "evidence:E-exec"
   },
   {
-   "sentence": "The campaign scripts that built and launched these jobs, and the analysis scripts that turn their output into the tables and figures reported here, were written and run by AI agents (Claude Opus in Claude Code) at the direction of the authors.",
+   "sentence": "The simulation-campaign and analysis code was written and run with the assistance of AI tools (Claude) under the authors' direction.",
    "binding": "evidence:E-agents"
   },
   {
-   "sentence": "Their output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded in the log with the hashes of its script, inputs and outputs, and the convergence scripts check their own totals against the results of the full set of runs.",
+   "sentence": "Its output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded in the log with the hashes of its code, inputs and outputs, and the convergence analyses check their own totals against the results of the full set of runs.",
    "binding": "evidence:E-agents"
-  },
-  {
-   "sentence": "The design is that of the locked protocol in its amended revision v02.",
-   "binding": "evidence:E-protocol"
   }
  ]
 }

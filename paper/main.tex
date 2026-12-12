@@ -54,25 +54,25 @@ We set out to answer the research question of the locked protocol: in a confined
 %% paper-writing block introduction.intro-skeleton end
 
 \section{Methods}\label{sec:methods}
-%% paper-writing block methods.m-design begin sha256=fcb72b0c75c636fa82c965300fba8efa1b3e023af6bb8ba559c965900d739698
-The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\mathrm{ex}}$, the DMI constant $K_{\mathrm{DM}}$ and the cubic anisotropy $K_{\mathrm{An1}}$, all in meV and crossed in the two series of Table~\ref{tab:grid}, whose values are set by the locked protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, a zero second and surface anisotropy, the field along $+z$ ($\gamma = 90^\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.
+%% paper-writing block methods.m-design begin sha256=3eeceb30ad524a32f08982d93f6aff80e070884546031cdcbecdd45c139329f7
+The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\mathrm{ex}}$, the DMI constant $K_{\mathrm{DM}}$ and the cubic anisotropy $K_{\mathrm{An1}}$, all in meV and crossed in the two series of Table~\ref{tab:grid}, whose values are set by the locked protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, the field along $+z$ ($\gamma = 90^\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.
 
-The updates follow the Metropolis method~\cite{metropolis1953}, which accepts a trial move that lowers the energy and accepts one that raises it by $\Delta E$ with probability $\exp(-\Delta E/k_{\mathrm{B}}T)$. A trial move draws a new direction for one spin uniformly on the unit sphere, as in the Fortran code of the earlier database. The protocol amendment of 9 December 2026 declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed. The same amendment sets the 3,380 sweeps per temperature to equal, in single-spin update attempts, the 10,000 Monte Carlo steps of 2,205 attempts each of the Fortran runs, whose averages start at step 5,001.
+The updates follow the Metropolis method~\cite{metropolis1953}, which accepts a trial move that lowers the energy and accepts one that raises it by $\Delta E$ with probability $\exp(-\Delta E/k_{\mathrm{B}}T)$. A trial move draws a new direction for one spin uniformly on the unit sphere, as in the Fortran code of the earlier database. The protocol amendment declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed. The same amendment sets the 3,380 sweeps per temperature to equal, in single-spin update attempts, the 10,000 Monte Carlo steps of 2,205 attempts each of the Fortran runs, whose averages start at step 5,001.
 
-The runs were executed with the GPU engine spin-colour-kernel 1.5.1 (commit 2b841b5) in six Kaggle notebook jobs spread over three accounts, each job on two NVIDIA Tesla T4 GPUs. The jobs were built from the campaign scripts committed on 9 December 2026, last changed at 23:33 (UTC$-5$), each ran for 8.0 to 8.8~h, and their outputs were retrieved on 10 December 2026 at 08:15 (UTC$-5$). The campaign scripts that built and launched these jobs, and the analysis scripts that turn their output into the tables and figures reported here, were written and run by AI agents (Claude Opus in Claude Code) at the direction of the authors. Their output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded in the log with the hashes of its script, inputs and outputs, and the convergence scripts check their own totals against the results of the full set of runs. The design is that of the locked protocol in its amended revision v02.
+The runs were executed with the GPU engine spin-colour-kernel 1.5.1 in six Kaggle notebook jobs spread over three accounts, each job on two NVIDIA Tesla T4 GPUs. Each job ran for 8.0 to 8.8~h. The simulation-campaign and analysis code was written and run with the assistance of AI tools (Claude) under the authors' direction. Its output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded in the log with the hashes of its code, inputs and outputs, and the convergence analyses check their own totals against the results of the full set of runs.
 %% paper-writing block methods.m-design end
-%% paper-writing block methods.m-model-definition begin sha256=6de35cc66a9ef8448d1dcf51bbfcf1faf7b8148c9fd0fae836b52ee68a633f7e
-The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers, which leaves 6,525 sites. There is no periodic boundary in any direction, so the lateral edge and the top and bottom layers are free surfaces. The energy is
+%% paper-writing block methods.m-model-definition begin sha256=64fef91616605531caa30447375224d48f03ba0b57294ae6181837419caaa5e9
+The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers, which leaves 6,525 sites. There is no periodic boundary in any direction, so the lateral edge and the top and bottom layers are free surfaces. The Hamiltonian is
 \begin{equation}
 \begin{split}
-E = {}& -J\sum_{\langle ij\rangle}\mathbf{S}_i\cdot\mathbf{S}_j
+\mathcal{H} = {}& -J\sum_{\langle ij\rangle}\mathbf{S}_i\cdot\mathbf{S}_j
 - K_{\mathrm{DM}}\sum_{\langle ij\rangle_\parallel}\mathbf{r}_{ij}\cdot(\mathbf{S}_i\times\mathbf{S}_j) \\
 & + K_{\mathrm{An1}}\sum_{i\in\mathrm{bulk}}\left(S_{i,x}^2S_{i,y}^2 + S_{i,y}^2S_{i,z}^2 + S_{i,z}^2S_{i,x}^2\right)
 - H_{\mathrm{ex}}\sum_i S_{i,z},
 \end{split}
 \label{eq:hamiltonian}
 \end{equation}
-where the exchange sum runs over the six nearest neighbours within and between layers, and the DMI sum over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and is zero on the surface, so a positive $K_{\mathrm{An1}}$ favours the cube axes. The field points along $+z$, normal to the layers ($\gamma = 90^\circ$), and the model has no dipolar interaction. The exchange coupling is $J = 1$~meV, and $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ are given in meV at the grid values of Table~\ref{tab:grid}; all of them are model settings fixed by the locked protocol to reproduce the Hamiltonian of the earlier Fortran database, not values measured on or fitted to a material. Temperatures are in kelvin, with the Boltzmann constant set to $k_{\mathrm{B}} = 0.086173404$~meV\,K$^{-1}$ in the run configuration of the engine.
+where the exchange sum runs over the six nearest neighbours within and between layers, and the DMI sum over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and is zero on the surface, so a positive $K_{\mathrm{An1}}$ favours the cube axes. The field points along $+z$, normal to the layers ($\gamma = 90^\circ$). The exchange coupling is $J = 1$~meV, and $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ are given in meV at the grid values of Table~\ref{tab:grid}; all of them are model settings fixed by the locked protocol to reproduce the Hamiltonian of the earlier Fortran database, not values measured on or fitted to a material. Temperatures are in kelvin, with the Boltzmann constant set to $k_{\mathrm{B}} = 0.086173404$~meV\,K$^{-1}$ in the run configuration of the engine.
 
 The model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, pinned to commit 2b841b5 in the run summary of every grid point and in the instrument records. The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K. The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results. That study is exploratory, as the analysis log labels it. No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.
 %% paper-writing block methods.m-model-definition end
@@ -604,7 +604,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=3baf621b8ab58ae5891b207377ee89bffd9ce7e0bb2e469333924d5ab123556f
+%% paper-writing provenance begin sha256=385c766d94842438cd0cf1e841047898de76a3ab175d962f761282b5c879046f
 %% {
 %%   "records": [
 %%     {
@@ -692,13 +692,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-11T19:34:53.952823+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-design",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 15,
-%%       "written": "2026-12-11T19:38:44.137900+00:00"
-%%     },
-%%     {
 %%       "block": "back-matter.bm-author-contributions",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
 %%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
@@ -711,13 +704,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
 %%       "generation": 19,
 %%       "written": "2026-12-11T21:20:00.486206+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-model-definition",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 19,
-%%       "written": "2026-12-11T21:24:33.889523+00:00"
 %%     },
 %%     {
 %%       "block": "back-matter.bm-data-availability",
@@ -844,6 +830,20 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
 %%       "generation": 22,
 %%       "written": "2026-12-12T13:17:55.335609+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-design",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
+%%       "generation": 22,
+%%       "written": "2026-12-12T14:25:00.563521+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-model-definition",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
+%%       "generation": 22,
+%%       "written": "2026-12-12T14:25:01.251346+00:00"
 %%     }
 %%   ]
 %% }
