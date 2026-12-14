@@ -57,7 +57,9 @@ and an item that cites the literature on the effect it names is preferred.
 ## Block `lim-protocol-deviations`
 
 Every difference between the paper and the locked protocol: each amendment
-with its reason (`study/protocol.lock.json`), an instrument used past its
+made after the first run, with its reason (`study/protocol.lock.json`); an
+amendment made before any run is part of the protocol the paper describes and
+is not reported as a deviation; an instrument used past its
 calibration due date with the reason the operator recorded, a planned sweep or
 analysis not done, and the analyses the log labels exploratory. A switch of
 primary observable is stated here with the amendment that declared it; without
@@ -90,7 +92,7 @@ No paper of this line has been measured yet: the rules below carry the group's w
 
 - A limitation that names no decision or boundary of the study, or one without its likely effect on a reported result.
 - A calibration past due, a missing uncertainty component or a convergence not reached left unsaid when it applies.
-- An amendment or a planned sweep or analysis not done left unsaid.
+- An amendment made after the first run, or a planned sweep or analysis not done, left unsaid.
 - A limitation about something the paper does not report.
 
 ## Inputs

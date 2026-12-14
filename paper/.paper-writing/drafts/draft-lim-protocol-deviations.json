@@ -1,16 +1,32 @@
 {
- "latex": "The runs depart from the Fortran code that produced the reference curves in three respects: they used the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code, the sites were updated in a two-colour checkerboard order, and every run started from a random state and seed of its own. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open: every peak of $\\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value. The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.\n",
+ "latex": "The runs depart from the Fortran code that produced the reference curves in three respects: they used the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code, the sites were updated in a two-colour checkerboard order, and every run started from a random state and seed of its own. These departures left the magnetization curves and the specific-heat peaks of the two codes in agreement, but the peak temperatures of $\\chi(T)$ differ by up to 6.2~K, so the maxima we analyse may sit at other temperatures than those of the reference curves. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open. Testing every peak of $\\chi(T)$ brings the 128 unresolved maxima into the classification, where their temperatures carry the larger uncertainty reported for them. Cutting at 20~K a window that would pass it narrows the window of four maxima above 19.5~K, whose charge change therefore spans less than 1~K. Applying the interval rule to the Holm-adjusted P value can only make a texture rearrangement more likely at grid points with more than one maximum, so it may count as rearrangements some changes that the unadjusted interval would call topological. The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.\n",
  "bindings": [
   {
    "sentence": "The runs depart from the Fortran code that produced the reference curves in three respects: they used the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code, the sites were updated in a two-colour checkerboard order, and every run started from a random state and seed of its own.",
    "binding": "evidence:E-lock"
   },
   {
+   "sentence": "These departures left the magnetization curves and the specific-heat peaks of the two codes in agreement, but the peak temperatures of $\\chi(T)$ differ by up to 6.2~K, so the maxima we analyse may sit at other temperatures than those of the reference curves.",
+   "binding": "evidence:E-cal"
+  },
+  {
    "sentence": "All 112 planned grid points were run in full, each with 100 runs.",
    "binding": "evidence:E-grid"
   },
   {
-   "sentence": "The analysis script fixed three choices the protocol leaves open: every peak of $\\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value.",
+   "sentence": "The analysis script fixed three choices the protocol leaves open.",
+   "binding": "evidence:E-script"
+  },
+  {
+   "sentence": "Testing every peak of $\\chi(T)$ brings the 128 unresolved maxima into the classification, where their temperatures carry the larger uncertainty reported for them.",
+   "binding": "evidence:E-script"
+  },
+  {
+   "sentence": "Cutting at 20~K a window that would pass it narrows the window of four maxima above 19.5~K, whose charge change therefore spans less than 1~K.",
+   "binding": "evidence:E-script"
+  },
+  {
+   "sentence": "Applying the interval rule to the Holm-adjusted P value can only make a texture rearrangement more likely at grid points with more than one maximum, so it may count as rearrangements some changes that the unadjusted interval would call topological.",
    "binding": "evidence:E-script"
   },
   {

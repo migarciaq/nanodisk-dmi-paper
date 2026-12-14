@@ -39,12 +39,18 @@
   "id": "E-script",
   "regime": "none",
   "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/analyse_o1_o2.py",
-  "quote": "Choices the protocol leaves open, stated here: every tier-2 peak is tested (the resolved flag is reported beside it); when T_k + 0.5 K exceeds 20 K the window is cut at 20 K and the row is flagged. ... A maximum is a texture rearrangement when the Holm-adjusted p >= 0.05 (the interval contains 0) and |dQ_k| < 0.5"
+  "quote": "Choices the protocol leaves open, stated here: every tier-2 peak is tested (the resolved flag is reported beside it); when T_k + 0.5 K exceeds 20 K the window is cut at 20 K and the row is flagged. ... A maximum is a texture rearrangement when the Holm-adjusted p >= 0.05 (the interval contains 0) and |dQ_k| < 0.5; results.r-observables: at four maxima above 19.5 K in series A the upper end of the +-0.5 K window was cut at 20 K; 128 of 136 maxima unresolved, their T_k uncertainty a lower bound (r-uncertainty-budgets); Holm adjustment raises P values when a grid point has more than one maximum"
  },
  {
   "id": "E-log",
   "regime": "none",
   "source": "python skills/_core/empirical/analysis_cli.py status --root . and analysis/log.jsonl",
   "quote": "plan_entries ['primary-model', 'missing-data', 'multiplicity']; G-CALIBRATION exploratory 2 and model-verification exploratory 3, warnings OUTCOME_NOT_IN_PROTOCOL; A0011-A0012 borderline_table.py outcome O1 label confirmatory plan_entry None; A0013-A0014 m0_branches.py outcome O3 label confirmatory plan_entry None"
+ },
+ {
+  "id": "E-cal",
+  "regime": "none",
+  "source": "results.r-calibration (analysis/g-calibration/compare_fortran.txt and fortran_errors.txt)",
+  "quote": "|M|(T): median fraction of points beyond k = 2 of 0.06; Cv peak: 95 % interval of the difference contained zero at all 108 points; chi peak temperature: median 0.4 K, maximum 6.2 K, not assessable against a reference uncertainty"
  }
 ]
