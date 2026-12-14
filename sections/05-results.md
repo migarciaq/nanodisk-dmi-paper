@@ -11,6 +11,12 @@
   },
   "blocks": [
     {
+      "id": "r-reference-states",
+      "requires_facts": [],
+      "requires_declarations": [],
+      "citations": "resolution"
+    },
+    {
       "id": "r-calibration",
       "requires_facts": [],
       "requires_declarations": [],
@@ -66,12 +72,34 @@ GUM clause 7.2, paraphrased. Every value comes from a registered data file, an u
 The results report; interpretation, comparison with other studies and
 implications wait for the discussion.
 
-**Extent** 900–2200 words · the calibration table, one figure per observable (its values across conditions with their expanded uncertainties as error bars, or a line over the parameter grid), one uncertainty budget table per quantity of the primary observable · at least as many figures as tables
+**Extent** 900–2200 words, plus up to 2300 words for `r-reference-states` · the calibration table, one figure per observable (its values across conditions with their expanded uncertainties as error bars, or a line over the parameter grid), one uncertainty budget table per quantity of the primary observable · at least as many figures as tables
+
+## Block `r-reference-states`
+
+The magnetic states of the reference database, described in full, before the
+results of the protocol: the database is the model's earlier set of cooling
+runs, and the protocol's runs complement it and are calibrated against it.
+Every figure of this block is drawn by a run the analysis log records from the
+database files it hashes, and the block says once that these results come from
+single cooling runs of the reference database, carry no uncertainty budget
+and are exploratory. In this order: the representative final states, one by
+one, with the texture class each belongs to (a texture class is not a
+thermodynamic phase); the map of final states over the DMI and the anisotropy
+at zero field; the map over the DMI and the external field at low anisotropy,
+naming the anisotropy of each column; the magnetization and the
+susceptibility against temperature for several anisotropies and for several
+fields; and the thermal evolution of whole cooling paths. Each texture is
+described by what the figure shows (orientation of the spins, domain walls,
+number of cores, edge twist) and by the competition among exchange,
+anisotropy, DMI and field that the description names; a value read from a
+curve is written as approximate (≈) and names the figure it is read from.
+When a map cell holds one of several cooling paths of the database, the
+caption says so.
 
 ## Block `r-calibration`
 
-The calibration results against known values come first, because every later
-value rests on them. For each reference material, standard sample or benchmark
+The calibration results against known values come first among the results of
+the protocol, because every later value of the protocol rests on them. For each reference material, standard sample or benchmark
 case: its known value with its uncertainty, the value obtained with the
 expanded uncertainty of its budget, their difference and whether it lies
 within the combined expanded uncertainty; and the calibration state of each
@@ -164,13 +192,17 @@ No paper of this line has been measured yet: the rules below carry the group's w
 ## Disqualifiers
 
 - A table of two columns or two rows whose values a plot, or the sentence, could carry.
-- A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.
+- [block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.
 - A value with no registered data file, budget or analysis-log entry behind it.
 - A calibration check against known values not reported, or a failed one left out.
 - A confirmatory claim supported by an entry the analysis log labels exploratory, or an exploratory sweep not labelled exploratory.
 - A simulated value called measured.
 - A primary observable other than the locked protocol's, or a planned observable silently left out.
-- An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.
+- [block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.
+- [block: r-reference-states] A recommendation, or an implication for the protocol's hypotheses: those belong to the discussion.
+- [block: r-reference-states] A reference-database result called confirmatory, measured or carrying an uncertainty it does not have, or one not stated once as coming from single exploratory cooling runs.
+- [block: r-reference-states] A value read from a curve that is not marked approximate or does not name its figure.
+- [block: r-reference-states] A texture class called a thermodynamic phase, or a figure with no analysis-log run behind it.
 - [block: r-sample-characterization, r-model-verification] A variant block (`r-sample-characterization`, `r-model-verification`) written in a workspace of another variant.
 
 ## Inputs

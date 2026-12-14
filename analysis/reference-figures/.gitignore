@@ -1,0 +1,6 @@
+# Regenerable from the analysis-log run that hashes them; too heavy for git.
+*
+!.gitignore
+!chosen_paths.json
+!curves_by_kan.svg
+!curves_by_hex.svg
