@@ -16,17 +16,11 @@
    "fact": "sample",
    "sentence": "Series~B crosses nine values of $K_{\\mathrm{An1}}$ with seven values of $K_{\\mathrm{DM}}$ at zero field, for 63 grid points.",
    "verdict": "supported",
-   "span": "series B (anisotropy × DMI), K_An1 ∈ {0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.45} × K_DM ∈ {0.0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00} with H_ex = 0 and K_An2 = K_AnS = 0 (63 points"
+   "span": "K_An1 ∈ {0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.45} × K_DM ∈ {0.0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00} with H_ex = 0 and K_An2 = K_AnS = 0 (63 points"
   },
   {
    "fact": "sample",
-   "sentence": "In both series the second anisotropy constant and the surface anisotropy are zero.",
-   "verdict": "supported",
-   "span": "with H_ex = 0 and K_An2 = K_AnS = 0 (63 points"
-  },
-  {
-   "fact": "sample",
-   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the locked protocol (exchange $J = 1$~meV in every run; $K_{\\mathrm{An2}} = K_{\\mathrm{AnS}} = 0$).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all.",
+   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the locked protocol (exchange $J = 1$~meV in every run).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all.",
    "verdict": "supported",
    "span": "100 independent runs per grid point over 112 grid points (11,200 runs)"
   },
@@ -40,7 +34,7 @@
    "fact": "sample",
    "sentence": "The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series.",
    "verdict": "supported",
-   "span": "reproduces the run count and grid of the existing magnetization, energy and susceptibility curves of series A and B (draft Figures 6 and 4); series A is restricted to the 49-point subset shown in Figure 6"
+   "span": "reproduces the run count and grid of the existing magnetization, energy and susceptibility curves of series A and B (draft Figures 6 and 4)"
   },
   {
    "fact": "sample",

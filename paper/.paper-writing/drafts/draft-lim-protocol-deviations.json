@@ -1,8 +1,8 @@
 {
- "latex": "The study departs from the protocol locked on 7 December 2026 through one amendment, made on 9 December 2026, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code. The amendment declares two departures from that code, a two-colour checkerboard update order and a random state and seed of its own for every run. The two revisions keep the same outcomes, sample size, primary model and multiplicity correction, so the primary observable O1 never changed. The campaign jobs were built from scripts committed after the amendment. No instrument was used past its calibration due date. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open: every peak of $\\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value. The log labels the calibration and model-verification analyses exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.\n",
+ "latex": "The study departs from its initial protocol through one amendment, made before the campaign, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code. The amendment declares two departures from that code, a two-colour checkerboard update order and a random state and seed of its own for every run. The amendment kept the outcomes, sample size, primary model and multiplicity correction, so the primary observable never changed. The campaign jobs were built after the amendment. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open: every peak of $\\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value. The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.\n",
  "bindings": [
   {
-   "sentence": "The study departs from the protocol locked on 7 December 2026 through one amendment, made on 9 December 2026, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code.",
+   "sentence": "The study departs from its initial protocol through one amendment, made before the campaign, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code.",
    "binding": "evidence:E-lock"
   },
   {
@@ -10,16 +10,12 @@
    "binding": "evidence:E-protocol"
   },
   {
-   "sentence": "The two revisions keep the same outcomes, sample size, primary model and multiplicity correction, so the primary observable O1 never changed.",
+   "sentence": "The amendment kept the outcomes, sample size, primary model and multiplicity correction, so the primary observable never changed.",
    "binding": "evidence:E-diff"
   },
   {
-   "sentence": "The campaign jobs were built from scripts committed after the amendment.",
+   "sentence": "The campaign jobs were built after the amendment.",
    "binding": "evidence:E-commit"
-  },
-  {
-   "sentence": "No instrument was used past its calibration due date.",
-   "binding": "evidence:E-inst"
   },
   {
    "sentence": "All 112 planned grid points were run in full, each with 100 runs.",
@@ -30,7 +26,7 @@
    "binding": "evidence:E-script"
   },
   {
-   "sentence": "The log labels the calibration and model-verification analyses exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.",
+   "sentence": "The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.",
    "binding": "evidence:E-log"
   }
  ]

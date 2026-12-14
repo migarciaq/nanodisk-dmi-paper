@@ -7,8 +7,8 @@
   },
   {
    "bullet": "A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
-   "verdict": "fires",
-   "span": "$T_1 = 14.4 \\pm 0.1$~K"
+   "verdict": "clear",
+   "span": ""
   },
   {
    "bullet": "A value with no registered data file, budget or analysis-log entry behind it.",

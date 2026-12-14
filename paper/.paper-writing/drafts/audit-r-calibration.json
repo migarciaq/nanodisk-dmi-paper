@@ -7,8 +7,8 @@
   },
   {
    "bullet": "A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
-   "verdict": "undecidable",
-   "span": "The block reports summary statistics of engine-to-reference differences across grid points (medians, maxima, a weighted chi-square statistic); no GUM budget exists for these comparison statistics in study/uncertainty/, so whether the bullet requires an expanded uncertainty for them cannot be resolved from the records."
+   "verdict": "clear",
+   "span": ""
   },
   {
    "bullet": "A value with no registered data file, budget or analysis-log entry behind it.",

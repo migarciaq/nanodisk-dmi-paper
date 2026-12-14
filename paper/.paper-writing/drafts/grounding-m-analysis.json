@@ -3,8 +3,8 @@
   {
    "fact": "analysis-plan",
    "sentence": "The analysis follows the primary model of the locked protocol.",
-   "verdict": "undecidable",
-   "span": ""
+   "verdict": "supported",
+   "span": "**Primary model:** for each χ(T) maximum k at each grid point"
   },
   {
    "fact": "analysis-plan",

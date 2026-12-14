@@ -35,3 +35,22 @@
 {"timestamp": "2026-12-11T22:51:58.700719+00:00", "block_id": "abstract.abs-methods", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T22:51:59.415608+00:00", "block_id": "abstract.abs-conclusions", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-11T22:52:27.542520+00:00", "block_id": "abstract.abs-results", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-12T13:17:55.337881+00:00", "block_id": "back-matter.bm-ai-use-declaration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-12T14:25:00.565705+00:00", "block_id": "methods.m-design", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-12T14:25:01.254960+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:07.257888+00:00", "block_id": "methods.m-design", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:07.896029+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:08.544866+00:00", "block_id": "methods.m-uncertainty", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:09.165657+00:00", "block_id": "methods.m-calibration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:09.791864+00:00", "block_id": "results.r-calibration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:10.415954+00:00", "block_id": "results.r-model-verification", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:12.623660+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:13.326968+00:00", "block_id": "results.r-uncertainty-budgets", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:14.043271+00:00", "block_id": "discussion.d-key-results", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:14.698211+00:00", "block_id": "introduction.intro-objectives", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:15.519054+00:00", "block_id": "limitations.lim-protocol-deviations", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:03:37.253526+00:00", "block_id": "methods.m-protocol", "status": "measured", "subjects": 6, "decided": 5, "undecidable": 1, "downgraded": 0}
+{"timestamp": "2026-12-14T16:03:38.399515+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 5, "decided": 5, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-14T16:03:40.348786+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 6, "decided": 6, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-14T16:03:41.443775+00:00", "block_id": "methods.m-replicates-grid", "status": "measured", "subjects": 7, "decided": 7, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-14T16:04:02.831898+00:00", "block_id": "results.r-parameter-sweeps", "status": "unmeasured", "subjects": 0}

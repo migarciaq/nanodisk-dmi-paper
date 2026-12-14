@@ -7,8 +7,8 @@
   },
   {
    "bullet": "A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
-   "verdict": "fires",
-   "span": "Grid point & $T_k$ (K) & $\\Delta Q_k$ & 95\\,\\% interval & Holm $p$"
+   "verdict": "clear",
+   "span": ""
   },
   {
    "bullet": "A value with no registered data file, budget or analysis-log entry behind it.",
