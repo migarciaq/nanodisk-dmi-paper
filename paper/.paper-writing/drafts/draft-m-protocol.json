@@ -1,20 +1,16 @@
 {
- "latex": "We ran the study under a written simulation protocol that fixed the research question, the outcomes, the parameter grid, the number of runs and the analysis plan before the campaign. One amendment, made before any run of the campaign, replaced the initial version of the protocol, and every analysis of this paper follows the amended protocol.\n\nThe amendment moved the runs from the earlier CPU Fortran code to the GPU engine spin-colour-kernel 1.5.1, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. It set the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The amendment also declared the two differences of the engine from the Fortran code, namely a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. It further fixed the computation of the interior charge $Q$: one Berg-L\\\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends. The research question, the three outcomes, the eligibility rule, the number of runs, the primary model, the handling of incomplete runs and the multiplicity correction are identical in both revisions.\n\nThe jobs of the GPU campaign were built after the amendment, so every run of the study was produced under the amended protocol. The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.\n",
+ "latex": "The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.\n\nThe runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. The protocol also fixes the computation of the interior charge $Q$: one Berg-L\\\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.\n\nThe run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.\n",
  "bindings": [
   {
-   "sentence": "We ran the study under a written simulation protocol that fixed the research question, the outcomes, the parameter grid, the number of runs and the analysis plan before the campaign.",
+   "sentence": "The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.",
    "binding": "evidence:E-lock"
   },
   {
-   "sentence": "One amendment, made before any run of the campaign, replaced the initial version of the protocol, and every analysis of this paper follows the amended protocol.",
-   "binding": "evidence:E-lock"
-  },
-  {
-   "sentence": "The amendment moved the runs from the earlier CPU Fortran code to the GPU engine spin-colour-kernel 1.5.1, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days.",
+   "sentence": "The runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days.",
    "binding": "fact:protocol"
   },
   {
-   "sentence": "It set the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001.",
+   "sentence": "The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001.",
    "binding": "fact:protocol"
   },
   {
@@ -22,20 +18,12 @@
    "binding": "fact:protocol"
   },
   {
-   "sentence": "The amendment also declared the two differences of the engine from the Fortran code, namely a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run.",
+   "sentence": "The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run.",
    "binding": "fact:protocol"
   },
   {
-   "sentence": "It further fixed the computation of the interior charge $Q$: one Berg-L\\\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.",
+   "sentence": "The protocol also fixes the computation of the interior charge $Q$: one Berg-L\\\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.",
    "binding": "fact:protocol"
-  },
-  {
-   "sentence": "The research question, the three outcomes, the eligibility rule, the number of runs, the primary model, the handling of incomplete runs and the multiplicity correction are identical in both revisions.",
-   "binding": "evidence:E-diff"
-  },
-  {
-   "sentence": "The jobs of the GPU campaign were built after the amendment, so every run of the study was produced under the amended protocol.",
-   "binding": "evidence:E-commit"
   },
   {
    "sentence": "The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.",

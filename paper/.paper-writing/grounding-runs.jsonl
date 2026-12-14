@@ -54,3 +54,17 @@
 {"timestamp": "2026-12-14T16:03:40.348786+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 6, "decided": 6, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-14T16:03:41.443775+00:00", "block_id": "methods.m-replicates-grid", "status": "measured", "subjects": 7, "decided": 7, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-14T16:04:02.831898+00:00", "block_id": "results.r-parameter-sweeps", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:20.117724+00:00", "block_id": "methods.m-design", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:20.823216+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:21.984624+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 5, "decided": 5, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-14T16:39:23.839360+00:00", "block_id": "methods.m-protocol", "status": "measured", "subjects": 6, "decided": 6, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-14T16:39:25.158832+00:00", "block_id": "methods.m-replicates-grid", "status": "measured", "subjects": 7, "decided": 6, "undecidable": 1, "downgraded": 0}
+{"timestamp": "2026-12-14T16:39:26.343101+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 6, "decided": 6, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-14T16:39:28.126839+00:00", "block_id": "results.r-model-verification", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:29.168370+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:29.829745+00:00", "block_id": "results.r-parameter-sweeps", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:30.448160+00:00", "block_id": "results.r-uncertainty-budgets", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:31.099071+00:00", "block_id": "introduction.intro-objectives", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:31.851003+00:00", "block_id": "discussion.d-validity-range", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:32.507560+00:00", "block_id": "conclusions.concl-answers", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-14T16:39:33.122661+00:00", "block_id": "abstract.abs-methods", "status": "unmeasured", "subjects": 0}

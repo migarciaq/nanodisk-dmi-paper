@@ -2,9 +2,9 @@
  "support": [
   {
    "fact": "outcomes",
-   "sentence": "The locked protocol names three outcomes: a primary observable and two secondary ones.",
+   "sentence": "The protocol names three outcomes: a primary observable and two secondary ones.",
    "verdict": "supported",
-   "span": "**Secondary outcome:** O2 -- number and temperatures of the maxima of χ(T); time point: full cooling curve 20 K to 0.1 K\n**Secondary outcome:** O3"
+   "span": "**Secondary outcome:** O3 -- magnetization M0 = M(T = 0.1 K) normalized to saturation; time point: 0.1 K"
   },
   {
    "fact": "outcomes",

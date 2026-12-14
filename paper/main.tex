@@ -23,8 +23,8 @@
 %% paper-writing block abstract.abs-background-objectives begin sha256=4fb2f63634eed5d7b53aa03c3ac630c7e57648355fdaa113cdc23b58da15c076
 Magnetic skyrmions in multilayers are studied for memory and computing devices, but it is unknown whether a maximum of the susceptibility during cooling marks a change of topology. We asked whether the interior topological charge of a five-layer nanodisk changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.
 %% paper-writing block abstract.abs-background-objectives end
-%% paper-writing block abstract.abs-methods begin sha256=246da52a0e00ef56443a80b4d67dcafb93031d5ac1b816aab5074a2da178cc01
-We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a locked protocol. The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.
+%% paper-writing block abstract.abs-methods begin sha256=d87861a59807973b503e1531b0acc0094404717ce0834534de906e8e72d06a66
+We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a fixed protocol. The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.
 %% paper-writing block abstract.abs-methods end
 %% paper-writing block abstract.abs-results begin sha256=f717f9eb390559bbc4130bdc5aaecbc5d4a1b3e90f5d5a66ab3726a06033f109
 Of 136 susceptibility maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, with dimensionless charge changes from $-1.34$ (95\,\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91). None of the 13 occurred at the eight maxima located within $\pm 0.2$~K in 95\,\% of resamples.
@@ -47,21 +47,21 @@ The closest studies each simulate part of this problem. The three-dimensional He
 
 These studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.
 %% paper-writing block introduction.intro-evidence-gap end
-%% paper-writing block introduction.intro-objectives begin sha256=b4633654b18beac840451a4c703212160e544c938029492adcd907cdc51cad4b
-We set out to answer the research question of the locked protocol: in a confined five-layer cylindrical nanodisk with Dzyaloshinskii--Moriya interaction, a cubic anisotropy restricted to interior sites and a fixed exchange coupling $J = 1$~meV, does the interior topological charge change across the maxima of $\chi(T)$ during cooling from 20~K to 0.1~K, as a phase transition would require, or does it stay constant, as a rearrangement of the texture predicts? The primary observable is the change of the interior Berg--L\"uscher topological charge across each maximum of $\chi(T)$, with the charge taken at sites no farther than $R - 3$ from the disk axis and averaged over the layers and the runs. The secondary observables are the number and temperatures of the maxima of $\chi(T)$ over the whole cooling curve and the magnetization at 0.1~K normalized to saturation. The two outcomes of the research question, a change of the charge or a constant charge at each maximum, were set down in the protocol before any run of the GPU campaign, and the protocol states no other hypothesis.
+%% paper-writing block introduction.intro-objectives begin sha256=cd0059a3697c7141a5ee40434853e749995c6c17904c23937475b401aca2bc3b
+We set out to answer the research question of the study protocol: in a confined five-layer cylindrical nanodisk with Dzyaloshinskii--Moriya interaction, a cubic anisotropy restricted to interior sites and a fixed exchange coupling $J = 1$~meV, does the interior topological charge change across the maxima of $\chi(T)$ during cooling from 20~K to 0.1~K, as a phase transition would require, or does it stay constant, as a rearrangement of the texture predicts? The primary observable is the change of the interior Berg--L\"uscher topological charge across each maximum of $\chi(T)$, with the charge taken at sites no farther than $R - 3$ from the disk axis and averaged over the layers and the runs. The secondary observables are the number and temperatures of the maxima of $\chi(T)$ over the whole cooling curve and the magnetization at 0.1~K normalized to saturation. The two outcomes of the research question, a change of the charge or a constant charge at each maximum, were set down in the protocol before any run of the GPU campaign, and the protocol states no other hypothesis.
 %% paper-writing block introduction.intro-objectives end
 %% paper-writing block introduction.intro-skeleton begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block introduction.intro-skeleton end
 
 \section{Methods}\label{sec:methods}
-%% paper-writing block methods.m-design begin sha256=f7c8eaa785887917d790a895723c2dcc98d115a4ae7b992a1d590b593dd91832
-The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\mathrm{ex}}$, the DMI constant $K_{\mathrm{DM}}$ and the cubic anisotropy $K_{\mathrm{An1}}$, all in meV and crossed in the two series of Table~\ref{tab:grid}, whose values are set by the locked protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, the field along $+z$ ($\gamma = 90^\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.
+%% paper-writing block methods.m-design begin sha256=8e111adcdbd2a60f4d94ba8cc48488f91ed79d8ab8ff8ff4bbc60b2530284816
+The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\mathrm{ex}}$, the DMI constant $K_{\mathrm{DM}}$ and the cubic anisotropy $K_{\mathrm{An1}}$, all in meV and crossed in the two series of Table~\ref{tab:grid}, whose values are set by the study protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, the field along $+z$ ($\gamma = 90^\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.
 
-The updates follow the Metropolis method~\cite{metropolis1953}, which accepts a trial move that lowers the energy and accepts one that raises it by $\Delta E$ with probability $\exp(-\Delta E/k_{\mathrm{B}}T)$. A trial move draws a new direction for one spin uniformly on the unit sphere, as in the Fortran code of the earlier database. The protocol amendment declares two departures from that code: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed. The same amendment sets the 3,380 sweeps per temperature to equal, in single-spin update attempts, the 10,000 Monte Carlo steps of 2,205 attempts each of the Fortran runs, whose averages start at step 5,001.
+The updates follow the Metropolis method~\cite{metropolis1953}, which accepts a trial move that lowers the energy and accepts one that raises it by $\Delta E$ with probability $\exp(-\Delta E/k_{\mathrm{B}}T)$. A trial move draws a new direction for one spin uniformly on the unit sphere, as in the Fortran code of the earlier database. The engine departs from that code in two respects: the sites are visited in a two-colour checkerboard order instead of being chosen at random, and every run of a grid point starts from its own random state with its own seed. The protocol sets the 3,380 sweeps per temperature to equal, in single-spin update attempts, the 10,000 Monte Carlo steps of 2,205 attempts each of the Fortran runs, whose averages start at step 5,001.
 
-The runs were executed with the GPU engine spin-colour-kernel 1.5.1 in six Kaggle notebook jobs, each on two NVIDIA Tesla T4 GPUs. Each job ran for 8.0 to 8.8~h. The simulation-campaign and analysis code was written and run with the assistance of AI tools (Claude) under the authors' direction. Its output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded with checksums of its code, inputs and outputs in an analysis record deposited with the data, and the convergence analyses check their own totals against the results of the full set of runs.
+The code ran with the GPU engine spin-colour-kernel 1.5.1 on the Kaggle platform, with two NVIDIA Tesla T4 GPUs per job, for a total of 50.7~h of computation. The simulation-campaign and analysis code was written and run with the assistance of AI tools (Claude) under the authors' direction. Its output was checked against the Fortran reference curves before any outcome was analysed, every analysis run is recorded with checksums of its code, inputs and outputs in an analysis record deposited with the data, and the convergence analyses check their own totals against the results of the full set of runs.
 %% paper-writing block methods.m-design end
-%% paper-writing block methods.m-model-definition begin sha256=f683be59829522a3014f2b3aaba902cb8a34cc97a411dfb882515a5e47d9e427
+%% paper-writing block methods.m-model-definition begin sha256=982f7920ff24c23b05a768c48390de0cd52903a801cb1db36d98c105a62dc012
 The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers, which leaves 6,525 sites. There is no periodic boundary in any direction, so the lateral edge and the top and bottom layers are free surfaces. The Hamiltonian is
 \begin{equation}
 \begin{split}
@@ -72,30 +72,30 @@ The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit leng
 \end{split}
 \label{eq:hamiltonian}
 \end{equation}
-where the exchange sum runs over the six nearest neighbours within and between layers, and the DMI sum over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and is zero on the surface, so a positive $K_{\mathrm{An1}}$ favours the cube axes. The field points along $+z$, normal to the layers ($\gamma = 90^\circ$). The exchange coupling is $J = 1$~meV, and $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ are given in meV at the grid values of Table~\ref{tab:grid}; all of them are model settings fixed by the locked protocol to reproduce the Hamiltonian of the earlier Fortran database, not values measured on or fitted to a material. Temperatures are in kelvin, with the Boltzmann constant set to $k_{\mathrm{B}} = 0.086173404$~meV\,K$^{-1}$ in the run configuration of the engine.
+where the exchange sum runs over the six nearest neighbours within and between layers, and the DMI sum over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and favours the cube axes. The field points along $+z$, normal to the layers ($\gamma = 90^\circ$). The exchange coupling is $J = 1$~meV, and $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ are given in meV at the grid values of Table~\ref{tab:grid}; all of them are model settings fixed by the protocol to reproduce the Hamiltonian of the earlier Fortran database, not values measured on or fitted to a material. Temperatures are in kelvin, with the Boltzmann constant set to $k_{\mathrm{B}} = 0.086173404$~meV\,K$^{-1}$ in the run configuration of the engine.
 
 The model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, the same release at every grid point. The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K. The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results. That study is exploratory, since the protocol does not plan it. No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.
 %% paper-writing block methods.m-model-definition end
-%% paper-writing block methods.m-protocol begin sha256=bd7d8bb0a6d1e0a2fa9734b1195758d0350c675c48f87fe5f755ff9d18819472
-We ran the study under a written simulation protocol that fixed the research question, the outcomes, the parameter grid, the number of runs and the analysis plan before the campaign. One amendment, made before any run of the campaign, replaced the initial version of the protocol, and every analysis of this paper follows the amended protocol.
+%% paper-writing block methods.m-protocol begin sha256=57504b6f2c030315374c2aa0e463838d87565f1fadcb9079d9854603817f3862
+The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
 
-The amendment moved the runs from the earlier CPU Fortran code to the GPU engine spin-colour-kernel 1.5.1, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. It set the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The amendment also declared the two differences of the engine from the Fortran code, namely a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. It further fixed the computation of the interior charge $Q$: one Berg-L\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends. The research question, the three outcomes, the eligibility rule, the number of runs, the primary model, the handling of incomplete runs and the multiplicity correction are identical in both revisions.
+The runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. The protocol also fixes the computation of the interior charge $Q$: one Berg-L\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.
 
-The jobs of the GPU campaign were built after the amendment, so every run of the study was produced under the amended protocol. The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.
+The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.
 %% paper-writing block methods.m-protocol end
-%% paper-writing block methods.m-observables begin sha256=42ce6fd2a724d92a20c0d340ca3887466b7a2b96b8eeeccf1efa44bbfe892eb8
-The locked protocol names three outcomes: a primary observable and two secondary ones. The primary observable is the interior topological charge $Q$ of Berg and L\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs. It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\chi(T)$. For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products. The sum divided by $4\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.
+%% paper-writing block methods.m-observables begin sha256=bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08
+The protocol names three outcomes: a primary observable and two secondary ones. The primary observable is the interior topological charge $Q$ of Berg and L\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs. It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\chi(T)$. For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products. The sum divided by $4\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.
 
 The first secondary observable is the number of maxima of $\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin. We computed $\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\langle M^2\rangle - \langle |M|\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports. Only the positions of its maxima enter this observable, so $\chi$ is given in arbitrary units.
 
-The second secondary observable is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\mathrm{K})$, normalized to saturation and therefore dimensionless. For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point give its $M_0$. The outcomes are the same before and after the amendment of the protocol, and no observable was added after the protocol was fixed.
+The second secondary observable is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\mathrm{K})$, normalized to saturation and therefore dimensionless. For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point give its $M_0$. No observable was added after the protocol was fixed.
 %% paper-writing block methods.m-observables end
-%% paper-writing block methods.m-replicates-grid begin sha256=37897552ea1d75c62912cc1150e264c6836eb55fb58f3022a202e397c9f5c0ab
-The parameter space of the study is spanned by two series of the locked protocol, each crossing the DMI constant $K_{\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\ref{tab:grid}). Series~A crosses seven values of the field $H_{\mathrm{ex}}$ with seven values of $K_{\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\mathrm{An1}} = 0.05$~meV, for 49 grid points. Series~B crosses nine values of $K_{\mathrm{An1}}$ with seven values of $K_{\mathrm{DM}}$ at zero field, for 63 grid points.
+%% paper-writing block methods.m-replicates-grid begin sha256=7fd8bdb6d1cb5d12dc57e5d9c7a4c43072f0ccfffc8e15cae4a80626e6592c9a
+The parameter space of the study is spanned by two series of the study protocol, each crossing the DMI constant $K_{\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\ref{tab:grid}). Series~A crosses seven values of the field $H_{\mathrm{ex}}$ with seven values of $K_{\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\mathrm{An1}} = 0.05$~meV, for 49 grid points. Series~B crosses nine values of $K_{\mathrm{An1}}$ with seven values of $K_{\mathrm{DM}}$ at zero field, for 63 grid points.
 
 \begin{table}[t]
 \centering
-\caption{Parameter grid of the locked protocol (exchange $J = 1$~meV in every run).}
+\caption{Parameter grid of the study protocol (exchange $J = 1$~meV in every run).}
 \label{tab:grid}
 \footnotesize
 \begin{tabular}{lll}
@@ -124,8 +124,8 @@ For the low-temperature magnetization the measurement model is direct: $M_0$ at 
 
 For the maxima of $\chi(T)$ the measurand is the temperature $T_k$ of each maximum of $\chi(T)$, with the model $T_k = T_{\mathrm{peak}} + \delta_{\mathrm{res}}$. The type A component is the standard deviation of the peak temperature over the 10,000 bootstrap resamples of whole runs used to locate the maxima, with $n - 1 = 99$ degrees of freedom. The type B component is the 0.1~K resolution of the temperature axis divided by $2\sqrt{3}$, that is 0.0289~K, with infinite degrees of freedom. The two are combined in quadrature, the effective degrees of freedom follow from the Welch--Satterthwaite formula, and the expanded uncertainty uses the Student $t$ factor for 95\,\% confidence at those degrees of freedom, which ranges from 1.964 to 1.983 over the 136 maxima. The type A component counts only the resamples that place a peak within $\pm 0.2$~K of the maximum. For the 128 maxima found in fewer than 95\,\% of the resamples it is conditional on detection and underestimates the scatter, and each budget row carries a flag that says so.
 %% paper-writing block methods.m-uncertainty end
-%% paper-writing block methods.m-analysis begin sha256=8b4cfc7113e4bad96e70b62e9ba17aac524c17d315036246aae1164b1d3d53e8
-The analysis follows the primary model of the locked protocol. For every maximum $k$ of $\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\Delta Q_k = \langle Q\rangle(T_k - 0.5~\mathrm{K}) - \langle Q\rangle(T_k + 0.5~\mathrm{K})$, the average taken over the runs of that point, and its 95\,\% confidence interval is obtained by bootstrap over the runs. A maximum counts as a texture rearrangement when that interval includes zero and $|\Delta Q_k| < 0.5$; otherwise it counts as a topological change. The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure. Only runs that finish the whole cooling schedule are used, and a grid point enters the $\Delta Q_k$ analysis when its $\chi(T)$ has at least one maximum between 0.1 and 20~K. A run that does not finish is repeated with a new seed.
+%% paper-writing block methods.m-analysis begin sha256=e7951b383c91753c4da3cdbb525763d0f394b72d1ac4f57acbf488a1c95575af
+The analysis follows the primary model of the protocol. For every maximum $k$ of $\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\Delta Q_k = \langle Q\rangle(T_k - 0.5~\mathrm{K}) - \langle Q\rangle(T_k + 0.5~\mathrm{K})$, the average taken over the runs of that point, and its 95\,\% confidence interval is obtained by bootstrap over the runs. A maximum counts as a texture rearrangement when that interval includes zero and $|\Delta Q_k| < 0.5$; otherwise it counts as a topological change. The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure. Only runs that finish the whole cooling schedule are used, and a grid point enters the $\Delta Q_k$ analysis when its $\chi(T)$ has at least one maximum between 0.1 and 20~K. A run that does not finish is repeated with a new seed.
 
 The bootstrap of Efron~\cite{efron1979} estimates the sampling distribution of a statistic from the observed data alone. Here each of the $B = 10{,}000$ resamples draws whole runs with replacement, with the fixed seed 20261210, so that the two temperatures of one run stay paired. The maxima are the peaks of the run-mean $\chi(T)$, and a maximum is called resolved when a peak lies within $\pm 0.2$~K of it in at least 95\,\% of the resamples. For each maximum the two-sided bootstrap P value of $\Delta Q_k = 0$ is computed, and the P values of the maxima of one grid point are adjusted together. Holm's step-down procedure~\cite{aickin1996} orders the P values and compares the $i$-th smallest of $n$ with $\alpha/(n - i + 1)$. A maximum is classified as a texture rearrangement when its Holm-adjusted P value is at least $\alpha = 0.05$ and $|\Delta Q_k| < 0.5$. The protocol states the rule through the interval and asks separately for the Holm correction; the script joins the two by applying the interval condition to the Holm-adjusted P value. At a grid point with a single maximum the adjusted and unadjusted P values are equal, and a two-sided P value of at least 0.05 then means, up to the resolution of the resamples, that the 2.5th and 97.5th percentiles of the bootstrap distribution enclose zero; at a point with several maxima the adjustment makes the classification as a texture rearrangement less strict than the unadjusted interval would. Two choices that the protocol leaves open are fixed in the analysis script: every peak is tested, with its resolved flag reported beside it, and when $T_k + 0.5$~K exceeds 20~K the window is cut at 20~K and the maximum is flagged.
 
@@ -154,8 +154,8 @@ $T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty)
 \end{tabular}
 \end{table}
 %% paper-writing block results.r-calibration end
-%% paper-writing block results.r-model-verification begin sha256=86fd0ce2c7bdd0984196a69e939600dabb76c20e41511173aa4f9845b51cd9a9
-The campaign achieved the full grid of the locked protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run of every point is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run in the campaign output is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1, with a distinct seed per grid point and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code, through the uncertainties of both engines, is reported above (Table~\ref{tab:calibration}).
+%% paper-writing block results.r-model-verification begin sha256=f8bd5385be81515cfde9239c1397e3950292d6fe891dbd714c1cfcc760a5467f
+The campaign achieved the full grid of the protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run of every point is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run in the campaign output is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1, with a distinct seed per grid point and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code, through the uncertainties of both engines, is reported above (Table~\ref{tab:calibration}).
 
 Convergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\chi(T)$ and the class of $\Delta Q_k$ at every maximum of the full analysis with the decision rule of the protocol (Table~\ref{tab:convergence}). These analyses are exploratory, and the statistics below are descriptive, with no uncertainty budget.
 
@@ -180,8 +180,8 @@ Texture rearrangements turned topological & 324 of 2460 & 133 of 2460 \\
 
 For $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling without replacement from the 100 runs. Of the 160 subset comparisons at the eight resolved maxima of $\chi(T)$, a subset maximum lay within 0.2~K at 153 with 25 runs and at 159 with 50, and the largest distance was 0.8~K and 0.3~K. At the unresolved maxima a subset maximum lay within 1~K at 1808 of 2560 comparisons with 25 runs and at 2062 with 50. For the change of the interior charge, the 13 topological changes stayed topological at 179 of 260 comparisons with 25 runs and at 193 with 50, while texture rearrangements became topological at 324 of 2460 comparisons with 25 runs and at 133 with 50.
 %% paper-writing block results.r-model-verification end
-%% paper-writing block results.r-observables begin sha256=ca56bfcfab037f7baeee1c5ef58802b6b07f8a5166e75de57011663e0e52bcd1
-We report the outcomes of the locked protocol in its order, beginning with the primary observable. All values in this subsection come from the confirmatory analyses of the protocol. The primary observable $\Delta Q_k$, the change of the run-averaged interior topological charge across the maximum $k$ of $\chi(T)$, was computed at the 136 maxima found at 101 of the 112 grid points, each with its 95\,\% bootstrap confidence interval over runs from 10\,000 resamples. By the decision rule of the protocol, 123 maxima were classified as texture rearrangements and 13 as topological changes (Fig.~\ref{fig:delta-q-map}). For the texture rearrangements, the median of $|\Delta Q_k|$ was 0.068 and the largest value was 0.46. All 13 topological changes had a confidence interval that excluded zero, and 11 of them also had $|\Delta Q_k| \geq 0.5$. Ten of them lay in series~A and three in series~B, and six lay at $K_{\mathrm{DM}} = 1$. Their values ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$, $K_{\mathrm{DM}} = 1$ to $+0.56$ (0.21 to 0.91) at $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 1$. The smallest topological change, $\Delta Q_k = -0.09$ (95\,\% interval $-0.17$ to $-0.01$), occurred in series~B at $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$. None of the 13 topological changes occurred at a resolved maximum. At four maxima above 19.5~K in series~A, the upper end of the window of $\pm 0.5$~K was cut at the starting temperature of 20~K.
+%% paper-writing block results.r-observables begin sha256=72cca849d177a2c8d69f9b0bfc38c7163cc66e89b0c93e2b90f555a1890a3835
+We report the outcomes of the protocol in its order, beginning with the primary observable. All values in this subsection come from the confirmatory analyses of the protocol. The primary observable $\Delta Q_k$, the change of the run-averaged interior topological charge across the maximum $k$ of $\chi(T)$, was computed at the 136 maxima found at 101 of the 112 grid points, each with its 95\,\% bootstrap confidence interval over runs from 10\,000 resamples. By the decision rule of the protocol, 123 maxima were classified as texture rearrangements and 13 as topological changes (Fig.~\ref{fig:delta-q-map}). For the texture rearrangements, the median of $|\Delta Q_k|$ was 0.068 and the largest value was 0.46. All 13 topological changes had a confidence interval that excluded zero, and 11 of them also had $|\Delta Q_k| \geq 0.5$. Ten of them lay in series~A and three in series~B, and six lay at $K_{\mathrm{DM}} = 1$. Their values ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$, $K_{\mathrm{DM}} = 1$ to $+0.56$ (0.21 to 0.91) at $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 1$. The smallest topological change, $\Delta Q_k = -0.09$ (95\,\% interval $-0.17$ to $-0.01$), occurred in series~B at $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$. None of the 13 topological changes occurred at a resolved maximum. At four maxima above 19.5~K in series~A, the upper end of the window of $\pm 0.5$~K was cut at the starting temperature of 20~K.
 
 \begin{figure}[t]
 \centering
@@ -208,8 +208,8 @@ The second secondary observable is the low-temperature magnetization $M_0 = |M|(
 \label{fig:m0-dmi}
 \end{figure}
 %% paper-writing block results.r-observables end
-%% paper-writing block results.r-uncertainty-budgets begin sha256=abf339845466e8ef424ee070f133e112e86d562856d024cc70f7f4d4d978eee0
-The primary observable, the change $\Delta Q_k$ of the interior topological charge across each maximum of $\chi(T)$, carries the 95\,\% bootstrap confidence interval over runs that the locked analysis plan prescribes, and no GUM budget was computed for it. The two secondary quantities with GUM budgets are the low-temperature magnetization $M_0$ and the temperature $T_k$ of each maximum of $\chi(T)$. Tables~\ref{tab:budget-m0} and~\ref{tab:budget-tk} give the budget of each at the grid point $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$.
+%% paper-writing block results.r-uncertainty-budgets begin sha256=da125998b6196a88321cf1ad18a5b224999f4f43e8c24205975aaddbc9a05faa
+The primary observable, the change $\Delta Q_k$ of the interior topological charge across each maximum of $\chi(T)$, carries the 95\,\% bootstrap confidence interval over runs that the analysis plan prescribes, and no GUM budget was computed for it. The two secondary quantities with GUM budgets are the low-temperature magnetization $M_0$ and the temperature $T_k$ of each maximum of $\chi(T)$. Tables~\ref{tab:budget-m0} and~\ref{tab:budget-tk} give the budget of each at the grid point $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$.
 
 For $M_0$, the model is the mean of the 100 run values, with a type~A repeatability component and a type~B component from the magnetization resolution of the engine. At this point $M_0 = 0.997595 \pm 0.000010$ (expanded uncertainty, $k = 1.98$, 95\,\% level, dimensionless). Across the 112 grid points the expanded uncertainty of $M_0$ ranged from $7.4\times10^{-6}$ to 0.021, with a median of $7.5\times10^{-4}$, and the repeatability component dominated at every point.
 
@@ -249,8 +249,8 @@ Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
 \end{tabular}
 \end{table}
 %% paper-writing block results.r-uncertainty-budgets end
-%% paper-writing block results.r-parameter-sweeps begin sha256=35e8ddf96ea50bb8bf80edfa2709bab603c842993d07c1fb236c942325d9b7ae
-The parameter sweep of the study is the grid of the locked protocol: 49 points of series~A over $H_{\mathrm{ex}}$ and $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0.05$, and 63 points of series~B over $K_{\mathrm{An1}}$ and $K_{\mathrm{DM}}$ at $H_{\mathrm{ex}} = 0$. The confirmatory analyses of the locked analysis plan ran over this grid, and their results are those reported above for the three observables. Apart from the comparison with the reference curves and the model-verification analyses, which are exploratory, every analysis belongs to one of the three outcomes of the protocol. Two further analyses concern outcomes that the protocol pre-specifies, but neither is part of its analysis plan, so we report them as descriptive and draw no confirmatory claim from them.
+%% paper-writing block results.r-parameter-sweeps begin sha256=353a81abaa47c4982e7f2ba9ebd3f8e87b21b71447bacfec07cf27cd8a785eed
+The parameter sweep of the study is the grid of the protocol: 49 points of series~A over $H_{\mathrm{ex}}$ and $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0.05$, and 63 points of series~B over $K_{\mathrm{An1}}$ and $K_{\mathrm{DM}}$ at $H_{\mathrm{ex}} = 0$. The confirmatory analyses of the analysis plan ran over this grid, and their results are those reported above for the three observables. Apart from the comparison with the reference curves and the model-verification analyses, which are exploratory, every analysis belongs to one of the three outcomes of the protocol. Two further analyses concern outcomes that the protocol pre-specifies, but neither is part of its analysis plan, so we report them as descriptive and draw no confirmatory claim from them.
 
 The first lists the maxima classified as texture rearrangements that lie close to the decision rule, with $|\Delta Q_k| \geq 0.3$ or a Holm-adjusted $p < 0.1$ (Table~\ref{tab:borderline}). Ten maxima met either condition, seven in series~A and three in series~B, and every one of them had a 95\,\% bootstrap interval that contained zero. Two of them lay above 19.5~K, where the window of the primary model was cut at 20~K.
 
@@ -298,8 +298,8 @@ The studies named in the introduction report no value that can be set against ou
 
 Alternatives to a genuinely constant charge remain. The window of $\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K. Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.
 %% paper-writing block discussion.d-interpretation end
-%% paper-writing block discussion.d-validity-range begin sha256=6a58e47b61895ac2c2d77f0cdf76ee7a67f22148fc8278b4b4f0cf3ee4b3bd7c
-The results hold for the model and the grid of the locked protocol: a classical Heisenberg disk of input radius 20.3 lattice units over five layers with open boundaries, $J = 1$~meV, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$, and $K_{\mathrm{An1}}$ from 0 to 0.45~meV on interior sites, cooled from 20~K to 0.1~K in steps of 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect of field and anisotropy away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, and every run used the same disk and the same cooling schedule. A statement about another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is therefore an extrapolation, and Monte Carlo studies of nanodots show that the dot size alone can change which confined textures appear~\cite{nanodots2024}.
+%% paper-writing block discussion.d-validity-range begin sha256=54d8e330c8634d51a0231deac7eb467944bda8a5d72e6a3c77dd68d87ebc9067
+The results hold for the model and the grid of the protocol: a classical Heisenberg disk of input radius 20.3 lattice units over five layers with open boundaries, $J = 1$~meV, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$, and $K_{\mathrm{An1}}$ from 0 to 0.45~meV on interior sites, cooled from 20~K to 0.1~K in steps of 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect of field and anisotropy away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, and every run used the same disk and the same cooling schedule. A statement about another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is therefore an extrapolation, and Monte Carlo studies of nanodots show that the dot size alone can change which confined textures appear~\cite{nanodots2024}.
 %% paper-writing block discussion.d-validity-range end
 %% paper-writing block discussion.d-implications begin sha256=7907a73cd2c704be43ec1030f337b6b43f9c7e10c7e018fe7150123f9989e43b
 In this disk most maxima of $\chi(T)$, 123 of the 136, came with no change of the interior topological charge beyond the decision rule, so a susceptibility maximum alone does not mark a topological transition here, and a study that uses the maxima of $\chi(T)$ as phase boundaries in a confined nanodisk should test the charge across them. The 13 topological changes occurred at unresolved maxima, six of them at $K_{\mathrm{DM}} = 1$, and in the exploratory convergence study with 50 of the 100 runs only 193 of their 260 subset classifications stayed topological, so a firm map of where the topology changes would need more runs per point at large DMI than the 100 used here. At six points of series~B with $K_{\mathrm{DM}} = 0.10$ the run values of $M_0$ split into two branches, a descriptive finding that suggests reporting branch statistics next to run means where cooling ends in more than one state. Finally, in the exploratory comparison at 108 of the 112 grid points, the magnetization curves of the two engines differed by more than two combined standard errors at a median of 0.06 of the temperature points, and the 95\,\% interval of the difference in specific-heat peak temperature contained zero at every point, with the reference uncertainties estimated from the residual noise of the Fortran curves; this supports the use of the GPU engine for these two observables of this model, while for the peak temperatures of $\chi(T)$ no such agreement was shown.
@@ -314,8 +314,8 @@ The study departs from its initial protocol through one amendment, made before t
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
-%% paper-writing block conclusions.concl-answers begin sha256=1e51c04e24487be79bebbf1d91cf0851048c86798b39848337a5501d2461ae65
-For the disk and the grid of the locked protocol, the interior topological charge stayed constant across most maxima of $\chi(T)$: 123 of the 136 maxima were texture rearrangements and 13 were topological changes, the largest in magnitude being $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$~meV and $K_{\mathrm{DM}} = 1$~meV. The grid points showed up to four maxima of $\chi(T)$ between 2.7~K and 19.8~K, eight of them resolved, such as $T_1 = 14.40 \pm 0.12$~K ($k = 1.97$, 95\,\% level) at zero field and DMI with $K_{\mathrm{An1}} = 0.30$~meV. The low-temperature magnetization fell as the DMI grew, and at $K_{\mathrm{DM}} = 1$~meV in series~A it rose with the field from $M_0 = 0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level).
+%% paper-writing block conclusions.concl-answers begin sha256=506ca7230ae8fd9a22ee758cc50d74f0356a7d326816495c5e7baa62d435b6f7
+For the disk and the grid of the protocol, the interior topological charge stayed constant across most maxima of $\chi(T)$: 123 of the 136 maxima were texture rearrangements and 13 were topological changes, the largest in magnitude being $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$~meV and $K_{\mathrm{DM}} = 1$~meV. The grid points showed up to four maxima of $\chi(T)$ between 2.7~K and 19.8~K, eight of them resolved, such as $T_1 = 14.40 \pm 0.12$~K ($k = 1.97$, 95\,\% level) at zero field and DMI with $K_{\mathrm{An1}} = 0.30$~meV. The low-temperature magnetization fell as the DMI grew, and at $K_{\mathrm{DM}} = 1$~meV in series~A it rose with the field from $M_0 = 0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level).
 %% paper-writing block conclusions.concl-answers end
 %% paper-writing block conclusions.concl-future begin sha256=34dde49509a9ca3299044b7bb4d1c22e1e8bde30f53e3be63e310949179cb92a
 Three of the five limitations point to a next step. Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\cite{nanodots2024}. Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\cite{lepadatu2023}, would make it affordable. Because most maxima of $\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget.
@@ -581,7 +581,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=73b7fae8cc9dac235a6725ca63d46a19d6e65afc0a98f6a42f323a4fb7f80ed8
+%% paper-writing provenance begin sha256=111f84296a43ed262eb618d14d8b63cb7cc9d7cc72e5460bbe9e02603c0766a4
 %% {
 %%   "records": [
 %%     {
@@ -627,13 +627,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-11T21:54:50.290273+00:00"
 %%     },
 %%     {
-%%       "block": "discussion.d-validity-range",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
-%%       "generation": 21,
-%%       "written": "2026-12-11T22:19:10.378129+00:00"
-%%     },
-%%     {
 %%       "block": "discussion.d-implications",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
 %%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
@@ -662,13 +655,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-11T22:44:44.239541+00:00"
 %%     },
 %%     {
-%%       "block": "conclusions.concl-answers",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
-%%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:47:35.030937+00:00"
-%%     },
-%%     {
 %%       "block": "conclusions.concl-future",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
 %%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
@@ -681,13 +667,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
 %%       "generation": 22,
 %%       "written": "2026-12-11T22:51:57.999438+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-methods",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:51:58.697266+00:00"
 %%     },
 %%     {
 %%       "block": "abstract.abs-conclusions",
@@ -711,20 +690,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-12T13:17:55.335609+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-design",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:07.255475+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-model-definition",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:07.891977+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-uncertainty",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
@@ -746,39 +711,11 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-14T16:03:09.787947+00:00"
 %%     },
 %%     {
-%%       "block": "results.r-model-verification",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:10.412300+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:12.619300+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-uncertainty-budgets",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:13.323469+00:00"
-%%     },
-%%     {
 %%       "block": "discussion.d-key-results",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
 %%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
 %%       "generation": 22,
 %%       "written": "2026-12-14T16:03:14.039428+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.intro-objectives",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:14.695772+00:00"
 %%     },
 %%     {
 %%       "block": "limitations.lim-protocol-deviations",
@@ -788,39 +725,102 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-14T16:03:15.514881+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-protocol",
+%%       "block": "methods.m-design",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
 %%       "generation": 22,
-%%       "written": "2026-12-14T16:03:37.250922+00:00"
+%%       "written": "2026-12-14T16:39:20.115461+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-model-definition",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:20.819264+00:00"
 %%     },
 %%     {
 %%       "block": "methods.m-observables",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
 %%       "generation": 22,
-%%       "written": "2026-12-14T16:03:38.396952+00:00"
+%%       "written": "2026-12-14T16:39:21.982058+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-analysis",
+%%       "block": "methods.m-protocol",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
 %%       "generation": 22,
-%%       "written": "2026-12-14T16:03:40.342008+00:00"
+%%       "written": "2026-12-14T16:39:23.658408+00:00"
 %%     },
 %%     {
 %%       "block": "methods.m-replicates-grid",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
 %%       "generation": 22,
-%%       "written": "2026-12-14T16:03:41.441012+00:00"
+%%       "written": "2026-12-14T16:39:25.148574+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-analysis",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:26.338866+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-model-verification",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:28.123150+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:29.165959+00:00"
 %%     },
 %%     {
 %%       "block": "results.r-parameter-sweeps",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
 %%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
 %%       "generation": 22,
-%%       "written": "2026-12-14T16:04:02.829556+00:00"
+%%       "written": "2026-12-14T16:39:29.825662+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-uncertainty-budgets",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:30.444232+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.intro-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:31.095097+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-validity-range",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:31.848617+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-answers",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:32.503471+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-methods",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:39:33.119455+00:00"
 %%     }
 %%   ]
 %% }
