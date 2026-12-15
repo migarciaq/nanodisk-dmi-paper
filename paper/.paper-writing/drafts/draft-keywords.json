@@ -1,0 +1,9 @@
+{
+ "latex": "\n\\noindent\\textbf{Keywords:} skyrmions; chiral magnetic textures; Metropolis algorithm; texture rearrangement; bootstrap resampling; GUM uncertainty evaluation.\n",
+ "bindings": [
+  {
+   "sentence": "\\noindent\\textbf{Keywords:} skyrmions; chiral magnetic textures; Metropolis algorithm; texture rearrangement; bootstrap resampling; GUM uncertainty evaluation.",
+   "binding": "evidence:E-kw"
+  }
+ ]
+}

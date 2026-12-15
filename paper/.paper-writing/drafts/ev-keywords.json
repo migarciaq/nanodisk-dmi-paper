@@ -1,0 +1,8 @@
+[
+ {
+  "id": "E-kw",
+  "regime": "none",
+  "source": "Operator declarations keyword-bounds (up to 6, Scientific Reports) and classification-line (none); keywords proposed 2026-12-15 from the methods (paper/main.tex m-design, m-analysis, m-uncertainty) and results (r-reference-states, r-observables)",
+  "quote": "Up to 6 keywords. Keywords: skyrmions; chiral magnetic textures; Metropolis algorithm; texture rearrangement; bootstrap resampling; GUM uncertainty evaluation. Metropolis Monte Carlo; bootstrap over runs; uncertainties following the GUM; texture rearrangement vs topological change; skyrmion and chiral textures in the reference states."
+ }
+]

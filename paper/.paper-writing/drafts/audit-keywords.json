@@ -1,0 +1,14 @@
+{
+ "verdicts": [
+  {
+   "bullet": "A simulated quantity named as a measured one.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: title, keywords] A keyword that repeats a word of the title.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}
