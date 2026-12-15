@@ -112,5 +112,11 @@
   "regime": "resolution",
   "source": "guidance/results/kathyat2024/kathyat2024.md (cite key kathyat2024, DOI 10.1103/PhysRevB.110.144409)",
   "quote": "competing nearestneighbor exchange interaction and scalar chiral magnetic interaction give rise to the emergence of biskyrmions"
+ },
+ {
+  "id": "E-cubic",
+  "regime": "none",
+  "source": "drafts/Draft-v02.md section 3.2 (operator's description of the zero-field map); paper/main.tex block m-model-definition",
+  "quote": "The cubic anisotropy prefers the three axes (x, y, z), which gives a higher probability of spin orientations. [m-model-definition:] The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and favours the cube axes."
  }
 ]

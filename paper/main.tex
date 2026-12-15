@@ -135,10 +135,10 @@ The analyses ran in Python 3.12.16 with NumPy 2.5.4, with the code deposited in 
 %% paper-writing block methods.m-analysis end
 
 \section{Results}\label{sec:results}
-%% paper-writing block results.r-reference-states begin sha256=94f62fd2fe6d913b3b579a96329eabe4014cbf5f851e3d2df768c1dd08c27924
+%% paper-writing block results.r-reference-states begin sha256=d8bc47ac6a318395c2e83fac6f620efdb609e939ed7235e2abb918128c657402
 The results of this block come from the reference database, the model's earlier set of simulated cooling runs, and are exploratory. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. A value read from a curve is therefore written as approximate ($\approx$) and names its figure. Fig.~\ref{fig:ref-states} shows twelve final states at 0.1 K, drawn as spin vectors coloured by the out-of-plane component $s_z$. Panels (a) to (f) are at $H_{\mathrm{ex}}=0$ with $(K_{\mathrm{An1}},K_{\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. Panels (g) to (l) are at $K_{\mathrm{An1}}=0.05$ with the field along $+z$ and $(H_{\mathrm{ex}},K_{\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers.
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_states.pdf}
 \caption{Final states at 0.1 K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1). Panels (a) to (f) are at zero field, and panels (g) to (l) are at $K_{\mathrm{An1}}=0.05$ with the field along $+z$.}
@@ -153,9 +153,9 @@ Panels (g) to (l) add an external field, which competes directly with the exchan
 
 We counted the reversed regions, defined by $s_z<-0.5$, in the first layer. They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). Confined geometries are known to host clusters containing multiple skyrmions~\cite{wan2025}. The final states fall into six texture classes: ferromagnetic with an edge twist (a, g), isolated skyrmion (b, h), multi-core skyrmion clusters (i, j, l), helical or stripe (f), labyrinth in the transitional regions of the maps, and mixed stripe states with edge cores (d, e). Panel (k) mixes cores with elongated domains, and panel (c) is transitional between the isolated-skyrmion and the helical classes. These are texture classes, not thermodynamic phases.
 
-Fig.~\ref{fig:ref-maps} maps the final states at 0.1 K, through $s_z$ of the first layer, over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (88 runs) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ with the field along $+z$ (56 runs). Studies of nanodots under varying fields and uniaxial anisotropies exist~\cite{wan2025}. Here the anisotropy offers three equally probable axes.
+Fig.~\ref{fig:ref-maps} maps the final states at 0.1 K, through $s_z$ of the first layer, over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (88 runs) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ with the field along $+z$ (56 runs). Nanodots have been studied with a uniaxial anisotropy~\cite{wan2025}. The cubic anisotropy used here favours the three cube axes. At low $K_{\mathrm{DM}}$ the uniform states lie out of plane or in plane (Fig.~\ref{fig:ref-maps}a).
 
-\begin{figure}[t]
+\begin{figure}[p]
 \centering
 \includegraphics[width=0.86\textwidth]{Figures/ref_maps.pdf}
 \caption{Maps of the final states at 0.1 K, shown as $s_z$ of the first layer, over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (a) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ (b). Each cell is the final state of one run, and the cells $K_{\mathrm{An1}}=0.45$ at $K_{\mathrm{DM}}=0.80$ and 1.00 have no run and are empty.}
@@ -168,7 +168,7 @@ In the field map every disc up to $K_{\mathrm{DM}}=0.20$ is uniform and aligned 
 
 Supplementary Figure S1 follows $s_z$ of the first layer along whole cooling paths. Fig.~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ from 0.1 to 20 K at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
 
-\begin{figure}[t]
+\begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_kan.pdf}
 \caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point, smoothed.}
@@ -179,7 +179,7 @@ At $K_{\mathrm{DM}}=0$ the susceptibility peaks at $\approx 14.5$ K for every $K
 
 Fig.~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row per $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
 
-\begin{figure}[t]
+\begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_hex.pdf}
 \caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed.}
@@ -636,7 +636,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=8dd7f17145794a8c68b4c0c681c2d29418ab393e349a20c6efc2aef17b987a42
+%% paper-writing provenance begin sha256=e26bf45bc59d06efc65016ab59b7397b707d1974b88e4a30a85619742427a008
 %% {
 %%   "records": [
 %%     {
@@ -882,7 +882,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
 %%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
 %%       "generation": 22,
-%%       "written": "2026-12-15T19:30:34.120041+00:00"
+%%       "written": "2026-12-15T19:48:57.617525+00:00"
 %%     }
 %%   ]
 %% }
