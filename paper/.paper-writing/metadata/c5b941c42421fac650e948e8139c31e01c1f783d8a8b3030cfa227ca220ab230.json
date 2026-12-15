@@ -1,0 +1,23 @@
+{
+  "identifier": "10.1088/1361-648X/ab5488",
+  "resolver": "openalex",
+  "metadata_digest": "c5b941c42421fac650e948e8139c31e01c1f783d8a8b3030cfa227ca220ab230",
+  "title": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+  "doi": "https://doi.org/10.1088/1361-648x/ab5488",
+  "year": 2020,
+  "full_text_url": "https://iopscience.iop.org/article/10.1088/1361-648X/ab5488/pdf",
+  "authors": [
+    "Xichao Zhang",
+    "Yan Zhou",
+    "Kyung Mee Song",
+    "Tae\u2010Eon Park",
+    "Jing Xia",
+    "Motohiko Ezawa",
+    "Xiaoxi Liu",
+    "Weisheng S. Zhao",
+    "Guoping Zhao",
+    "Seonghoon Woo"
+  ],
+  "venue": "Journal of Physics Condensed Matter",
+  "abstract": "The field of magnetic skyrmions has been actively investigated across a wide range of topics during the last decades. In this topical review, we mainly review and discuss key results and findings in skyrmion research since the first experimental observation of magnetic skyrmions in 2009. We particularly focus on the theoretical, computational and experimental findings and advances that are directly relevant to the spintronic applications based on magnetic skyrmions, i.e. their writing, deleting, reading and processing driven by magnetic field, electric current and thermal energy. We then review several potential applications including information storage, logic computing gates and non-conventional devices such as neuromorphic computing devices. Finally, we discuss possible future research directions on magnetic skyrmions, which also cover rich topics on other topological textures such as antiskyrmions and bimerons in antiferromagnets and frustrated magnets."
+}

@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1038/s42005-025-02173-3",
+  "resolver": "openalex",
+  "metadata_digest": "d908c203e5b82b6366ce9f8b125b4e4d577baab7ce7d5cfe4bead39226f13d88",
+  "title": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+  "doi": "https://doi.org/10.1038/s42005-025-02173-3",
+  "year": 2025,
+  "full_text_url": "https://www.nature.com/articles/s42005-025-02173-3.pdf",
+  "authors": [
+    "Xuejin Wan",
+    "Yangfan Hu",
+    "Biao Wang"
+  ],
+  "venue": "Communications Physics",
+  "abstract": "Magnetic skyrmions are promising candidates for next-generation information carriers. In confined geometries, they often coexist with other (meta)stable magnetic states under identical conditions, enabling skyrmion-based multi-bit storage applications. Advancing these applications requires a comprehensive understanding of multistability and skyrmion annihilation mechanisms. Here, we employ an iterative method to identify the minima and saddle points on the energy surface of nanodots under varying magnetic fields and uniaxial anisotropies. We find that easy-axis uniaxial anisotropy favors discontinuous transitions, leading to multiple multistability regions within the phase diagram. In particular, a quadrastability region\u2014featuring the coexistence of a skyrmion, a quasi-uniform state, and their oppositely magnetized counterparts\u2014emerges near zero field. In these multistability regions, we identify various saddle points that vanish through distinct mechanisms. Using the nudged elastic band method, we further reveal skyrmion annihilation pathways linked to these saddle points. These findings provide crucial insights for developing skyrmion-based multi-bit memory devices."
+}

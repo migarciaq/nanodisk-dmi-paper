@@ -1,0 +1,15 @@
+{
+  "identifier": "10.1103/PhysRevB.110.144409",
+  "resolver": "asta",
+  "metadata_digest": "3808dadc7f3cadf6b3e3039282f84e69972474cb7988a25b904d1d36decfd97b",
+  "title": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+  "doi": "10.1103/physrevb.110.144409",
+  "year": 2024,
+  "full_text_url": null,
+  "authors": [
+    "Deepak S. Kathyat",
+    "Pinaki Sengupta"
+  ],
+  "venue": "Physical Review B",
+  "abstract": "We report a microscopic mechanism for stabilization of biskyrmions in nature by investigating a minimal classical spin lattice model with nearest neighbour ferromagnetic Heisenberg exchange and static chiral magnetic interaction on the triangular lattice. The model is physically motivated model from the Mott insulators with broken time-reversal symmetry, that is, in the large-$U$ limit of the one band Hubbard model at half-filling on a two-dimensional lattice in the presence of external magnetic field. At order $1/U^{2}$, the external magnetic field can induce a chiral interaction between the three neighbouring spins. We demonstrate that the chiral magnetic interaction results in biskyrmion states above a critical value and its strength affects the size of biskyrmions forming."
+}
