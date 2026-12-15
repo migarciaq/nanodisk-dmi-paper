@@ -76,7 +76,8 @@ where the exchange sum runs over the six nearest neighbours within and between l
 
 The model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, the same release at every grid point. The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K. The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results. That study is exploratory, since the protocol does not plan it. No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.
 %% paper-writing block methods.m-model-definition end
-%% paper-writing block methods.m-reference-database begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-reference-database begin sha256=d3093b82bbd02e9b3ca97f32ad3d99afd06447a541e8cf3d82fa8423afe4631c
+The reference database is the model's earlier set of cooling runs; it is not part of the protocol, and its analyses are exploratory. The runs were produced with a Fortran code. Each run starts from a random spin state and is cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates. Sites are selected at random for each update. Every temperature receives at least 10,000 Monte Carlo steps, with averages over at least the second half of the steps, and every point holds at least 100 runs. Supplementary Table S1 lists the settings of every point. The curves of Fig.~\ref{fig:ref-curves-kan} and Fig.~\ref{fig:ref-curves-hex} are means over the runs of each point. The state panels of Fig.~\ref{fig:ref-states} drawn from final states and every cell of the maps in Fig.~\ref{fig:ref-maps} show the final configuration at 0.1~K of one run of their point. Where a point holds two runs, the longer one is shown. Runs the records mark as excluded, those with an in-plane field, are left out. Panels (a)--(g) of Fig.~\ref{fig:ref-states} come from one stored cooling path of the three-dimensional state database.
 %% paper-writing block methods.m-reference-database end
 %% paper-writing block methods.m-protocol begin sha256=57504b6f2c030315374c2aa0e463838d87565f1fadcb9079d9854603817f3862
 The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
@@ -397,7 +398,10 @@ The code that produced the reported numbers, the Nanodiscos repository at commit
 
 The authors declare no competing interests.
 %% paper-writing block back-matter.bm-conflicts-of-interest end
-%% paper-writing block back-matter.bm-supplementary-materials begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=cd326c54f786181fb25ef395fd5e10b4cc61a4f3e9ce806d9d384d449fec61af
+
+
+Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer along whole cooling paths at several temperatures, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.
 %% paper-writing block back-matter.bm-supplementary-materials end
 %% paper-writing block back-matter.bm-ai-use-declaration begin sha256=d6e03239c813d733d66c15ca00fb4948fb397e0f5d70ce5d27d9868efca30a07
 During the preparation of this work the authors used Gemini and Claude in order to enhance the writing style, draft sections of the manuscript and write the simulation and analysis code. After using these tools/services, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
@@ -636,7 +640,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=e26bf45bc59d06efc65016ab59b7397b707d1974b88e4a30a85619742427a008
+%% paper-writing provenance begin sha256=5a268808d3bb6f6de0e918f0bb868b7d54a727ad9a6af74c3d6b387e634546e1
 %% {
 %%   "records": [
 %%     {
@@ -883,6 +887,20 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
 %%       "generation": 22,
 %%       "written": "2026-12-15T19:48:57.617525+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-reference-database",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "f9721a580db9ab1a873b22f1d4bcc9f73c03e7045c93b7dfe40c9c35daf18b2d",
+%%       "generation": 22,
+%%       "written": "2026-12-15T19:56:43.425710+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-supplementary-materials",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
+%%       "generation": 22,
+%%       "written": "2026-12-15T19:56:43.770787+00:00"
 %%     }
 %%   ]
 %% }

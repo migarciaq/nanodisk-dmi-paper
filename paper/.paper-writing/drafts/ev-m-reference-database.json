@@ -1,0 +1,32 @@
+[
+ {
+  "id": "E-run",
+  "regime": "none",
+  "source": "drafts/Draft-v02.md section 2 (operator's description of the Fortran runs of the reference database)",
+  "quote": "The runs start from random spin states. The temperature starts at 20 K and ends at 0.1 K in steps of 0.1 K, with $k_B = 0.08617$ meV/K. The system is simulated with the Metropolis algorithm and the Monte Carlo method, with 10,000 sweeps per temperature averaged from sweep 5,001 (12,000 sweeps at some parameter points). One sweep is 2,205 single-site update attempts, about 0.34 attempts per spin. The curves presented are the average of 100 runs per simulation (200 at ten parameter points) from different random initial states."
+ },
+ {
+  "id": "E-fortran",
+  "regime": "none",
+  "source": "protocol/study-protocol-...-v02.md Design line (as quoted in the m-design evidence) and paper/main.tex blocks m-design and m-model-definition",
+  "quote": "the 10,000 Monte Carlo steps of 2,205 attempts each, averaged from step 5,001, of the Fortran code that produced the reference curves ... Trials draw a new spin direction uniformly on the sphere, as in the Fortran code ... random site selection [in the Fortran code] ... all of them are model settings fixed by the protocol to reproduce the Hamiltonian of the earlier Fortran database"
+ },
+ {
+  "id": "E-settings",
+  "regime": "none",
+  "source": "analysis/reference-table/ref_settings_table.tex and .csv (log A0076, exploratory), generated from Data/provenance.csv",
+  "quote": "Kept runs: 179 of 251 recorded runs; the 72 runs with an in-plane field (H_ex > 0, gamma = 0) are excluded. Monte Carlo steps per temperature: 10000 or 12000 at every point. Averages start at step 5001 (with 10000 or 12000 steps) or 6001 (with 12000 steps), so they cover at least the second half of the steps. Runs per point: 100, and 200 at the ten points with K_DM = 0. The table lists, in 36 rows, K_An1, H_ex, the K_DM values, the steps per temperature, the averaged steps and the runs of every kept point."
+ },
+ {
+  "id": "E-figreads",
+  "regime": "none",
+  "source": "implementations/.../paper_reference_figures.py (map_states, final_states), run by analysis/log.jsonl A0074",
+  "quote": "The state panels (h)-(l) and every cell of both maps read the final spin configuration of one run of their point at 0.1 K; where a zero-field point holds two runs, the longer one (12000 steps) is drawn; runs marked excluded are not drawn. Panels (a)-(g) come from one stored cooling path of the three-dimensional state database of the reference database."
+ },
+ {
+  "id": "E-status",
+  "regime": "none",
+  "source": "sections/04-methods.md block m-reference-database; analysis/log.jsonl (outcome reference-database, every run labelled exploratory)",
+  "quote": "The reference database is the model's earlier set of cooling runs; it is not part of the protocol and its analyses are exploratory."
+ }
+]

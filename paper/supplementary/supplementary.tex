@@ -1,0 +1,83 @@
+\documentclass[11pt,onecolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\graphicspath{{../}}
+\begin{document}
+
+\begin{center}
+{\large Supplementary Information}
+\end{center}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{Figures/ref_evolution.pdf}
+\caption{Out-of-plane spin component $s_z$ of the first layer along whole cooling paths of the reference database, at the temperatures on the left, for (a) $H_{\mathrm{ex}} = 0$ and three values of $K_{\mathrm{An1}}$, and (b) $K_{\mathrm{An1}} = 0.05$ and several values of $H_{\mathrm{ex}}$, at the values of $K_{\mathrm{DM}}$ below each column.}
+\label{fig:s-evolution}
+\end{figure}
+
+\clearpage
+{\footnotesize
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}rrp{0.42\textwidth}rrr@{}}
+\caption{Run settings of the reference database, point by point: for each anisotropy $K_{\mathrm{An1}}$ and field $H_{\mathrm{ex}}$, the values of $K_{\mathrm{DM}}$ simulated with the same Monte Carlo steps per temperature, averaged steps and number of runs. Runs with an in-plane field are omitted.}\label{tab:s-settings}\\
+\toprule
+$K_{\mathrm{An1}}$ & $H_{\mathrm{ex}}$ & $K_{\mathrm{DM}}$ values & MC steps per $T$ & averaged steps & runs \\
+\midrule
+\endfirsthead
+\toprule
+$K_{\mathrm{An1}}$ & $H_{\mathrm{ex}}$ & $K_{\mathrm{DM}}$ values & MC steps per $T$ & averaged steps & runs \\
+\midrule
+\endhead
+% rows copied from analysis/reference-table/ref_settings_table.tex (analysis log A0076)
+0.00 & 0.00 & 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.17, 0.20, 0.25, 0.30, 0.33, 0.50 & 10000 & 5001--10000 & 100 \\
+0.00 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.00 & 0.00 & 0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.14, 0.19, 0.25, 0.45, 0.60, 0.80, 1.00 & 12000 & 5001--12000 & 100 \\
+0.05 & 0.00 & 0.05, 0.10, 0.15 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.05 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.05 & 0.05 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.10 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.15 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.20 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.30 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.40 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.05 & 0.50 & 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 10000 & 5001--10000 & 100 \\
+0.10 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.10 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.10 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.15 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.15 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.15 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.20 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.20 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.20 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.25 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.25 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.25 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.30 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.30 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.30 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.35 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.35 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.35 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.40 & 0.00 & 0.00 & 10000 & 5001--10000 & 200 \\
+0.40 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.40 & 0.00 & 0.20, 0.33, 0.45, 0.60, 0.80, 1.00 & 12000 & 6001--12000 & 100 \\
+0.45 & 0.00 & 0.05, 0.10, 0.15 & 12000 & 5001--12000 & 100 \\
+0.45 & 0.00 & 0.20, 0.33, 0.45, 0.60 & 12000 & 6001--12000 & 100 \\
+\bottomrule
+\end{longtable}
+}
+
+\end{document}

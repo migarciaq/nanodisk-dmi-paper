@@ -71,3 +71,5 @@
 {"timestamp": "2026-12-14T16:56:13.393758+00:00", "block_id": "limitations.lim-protocol-deviations", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-15T19:30:34.122951+00:00", "block_id": "results.r-reference-states", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-15T19:48:57.620341+00:00", "block_id": "results.r-reference-states", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-15T19:56:43.428330+00:00", "block_id": "methods.m-reference-database", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-15T19:56:43.773478+00:00", "block_id": "back-matter.bm-supplementary-materials", "status": "unmeasured", "subjects": 0}

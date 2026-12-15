@@ -1,0 +1,13 @@
+{
+ "latex": "\n\nSupplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer along whole cooling paths at several temperatures, at $H_{\\mathrm{ex}} = 0$ for three values of $K_{\\mathrm{An1}}$ and at fixed $K_{\\mathrm{An1}}$ for several fields $H_{\\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\\mathrm{An1}}$, $H_{\\mathrm{ex}}$, the $K_{\\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.",
+ "bindings": [
+  {
+   "sentence": "Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer along whole cooling paths at several temperatures, at $H_{\\mathrm{ex}} = 0$ for three values of $K_{\\mathrm{An1}}$ and at fixed $K_{\\mathrm{An1}}$ for several fields $H_{\\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article.",
+   "binding": "evidence:E-sup-file"
+  },
+  {
+   "sentence": "Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\\mathrm{An1}}$, $H_{\\mathrm{ex}}$, the $K_{\\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.",
+   "binding": "evidence:E-sup-file"
+  }
+ ]
+}
