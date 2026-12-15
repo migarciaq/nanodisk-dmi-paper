@@ -136,7 +136,7 @@ The analyses ran in Python 3.12.16 with NumPy 2.5.4, with the code deposited in 
 %% paper-writing block methods.m-analysis end
 
 \section{Results}\label{sec:results}
-%% paper-writing block results.r-reference-states begin sha256=d8bc47ac6a318395c2e83fac6f620efdb609e939ed7235e2abb918128c657402
+%% paper-writing block results.r-reference-states begin sha256=509cabb97c64019da7984dab600e69ec34f61c8b0e63c06b2c2ef8cd2ee3fe28
 The results of this block come from the reference database, the model's earlier set of simulated cooling runs, and are exploratory. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. A value read from a curve is therefore written as approximate ($\approx$) and names its figure. Fig.~\ref{fig:ref-states} shows twelve final states at 0.1 K, drawn as spin vectors coloured by the out-of-plane component $s_z$. Panels (a) to (f) are at $H_{\mathrm{ex}}=0$ with $(K_{\mathrm{An1}},K_{\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. Panels (g) to (l) are at $K_{\mathrm{An1}}=0.05$ with the field along $+z$ and $(H_{\mathrm{ex}},K_{\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers.
 
 \begin{figure}[!tbp]
@@ -167,7 +167,7 @@ At $K_{\mathrm{DM}}=0.05$ every disc of the zero-field map is uniform: out of pl
 
 In the field map every disc up to $K_{\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\mathrm{ex}}$. At $K_{\mathrm{DM}}=0.33$ a single central skyrmion appears at $H_{\mathrm{ex}}=0.05$, and the disc is uniform from $H_{\mathrm{ex}}=0.10$. At $K_{\mathrm{DM}}=0.45$ the map shows two elongated cores at $H_{\mathrm{ex}}=0.05$, two round cores at 0.10, and a uniform disc from 0.15. At $K_{\mathrm{DM}}=0.60$ it shows labyrinth-like stripes at $H_{\mathrm{ex}}=0.05$, five round cores at 0.10, four or five cores at 0.15 and 0.20, and a uniform disc from 0.30. At $K_{\mathrm{DM}}=1.00$ it shows parallel stripes at $H_{\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30, 0.40 and 0.50. Biskyrmions can emerge from competing exchange and scalar chiral magnetic interactions~\cite{kathyat2024}. No biskyrmion appears in either map.
 
-Supplementary Figure S1 follows $s_z$ of the first layer along whole cooling paths. Fig.~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ from 0.1 to 20 K at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
+Supplementary Figure S1 shows $s_z$ of the first layer from 15~K down to 0.1~K. The stored snapshots carry no cooling-path label, so each column is built upward from a randomly drawn snapshot at 0.1~K, taking at each higher temperature the snapshot most correlated in $s_z$ with the one below; a column is therefore a chain of similar snapshots, not a recorded cooling path. Fig.~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ from 0.1 to 20 K at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
 
 \begin{figure}[p]
 \centering
@@ -398,10 +398,10 @@ The code that produced the reported numbers, the Nanodiscos repository at commit
 
 The authors declare no competing interests.
 %% paper-writing block back-matter.bm-conflicts-of-interest end
-%% paper-writing block back-matter.bm-supplementary-materials begin sha256=cd326c54f786181fb25ef395fd5e10b4cc61a4f3e9ce806d9d384d449fec61af
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=f347596ab4ca22c2c3afd6b644f5089bd7d57f52e25d76dab3c65e67007500db
 
 
-Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer along whole cooling paths at several temperatures, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.
+Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.
 %% paper-writing block back-matter.bm-supplementary-materials end
 %% paper-writing block back-matter.bm-ai-use-declaration begin sha256=d6e03239c813d733d66c15ca00fb4948fb397e0f5d70ce5d27d9868efca30a07
 During the preparation of this work the authors used Gemini and Claude in order to enhance the writing style, draft sections of the manuscript and write the simulation and analysis code. After using these tools/services, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
@@ -640,7 +640,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=5a268808d3bb6f6de0e918f0bb868b7d54a727ad9a6af74c3d6b387e634546e1
+%% paper-writing provenance begin sha256=ec1403438fcb6d34c4faef9cae026ff4253ee2f489ba243085e72c245d9b2d41
 %% {
 %%   "records": [
 %%     {
@@ -882,13 +882,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-14T16:56:13.390384+00:00"
 %%     },
 %%     {
-%%       "block": "results.r-reference-states",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
-%%       "generation": 22,
-%%       "written": "2026-12-15T19:48:57.617525+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-reference-database",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "f9721a580db9ab1a873b22f1d4bcc9f73c03e7045c93b7dfe40c9c35daf18b2d",
@@ -896,11 +889,18 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-15T19:56:43.425710+00:00"
 %%     },
 %%     {
+%%       "block": "results.r-reference-states",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 22,
+%%       "written": "2026-12-15T20:18:02.730586+00:00"
+%%     },
+%%     {
 %%       "block": "back-matter.bm-supplementary-materials",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
 %%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
 %%       "generation": 22,
-%%       "written": "2026-12-15T19:56:43.770787+00:00"
+%%       "written": "2026-12-15T20:18:03.114869+00:00"
 %%     }
 %%   ]
 %% }

@@ -80,8 +80,8 @@
  {
   "id": "E-evo",
   "regime": "none",
-  "source": "analysis/reference-figures/ref_evolution.pdf (log A0074), supplementary figure",
-  "quote": "Supplementary figure: s_z of the first layer at T = 15, 13, 11, 8, 5, 4, 2, 1 and 0.1 K along whole cooling paths, (a) H_ex=0 for K_An=0, 0.10, 0.15 at several K_DM, (b) several H_ex at several K_DM."
+  "source": "analysis/reference-figures/ref_evolution.pdf (log A0074); implementations/Nanodiscos/Chiral-Crossovers/Notebooks/thermal_evolution_figures.py (chain construction reused by paper_reference_figures.fig_evolution)",
+  "quote": "Supplementary figure: s_z of the first layer at T = 15, 13, 11, 8, 5, 4, 2, 1 and 0.1 K, (a) H_ex=0 for K_An=0, 0.10, 0.15 at several K_DM, (b) several H_ex at several K_DM. [thermal_evolution_figures.py docstring:] The files keep snapshots without a cooling-path label: a parameter set holds 1 to 17 snapshots per temperature. Each column is therefore built, not read: the bottom (lowest-T) snapshot is drawn at random with a fixed seed, and at each higher temperature the snapshot most correlated (in s_z) with the one below is taken. A column is a chain of similar snapshots, not a recorded path."
  },
  {
   "id": "E-zhang2020",

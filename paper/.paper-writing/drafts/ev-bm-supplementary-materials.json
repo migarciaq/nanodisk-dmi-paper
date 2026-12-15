@@ -3,7 +3,7 @@
   "id": "E-sup-file",
   "regime": "none",
   "source": "paper/supplementary/supplementary.tex (Supplementary Information file submitted with the manuscript)",
-  "quote": "Supplementary Information: Supplementary Figure S1 (fig:s-evolution), out-of-plane spin component s_z of the first layer along whole cooling paths of the reference database at several temperatures, (a) H_ex = 0 and three values of K_An1, (b) K_An1 = 0.05 and several H_ex. Supplementary Table S1 (tab:s-settings), run settings of the reference database point by point: K_An1, H_ex, the K_DM values, Monte Carlo steps per temperature, averaged steps and number of runs; runs with an in-plane field omitted. The file is distributed with the online version of the article."
+  "quote": "Supplementary Information: Supplementary Figure S1 (fig:s-evolution), out-of-plane spin component s_z of the first layer of the reference database at several temperatures, each column a chain of similar snapshots built upward from a randomly drawn 0.1 K snapshot, not a recorded cooling path, (a) H_ex = 0 and three values of K_An1, (b) K_An1 = 0.05 and several H_ex. Supplementary Table S1 (tab:s-settings), run settings of the reference database point by point: K_An1, H_ex, the K_DM values, Monte Carlo steps per temperature, averaged steps and number of runs; runs with an in-plane field omitted. The file is distributed with the online version of the article."
  },
  {
   "id": "E-sup-refs",
