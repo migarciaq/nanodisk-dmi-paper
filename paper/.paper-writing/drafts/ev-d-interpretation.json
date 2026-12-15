@@ -15,7 +15,7 @@
   "id": "E-scope",
   "regime": "none",
   "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (Design line); limitations.lim-reported",
-  "quote": "series A (field × DMI) at K_An1 = 0.05 meV; series B (anisotropy × DMI) at H_ex = 0; disk of input radius 20.3, 5 layers; Primary model: ... ΔQ_k = ⟨Q⟩(T_k − 0.5 K) − ⟨Q⟩(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs"
+  "quote": "series A (field \u00d7 DMI) at K_An1 = 0.05 meV; series B (anisotropy \u00d7 DMI) at H_ex = 0; disk of input radius 20.3, 5 layers; Primary model: ... \u0394Q_k = \u27e8Q\u27e9(T_k \u2212 0.5 K) \u2212 \u27e8Q\u27e9(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs"
  },
  {
   "id": "E-ban",
@@ -33,7 +33,7 @@
   "id": "E-nano",
   "regime": "discovery",
   "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024)",
-  "quote": "The temperature is fixed to 𝑇 =0.5 in all simulations"
+  "quote": "The temperature is fixed to \ud835\udc47 =0.5 in all simulations"
  },
  {
   "id": "E-alb",
@@ -63,12 +63,42 @@
   "id": "E-conf",
   "regime": "discovery",
   "source": "guidance/introduction/1-s2.0-S0304885323004687-main/1-s2.0-S0304885323004687-main.md (cite key confinement2023)",
-  "quote": "zero Dzyaloshinskii–Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+  "quote": "zero Dzyaloshinskii\u2013Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
  },
  {
   "id": "E-model",
   "regime": "none",
   "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md, section 'Simulation engine (amendment v02)'; methods.m-model-definition",
   "quote": "DMI -K_DM r_ij . (S_i x S_j) on in-plane nearest-neighbour bonds only, cubic anisotropy K_An1 on sites with all six neighbours inside the disk and zero on the surface"
+ },
+ {
+  "id": "E-refdb",
+  "regime": "none",
+  "source": "paper/main.tex blocks methods.m-reference-database and results.r-reference-states (written); analysis log A0074, A0076, A0078 (exploratory)",
+  "quote": "The reference database is the model's earlier set of cooling runs, produced with a Fortran code; it is not part of the protocol and its analyses are exploratory. At least 10,000 Monte Carlo steps per temperature, averages over at least the second half, at least 100 runs per point. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. Supplementary Figure S1: each column is a chain of similar snapshots, not a recorded cooling path. The textures were classified by inspection into six texture classes; reversed cores counted in the first layer only."
+ },
+ {
+  "id": "E-refstates",
+  "regime": "none",
+  "source": "results.r-reference-states (written), Figs. ref-states and ref-maps",
+  "quote": "Zero-field map: at K_DM = 0.15 and 0.20 one or two straight stripes cross the disc; at 0.33 three to five stripes; at 0.45 and 0.60 the stripes bend and branch into labyrinths; at 0.80 and 1.00 straight, parallel, narrow stripes at every K_An1, narrower as K_DM grows. Field map (K_An1 = 0.05): uniform up to K_DM = 0.20; at K_DM = 0.60 labyrinth-like stripes at H_ex = 0.05, five round cores at 0.10; at K_DM = 1.00 parallel stripes at H_ex = 0.05 to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30 to 0.50. No biskyrmion appears in either map. Curves: for K_DM >= 0.60 the largest susceptibility moves to low temperature, at approx. 2.5 to 5.5 K (Fig. ref-curves-kan). These are texture classes, not thermodynamic phases; the results are exploratory."
+ },
+ {
+  "id": "E-birch",
+  "regime": "discovery",
+  "source": "guidance/results/birch2020/birch2020.md (cite key birch2020)",
+  "quote": "At low applied magnetic fields the helical state is at equilibrium, consisting of a continuous rotation of spins orthogonal to a propagation vector"
+ },
+ {
+  "id": "E-mohylna",
+  "regime": "discovery",
+  "source": "guidance/results/mohylna2023/mohylna2023.md (cite key mohylna2023)",
+  "quote": "the helical (HL) phase with chiral stripes rotating in the x-y plane"
+ },
+ {
+  "id": "E-wan",
+  "regime": "discovery",
+  "source": "guidance/results/wan2025/wan2025.md (cite key wan2025)",
+  "quote": "In confined geometries, however, more complex configurations can emerge, such as multi-\u03c0 skyrmions6,20 and clusters containing multiple skyrmions21"
  }
 ]

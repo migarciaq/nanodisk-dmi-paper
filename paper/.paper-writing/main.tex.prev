@@ -347,10 +347,12 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block discussion.d-key-results begin sha256=4261000cfabab4c7d91a4617a925b88641c31f14b189f970c7288d2d4e1903da
 The research question is answered by the primary observable: of the 136 maxima of $\chi(T)$, found at 101 of the 112 grid points, 123 were texture rearrangements and 13 were topological changes, so in this disk the interior charge stayed constant across most maxima, as a rearrangement of the texture predicts. The topological changes ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), six of them lay at $K_{\mathrm{DM}} = 1$, and none occurred at a resolved maximum. For the maxima of $\chi(T)$, the grid points showed up to four maxima between 2.7~K and 19.8~K, and eight of them were resolved, six at $K_{\mathrm{DM}} = 0$ between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \approx 1.97$--1.98, 95\,\% level). For the low-temperature magnetization, $M_0$ stayed between 0.992 and 0.998 at $K_{\mathrm{DM}} = 0$ in series~B and fell to at most 0.071 for $K_{\mathrm{DM}} \geq 0.33$, while in series~A at $K_{\mathrm{DM}} = 1$ it rose with the field from $0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level). These results come from the confirmatory analyses; the convergence study in the number of runs and the comparison with the Fortran code are exploratory.
 %% paper-writing block discussion.d-key-results end
-%% paper-writing block discussion.d-interpretation begin sha256=bb56209695cfa822e83af7c15ed55af37e7d698b3890f208eea2d54f7cbf1b75
+%% paper-writing block discussion.d-interpretation begin sha256=35c6380ee52689baff99bfe1e6b3a7c6dccd889cda1976e112a5f6abbf50f803
 The introduction left open whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge. For the disk and the grid of this study the answer is mostly negative, since 123 of the 136 maxima of $\chi(T)$ carried no change of the interior charge beyond the decision rule. The answer closes the gap only in part, because it holds for one disk size and for two lines of the parameter space, as the limitations state.
 
 The studies named in the introduction report no value that can be set against ours through both uncertainties, because each simulated a different system, so the comparisons below are qualitative. In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\cite{banerjee2026}. Our disk also showed more than one maximum of $\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern and not a measured value. In FeGe nanocylinders, the topological charge falls from near unity to zero across a critical field angle~\cite{saavedra2026}. Across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other. In small thin plates, Monte Carlo simulations trace the confinement of skyrmions at low field to a Dzyaloshinskii--Moriya coupling that vanishes on the boundary surfaces~\cite{confinement2023}. In our model that coupling acts on the in-plane nearest-neighbour bonds of every layer and only the anisotropy vanishes on the surface, so the textures we report are confined without that mechanism. The confined skyrmions of the Finsler-geometry nanodots were obtained with the temperature held at a single low value~\cite{nanodots2024}, which leaves no temperature to compare with our maxima. The three-dimensional Heisenberg model with that interaction was studied in the thermodynamic limit~\cite{albuquerque2024}, whereas our disk is a small confined element far from that limit, and we did not quantify how its finite size moves the maxima.
+
+The textures of the exploratory reference database come from single runs without an uncertainty budget and are texture classes, not thermodynamic phases, so their comparison with other studies is qualitative. At zero field the stripes multiply and narrow as $K_{\mathrm{DM}}$ grows and pass through labyrinths. Helical states have been observed in confined FeGe lamellae~\cite{birch2020}. A helical phase with chiral stripes has also been simulated in a Heisenberg layer with Dzyaloshinskii--Moriya interaction~\cite{mohylna2023}. Under the field the stripes give way to clusters of round cores. Confined geometries are known to host clusters containing multiple skyrmions~\cite{wan2025}.
 
 Alternatives to a genuinely constant charge remain. The window of $\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K. Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.
 %% paper-writing block discussion.d-interpretation end
@@ -362,8 +364,8 @@ In this disk most maxima of $\chi(T)$, 123 of the 136, came with no change of th
 %% paper-writing block discussion.d-implications end
 
 \section{Limitations}\label{sec:limitations}
-%% paper-writing block limitations.lim-reported begin sha256=b127f16fa1f6a7ee3902f3b8bafb5c3446d35b79fc89bb1a14821ee4edf3bcda
-The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.
+%% paper-writing block limitations.lim-reported begin sha256=554f67d78360c83d8950756a6c5df468b5d16e274d1718c312aff36f87898422
+The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge. Sixth, the reference database comes from the earlier Fortran code, with settings that vary from point to point, at least 10,000 steps and 100 runs. Each state panel and map cell is one run classified by inspection, the columns of Supplementary Figure S1 are chains of similar snapshots, and no result has an uncertainty budget. The texture shown for a point may differ from its most frequent one, and map boundaries carry no uncertainty; these exploratory textures stay outside the classification of the maxima.
 %% paper-writing block limitations.lim-reported end
 %% paper-writing block limitations.lim-protocol-deviations begin sha256=97bab4338dcd6cfd0179f3e8610f0fd40daff6645c06e81b45ef7a09f1ee6237
 The runs depart from the Fortran code that produced the reference curves in three respects: they used the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code, the sites were updated in a two-colour checkerboard order, and every run started from a random state and seed of its own. These departures left the magnetization curves and the specific-heat peaks of the two codes in agreement, but the peak temperatures of $\chi(T)$ differ by up to 6.2~K, so the maxima we analyse may sit at other temperatures than those of the reference curves. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open. Testing every peak of $\chi(T)$ brings the 128 unresolved maxima into the classification, where their temperatures carry the larger uncertainty reported for them. Cutting at 20~K a window that would pass it narrows the window of four maxima above 19.5~K, whose charge change therefore spans less than 1~K. Applying the interval rule to the Holm-adjusted P value can only make a texture rearrangement more likely at grid points with more than one maximum, so it may count as rearrangements some changes that the unadjusted interval would call topological. The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.
@@ -398,10 +400,10 @@ The code that produced the reported numbers, the Nanodiscos repository at commit
 
 The authors declare no competing interests.
 %% paper-writing block back-matter.bm-conflicts-of-interest end
-%% paper-writing block back-matter.bm-supplementary-materials begin sha256=cd326c54f786181fb25ef395fd5e10b4cc61a4f3e9ce806d9d384d449fec61af
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=f347596ab4ca22c2c3afd6b644f5089bd7d57f52e25d76dab3c65e67007500db
 
 
-Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer along whole cooling paths at several temperatures, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.
+Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.
 %% paper-writing block back-matter.bm-supplementary-materials end
 %% paper-writing block back-matter.bm-ai-use-declaration begin sha256=d6e03239c813d733d66c15ca00fb4948fb397e0f5d70ce5d27d9868efca30a07
 During the preparation of this work the authors used Gemini and Claude in order to enhance the writing style, draft sections of the manuscript and write the simulation and analysis code. After using these tools/services, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
@@ -640,7 +642,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=82ef4897305ec5406d884a7a11963aa0c2126ba0240611657444b637ecc1b339
+%% paper-writing provenance begin sha256=384d24597cac140e920b5f234eddebe8939128bf3612e1b2a49b9f7fecd85e1a
 %% {
 %%   "records": [
 %%     {
@@ -679,13 +681,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-11T21:35:02.702554+00:00"
 %%     },
 %%     {
-%%       "block": "limitations.lim-reported",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
-%%       "contract_sha256": "29189e262878007d49bba743c44687b8d9d8ac4cec26ae1edfebecebb5cf35f0",
-%%       "generation": 21,
-%%       "written": "2026-12-11T21:54:50.290273+00:00"
-%%     },
-%%     {
 %%       "block": "discussion.d-implications",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
 %%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
@@ -705,13 +700,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
 %%       "generation": 22,
 %%       "written": "2026-12-11T22:29:10.250367+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-interpretation",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:44:44.239541+00:00"
 %%     },
 %%     {
 %%       "block": "conclusions.concl-future",
@@ -889,18 +877,32 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-15T19:56:43.425710+00:00"
 %%     },
 %%     {
-%%       "block": "back-matter.bm-supplementary-materials",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 22,
-%%       "written": "2026-12-15T19:56:43.770787+00:00"
-%%     },
-%%     {
 %%       "block": "results.r-reference-states",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
 %%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
 %%       "generation": 22,
 %%       "written": "2026-12-15T20:18:02.730586+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-supplementary-materials",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
+%%       "generation": 22,
+%%       "written": "2026-12-15T20:18:03.114869+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-reported",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
+%%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
+%%       "generation": 22,
+%%       "written": "2026-12-15T20:45:15.046552+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-interpretation",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
+%%       "generation": 22,
+%%       "written": "2026-12-15T20:45:15.418854+00:00"
 %%     }
 %%   ]
 %% }
