@@ -1,0 +1,12 @@
+[
+ "A table of two columns or two rows whose values a plot, or the sentence, could carry.",
+ "A value with no registered data file, budget or analysis-log entry behind it.",
+ "A calibration check against known values not reported, or a failed one left out.",
+ "A confirmatory claim supported by an entry the analysis log labels exploratory, or an exploratory sweep not labelled exploratory.",
+ "A simulated value called measured.",
+ "A primary observable other than the locked protocol's, or a planned observable silently left out.",
+ "[block: r-reference-states] A recommendation, or an implication for the protocol's hypotheses: those belong to the discussion.",
+ "[block: r-reference-states] A reference-database result called confirmatory, measured or carrying an uncertainty it does not have, or one not stated once as coming from single exploratory cooling runs.",
+ "[block: r-reference-states] A value read from a curve that is not marked approximate or does not name its figure.",
+ "[block: r-reference-states] A texture class called a thermodynamic phase, or a figure with no analysis-log run behind it."
+]

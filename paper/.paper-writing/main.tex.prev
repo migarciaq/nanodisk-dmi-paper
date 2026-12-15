@@ -76,6 +76,8 @@ where the exchange sum runs over the six nearest neighbours within and between l
 
 The model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, the same release at every grid point. The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K. The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results. That study is exploratory, since the protocol does not plan it. No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.
 %% paper-writing block methods.m-model-definition end
+%% paper-writing block methods.m-reference-database begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block methods.m-reference-database end
 %% paper-writing block methods.m-protocol begin sha256=57504b6f2c030315374c2aa0e463838d87565f1fadcb9079d9854603817f3862
 The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
 
@@ -133,6 +135,8 @@ The analyses ran in Python 3.12.16 with NumPy 2.5.4, with the code deposited in 
 %% paper-writing block methods.m-analysis end
 
 \section{Results}\label{sec:results}
+%% paper-writing block results.r-reference-states begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results.r-reference-states end
 %% paper-writing block results.r-calibration begin sha256=61cd79751b89e172566c83b4ca27e57f54b510a6adba360776dd940215b75ab9
 We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; this comparison is exploratory. The four points without a reference curve all belong to series~B and were not compared. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget. Table~\ref{tab:calibration} summarizes the checks.
 
@@ -309,8 +313,8 @@ In this disk most maxima of $\chi(T)$, 123 of the 136, came with no change of th
 %% paper-writing block limitations.lim-reported begin sha256=b127f16fa1f6a7ee3902f3b8bafb5c3446d35b79fc89bb1a14821ee4edf3bcda
 The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.
 %% paper-writing block limitations.lim-reported end
-%% paper-writing block limitations.lim-protocol-deviations begin sha256=2454aa76e60e2b274c9dee07940697fa309f635451bc27dc109560551bfc3e5a
-The study departs from its initial protocol through one amendment, made before the campaign, which moved the runs to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code. The amendment declares two departures from that code, a two-colour checkerboard update order and a random state and seed of its own for every run. The amendment kept the outcomes, sample size, primary model and multiplicity correction, so the primary observable never changed. The campaign jobs were built after the amendment. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open: every peak of $\chi(T)$ is tested, a window that would pass 20~K is cut there, and the interval rule is applied to the Holm-adjusted P value. The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.
+%% paper-writing block limitations.lim-protocol-deviations begin sha256=97bab4338dcd6cfd0179f3e8610f0fd40daff6645c06e81b45ef7a09f1ee6237
+The runs depart from the Fortran code that produced the reference curves in three respects: they used the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to that of the Fortran code, the sites were updated in a two-colour checkerboard order, and every run started from a random state and seed of its own. These departures left the magnetization curves and the specific-heat peaks of the two codes in agreement, but the peak temperatures of $\chi(T)$ differ by up to 6.2~K, so the maxima we analyse may sit at other temperatures than those of the reference curves. All 112 planned grid points were run in full, each with 100 runs. The analysis script fixed three choices the protocol leaves open. Testing every peak of $\chi(T)$ brings the 128 unresolved maxima into the classification, where their temperatures carry the larger uncertainty reported for them. Cutting at 20~K a window that would pass it narrows the window of four maxima above 19.5~K, whose charge change therefore spans less than 1~K. Applying the interval rule to the Holm-adjusted P value can only make a texture rearrangement more likely at grid points with more than one maximum, so it may count as rearrangements some changes that the unadjusted interval would call topological. The calibration and model-verification analyses are exploratory, and we report the table of rearrangements near the decision rule and the branches of $M_0$, which are not entries of the analysis plan, as descriptive.
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
@@ -581,7 +585,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=111f84296a43ed262eb618d14d8b63cb7cc9d7cc72e5460bbe9e02603c0766a4
+%% paper-writing provenance begin sha256=e5c69dcd64a0a3c1c8a3c152837fea38b797991e0f6ca933fcf64e9fe9f2de5b
 %% {
 %%   "records": [
 %%     {
@@ -718,13 +722,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-14T16:03:14.039428+00:00"
 %%     },
 %%     {
-%%       "block": "limitations.lim-protocol-deviations",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
-%%       "contract_sha256": "29189e262878007d49bba743c44687b8d9d8ac4cec26ae1edfebecebb5cf35f0",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:15.514881+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-design",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
@@ -821,6 +818,13 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
 %%       "generation": 22,
 %%       "written": "2026-12-14T16:39:33.119455+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-protocol-deviations",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
+%%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
+%%       "generation": 22,
+%%       "written": "2026-12-14T16:56:13.390384+00:00"
 %%     }
 %%   ]
 %% }

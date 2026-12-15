@@ -66,6 +66,11 @@
       "to": "pillar:C3"
     },
     {
+      "from": "sota:s01",
+      "rel": "extends",
+      "to": "pillar:C1"
+    },
+    {
       "from": "experiment:E1",
       "rel": "yields",
       "to": "finding:H1",
@@ -110,6 +115,9 @@
     ".papersmith/model_spec.json": "efdf4cb289f3d565d516393e170537bfba72e6fdf7d8423f4dfdee58d2afbbb2",
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json": "f31732ea2ddd7f6b3d2a4fada8ce65fed07f6d98afc9832b562a959a0b0025b9",
+    "paper/.paper-writing/evidence": "9572a1bc933ba5de8b8c7918901dea1e074525d68c8ee13c1ff65aefdf39bc16",
+    "paper/main.tex": "30828cfc8f6cd13c6c6984f638a6d6decf46c2177408dd921790ca9665264ea3",
+    "paper/refs.bib": "c9e559b4bc3ac998f2a2977c869bb32b99a6d3827ed4e3ae2f95e337ef0daa8b",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json": "32958422fc37bf1502240b3266d6c4925a6608de243416a30bcd0ef0314acfcc",
@@ -325,18 +333,350 @@
       "type": "hypothesis"
     },
     {
-      "detail": "",
-      "id": "sota:missing",
-      "label": "",
-      "paper_blocks": [],
+      "cite_keys": [
+        "albuquerque2024"
+      ],
+      "detail": "Single histogram reweighting with finite-size scaling was used with Metropolis Monte Carlo to obtain the thermodynamic behaviour of the Heisenberg model with DMI.; Monte Carlo of the three-dimensional Heisenberg model with DMI obtains the thermodynamic behaviour in the thermodynamic limit.; Metropolis Monte Carlo with histogram reweighting and finite-size scaling gives the thermodynamic behaviour of the three-dimensional Heisenberg model with DMI.; Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+      "id": "sota:s01",
+      "label": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study",
+      "paper_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
       "source": {
-        "locator": "",
-        "path": ""
+        "locator": "systems[s01]",
+        "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
-        "phase": "paper-writing (citations in paper/main.tex) over the plausibility atlas",
-        "reason": "the manuscript cites no reference yet",
-        "state": "missing"
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "banerjee2026"
+      ],
+      "detail": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
+      "id": "sota:s04",
+      "label": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet",
+      "paper_blocks": [
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "source": {
+        "locator": "systems[s04]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "toh2024"
+      ],
+      "detail": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.",
+      "id": "sota:s10",
+      "label": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots",
+      "paper_blocks": [
+        "introduction.intro-context"
+      ],
+      "source": {
+        "locator": "systems[s10]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "lepadatu2023"
+      ],
+      "detail": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+      "id": "sota:s12",
+      "label": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
+      "paper_blocks": [
+        "conclusions.concl-future"
+      ],
+      "source": {
+        "locator": "systems[s12]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "mohylna2023"
+      ],
+      "detail": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+      "id": "sota:s13",
+      "label": "Robustness of the Skyrmion Phase in a Frustrated Heisenberg Antiferromagnetic Layer against Lattice Imperfections and Nanometric Domain Sizes",
+      "paper_blocks": [
+        "results.r-reference-states"
+      ],
+      "source": {
+        "locator": "systems[s13]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "aickin1996"
+      ],
+      "detail": "Holm's step-down procedure orders the P values and compares the i-th smallest with alpha/(n - i + 1); its adjusted P value is q_i = min(1, max over j <= i of (n - j + 1) P_j).",
+      "id": "sota:cite:aickin1996",
+      "label": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+      "outside_pool": true,
+      "paper_blocks": [
+        "methods.m-analysis"
+      ],
+      "source": {
+        "locator": "aickin1996",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "birch2020"
+      ],
+      "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+      "id": "sota:cite:birch2020",
+      "label": "Real-space imaging of confined magnetic skyrmion tubes",
+      "outside_pool": true,
+      "paper_blocks": [
+        "results.r-reference-states"
+      ],
+      "source": {
+        "locator": "birch2020",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "confinement2023"
+      ],
+      "detail": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.; Geometric confinement lowers the magnetic field needed to form skyrmions.; Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+      "id": "sota:cite:confinement2023",
+      "label": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+      "outside_pool": true,
+      "paper_blocks": [
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "source": {
+        "locator": "confinement2023",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "efron1979"
+      ],
+      "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+      "id": "sota:cite:efron1979",
+      "label": "Bootstrap Methods: Another Look at the Jackknife",
+      "outside_pool": true,
+      "paper_blocks": [
+        "methods.m-analysis"
+      ],
+      "source": {
+        "locator": "efron1979",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "hamiltonian2026"
+      ],
+      "detail": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
+      "id": "sota:cite:hamiltonian2026",
+      "label": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.intro-context"
+      ],
+      "source": {
+        "locator": "hamiltonian2026",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "jcgm2008"
+      ],
+      "detail": "The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.",
+      "id": "sota:cite:jcgm2008",
+      "label": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "outside_pool": true,
+      "paper_blocks": [
+        "methods.m-uncertainty"
+      ],
+      "source": {
+        "locator": "jcgm2008",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kathyat2024"
+      ],
+      "detail": "Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
+      "id": "sota:cite:kathyat2024",
+      "label": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+      "outside_pool": true,
+      "paper_blocks": [
+        "results.r-reference-states"
+      ],
+      "source": {
+        "locator": "kathyat2024",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "metropolis1953"
+      ],
+      "detail": "The Metropolis algorithm accepts a trial move that raises the energy by Delta E with probability exp(-Delta E/kT), and always accepts one that lowers it.",
+      "id": "sota:cite:metropolis1953",
+      "label": "Equation of State Calculations by Fast Computing Machines",
+      "outside_pool": true,
+      "paper_blocks": [
+        "methods.m-design"
+      ],
+      "source": {
+        "locator": "metropolis1953",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "nanodots2024"
+      ],
+      "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+      "id": "sota:cite:nanodots2024",
+      "label": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+      "outside_pool": true,
+      "paper_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "discussion.d-validity-range",
+        "introduction.intro-evidence-gap",
+        "limitations.lim-reported"
+      ],
+      "source": {
+        "locator": "nanodots2024",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "saavedra2026"
+      ],
+      "detail": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.; In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes.; The FeGe nanocylinders were simulated micromagnetically across field angles.",
+      "id": "sota:cite:saavedra2026",
+      "label": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+      "outside_pool": true,
+      "paper_blocks": [
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "source": {
+        "locator": "saavedra2026",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "wan2025"
+      ],
+      "detail": "Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+      "id": "sota:cite:wan2025",
+      "label": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+      "outside_pool": true,
+      "paper_blocks": [
+        "results.r-reference-states"
+      ],
+      "source": {
+        "locator": "wan2025",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "zhang2020"
+      ],
+      "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+      "id": "sota:cite:zhang2020",
+      "label": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+      "outside_pool": true,
+      "paper_blocks": [
+        "results.r-reference-states"
+      ],
+      "source": {
+        "locator": "zhang2020",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
       },
       "type": "sota"
     },
@@ -351,7 +691,7 @@
       },
       "status": {
         "phase": "paper-writing (materials-and-methods.mm-borrowed-machinery)",
-        "reason": "no displayed equation in materials-and-methods.mm-borrowed-machinery (paper/main.tex does not exist yet)",
+        "reason": "no displayed equation in materials-and-methods.mm-borrowed-machinery",
         "state": "missing"
       },
       "type": "base_concept"
@@ -634,12 +974,11 @@
       "novelty_concept": 2,
       "pillar": 3,
       "problem": 1,
-      "sota": 0,
+      "sota": 17,
       "topic": 1
     },
-    "edges": 20,
+    "edges": 21,
     "missing": [
-      "sota",
       "base_concept"
     ]
   },

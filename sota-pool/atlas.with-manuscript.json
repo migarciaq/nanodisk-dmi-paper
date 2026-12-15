@@ -713,16 +713,714 @@
       "rel": "shares-family-with",
       "to": "fam",
       "to_system": "s06"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "aickin1996",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "aickin1996"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "fam",
+      "from_system": "aickin1996",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "fam",
+      "from_system": "birch2020",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "efron1979",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "fam",
+      "from_system": "confinement2023",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "efron1979"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "fam",
+      "from_system": "efron1979",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "jcgm2008",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "fam",
+      "from_system": "hamiltonian2026",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "jcgm2008"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "kathyat2024",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "fam",
+      "from_system": "jcgm2008",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "kathyat2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "fam",
+      "from_system": "kathyat2024",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "nanodots2024",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "fam",
+      "from_system": "metropolis1953",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "nanodots2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "fam",
+      "from_system": "nanodots2024",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "wan2025",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "fam",
+      "from_system": "saavedra2026",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "wan2025"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "zhang2020",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "zhang2020"
+    },
+    {
+      "from": "fam",
+      "from_system": "wan2025",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "zhang2020"
     }
   ],
   "pool": "sota-pool/candidates.json",
   "retrieved": "2026-11-02",
   "systems": [
     {
+      "cited": true,
+      "citing_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "albuquerque2024",
+          "claim": "Single histogram reweighting with finite-size scaling was used with Metropolis Monte Carlo to obtain the thermodynamic behaviour of the Heisenberg model with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "albuquerque2024",
+          "claim": "Monte Carlo of the three-dimensional Heisenberg model with DMI obtains the thermodynamic behaviour in the thermodynamic limit.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-context",
+          "cite_key": "albuquerque2024",
+          "claim": "Metropolis Monte Carlo with histogram reweighting and finite-size scaling gives the thermodynamic behaviour of the three-dimensional Heisenberg model with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-evidence-gap",
+          "cite_key": "albuquerque2024",
+          "claim": "Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s01",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
           "evidence": {
             "origin": "10.1103/PhysRevE.109.064113",
             "quote": "The three-dimensional classical Heisenberg model on a simple cubic lattice with Dzyaloshinskii-Moriya (DM) interactions between nearest-neighbors in all directions has been studied using Monte Carlo simulations.",
@@ -1088,10 +1786,36 @@
       "title": "Interplay of electric and magnetic fields in skyrmion phases of the classical Heisenberg model on a square lattice"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "claims": [
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "banerjee2026",
+          "claim": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-context",
+          "cite_key": "banerjee2026",
+          "claim": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-evidence-gap",
+          "cite_key": "banerjee2026",
+          "claim": "A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s04",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
           "evidence": {
             "origin": "10.1088/1361-648x/ae8496",
             "quote": "We conduct a detailed Monte Carlo study of such model in a square lattice",
@@ -1826,10 +2550,22 @@
       "title": "Influence of Dzyaloshinskii–Moriya interaction and perpendicular anisotropy on spin waves propagation in stripe domain patterns and spin spirals"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.intro-context"
+      ],
+      "claims": [
+        {
+          "block": "introduction.intro-context",
+          "cite_key": "toh2024",
+          "claim": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s10",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: introduction.intro-context]",
           "evidence": {
             "origin": "10.1103/PhysRevApplied.22.024036",
             "quote": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest",
@@ -2072,10 +2808,22 @@
       "title": "Effects of interlayer exchange on collapse mechanisms and stability of magnetic skyrmions"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "conclusions.concl-future"
+      ],
+      "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "lepadatu2023",
+          "claim": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s12",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: conclusions.concl-future]",
           "evidence": {
             "origin": "10.1063/5.0172657",
             "quote": "It is shown that micromagnetic and atomistic spin dynamics simulations can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU.",
@@ -2195,10 +2943,22 @@
       "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "results.r-reference-states"
+      ],
+      "claims": [
+        {
+          "block": "results.r-reference-states",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s13",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: results.r-reference-states]",
           "evidence": {
             "origin": "10.3390/magnetochemistry9040101",
             "quote": "By employing GPU-implemented hybrid Monte Carlo simulations, we study the robustness of the skyrmion lattice phase (SkX) in a frustrated Heisenberg antiferromagnetic (AFM) layer",
@@ -4161,6 +4921,1568 @@
         }
       ],
       "title": "XPEEM and MFM Imaging of Ferroic Materials"
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "methods.m-analysis"
+      ],
+      "claims": [
+        {
+          "block": "methods.m-analysis",
+          "cite_key": "aickin1996",
+          "claim": "Holm's step-down procedure orders the P values and compares the i-th smallest with alpha/(n - i + 1); its adjusted P value is q_i = min(1, max over j <= i of (n - j + 1) P_j).",
+          "verdict": "holds"
+        }
+      ],
+      "id": "aickin1996",
+      "identifier": "10.2105/AJPH.86.5.726",
+      "planets": [
+        {
+          "detail": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods. [📚 Cited in: methods.m-analysis]",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "aickin1996 (1996)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: methods.m-analysis",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing aickin1996: methods.m-analysis",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: methods.m-analysis",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: aickin1996 (1996)",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in methods.m-analysis",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Holm's step-down procedure orders the P values and compares the i-th smallest with alpha/(n - i + 1); its adjusted P value is q_i = min(1, max over j <= i of (n - j + 1) P_j).",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: aickin1996 (Year: 1996)",
+          "evidence": {
+            "origin": "10.2105/AJPH.86.5.726",
+            "quote": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: aickin1996",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.2105/ajph.86.5.726",
+      "title": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
+      "year": 1996
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "results.r-reference-states"
+      ],
+      "claims": [
+        {
+          "block": "results.r-reference-states",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "birch2020",
+      "identifier": "10.1038/s41467-020-15474-8",
+      "planets": [
+        {
+          "detail": "Real-space imaging of confined magnetic skyrmion tubes [📚 Cited in: results.r-reference-states]",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "birch2020 (2020)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing birch2020: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: results.r-reference-states",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: birch2020 (2020)",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Real-space imaging of confined magnetic skyrmion tubes",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in results.r-reference-states",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: birch2020 (Year: 2020)",
+          "evidence": {
+            "origin": "10.1038/s41467-020-15474-8",
+            "quote": "Real-space imaging of confined magnetic skyrmion tubes",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: birch2020",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.1038/s41467-020-15474-8",
+      "title": "Real-space imaging of confined magnetic skyrmion tubes",
+      "year": 2020
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "claims": [
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "confinement2023",
+          "claim": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-context",
+          "cite_key": "confinement2023",
+          "claim": "Geometric confinement lowers the magnetic field needed to form skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-evidence-gap",
+          "cite_key": "confinement2023",
+          "claim": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "confinement2023",
+      "identifier": "10.1016/j.jmmm.2023.170819",
+      "planets": [
+        {
+          "detail": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "confinement2023 (2022)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing confinement2023: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: confinement2023 (2022)",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field. · Geometric confinement lowers the magnetic field needed to form skyrmions. · Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 3",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: confinement2023 (Year: 2022)",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2023.170819",
+            "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: confinement2023",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1016/j.jmmm.2023.170819",
+      "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+      "year": 2022
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "methods.m-analysis"
+      ],
+      "claims": [
+        {
+          "block": "methods.m-analysis",
+          "cite_key": "efron1979",
+          "claim": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "efron1979",
+      "identifier": "10.1214/aos/1176344552",
+      "planets": [
+        {
+          "detail": "Bootstrap Methods: Another Look at the Jackknife [📚 Cited in: methods.m-analysis]",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "efron1979 (1979)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: methods.m-analysis",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing efron1979: methods.m-analysis",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: methods.m-analysis",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: efron1979 (1979)",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Bootstrap Methods: Another Look at the Jackknife",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in methods.m-analysis",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: efron1979 (Year: 1979)",
+          "evidence": {
+            "origin": "10.1214/aos/1176344552",
+            "quote": "Bootstrap Methods: Another Look at the Jackknife",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: efron1979",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.1214/aos/1176344552",
+      "title": "Bootstrap Methods: Another Look at the Jackknife",
+      "year": 1979
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.intro-context"
+      ],
+      "claims": [
+        {
+          "block": "introduction.intro-context",
+          "cite_key": "hamiltonian2026",
+          "claim": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "hamiltonian2026",
+      "identifier": "10.1016/j.matdes.2026.116816",
+      "planets": [
+        {
+          "detail": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images [📚 Cited in: introduction.intro-context]",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "hamiltonian2026 (2026)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.intro-context",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing hamiltonian2026: introduction.intro-context",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.intro-context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: hamiltonian2026 (2026)",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.intro-context",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: hamiltonian2026 (Year: 2026)",
+          "evidence": {
+            "origin": "10.1016/j.matdes.2026.116816",
+            "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: hamiltonian2026",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.1016/j.matdes.2026.116816",
+      "title": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
+      "year": 2026
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "methods.m-uncertainty"
+      ],
+      "claims": [
+        {
+          "block": "methods.m-uncertainty",
+          "cite_key": "jcgm2008",
+          "claim": "The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "jcgm2008",
+      "identifier": "10.59161/jcgm100-2008e",
+      "planets": [
+        {
+          "detail": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement [📚 Cited in: methods.m-uncertainty]",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "jcgm2008 (2008)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: methods.m-uncertainty",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing jcgm2008: methods.m-uncertainty",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: methods.m-uncertainty",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: jcgm2008 (2008)",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in methods.m-uncertainty",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: jcgm2008 (Year: 2008)",
+          "evidence": {
+            "origin": "10.59161/jcgm100-2008e",
+            "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: jcgm2008",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.59161/jcgm100-2008e",
+      "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "year": 2008
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "results.r-reference-states"
+      ],
+      "claims": [
+        {
+          "block": "results.r-reference-states",
+          "cite_key": "kathyat2024",
+          "claim": "Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "kathyat2024",
+      "identifier": "10.1103/PhysRevB.110.144409",
+      "planets": [
+        {
+          "detail": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets [📚 Cited in: results.r-reference-states]",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "kathyat2024 (2024)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing kathyat2024: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: results.r-reference-states",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: kathyat2024 (2024)",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in results.r-reference-states",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: kathyat2024 (Year: 2024)",
+          "evidence": {
+            "origin": "10.1103/PhysRevB.110.144409",
+            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: kathyat2024",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1103/physrevb.110.144409",
+      "title": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
+      "year": 2024
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "methods.m-design"
+      ],
+      "claims": [
+        {
+          "block": "methods.m-design",
+          "cite_key": "metropolis1953",
+          "claim": "The Metropolis algorithm accepts a trial move that raises the energy by Delta E with probability exp(-Delta E/kT), and always accepts one that lowers it.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "metropolis1953",
+      "identifier": "10.1063/1.1699114",
+      "planets": [
+        {
+          "detail": "Equation of State Calculations by Fast Computing Machines [📚 Cited in: methods.m-design]",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "metropolis1953 (1953)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: methods.m-design",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing metropolis1953: methods.m-design",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: methods.m-design",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: metropolis1953 (1953)",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Equation of State Calculations by Fast Computing Machines",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in methods.m-design",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "The Metropolis algorithm accepts a trial move that raises the energy by Delta E with probability exp(-Delta E/kT), and always accepts one that lowers it.",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: metropolis1953 (Year: 1953)",
+          "evidence": {
+            "origin": "10.1063/1.1699114",
+            "quote": "Equation of State Calculations by Fast Computing Machines",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: metropolis1953",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.1063/1.1699114",
+      "title": "Equation of State Calculations by Fast Computing Machines",
+      "year": 1953
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "discussion.d-validity-range",
+        "introduction.intro-evidence-gap",
+        "limitations.lim-reported"
+      ],
+      "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "nanodots2024",
+          "claim": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "nanodots2024",
+          "claim": "Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-validity-range",
+          "cite_key": "nanodots2024",
+          "claim": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-evidence-gap",
+          "cite_key": "nanodots2024",
+          "claim": "Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+          "verdict": "holds"
+        },
+        {
+          "block": "limitations.lim-reported",
+          "cite_key": "nanodots2024",
+          "claim": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "nanodots2024",
+      "identifier": "10.1016/j.commatsci.2024.113137",
+      "planets": [
+        {
+          "detail": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported]",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "nanodots2024 (2024)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing nanodots2024: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: nanodots2024 (2024)",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 5",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: nanodots2024 (Year: 2024)",
+          "evidence": {
+            "origin": "10.1016/j.commatsci.2024.113137",
+            "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: nanodots2024",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1016/j.commatsci.2024.113137",
+      "title": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
+      "year": 2024
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "discussion.d-interpretation",
+        "introduction.intro-context",
+        "introduction.intro-evidence-gap"
+      ],
+      "claims": [
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "saavedra2026",
+          "claim": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-context",
+          "cite_key": "saavedra2026",
+          "claim": "In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.intro-evidence-gap",
+          "cite_key": "saavedra2026",
+          "claim": "The FeGe nanocylinders were simulated micromagnetically across field angles.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "saavedra2026",
+      "identifier": "10.1016/j.jmmm.2026.173916",
+      "planets": [
+        {
+          "detail": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "saavedra2026 (2026)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing saavedra2026: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: saavedra2026 (2026)",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it. · In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes. · The FeGe nanocylinders were simulated micromagnetically across field angles.",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 3",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: saavedra2026 (Year: 2026)",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2026.173916",
+            "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: saavedra2026",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1016/j.jmmm.2026.173916",
+      "title": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
+      "year": 2026
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "results.r-reference-states"
+      ],
+      "claims": [
+        {
+          "block": "results.r-reference-states",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "results.r-reference-states",
+          "cite_key": "wan2025",
+          "claim": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "wan2025",
+      "identifier": "10.1038/s42005-025-02173-3",
+      "planets": [
+        {
+          "detail": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature [📚 Cited in: results.r-reference-states]",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "wan2025 (2025)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing wan2025: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: results.r-reference-states",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: wan2025 (2025)",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in results.r-reference-states",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: wan2025 (Year: 2025)",
+          "evidence": {
+            "origin": "10.1038/s42005-025-02173-3",
+            "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: wan2025",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1038/s42005-025-02173-3",
+      "title": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
+      "year": 2025
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "results.r-reference-states"
+      ],
+      "claims": [
+        {
+          "block": "results.r-reference-states",
+          "cite_key": "zhang2020",
+          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "zhang2020",
+      "identifier": "10.1088/1361-648X/ab5488",
+      "planets": [
+        {
+          "detail": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications [📚 Cited in: results.r-reference-states]",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "zhang2020 (2020)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing zhang2020: results.r-reference-states",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: results.r-reference-states",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: zhang2020 (2020)",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in results.r-reference-states",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: zhang2020 (Year: 2020)",
+          "evidence": {
+            "origin": "10.1088/1361-648X/ab5488",
+            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: zhang2020",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.1088/1361-648x/ab5488",
+      "title": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+      "year": 2020
     }
   ]
 }
