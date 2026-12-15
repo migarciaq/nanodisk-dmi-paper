@@ -1,0 +1,34 @@
+{
+ "verdicts": [
+  {
+   "bullet": "[block: title] A title that names no observable, no material or system, or no method.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: title] A title that states a result as a verb, or an improvement the results do not quantify with its uncertainty.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A simulated quantity named as a measured one.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: title] A promotional or evaluative word in the title (*Novel*, *Revolutionizing*, *Comprehensive*).",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: title, keywords] A keyword that repeats a word of the title.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: title] An acronym in the title that the abstract does not expand.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

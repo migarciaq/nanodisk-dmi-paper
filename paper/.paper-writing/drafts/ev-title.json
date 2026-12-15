@@ -1,0 +1,8 @@
+[
+ {
+  "id": "E-title",
+  "regime": "none",
+  "source": "Operator's choice of title (option 3, 2026-12-15, may change after co-author discussion); protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (lock: study/protocol.lock.json, approved 2026-12-07T22:21:14Z, before the campaign of 2026-12-09/10)",
+  "quote": "Title chosen by the operator: 'Topological charge across susceptibility maxima of a confined Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model'. Protocol: Research question: In a confined five-layer cylindrical nanodisk (R = 20, DMI, interior-only cubic anisotropy, fixed J = 1 meV), does the interior topological charge Q change across the maxima of \u03c7(T) during cooling from 20 K to 0.1 K, as a phase transition would require, or does it stay constant, as a texture rearrangement predicts? Primary outcome: O1 -- interior Berg-L\u00fcscher topological charge Q (sites at distance \u2264 R\u22123 from the axis, averaged over layers), run-averaged; time point: every temperature step from 20 K to 0.1 K, evaluated across each \u03c7(T) maximum. Secondary outcome: O2 -- number and temperatures of the maxima of \u03c7(T); time point: full cooling curve 20 K to 0.1 K. Secondary outcome: O3 -- magnetization M0 = M(T = 0.1 K) normalized to saturation. (The protocol has no separate hypothesis field.)"
+ }
+]
