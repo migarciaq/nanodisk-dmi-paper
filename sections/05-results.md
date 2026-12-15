@@ -82,19 +82,20 @@ runs, and the protocol's runs complement it and are calibrated against it.
 Every figure of this block is drawn by a run the analysis log records from the
 database files it hashes, and the block says once that these results come from
 single cooling runs of the reference database, carry no uncertainty budget
-and are exploratory. In this order: the representative final states, one by
-one, with the texture class each belongs to (a texture class is not a
-thermodynamic phase); the map of final states over the DMI and the anisotropy
-at zero field; the map over the DMI and the external field at low anisotropy,
-naming the anisotropy of each column; the magnetization and the
-susceptibility against temperature for several anisotropies and for several
-fields; and the thermal evolution of whole cooling paths. Each texture is
-described by what the figure shows (orientation of the spins, domain walls,
-number of cores, edge twist) and by the competition among exchange,
-anisotropy, DMI and field that the description names; a value read from a
-curve is written as approximate (≈) and names the figure it is read from.
-When a map cell holds one of several cooling paths of the database, the
-caption says so.
+and are exploratory. Four figures, in this order: the twelve representative
+final states, panels (a) to (l), one by one, each with the texture class it
+belongs to (a texture class is not a thermodynamic phase); the two maps of the
+final states of the first layer, over the DMI and the anisotropy at zero field
+and over the DMI and the external field at an anisotropy of 0.05; the
+magnetization and the susceptibility against temperature for several
+anisotropies at zero field; and the same two quantities for several fields.
+Each texture is described by what the figure shows (orientation of the spins,
+domain walls, number of cores, edge twist) and by the competition among
+exchange, anisotropy, DMI and field that the description names; a value read
+from a curve is written as approximate (≈) and names the figure it is read
+from. A map cell with no run is left empty and the caption says so. The
+thermal evolution of whole cooling paths is a supplementary figure, not a
+figure of this block: the block cites it once, by its supplementary number.
 
 ## Block `r-calibration`
 

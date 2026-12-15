@@ -31,6 +31,12 @@
       "optional": true
     },
     {
+      "id": "m-reference-database",
+      "requires_facts": [],
+      "requires_declarations": [],
+      "citations": "none"
+    },
+    {
       "id": "m-protocol",
       "requires_facts": [
         {
@@ -150,6 +156,23 @@ convergence criteria with the mesh, time-step or sample-size study that shows
 the outputs no longer depend on them. The code that runs the model is the
 operator's, pinned by the version or the commit the analysis log records.
 
+## Block `m-reference-database`
+
+The reference database: the model's earlier set of cooling runs, whose states
+the results describe before the protocol's runs. The code that ran it (the
+group's Fortran code); how each run starts (a random initial state) and how it
+is cooled (from 20 K to 0.1 K in steps of 0.1 K, with Metropolis updates); the
+Monte Carlo steps per temperature and the steps the averages are taken over,
+as `provenance.csv` records them point by point (at least 10,000 steps per
+temperature, with averages over at least the second half of the steps), and the number of runs per point (at least 100).
+Then what each figure reads: the maps and the panels drawn from final states
+read the final state of each run, a point holding two runs shows the longer
+one, and a run the provenance marks excluded is left out. The settings of
+every point are listed in a supplementary table generated from
+`provenance.csv`, which this block cites. A setting is reported without a
+reason when the records give none. The block says once that the database is
+not part of the protocol and that its analyses are exploratory.
+
 ## Block `m-protocol`
 
 The protocol is the revision the operator locked, named with its location and every amendment to it. Read the lock with `python skills/_core/empirical/study_cli.py
@@ -259,6 +282,8 @@ No paper of this line has been measured yet: the rules below carry the group's w
 - An uncertainty budget that leaves out a component without saying why, or an expanded uncertainty without its coverage factor and level of confidence.
 - A model parameter without its value, unit and source, or a simulation without its convergence study.
 - An analysis described as planned that the locked analysis plan does not contain, or no statement of which analyses were confirmatory and which exploratory.
+- [block: m-reference-database] A reason given for a run setting (the number of steps, the averaging window, the number of runs) that no record gives.
+- [block: m-reference-database] A reference-database run presented as part of the protocol, or one of its analyses called confirmatory.
 - [block: m-sample-matrix, m-model-definition] A variant block (`m-sample-matrix`, `m-model-definition`) written in a workspace of another variant.
 
 ## Inputs
