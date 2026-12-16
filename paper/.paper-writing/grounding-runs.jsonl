@@ -80,3 +80,8 @@
 {"timestamp": "2026-12-15T20:45:15.805348+00:00", "block_id": "conclusions.concl-future", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-15T20:53:43.145674+00:00", "block_id": "title-and-keywords.title", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-15T20:56:44.445980+00:00", "block_id": "title-and-keywords.keywords", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-16T21:21:04.863801+00:00", "block_id": "related-work.rw-context", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-16T21:21:05.357253+00:00", "block_id": "related-work.rw-confined", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-16T21:21:05.838112+00:00", "block_id": "related-work.rw-finite-temperature", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-16T21:21:06.319611+00:00", "block_id": "related-work.rw-topological-charge", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-16T21:21:06.809867+00:00", "block_id": "related-work.rw-cubic-anisotropy", "status": "unmeasured", "subjects": 0}

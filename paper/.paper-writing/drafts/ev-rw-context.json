@@ -1,0 +1,20 @@
+[
+ {
+  "id": "E-study",
+  "regime": "none",
+  "source": "paper/main.tex blocks introduction.intro-objectives, introduction.intro-evidence-gap and methods.m-model-definition (written)",
+  "quote": "This study: a confined five-layer cylindrical nanodisk (classical Heisenberg spins, simple cubic lattice, open boundaries) with Dzyaloshinskii-Moriya interaction on the in-plane bonds of every layer, a cubic anisotropy restricted to interior sites and a field along +z, cooled from 20 K to 0.1 K by Metropolis Monte Carlo; the question is whether the interior topological charge changes across the maxima of chi(T). Open question stated in the introduction: whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge."
+ },
+ {
+  "id": "E-intro",
+  "regime": "none",
+  "source": "paper/main.tex block introduction.intro-evidence-gap (written)",
+  "quote": "The introduction already presents, with their system and what each leaves open: the 3D Heisenberg model with DMI in the thermodynamic limit [albuquerque2024], the XY ferromagnet with DMI on a square lattice [banerjee2026], small thin plates with vanishing boundary DMI [confinement2023], Finsler-geometry nanodots at a single low temperature [nanodots2024], and FeGe nanocylinders across field angles [saavedra2026]. Related work must not present these again with the same content."
+ },
+ {
+  "id": "E-reichhardt2022",
+  "regime": "discovery",
+  "source": "cite key reichhardt2022; claim: The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.",
+  "quote": "the energy scales of the skyrmion-skyrmion interactions, sample disorder, temperature, and drive magnitude compete"
+ }
+]

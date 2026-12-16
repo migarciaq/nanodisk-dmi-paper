@@ -1,0 +1,29 @@
+{
+ "latex": "Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures. Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\\cite{reichhardt2022}. In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\\cite{wan2025}. In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\\cite{birch2020}. A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\\cite{niu2025}. What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.\n",
+ "bindings": [
+  {
+   "sentence": "Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\\cite{reichhardt2022}.",
+   "binding": "evidence:E-reichhardt2022"
+  },
+  {
+   "sentence": "In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\\cite{wan2025}.",
+   "binding": "evidence:E-wan2025"
+  },
+  {
+   "sentence": "In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\\cite{birch2020}.",
+   "binding": "evidence:E-birch2020"
+  },
+  {
+   "sentence": "A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\\cite{niu2025}.",
+   "binding": "evidence:E-niu2025"
+  },
+  {
+   "sentence": "What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.",
+   "binding": "evidence:E-study"
+  }
+ ]
+}

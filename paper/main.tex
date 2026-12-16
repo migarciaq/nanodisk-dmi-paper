@@ -55,6 +55,22 @@ We set out to answer the research question of the study protocol: in a confined 
 %% paper-writing block introduction.intro-objectives end
 %% paper-writing block introduction.intro-skeleton begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block introduction.intro-skeleton end
+\section{Related Work}\label{sec:related-work}
+%% paper-writing block related-work.rw-context begin sha256=ea1407c0504860e52aad826e39015edd6f3fad23d93569cf837fd5fdd05ae2e3
+Four families of work bear on the question of this study, namely how temperature and confinement select chiral textures and how those textures are told apart. Chiral textures respond to competing influences, since the energy scales of skyrmion-skyrmion interactions, sample disorder, temperature and drive magnitude compete in skyrmion assemblies~\cite{reichhardt2022}. The closest studies were introduced above, so the paragraphs that follow treat confinement, finite-temperature Monte Carlo signatures, the topological charge as a diagnostic, and cubic anisotropy in turn.
+%% paper-writing block related-work.rw-context end
+%% paper-writing block related-work.rw-confined begin sha256=216e842db3978be600ae9eb1e7f75f12974a1a4c0d013f908f452c650c8b4c3a
+Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures. Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\cite{reichhardt2022}. In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\cite{wan2025}. In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\cite{birch2020}. A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\cite{niu2025}. What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.
+%% paper-writing block related-work.rw-confined end
+%% paper-writing block related-work.rw-finite-temperature begin sha256=951029fd0420c0b24b5f526ba2976d28aae57ae4eb3cac604e4e9a265e2b2456
+Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\cite{bottcher2018}. Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\cite{saikia2024}. For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\cite{garanin2024}. Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\cite{okigami2025}. Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\cite{mohylna2023}. What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.
+%% paper-writing block related-work.rw-finite-temperature end
+%% paper-writing block related-work.rw-topological-charge begin sha256=c4c5a9048fa915475599f4b1cb213e4b0b161962e1943b4281326ca507fd59c8
+Other studies use the topological charge as a diagnostic of textures and of the transitions between them. Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture~\cite{zhang2020}. In the parallel tempering study above, critical temperatures were evaluated from the topological susceptibility~\cite{bottcher2018}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter of the loop at low temperature and to its area at high temperature~\cite{tang2025}. For skyrmionic structures, the topological charge is generally believed to be conserved and hard to alter~\cite{niu2025}. What remains open is whether the charge, followed in the interior of a confined, layered disk, changes across the temperature maxima of a thermodynamic response or stays constant while the texture rearranges.
+%% paper-writing block related-work.rw-topological-charge end
+%% paper-writing block related-work.rw-cubic-anisotropy begin sha256=11f0e376f7285329894bc1fa35d96dff310771f8a8cc46d31192da2ad68ec0c8
+Cubic anisotropy has its own line of work on how helical and skyrmion textures are selected. In Cu$_2$OSeO$_3$, a strong cubic anisotropy at low temperature induces an abrupt appearance of tilted spirals out of the conical state and enhances the stability of skyrmions~\cite{crisanti2023}. Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and provides the key mechanism stabilizing low-temperature skyrmion phases~\cite{leonov2026}. Nanodots have been studied under varying magnetic fields and uniaxial anisotropies~\cite{wan2025}. What remains open is how a cubic anisotropy restricted to the interior sites of a confined, layered disk acts on the texture as the disk is cooled.
+%% paper-writing block related-work.rw-cubic-anisotropy end
 
 \section{Methods}\label{sec:methods}
 %% paper-writing block methods.m-design begin sha256=8e111adcdbd2a60f4d94ba8cc48488f91ed79d8ab8ff8ff4bbc60b2530284816
@@ -661,7 +677,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=bad7b501fe65c67e21adfa7c84c2420f3396d865a292cc8a95853cb601e22cb0
+%% paper-writing provenance begin sha256=e3f551e5a016689660faeb84eeb7728844454b2a49f90b8838d4d766e6afc6fc
 %% {
 %%   "records": [
 %%     {
@@ -936,6 +952,41 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "f9b9fcb292f6d570c1277b995203e7cb3204904523c349e1b76405307b2d8b30",
 %%       "generation": 24,
 %%       "written": "2026-12-15T20:56:44.443320+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-context",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
+%%       "generation": 24,
+%%       "written": "2026-12-16T21:21:04.861222+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-confined",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
+%%       "generation": 24,
+%%       "written": "2026-12-16T21:21:05.354396+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-finite-temperature",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
+%%       "generation": 24,
+%%       "written": "2026-12-16T21:21:05.835291+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-topological-charge",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
+%%       "generation": 24,
+%%       "written": "2026-12-16T21:21:06.316995+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-cubic-anisotropy",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
+%%       "generation": 24,
+%%       "written": "2026-12-16T21:21:06.806492+00:00"
 %%     }
 %%   ]
 %% }

@@ -1,0 +1,33 @@
+{
+ "latex": "Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\\cite{bottcher2018}. Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\\cite{saikia2024}. For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\\cite{garanin2024}. Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\\cite{okigami2025}. Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\\cite{mohylna2023}. What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.\n",
+ "bindings": [
+  {
+   "sentence": "Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\\cite{bottcher2018}.",
+   "binding": "evidence:E-bottcher2018"
+  },
+  {
+   "sentence": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\\cite{saikia2024}.",
+   "binding": "evidence:E-saikia2024"
+  },
+  {
+   "sentence": "For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\\cite{garanin2024}.",
+   "binding": "evidence:E-garanin2024"
+  },
+  {
+   "sentence": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\\cite{okigami2025}.",
+   "binding": "evidence:E-okigami2025"
+  },
+  {
+   "sentence": "Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna2023"
+  },
+  {
+   "sentence": "What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.",
+   "binding": "evidence:E-study"
+  }
+ ]
+}

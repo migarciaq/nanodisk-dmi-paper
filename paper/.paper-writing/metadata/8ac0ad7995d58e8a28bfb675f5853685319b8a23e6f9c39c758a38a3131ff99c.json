@@ -1,0 +1,20 @@
+{
+  "identifier": "10.1103/physrevresearch.5.033033",
+  "resolver": "openalex",
+  "metadata_digest": "8ac0ad7995d58e8a28bfb675f5853685319b8a23e6f9c39c758a38a3131ff99c",
+  "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3",
+  "doi": "https://doi.org/10.1103/physrevresearch.5.033033",
+  "year": 2023,
+  "full_text_url": "https://link.aps.org/pdf/10.1103/PhysRevResearch.5.033033",
+  "authors": [
+    "M. Crisanti",
+    "Andrey O. Leonov",
+    "R. Cubitt",
+    "Ankit Labh",
+    "H. Wilhelm",
+    "Marcus Peter Schmidt",
+    "C. Pappas"
+  ],
+  "venue": "Physical Review Research",
+  "abstract": "The bulk helimagnet ${\\mathrm{Cu}}_{2}{\\mathrm{OSeO}}_{3}$ represents a unique example in the family of B20 cubic helimagnets exhibiting a tilted spiral and skyrmion phase at low temperatures when the magnetic field is applied along the easy $\\ensuremath{\\langle}001\\ensuremath{\\rangle}$ crystallographic direction. Here we present a systematic study of the stability and ordering of these low-temperature magnetic states. We focus our attention on the temperature and field dependencies of the tilted spiral state that we observe persisting up to above $T=35 \\mathrm{K}$, i.e., up to higher temperatures than reported so far. We discuss these results in the frame of the phenomenological theory introduced by Dzyaloshinskii in an attempt to reach a quantitative description of the experimental findings. We find that the anisotropy constants, which are the drivers behind the observed behavior, exhibit a pronounced temperature dependence. This explains the differences in the behavior observed at high temperatures (above $T=18 \\mathrm{K}$), where the cubic anisotropy is weak, and at low temperatures (below $T=18 \\mathrm{K}$), where a strong cubic anisotropy induces an abrupt appearance of the tilted spirals out of the conical state and enhances the stability of skyrmions."
+}

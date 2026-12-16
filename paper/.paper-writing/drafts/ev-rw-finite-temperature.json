@@ -1,0 +1,44 @@
+[
+ {
+  "id": "E-study",
+  "regime": "none",
+  "source": "paper/main.tex blocks introduction.intro-objectives, introduction.intro-evidence-gap and methods.m-model-definition (written)",
+  "quote": "This study: a confined five-layer cylindrical nanodisk (classical Heisenberg spins, simple cubic lattice, open boundaries) with Dzyaloshinskii-Moriya interaction on the in-plane bonds of every layer, a cubic anisotropy restricted to interior sites and a field along +z, cooled from 20 K to 0.1 K by Metropolis Monte Carlo; the question is whether the interior topological charge changes across the maxima of chi(T). Open question stated in the introduction: whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge."
+ },
+ {
+  "id": "E-intro",
+  "regime": "none",
+  "source": "paper/main.tex block introduction.intro-evidence-gap (written)",
+  "quote": "The introduction already presents, with their system and what each leaves open: the 3D Heisenberg model with DMI in the thermodynamic limit [albuquerque2024], the XY ferromagnet with DMI on a square lattice [banerjee2026], small thin plates with vanishing boundary DMI [confinement2023], Finsler-geometry nanodots at a single low temperature [nanodots2024], and FeGe nanocylinders across field angles [saavedra2026]. Related work must not present these again with the same content."
+ },
+ {
+  "id": "E-bottcher2018",
+  "regime": "discovery",
+  "source": "cite key bottcher2018; claim: Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.",
+  "quote": "In total, we identify five phases: spin spiral, skyrmion lattice, ferromagnetic phase, intermediate region with finite topological charge and paramagnetic phase"
+ },
+ {
+  "id": "E-saikia2024",
+  "regime": "discovery",
+  "source": "cite key saikia2024; claim: Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+  "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions"
+ },
+ {
+  "id": "E-garanin2024",
+  "regime": "discovery",
+  "source": "cite key garanin2024; claim: Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+  "quote": "The skyrmion lattice exhibits a sharp one-step transition between solid and liquid phases on temperature and the magnetic field"
+ },
+ {
+  "id": "E-okigami2025",
+  "regime": "discovery",
+  "source": "cite key okigami2025; claim: Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
+  "quote": "Monte Carlo simulations reveal that a larger anisotropy tends to enhance the stability region of the skyrmion crystal in the temperature--magnetic-field phase diagram"
+ },
+ {
+  "id": "E-mohylna2023",
+  "regime": "discovery",
+  "source": "cite key mohylna2023; claim: Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+  "quote": "the helical (HL) phase with chiral stripes rotating in the x-y plane"
+ }
+]

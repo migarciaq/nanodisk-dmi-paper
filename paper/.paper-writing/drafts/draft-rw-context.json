@@ -1,0 +1,17 @@
+{
+ "latex": "Four families of work bear on the question of this study, namely how temperature and confinement select chiral textures and how those textures are told apart. Chiral textures respond to competing influences, since the energy scales of skyrmion-skyrmion interactions, sample disorder, temperature and drive magnitude compete in skyrmion assemblies~\\cite{reichhardt2022}. The closest studies were introduced above, so the paragraphs that follow treat confinement, finite-temperature Monte Carlo signatures, the topological charge as a diagnostic, and cubic anisotropy in turn.\n",
+ "bindings": [
+  {
+   "sentence": "Four families of work bear on the question of this study, namely how temperature and confinement select chiral textures and how those textures are told apart.",
+   "binding": "evidence:E-study"
+  },
+  {
+   "sentence": "Chiral textures respond to competing influences, since the energy scales of skyrmion-skyrmion interactions, sample disorder, temperature and drive magnitude compete in skyrmion assemblies~\\cite{reichhardt2022}.",
+   "binding": "evidence:E-reichhardt2022"
+  },
+  {
+   "sentence": "The closest studies were introduced above, so the paragraphs that follow treat confinement, finite-temperature Monte Carlo signatures, the topological charge as a diagnostic, and cubic anisotropy in turn.",
+   "binding": "evidence:E-intro"
+  }
+ ]
+}

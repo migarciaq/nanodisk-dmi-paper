@@ -1,0 +1,15 @@
+{
+  "identifier": "2511.20060",
+  "resolver": "asta",
+  "metadata_digest": "21a17ae58ebfb866fe1a9e72b5074bf52551d967b7b652be9cfb86bdb1a2ed81",
+  "title": "Finite-Temperature Stability of Skyrmion Crystals in Frustrated Magnets: Role of Sixfold Anisotropy and Uniform Spin Mode in Momentum Space",
+  "doi": "10.7566/JPSJ.95.044702",
+  "year": 2025,
+  "full_text_url": null,
+  "authors": [
+    "K. Okigami",
+    "S. Hayami"
+  ],
+  "venue": "Journal of the Physical Society of Japan",
+  "abstract": "We study the finite-temperature stability of skyrmion crystals in frustrated magnets by analyzing the momentum-space exchange interaction of a classical Heisenberg model on a triangular lattice. Our analysis identifies two key momentum-space features that play a crucial role in stabilizing the skyrmion crystal phase. The first is the sixfold anisotropy in the momentum-space exchange interaction, which acts as a locking potential favoring triple-$Q$ skyrmion crystals. Monte Carlo simulations reveal that a larger anisotropy tends to enhance the stability region of the skyrmion crystal in the temperature--magnetic-field phase diagram. The second factor is the momentum-space energy related to the uniform spin mode, which correlates with the emergence of the skyrmion crystal phase at finite temperatures. These results provide a further understanding of the stabilization mechanism of the skyrmion crystal phase in frustrated magnets and will be useful for the design of skyrmion-hosting materials."
+}

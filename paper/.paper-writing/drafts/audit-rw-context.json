@@ -1,0 +1,39 @@
+{
+ "verdicts": [
+  {
+   "bullet": "A claim about another work without a citation that holds it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A result of this study reported in related work: results belong to the results section.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A comparison of another work with the values of this study: comparisons belong to the discussion.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A family with no cited work, or a work cited without the system and method it used.",
+   "verdict": "undecidable",
+   "span": ""
+  },
+  {
+   "bullet": "A work presented again with the same content that the introduction already gives it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A citation used as the subject of a sentence.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A gap stated as a lack (*few studies have examined*) without naming the works that leave it open.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

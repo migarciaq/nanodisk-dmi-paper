@@ -1,0 +1,38 @@
+[
+ {
+  "id": "E-study",
+  "regime": "none",
+  "source": "paper/main.tex blocks introduction.intro-objectives, introduction.intro-evidence-gap and methods.m-model-definition (written)",
+  "quote": "This study: a confined five-layer cylindrical nanodisk (classical Heisenberg spins, simple cubic lattice, open boundaries) with Dzyaloshinskii-Moriya interaction on the in-plane bonds of every layer, a cubic anisotropy restricted to interior sites and a field along +z, cooled from 20 K to 0.1 K by Metropolis Monte Carlo; the question is whether the interior topological charge changes across the maxima of chi(T). Open question stated in the introduction: whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge."
+ },
+ {
+  "id": "E-intro",
+  "regime": "none",
+  "source": "paper/main.tex block introduction.intro-evidence-gap (written)",
+  "quote": "The introduction already presents, with their system and what each leaves open: the 3D Heisenberg model with DMI in the thermodynamic limit [albuquerque2024], the XY ferromagnet with DMI on a square lattice [banerjee2026], small thin plates with vanishing boundary DMI [confinement2023], Finsler-geometry nanodots at a single low temperature [nanodots2024], and FeGe nanocylinders across field angles [saavedra2026]. Related work must not present these again with the same content."
+ },
+ {
+  "id": "E-reichhardt2022",
+  "regime": "discovery",
+  "source": "cite key reichhardt2022; claim: Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.",
+  "quote": "Pinning and dynamic e\ufb00ects of skyrmions interacting with disordered or ordered substrates are of technological importance for skyrmion applications"
+ },
+ {
+  "id": "E-wan2025",
+  "regime": "discovery",
+  "source": "cite key wan2025; claim: Confined geometries can host clusters containing multiple skyrmions.",
+  "quote": "In confined geometries, however, more complex configurations can emerge, such as multi-\u03c0 skyrmions6,20 and clusters containing multiple skyrmions21"
+ },
+ {
+  "id": "E-birch2020",
+  "regime": "discovery",
+  "source": "cite key birch2020; claim: Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+  "quote": "At low applied magnetic fields the helical state is at equilibrium, consisting of a continuous rotation of spins orthogonal to a propagation vector"
+ },
+ {
+  "id": "E-niu2025",
+  "regime": "discovery",
+  "source": "cite key niu2025; claim: A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.",
+  "quote": "enables a new degree of freedom to control their dynamics via a novel DMI confinement effect"
+ }
+]

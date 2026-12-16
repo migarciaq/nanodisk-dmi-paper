@@ -1,0 +1,15 @@
+{
+  "identifier": "2501.01051",
+  "resolver": "asta",
+  "metadata_digest": "31e7a364eec1c9972f089bed898a4ed44b92b1b1d9c32f193b0d3d22f47cf5d8",
+  "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model",
+  "doi": "10.1209/0295-5075/adb6cf",
+  "year": 2025,
+  "full_text_url": null,
+  "authors": [
+    "Shana Tang",
+    "Yu Shi"
+  ],
+  "venue": "Europhysics Letters",
+  "abstract": "Binding and unbinding of vortices drives Kosterlitz-Thouless phase transition in two-dimensional XY model. Here we investigate whether similar mechanism works in two-dimensional Heisenberg model, by using the fluctuation of skyrmion number inside a loop to characterize the nature of binding vs. unbinding of defects. Through Monte Carlo simulations, we find that the fluctuation is proportional to the perimeter of the loop at low temperatures while it is proportional to the area of the loop at high temperatures, implying binding of the defects at low temperatures and unbinding at high temperatures."
+}

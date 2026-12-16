@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1088/1367-2630/aae282",
+  "resolver": "openalex",
+  "metadata_digest": "85d97637928285f13201889d58b56763a5aa8e6d58a12c0e64bd19843cf6eb1c",
+  "title": "B\u2013T phase diagram of Pd/Fe/Ir(111) computed with parallel tempering Monte Carlo",
+  "doi": "https://doi.org/10.1088/1367-2630/aae282",
+  "year": 2018,
+  "full_text_url": "https://iopscience.iop.org/article/10.1088/1367-2630/aae282/pdf",
+  "authors": [
+    "Martin B\u00f6ttcher",
+    "Stefan G. Heinze",
+    "Sergey V. Egorov",
+    "Jairo Sinova",
+    "Bertrand Dup\u00e9"
+  ],
+  "venue": "New Journal of Physics",
+  "abstract": "We use an atomistic spin model derived from density functional theory calculations for the ultra-thin film Pd/Fe/Ir(111) to show that temperature induces coexisting non-zero skyrmion and antiskyrmion densities. We apply the parallel tempering Monte Carlo method in order to reliably compute thermodynamical quantities and the B \u2013 T phase diagram in the presence of frustrated exchange interactions. We evaluate the critical temperatures using the topological susceptibility. We show that the critical temperatures depend on the magnetic field in contrast to previous work. In total, we identify five phases: spin spiral, skyrmion lattice, ferromagnetic phase, intermediate region with finite topological charge and paramagnetic phase. To explore the effect of frustrated exchange interactions, we calculate the B \u2013 T phase diagram, when only effective exchange parameters are taken into account."
+}

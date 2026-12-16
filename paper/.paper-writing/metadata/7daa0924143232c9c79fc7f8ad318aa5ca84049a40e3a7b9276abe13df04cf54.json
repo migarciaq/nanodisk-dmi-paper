@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1103/645q-nz7t",
+  "resolver": "openalex",
+  "metadata_digest": "7daa0924143232c9c79fc7f8ad318aa5ca84049a40e3a7b9276abe13df04cf54",
+  "title": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment",
+  "doi": "https://doi.org/10.1103/645q-nz7t",
+  "year": 2026,
+  "full_text_url": "https://link.aps.org/pdf/10.1103/645q-nz7t",
+  "authors": [
+    "Andrey O. Leonov",
+    "GODECKE Gilles Seraph",
+    "Julius Grefe",
+    "Stefan S\u00fcllow",
+    "Dirk Menzel"
+  ],
+  "venue": "Physical Review Research",
+  "abstract": "We revisit the phenomenological Dzyaloshinskii framework, a central theoretical approach for describing magnetization processes in bulk chiral magnets, and demonstrate how magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases. We show that, for magnetic field directions along the easy anisotropy axes, the phase diagrams feature stable skyrmion pockets for both signs of the anisotropy constant. We further analyze the nature of the transitions at the critical field H c 1, associated with the reorientation of stable and metastable spirals along the field. We also examine the transition at H c 2, where the conical state closes into the homogeneous state accompanied by a deviation of the wave vector from the field direction. By mapping characteristic anisotropy-dependent parameters in the theoretical phase diagrams, we provide guidelines for connecting theory with experiment and for estimating the cubic anisotropy constant in Fe 1 \u2212 x Co x Si and MnSi. Our results indicate that samples Fe 1 \u2212 x Co x Si with small x \u223c 0.1 possess sufficiently strong cubic anisotropy to stabilize a low-temperature skyrmion phase. Overall, these theoretical findings establish a quantitative framework for predicting and interpreting skyrmion stability in other cubic helimagnets as well."
+}

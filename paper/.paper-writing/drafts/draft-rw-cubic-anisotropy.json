@@ -1,0 +1,25 @@
+{
+ "latex": "Cubic anisotropy has its own line of work on how helical and skyrmion textures are selected. In Cu$_2$OSeO$_3$, a strong cubic anisotropy at low temperature induces an abrupt appearance of tilted spirals out of the conical state and enhances the stability of skyrmions~\\cite{crisanti2023}. Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and provides the key mechanism stabilizing low-temperature skyrmion phases~\\cite{leonov2026}. Nanodots have been studied under varying magnetic fields and uniaxial anisotropies~\\cite{wan2025}. What remains open is how a cubic anisotropy restricted to the interior sites of a confined, layered disk acts on the texture as the disk is cooled.\n",
+ "bindings": [
+  {
+   "sentence": "Cubic anisotropy has its own line of work on how helical and skyrmion textures are selected.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "In Cu$_2$OSeO$_3$, a strong cubic anisotropy at low temperature induces an abrupt appearance of tilted spirals out of the conical state and enhances the stability of skyrmions~\\cite{crisanti2023}.",
+   "binding": "evidence:E-crisanti2023"
+  },
+  {
+   "sentence": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and provides the key mechanism stabilizing low-temperature skyrmion phases~\\cite{leonov2026}.",
+   "binding": "evidence:E-leonov2026"
+  },
+  {
+   "sentence": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies~\\cite{wan2025}.",
+   "binding": "evidence:E-wan2025"
+  },
+  {
+   "sentence": "What remains open is how a cubic anisotropy restricted to the interior sites of a confined, layered disk acts on the texture as the disk is cooled.",
+   "binding": "evidence:E-study"
+  }
+ ]
+}

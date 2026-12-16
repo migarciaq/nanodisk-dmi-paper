@@ -1,0 +1,15 @@
+{
+  "identifier": "2403.00151",
+  "resolver": "asta",
+  "metadata_digest": "c9fbc6ae249f26acb0d6bebe35da034fa9ddfcf965cc030888eec52c08f43f78",
+  "title": "Solid-liquid transition in a skyrmion matter",
+  "doi": "10.1016/j.jmmm.2024.172395",
+  "year": 2024,
+  "full_text_url": null,
+  "authors": [
+    "D. Garanin",
+    "E. Chudnovsky"
+  ],
+  "venue": "Journal of Magnetism and Magnetic Materials",
+  "abstract": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins. Two models have been investigated, a microscopic model of lattice spins with Dzyaloshinskii-Moryia interaction that possesses skyrmions, and the model in which skyrmions are treated as point particles with repulsive interaction derived from a spin model. They produce similar results. The skyrmion lattice exhibits a sharp one-step transition between solid and liquid phases on temperature and the magnetic field. This solid-liquid transition is characterized by the kink in the magnetization. The field-temperature phase diagram is computed. We show that the application of the field gradient to a 2D system of skyrmions produces a solid-liquid interface that must be possible to observe in experiments."
+}
