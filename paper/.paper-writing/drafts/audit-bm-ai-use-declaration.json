@@ -27,12 +27,12 @@
   },
   {
    "bullet": "A repository URL that does not resolve, or that holds code unable to produce the reported numbers.",
-   "verdict": "clear",
+   "verdict": "undecidable",
    "span": ""
   },
   {
    "bullet": "A missing access date on the URL.",
-   "verdict": "clear",
+   "verdict": "undecidable",
    "span": ""
   },
   {
@@ -97,6 +97,11 @@
   },
   {
    "bullet": "An AI-use declaration placed against the venue's rule.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: bm-ai-use-declaration] An AI-use declaration whose framework sentence omits the citation `\\cite{perezrosero2026papersmith}` after \"the papersmith framework\", the release, or the repository URL, or that cites any other source.",
    "verdict": "clear",
    "span": ""
   }

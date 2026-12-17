@@ -10,5 +10,11 @@
   "regime": "none",
   "source": ".papersmith/ai-history/claude-code-*.jsonl (archived Claude Code session transcripts) and git -C implementations/Nanodiscos log -- tools/kaggle/sck_campaign; operator decision in conversation, 2026-12-11, to declare what happened although the AI-usage record reports code_or_experiments_by_agents false",
   "quote": "session transcripts contain the tool calls that wrote and ran the thirteen scripts of tools/kaggle/sck_campaign (campaign builder, O1/O2/O3 analyses, T_k budgets, Fortran comparison, convergence, figures); Methods block m-design states it"
+ },
+ {
+  "id": "E-record",
+  "regime": "none",
+  "source": "AI-usage record attached by `packet --section back-matter --block bm-ai-use-declaration` (framework papersmith 0.91.1, harnesses antigravity and claude-code), with the operator's statements recorded in E-models and E-agents",
+  "quote": "framework: papersmith, url https://github.com/LIAUNAL/papersmith-ai, version 0.91.1, reference perezrosero2026papersmith; pipeline harnesses: antigravity, claude-code; operator: Gemini in Antigravity and Claude Opus in Claude Code, uses: writing style, drafting of manuscript sections, simulation and analysis code written and run by agents; venue Scientific Reports (neither Elsevier, MDPI nor IEEE, so the any-other-venue wording applies)"
  }
 ]

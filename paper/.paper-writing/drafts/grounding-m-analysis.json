@@ -2,33 +2,33 @@
  "support": [
   {
    "fact": "analysis-plan",
-   "sentence": "The analysis follows the primary model of the protocol.",
-   "verdict": "supported",
-   "span": "**Primary model:** for each χ(T) maximum k at each grid point"
+   "sentence": "The primary model of the protocol classifies each maximum of $\\chi(T)$ as a texture rearrangement or a topological change, with a rule fixed before any run.",
+   "verdict": "undecidable",
+   "span": ""
   },
   {
    "fact": "analysis-plan",
    "sentence": "For every maximum $k$ of $\\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\\Delta Q_k = \\langle Q\\rangle(T_k - 0.5~\\mathrm{K}) - \\langle Q\\rangle(T_k + 0.5~\\mathrm{K})$, the average taken over the runs of that point, and its 95\\,\\% confidence interval is obtained by bootstrap over the runs.",
    "verdict": "supported",
-   "span": "ΔQ_k = ⟨Q⟩(T_k − 0.5 K) − ⟨Q⟩(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs"
+   "span": "for each \u03c7(T) maximum k at each grid point, \u0394Q_k = \u27e8Q\u27e9(T_k \u2212 0.5 K) \u2212 \u27e8Q\u27e9(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs"
   },
   {
    "fact": "analysis-plan",
    "sentence": "A maximum counts as a texture rearrangement when that interval includes zero and $|\\Delta Q_k| < 0.5$; otherwise it counts as a topological change.",
    "verdict": "supported",
-   "span": "a maximum is classified as a texture rearrangement when the interval contains 0 and |ΔQ_k| < 0.5, and as a topological change otherwise"
+   "span": "a maximum is classified as a texture rearrangement when the interval contains 0 and |\u0394Q_k| < 0.5, and as a topological change otherwise"
   },
   {
    "fact": "analysis-plan",
    "sentence": "The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure.",
    "verdict": "supported",
-   "span": "Holm correction across the χ maxima tested within each grid point"
+   "span": "Holm correction across the \u03c7 maxima tested within each grid point"
   },
   {
    "fact": "analysis-plan",
    "sentence": "Only runs that finish the whole cooling schedule are used, and a grid point enters the $\\Delta Q_k$ analysis when its $\\chi(T)$ has at least one maximum between 0.1 and 20~K.",
    "verdict": "supported",
-   "span": "runs that complete the full cooling schedule; grid points whose χ(T) shows at least one maximum inside 0.1–20 K enter the O1 analysis"
+   "span": "runs that complete the full cooling schedule; grid points whose \u03c7(T) shows at least one maximum inside 0.1\u201320 K enter the O1 analysis"
   },
   {
    "fact": "analysis-plan",

@@ -100,3 +100,6 @@
 {"timestamp": "2026-12-17T16:24:01.680123+00:00", "block_id": "introduction.block-4a", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T16:25:13.618095+00:00", "block_id": "related-work.rw-closing", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T16:26:30.128015+00:00", "block_id": "introduction.block-3", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:37:02.782423+00:00", "block_id": "methods.m-protocol", "status": "measured", "subjects": 6, "decided": 6, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-17T16:37:03.774095+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 6, "decided": 5, "undecidable": 1, "downgraded": 0}
+{"timestamp": "2026-12-17T16:43:09.385230+00:00", "block_id": "back-matter.bm-ai-use-declaration", "status": "unmeasured", "subjects": 0}

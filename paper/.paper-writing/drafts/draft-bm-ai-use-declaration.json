@@ -1,13 +1,13 @@
 {
- "latex": "During the preparation of this work the authors used Gemini and Claude in order to enhance the writing style, draft sections of the manuscript and write the simulation and analysis code. After using these tools/services, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.\n",
+ "latex": "During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework~\\cite{perezrosero2026papersmith} (version 0.91.1, \\url{https://github.com/LIAUNAL/papersmith-ai}) and run in Claude Code with Claude Opus and in Antigravity with Gemini to enhance the writing style, draft sections of the manuscript and write and run the simulation and analysis code, in the Introduction, Related Work, Methods, Results, Discussion, Limitations and Conclusions. After using papersmith, the authors reviewed and edited all generated content at its approval gates and take full responsibility for the content of this publication.\n",
  "bindings": [
   {
-   "sentence": "During the preparation of this work the authors used Gemini and Claude in order to enhance the writing style, draft sections of the manuscript and write the simulation and analysis code.",
-   "binding": "evidence:E-models"
+   "sentence": "During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework~\\cite{perezrosero2026papersmith} (version 0.91.1, \\url{https://github.com/LIAUNAL/papersmith-ai}) and run in Claude Code with Claude Opus and in Antigravity with Gemini to enhance the writing style, draft sections of the manuscript and write and run the simulation and analysis code, in the Introduction, Related Work, Methods, Results, Discussion, Limitations and Conclusions.",
+   "binding": "evidence:E-record"
   },
   {
-   "sentence": "After using these tools/services, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.",
-   "binding": "evidence:E-agents"
+   "sentence": "After using papersmith, the authors reviewed and edited all generated content at its approval gates and take full responsibility for the content of this publication.",
+   "binding": "evidence:E-record"
   }
  ]
 }

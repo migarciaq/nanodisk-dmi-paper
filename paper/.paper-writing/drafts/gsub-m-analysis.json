@@ -1,0 +1,26 @@
+[
+ {
+  "sentence": "The primary model of the protocol classifies each maximum of $\\chi(T)$ as a texture rearrangement or a topological change, with a rule fixed before any run.",
+  "fact": "analysis-plan"
+ },
+ {
+  "sentence": "For every maximum $k$ of $\\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\\Delta Q_k = \\langle Q\\rangle(T_k - 0.5~\\mathrm{K}) - \\langle Q\\rangle(T_k + 0.5~\\mathrm{K})$, the average taken over the runs of that point, and its 95\\,\\% confidence interval is obtained by bootstrap over the runs.",
+  "fact": "analysis-plan"
+ },
+ {
+  "sentence": "A maximum counts as a texture rearrangement when that interval includes zero and $|\\Delta Q_k| < 0.5$; otherwise it counts as a topological change.",
+  "fact": "analysis-plan"
+ },
+ {
+  "sentence": "The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure.",
+  "fact": "analysis-plan"
+ },
+ {
+  "sentence": "Only runs that finish the whole cooling schedule are used, and a grid point enters the $\\Delta Q_k$ analysis when its $\\chi(T)$ has at least one maximum between 0.1 and 20~K.",
+  "fact": "analysis-plan"
+ },
+ {
+  "sentence": "A run that does not finish is repeated with a new seed.",
+  "fact": "analysis-plan"
+ }
+]

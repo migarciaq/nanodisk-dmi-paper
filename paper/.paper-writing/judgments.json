@@ -103,5 +103,26 @@
   "via": "write",
   "fired": [],
   "judged_at": "2026-12-17T16:26:30.128157+00:00"
+ },
+ "methods.m-protocol": {
+  "digest": "a3349cec4449fa6c137429e3085bba147a8122c6c7d30aa454dc410c15236c14",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:37:02.782566+00:00"
+ },
+ "methods.m-analysis": {
+  "digest": "da0e5dd2dbcf690809d5366599b922c95674f17e47937a76ef5f7d219592a548",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:37:03.774257+00:00"
+ },
+ "back-matter.bm-ai-use-declaration": {
+  "digest": "883caac7013c8bbd69f298e556bc522ee6a1df29a8a5757d32c1e3a37fadc43a",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:43:09.385391+00:00"
  }
 }

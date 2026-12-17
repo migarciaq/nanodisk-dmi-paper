@@ -49,7 +49,11 @@ Chiral magnetic textures such as skyrmions are non-uniform spin structures confi
 
 Atomistic spin models include the exchange interaction, the DMI and the magnetocrystalline anisotropy~\cite{goerzen2022}. The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian that combines exchange, DMI, anisotropy and the Zeeman field~\cite{hamiltonian2026}. Markov chain Monte Carlo has also been carried to the micromagnetic scale, where it computes finite-temperature equilibrium configurations~\cite{lepadatu2021mc}. Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour in the thermodynamic limit~\cite{albuquerque2024}. The finiteness of a spin system, however, tends to destabilize its ordering~\cite{mohylna2023}. Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility~\cite{bottcher2018}. The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. The first specific problem concerns finite-size thermodynamic signatures: in a confined element, a maximum of the susceptibility does not by itself establish a phase transition. The second is the topological charge under open boundaries, since near the edge of a confined element the charge is not an integer. The third is uncertainty quantification of Monte Carlo estimates. An adequate study therefore requires a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates.
 %% paper-writing block introduction.block-2 end
-%% paper-writing block introduction.block-3 begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.block-3 begin sha256=8aa235993dea5db47627d428ddad19217eeaf7aeec8651f42509637dea2d6ed9
+
+Finite-temperature Monte Carlo of chiral spin models addresses the finite-size thermodynamic signatures of systems with DMI. Its primary methods pair Metropolis sampling with single histogram reweighting and finite-size scaling for the Heisenberg model with DMI~\cite{albuquerque2024}. Such simulations yield the thermodynamic behaviour of a simple cubic lattice in the thermodynamic limit~\cite{albuquerque2024}. Critical temperatures have also been evaluated from the topological susceptibility~\cite{bottcher2018}. In a confined element, however, a maximum of the susceptibility does not by itself establish a phase transition. Because confinement is the setting where that ambiguity arises, the study of chiral textures in confined nanodots addresses the topological charge under open boundaries. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\cite{nanodots2024}. Those simulations, however, fix the temperature at a single low value~\cite{nanodots2024}. Moreover, near the edge of a confined element the topological charge is not an integer.
+
+Because the charge is not an integer near the edge, the topological charge as a diagnostic approaches the same problem through the texture itself. Besides the charge, the vorticity and helicity numbers characterize a skyrmion texture~\cite{zhang2020}. In FeGe nanocylinders the charge stays near unity below a critical field angle and vanishes above it~\cite{saavedra2026}. For the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\cite{tang2025}. Under open boundaries, however, such a charge needs a definition away from the edge, where it is not an integer. Beyond the charge, GPU-accelerated atomistic simulation and statistical error addresses the uncertainty quantification of Monte Carlo estimates. Atomistic spin simulations can use several GPUs to shorten computation time and to reach larger sizes~\cite{lepadatu2023}. GPUs speed up atomistic spin dynamics by as much as 25-fold over multi-core CPUs~\cite{chen2023kernel}. On the statistical side, the bootstrap estimates the sampling distribution of a statistic from the observed data~\cite{efron1979}. The GUM scales the combined standard uncertainty by a coverage factor to obtain the expanded uncertainty~\cite{jcgm2008}. Uncertainty quantification of Monte Carlo estimates remains the problem these accelerations leave open. Existing studies therefore resolve the finite-size thermodynamic signatures, the topological charge under open boundaries and the uncertainty quantification of Monte Carlo estimates separately and not simultaneously, so none of them jointly provides a topological criterion for each maximum, a charge defined away from the open boundary and a quantified uncertainty from enough replicates.
 %% paper-writing block introduction.block-3 end
 %% paper-writing block introduction.block-4a begin sha256=78499ef2db125a8744d28752a000be72f682a80e7bcbaeef63d6bab0fc10bb8e
 
@@ -184,10 +188,10 @@ At each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all. 
 %% paper-writing block methods.m-replicates-grid end
 
 \subsection{GPU-accelerated Monte Carlo engine}\label{sec:m-engine}
-%% paper-writing block methods.m-protocol begin sha256=57504b6f2c030315374c2aa0e463838d87565f1fadcb9079d9854603817f3862
-The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
-
+%% paper-writing block methods.m-protocol begin sha256=a3349cec4449fa6c137429e3085bba147a8122c6c7d30aa454dc410c15236c14
 The runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. The protocol also fixes the computation of the interior charge $Q$: one Berg-L\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.
+
+The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
 
 The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.
 %% paper-writing block methods.m-protocol end
@@ -207,8 +211,8 @@ The second secondary observable is the magnetization at the end of the cooling, 
 %% paper-writing block methods.m-observables end
 
 \subsection{Prespecified classification of the susceptibility maxima}\label{sec:m-classification}
-%% paper-writing block methods.m-analysis begin sha256=e7951b383c91753c4da3cdbb525763d0f394b72d1ac4f57acbf488a1c95575af
-The analysis follows the primary model of the protocol. For every maximum $k$ of $\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\Delta Q_k = \langle Q\rangle(T_k - 0.5~\mathrm{K}) - \langle Q\rangle(T_k + 0.5~\mathrm{K})$, the average taken over the runs of that point, and its 95\,\% confidence interval is obtained by bootstrap over the runs. A maximum counts as a texture rearrangement when that interval includes zero and $|\Delta Q_k| < 0.5$; otherwise it counts as a topological change. The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure. Only runs that finish the whole cooling schedule are used, and a grid point enters the $\Delta Q_k$ analysis when its $\chi(T)$ has at least one maximum between 0.1 and 20~K. A run that does not finish is repeated with a new seed.
+%% paper-writing block methods.m-analysis begin sha256=da0e5dd2dbcf690809d5366599b922c95674f17e47937a76ef5f7d219592a548
+The primary model of the protocol classifies each maximum of $\chi(T)$ as a texture rearrangement or a topological change, with a rule fixed before any run. For every maximum $k$ of $\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\Delta Q_k = \langle Q\rangle(T_k - 0.5~\mathrm{K}) - \langle Q\rangle(T_k + 0.5~\mathrm{K})$, the average taken over the runs of that point, and its 95\,\% confidence interval is obtained by bootstrap over the runs. A maximum counts as a texture rearrangement when that interval includes zero and $|\Delta Q_k| < 0.5$; otherwise it counts as a topological change. The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure. Only runs that finish the whole cooling schedule are used, and a grid point enters the $\Delta Q_k$ analysis when its $\chi(T)$ has at least one maximum between 0.1 and 20~K. A run that does not finish is repeated with a new seed.
 
 The bootstrap of Efron~\cite{efron1979} estimates the sampling distribution of a statistic from the observed data alone. Here each of the $B = 10{,}000$ resamples draws whole runs with replacement, with the fixed seed 20261210, so that the two temperatures of one run stay paired. The maxima are the peaks of the run-mean $\chi(T)$, and a maximum is called resolved when a peak lies within $\pm 0.2$~K of it in at least 95\,\% of the resamples. For each maximum the two-sided bootstrap P value of $\Delta Q_k = 0$ is computed, and the P values of the maxima of one grid point are adjusted together. Holm's step-down procedure~\cite{aickin1996} orders the P values and compares the $i$-th smallest of $n$ with $\alpha/(n - i + 1)$. A maximum is classified as a texture rearrangement when its Holm-adjusted P value is at least $\alpha = 0.05$ and $|\Delta Q_k| < 0.5$. The protocol states the rule through the interval and asks separately for the Holm correction; the script joins the two by applying the interval condition to the Holm-adjusted P value. At a grid point with a single maximum the adjusted and unadjusted P values are equal, and a two-sided P value of at least 0.05 then means, up to the resolution of the resamples, that the 2.5th and 97.5th percentiles of the bootstrap distribution enclose zero; at a point with several maxima the adjustment makes the classification as a texture rearrangement less strict than the unadjusted interval would. Two choices that the protocol leaves open are fixed in the analysis script: every peak is tested, with its resolved flag reported beside it, and when $T_k + 0.5$~K exceeds 20~K the window is cut at 20~K and the maximum is flagged.
 
@@ -905,7 +909,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=f2c21e600dd4da913d9d7a3bec5c5d84f6b68705e80377cf50deba1711703f8e
+%% paper-writing provenance begin sha256=0655677e5664c0114b88e2cb5bf605c5f99fe8675de2708cc4f3e99e5d9c3cee
 %% {
 %%   "records": [
 %%     {
@@ -1042,25 +1046,11 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-14T16:39:21.982058+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-protocol",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:23.658408+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-replicates-grid",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
 %%       "generation": 22,
 %%       "written": "2026-12-14T16:39:25.148574+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-analysis",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:26.338866+00:00"
 %%     },
 %%     {
 %%       "block": "results.r-model-verification",
@@ -1292,6 +1282,27 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:25:13.615235+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-3",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:26:30.125153+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-protocol",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:37:02.779326+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-analysis",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:37:03.771384+00:00"
 %%     }
 %%   ]
 %% }
