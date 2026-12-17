@@ -1,0 +1,254 @@
+[
+ {
+  "id": "E-chain",
+  "regime": "none",
+  "source": "sections/03-introduction.md and sections/03b-related-work.md, settled chain (operator-approved)",
+  "quote": "General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Specific problems: P1 finite-size thermodynamic signatures (in a confined element a maximum of the susceptibility does not by itself establish a phase transition); P2 topological charge under open boundaries (near the edge of a confined element the charge is not an integer); P3 uncertainty quantification of Monte Carlo estimates. Families in order: finite-temperature Monte Carlo of chiral spin models (answers P1); chiral textures in confined nanodots, including anisotropy (answers P2); the topological charge as a diagnostic (answers P2); GPU-accelerated atomistic simulation and statistical error (answers P3). Subsection titles: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; GPU-accelerated atomistic simulation and statistical error."
+ },
+ {
+  "id": "E-components",
+  "regime": "none",
+  "source": "paper/main.tex Methods subsections (written): GPU-accelerated Monte Carlo engine; Interior topological charge; Prespecified classification of the susceptibility maxima; GUM uncertainty budget with bootstrap resampling",
+  "quote": "GPU-accelerated Monte Carlo engine: the runs use the GPU engine spin-colour-kernel 1.5.1, which evaluates the same Hamiltonian within days where the earlier CPU Fortran code needed months for the 11,200 runs, and was checked against the Fortran run-mean curves at 108 of the 112 grid points. Interior topological charge: the Berg-Luscher charge computed on triangulated plaquettes of sites within R - 3 of the disk axis, averaged over the five layers and then over the runs, followed at every temperature step. Prespecified classification of the susceptibility maxima: for every maximum of chi(T) the change of the run-averaged interior charge across the maximum (window of 0.5 K on each side) with a 95% bootstrap confidence interval; a maximum is a texture rearrangement when the interval includes zero and |Delta Q| < 0.5, otherwise a topological change; Holm correction within a grid point; the rule was fixed in the protocol before any run. GUM uncertainty budget with bootstrap resampling: expanded uncertainties of the secondary outcomes (temperatures of the maxima, magnetization at 0.1 K) following the GUM, type A from the 100 runs and type B from the engine resolution, with bootstrap over runs. Achieved effects (results): the classification was applied to all 136 maxima found at 101 of the 112 grid points; most maxima were texture rearrangements and a minority were topological changes; every reported value carries its expanded uncertainty or bootstrap interval."
+ },
+ {
+  "id": "E-albuquerque2024@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key albuquerque2024; claim: Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+  "quote": "has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
+ },
+ {
+  "id": "E-albuquerque2024-b@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key albuquerque2024; claim: Metropolis Monte Carlo combined with single histogram reweighting and finite-size scaling was used for the three-dimensional Heisenberg model with DMI.",
+  "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic beha"
+ },
+ {
+  "id": "E-banerjee2026@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key banerjee2026; claim: A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
+  "quote": "shows how the double-peaked specific heat profiles changes in presence of DMI"
+ },
+ {
+  "id": "E-bottcher2018@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key bottcher2018; claim: Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.",
+  "quote": "In total, we identify five phases: spin spiral, skyrmion lattice, ferromagnetic phase, intermediate region with finite topological charge and paramagnetic phase"
+ },
+ {
+  "id": "E-saikia2024@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key saikia2024; claim: Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+  "quote": "reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions"
+ },
+ {
+  "id": "E-garanin2024@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key garanin2024; claim: Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+  "quote": "The skyrmion lattice exhibits a sharp one-step transition between solid and liquid phases on temperature and the magnetic field"
+ },
+ {
+  "id": "E-garanin2022@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key garanin2022; claim: In Monte Carlo of skyrmions treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state.",
+  "quote": "A perfect skyrmion lattice prepared at $T=0$, on raising temperature undergoes a first-order melting transition into a polyhexatic state"
+ },
+ {
+  "id": "E-okigami2025@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key okigami2025; claim: Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
+  "quote": "Monte Carlo simulations reveal that a larger anisotropy tends to enhance the stability region of the skyrmion crystal in the temperature--magnetic-field phase diagram"
+ },
+ {
+  "id": "E-velawac2026@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key velawac2026; claim: Classical Monte Carlo of a ferromagnetic Heisenberg model on the square lattice with DMI studies the combined effect of magnetic and electric fields on skyrmion phases.",
+  "quote": "using classical Monte Carlo simulations, the combined effects of magnetic and electric fields on skyrmion phases in a ferromagnetic (FM) Heisenberg model on the square lattice"
+ },
+ {
+  "id": "E-mohylna2023@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key mohylna2023; claim: Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins.",
+  "quote": "in the pure finite systems, down to sizes comprising merely tens of particles"
+ },
+ {
+  "id": "E-mohylna2023-b@finite-temperature",
+  "regime": "resolution",
+  "source": "cite key mohylna2023; claim: The finiteness of the system tends to destabilize ordering.",
+  "quote": "both the presence of magnetic vacancies as well as the finiteness of the system tend to destabilize any ordering"
+ },
+ {
+  "id": "E-confinement2023@confined",
+  "regime": "resolution",
+  "source": "cite key confinement2023; claim: Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+  "quote": "zero Dzyaloshinskii\u2013Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing sky"
+ },
+ {
+  "id": "E-nanodots2024@confined",
+  "regime": "resolution",
+  "source": "cite key nanodots2024; claim: In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
+ },
+ {
+  "id": "E-nanodots2024-b@confined",
+  "regime": "resolution",
+  "source": "cite key nanodots2024; claim: The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+  "quote": "The temperature is fixed to \ud835\udc47 =0.5 in all simulations"
+ },
+ {
+  "id": "E-wan2025@confined",
+  "regime": "resolution",
+  "source": "cite key wan2025; claim: Confined geometries can host clusters containing multiple skyrmions.",
+  "quote": "In confined geometries, however, more complex configurations can emerge, such as multi-\u03c0 skyrmions6,20 and clusters containing multiple skyrmions21"
+ },
+ {
+  "id": "E-wan2025-b@confined",
+  "regime": "resolution",
+  "source": "cite key wan2025; claim: Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+  "quote": "under varying magnetic fields and uniaxial anisotropies"
+ },
+ {
+  "id": "E-birch2020@confined",
+  "regime": "resolution",
+  "source": "cite key birch2020; claim: Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+  "quote": "At low applied magnetic fields the helical state is at equilibrium, consisting of a continuous rotation of spins orthogonal to a propagation vector"
+ },
+ {
+  "id": "E-niu2025@confined",
+  "regime": "resolution",
+  "source": "cite key niu2025; claim: A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.",
+  "quote": "enables a new degree of freedom to control their dynamics via a novel DMI confinement effect"
+ },
+ {
+  "id": "E-toh2024@confined",
+  "regime": "resolution",
+  "source": "cite key toh2024; claim: Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices.",
+  "quote": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest due to their relevance to magnetic tunnel junction (MTJ) devices for"
+ },
+ {
+  "id": "E-gruszecki2023@confined",
+  "regime": "resolution",
+  "source": "cite key gruszecki2023; claim: Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy.",
+  "quote": "for large Dzyaloshinskii\u2013Moriya interaction values, spin spirals with periods of tens of nanometers are the preferred state; for small Dzyaloshinskii\u2013Moriya interaction values and large anisotropies, stripe domain patterns with over a thousand times larger period are preferable"
+ },
+ {
+  "id": "E-crisanti2023@confined",
+  "regime": "resolution",
+  "source": "cite key crisanti2023; claim: In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.",
+  "quote": "a strong cubic anisotropy induces an abrupt appearance of the tilted spirals out of the conical state and enhances the stability of skyrmions"
+ },
+ {
+  "id": "E-leonov2026@confined",
+  "regime": "resolution",
+  "source": "cite key leonov2026; claim: Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+  "quote": "magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases"
+ },
+ {
+  "id": "E-kathyat2024@confined",
+  "regime": "resolution",
+  "source": "cite key kathyat2024; claim: Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets.",
+  "quote": "competing nearestneighbor exchange interaction and scalar chiral magnetic interaction give rise to the emergence of biskyrmions"
+ },
+ {
+  "id": "E-zhang2020@topological-charge",
+  "regime": "resolution",
+  "source": "cite key zhang2020; claim: Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+  "quote": "one could calculate the vorticity number Qv and the helicity number Qh, which completely characterize the topological spin texture accompanying the topological charge Q"
+ },
+ {
+  "id": "E-niu2025@topological-charge",
+  "regime": "resolution",
+  "source": "cite key niu2025; claim: The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
+  "quote": "it is generally believed that Q is conserved in a given magnetic skyrmionic structure and is hard to alter"
+ },
+ {
+  "id": "E-niu2025-b@topological-charge",
+  "regime": "resolution",
+  "source": "cite key niu2025; claim: The topological charge of skyrmionic structures has been controlled experimentally at room temperature with a DMI of alternating sign.",
+  "quote": "we experimentally realize the control of Q of magnetic skyrmionic structures at room temperature"
+ },
+ {
+  "id": "E-bottcher2018@topological-charge",
+  "regime": "resolution",
+  "source": "cite key bottcher2018; claim: Critical temperatures were evaluated from the topological susceptibility.",
+  "quote": "We evaluate the critical temperatures using the topological susceptibility"
+ },
+ {
+  "id": "E-saavedra2026@topological-charge",
+  "regime": "resolution",
+  "source": "cite key saavedra2026; claim: In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.",
+  "quote": "Topological charge analysis confirms that below the critical angle, slices exhibit values near unity, while above it, the topological character vanishes"
+ },
+ {
+  "id": "E-saavedra2026-b@topological-charge",
+  "regime": "resolution",
+  "source": "cite key saavedra2026; claim: The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.",
+  "quote": "subjected to fields applied at angles from 1\u25e6 to 91\u25e6 relative to the cylinder axis"
+ },
+ {
+  "id": "E-tang2025@topological-charge",
+  "regime": "resolution",
+  "source": "cite key tang2025; claim: In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+  "quote": "the fluctuation is proportional to the perimeter of the loop at low temperatures while it is proportional to the area of the loop at high temperatures"
+ },
+ {
+  "id": "E-charalampidis2023@topological-charge",
+  "regime": "resolution",
+  "source": "cite key charalampidis2023; claim: Metadynamics computes the free energy surface of a magnetic thin film in terms of the topological charge and the magnetization.",
+  "quote": "we use metadynamics to calculate the free energy surface of a magnetic thin film in terms of the topological charge and magnetization"
+ },
+ {
+  "id": "E-lepadatu2023@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key lepadatu2023; claim: Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+  "quote": "can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a sing"
+ },
+ {
+  "id": "E-lepadatu2021large@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key lepadatu2021large; claim: Parallel atomistic Monte Carlo algorithms on a GPU are typically over 200 times faster than the serial ones.",
+  "quote": "the parallel Monte Carlo algorithms are typically over 200 times faster"
+ },
+ {
+  "id": "E-lepadatu2021large-b@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key lepadatu2021large; claim: The parallel algorithms were tested in large-scale systems, where finite-size effects are reduced.",
+  "quote": "Implementation and testing of the algorithms was carried out in large-scale systems, where finite-size effects are reduced"
+ },
+ {
+  "id": "E-chen2023kernel@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key chen2023kernel; claim: GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
+  "quote": "GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs"
+ },
+ {
+  "id": "E-muller2019spirit@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key muller2019spirit; claim: The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+  "quote": "The framework offers performant CPU and GPU parallelizations"
+ },
+ {
+  "id": "E-mohylna2023@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key mohylna2023; claim: GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer.",
+  "quote": "By employing GPU-implemented hybrid Monte Carlo simulations"
+ },
+ {
+  "id": "E-lepadatu2021mc@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key lepadatu2021mc; claim: A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
+  "quote": "The algorithm is fully parallel, can be executed on graphical processing units"
+ },
+ {
+  "id": "E-efron1979@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key efron1979; claim: The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+  "quote": "estimate the sampling distribution of some prespecified random variable R(X, F), on the basis of the observed data x"
+ },
+ {
+  "id": "E-jcgm2008@gpu-uncertainty",
+  "regime": "resolution",
+  "source": "cite key jcgm2008; claim: The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
+  "quote": "The expanded uncertainty U is obtained by multiplying the combined standard uncertainty uc(y) by a coverage factor k"
+ }
+]

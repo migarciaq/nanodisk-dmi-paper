@@ -75,5 +75,26 @@
   "via": "write",
   "fired": [],
   "judged_at": "2026-12-17T16:19:59.994810+00:00"
+ },
+ "related-work.rw-synthesis": {
+  "digest": "8a7608251d0238f485395b727873fd4bee3545744e7d8a1f055ce0db2a0cf2b3",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:24:01.189145+00:00"
+ },
+ "introduction.block-4a": {
+  "digest": "78499ef2db125a8744d28752a000be72f682a80e7bcbaeef63d6bab0fc10bb8e",
+  "contract": "c0460b10ce8d065d33e1a290b2c9adda7529ca29472d74fab454680dff326adb",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:24:01.680265+00:00"
+ },
+ "related-work.rw-closing": {
+  "digest": "f69f44dcdc533435ee2c8a703e484167e3ed36736e6f5d5a44ab721c469ae86e",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:25:13.618204+00:00"
  }
 }

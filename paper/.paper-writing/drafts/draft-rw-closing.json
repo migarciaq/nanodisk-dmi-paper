@@ -1,0 +1,21 @@
+{
+ "latex": "Three fronts therefore remain open, one for each stated problem: the finite-size thermodynamic signatures of a confined element, the topological charge under open boundaries, and the uncertainty quantification of Monte Carlo estimates. For the thermodynamic signatures, the open front is a matter of scope rather than mechanism, because a confined, layered disk followed across temperature is the setting that none of the reviewed families covered. This study attacks all three together, for a confined, layered nanodisk followed across temperature. Until they are met together, a susceptibility maximum, an edge charge that is not an integer and a Monte Carlo estimate without a stated uncertainty stay unresolved for such an element.\n",
+ "bindings": [
+  {
+   "sentence": "Three fronts therefore remain open, one for each stated problem: the finite-size thermodynamic signatures of a confined element, the topological charge under open boundaries, and the uncertainty quantification of Monte Carlo estimates.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "For the thermodynamic signatures, the open front is a matter of scope rather than mechanism, because a confined, layered disk followed across temperature is the setting that none of the reviewed families covered.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "This study attacks all three together, for a confined, layered nanodisk followed across temperature.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Until they are met together, a susceptibility maximum, an edge charge that is not an integer and a Monte Carlo estimate without a stated uncertainty stay unresolved for such an element.",
+   "binding": "evidence:E-chain"
+  }
+ ]
+}

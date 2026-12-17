@@ -8,6 +8,8 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
 \usepackage[numbers,sort&compress,square]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
@@ -49,7 +51,9 @@ Atomistic spin models include the exchange interaction, the DMI and the magnetoc
 %% paper-writing block introduction.block-2 end
 %% paper-writing block introduction.block-3 begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block introduction.block-3 end
-%% paper-writing block introduction.block-4a begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.block-4a begin sha256=78499ef2db125a8744d28752a000be72f682a80e7bcbaeef63d6bab0fc10bb8e
+
+To address these limitations, this work targets the finite-size thermodynamic signatures, the topological charge under open boundaries and the uncertainty quantification of Monte Carlo estimates. Its core idea is to read each susceptibility maximum through a charge defined away from the edge, with a quantified uncertainty. It makes four contributions:
 %% paper-writing block introduction.block-4a end
 %% paper-writing block introduction.block-4b begin sha256=774756eab83f0706aa118950d56bc2eec87c889f9c0e77089d196dfc1c99b608
 \begin{itemize}
@@ -72,7 +76,9 @@ The remainder of this paper is organized as follows: Section~\ref{sec:related-wo
 %% paper-writing block related-work.rw-preamble begin sha256=0bf0a62527e9ee1ddaec8857d6c62a4e3eaebb5993b67f89081627ed01f336c9
 This section follows four families of prior work in the order of the subsections below: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; and GPU-accelerated atomistic simulation and statistical error. It closes with the fronts that remain open and a comparison table.
 %% paper-writing block related-work.rw-preamble end
-%% paper-writing block related-work.rw-panorama begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-panorama begin sha256=c3af8b41fcb0a357e8bea8175f878ab89e7314f7af0fe948579d68dc13566118
+
+The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation of models with the Dzyaloshinskii--Moriya interaction (DMI). Skyrmions were found first in bulk crystals lacking inversion symmetry, and the range of host systems has since grown to films, heterostructures, nanowires and nanodots~\cite{back2020}. In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete~\cite{reichhardt2022}. A review in 2020 judged that the understanding of basic skyrmion properties had advanced more slowly than the synthesis of host materials~\cite{bogdanov2020}. For confined, layered elements, the stated problem is therefore to characterize such textures across temperature by atomistic Monte Carlo simulation.
 %% paper-writing block related-work.rw-panorama end
 \subsection{Finite-temperature Monte Carlo of chiral spin models}\label{sec:rw-finite-temperature}
 %% paper-writing block related-work.rw-finite-temperature begin sha256=18eee96f4f2c26c5849e4142335d277243028603d07260346735ca947d667835
@@ -100,7 +106,31 @@ GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice o
 %% paper-writing block related-work.rw-gpu-uncertainty end
 %% paper-writing block related-work.rw-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block related-work.rw-closing end
-%% paper-writing block related-work.rw-synthesis begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-synthesis begin sha256=8a7608251d0238f485395b727873fd4bee3545744e7d8a1f055ce0db2a0cf2b3
+Table~\ref{tab:rw-synthesis} compares representative works of each family with this study on the system, confinement or layering, the temperature sweep, the topological charge, the interior charge and the uncertainty budget.
+\begin{table}[t]
+\centering
+\caption{Representative works of each family compared with this study on confinement, temperature sweep, topological charge, interior charge and uncertainty budget}\label{tab:rw-synthesis}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}p{1.7cm}}@{}}
+\toprule
+Work & System & Confined/\allowbreak layered & Temperature sweep & Topological charge & Interior charge & Uncertainty budget \\
+\midrule
+\cite{bottcher2018} & Pd/Fe/Ir(111) & $\cdot$ & \checkmark & \checkmark & $\cdot$ & $\cdot$ \\
+\cite{albuquerque2024} & Cubic Heisenberg & -- & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{nanodots2024} & Nanodot Monte Carlo & \checkmark & -- & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{confinement2023} & Thin-plate Monte Carlo & \checkmark & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{saavedra2026} & FeGe nanocylinders & $\cdot$ & $\cdot$ & \checkmark & $\cdot$ & $\cdot$ \\
+\cite{tang2025} & Planar Heisenberg & $\cdot$ & \checkmark & \checkmark & $\cdot$ & $\cdot$ \\
+\cite{lepadatu2021large} & GPU atomistic Monte Carlo & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{jcgm2008} & Measurement guide & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & \checkmark \\
+\cite{efron1979} & Bootstrap resampling & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\circ$ \\
+\midrule
+This study & Layered nanodisk & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize \checkmark, reported; $\circ$, partial; --, absent from the system or setting the claim describes; $\cdot$, not reported in the source claim; the marks for this study follow its methods components}
+\end{table}
 %% paper-writing block related-work.rw-synthesis end
 
 \section{Methods}\label{sec:methods}
@@ -873,7 +903,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=a2a62abcb6442ee0015d6070ce897aeeb589e56ed1c07e7b66d34d180c72f344
+%% paper-writing provenance begin sha256=9bbf056b8be8cdde0c25f08f8cb961f7cb4b316a4a5b71e90b2654f7791b219f
 %% {
 %%   "records": [
 %%     {
@@ -1232,6 +1262,27 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:10:38.214519+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-panorama",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:19:59.991848+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-synthesis",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:24:01.186193+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4a",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:24:01.677208+00:00"
 %%     }
 %%   ]
 %% }

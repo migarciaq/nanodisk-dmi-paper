@@ -1,0 +1,16 @@
+[
+ "A paragraph that does not close on a limitation, other than the preamble and the synthesis pointer.",
+ "A limitation attributed without a citation.",
+ "A paragraph over 300 words.",
+ "[block: rw-synthesis] Fewer than 7 or more than 12 works in the synthesis table, this study's row not counted, or a family with no row.",
+ "[block: rw-synthesis] A column not tied to a contribution or property the study declares, or one every row shares.",
+ "[block: rw-synthesis] A sentence as a table cell, or a symbol the table note does not decode.",
+ "[block: rw-synthesis] Dimensions named only in the table header and not in the body.",
+ "An artefact that appears before any reference to it.",
+ "A result of this study, or a comparison with its values.",
+ "A citation used as a noun phrase.",
+ "A citation anywhere but at the end of the sentence it supports.",
+ "An equation.",
+ "The gap of this section and the gap of the introduction disagreeing.",
+ "A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field."
+]

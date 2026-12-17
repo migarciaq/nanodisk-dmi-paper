@@ -1,0 +1,17 @@
+{
+ "latex": "To address these limitations, this work targets the finite-size thermodynamic signatures, the topological charge under open boundaries and the uncertainty quantification of Monte Carlo estimates. Its core idea is to read each susceptibility maximum through a charge defined away from the edge, with a quantified uncertainty. It makes four contributions:\n",
+ "bindings": [
+  {
+   "sentence": "To address these limitations, this work targets the finite-size thermodynamic signatures, the topological charge under open boundaries and the uncertainty quantification of Monte Carlo estimates.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Its core idea is to read each susceptibility maximum through a charge defined away from the edge, with a quantified uncertainty.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "It makes four contributions:",
+   "binding": "evidence:E-chain"
+  }
+ ]
+}
