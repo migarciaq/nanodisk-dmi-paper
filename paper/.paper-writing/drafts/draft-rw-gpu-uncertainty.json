@@ -1,0 +1,57 @@
+{
+ "latex": "Beyond the charge, the family of GPU-accelerated atomistic simulation and statistical error answers the third specific problem, the uncertainty quantification of Monte Carlo estimates. Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes than a single GPU allows~\\cite{lepadatu2023}. In a 2021 study, parallel atomistic Monte Carlo algorithms running on a GPU were reported as typically over 200 times faster than their serial counterparts~\\cite{lepadatu2021large}. Those algorithms were tested on very large lattices, chosen so that finite-size effects stay small~\\cite{lepadatu2021large}. GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs~\\cite{chen2023kernel}. The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics~\\cite{muller2019spirit}. Uncertainty quantification of Monte Carlo estimates is the problem these accelerations leave to be addressed.\n\nGPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer~\\cite{mohylna2023}. At the micromagnetic scale, a Monte Carlo algorithm has been written to run entirely in parallel on GPUs~\\cite{lepadatu2021mc}. Alongside hardware acceleration, the family includes the tools that turn replicated runs into a statistical error. On the statistical side, the bootstrap estimates the sampling distribution of a prespecified random variable from the observed data~\\cite{efron1979}. The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor~\\cite{jcgm2008}. None of these studies resolved the uncertainty quantification of Monte Carlo estimates for a confined, layered disk followed across temperature.\n",
+ "bindings": [
+  {
+   "sentence": "Beyond the charge, the family of GPU-accelerated atomistic simulation and statistical error answers the third specific problem, the uncertainty quantification of Monte Carlo estimates.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes than a single GPU allows~\\cite{lepadatu2023}.",
+   "binding": "evidence:E-lepadatu2023"
+  },
+  {
+   "sentence": "In a 2021 study, parallel atomistic Monte Carlo algorithms running on a GPU were reported as typically over 200 times faster than their serial counterparts~\\cite{lepadatu2021large}.",
+   "binding": "evidence:E-lepadatu2021large"
+  },
+  {
+   "sentence": "Those algorithms were tested on very large lattices, chosen so that finite-size effects stay small~\\cite{lepadatu2021large}.",
+   "binding": "evidence:E-lepadatu2021large-b"
+  },
+  {
+   "sentence": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs~\\cite{chen2023kernel}.",
+   "binding": "evidence:E-chen2023kernel"
+  },
+  {
+   "sentence": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics~\\cite{muller2019spirit}.",
+   "binding": "evidence:E-muller2019spirit"
+  },
+  {
+   "sentence": "Uncertainty quantification of Monte Carlo estimates is the problem these accelerations leave to be addressed.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna2023"
+  },
+  {
+   "sentence": "At the micromagnetic scale, a Monte Carlo algorithm has been written to run entirely in parallel on GPUs~\\cite{lepadatu2021mc}.",
+   "binding": "evidence:E-lepadatu2021mc"
+  },
+  {
+   "sentence": "Alongside hardware acceleration, the family includes the tools that turn replicated runs into a statistical error.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "On the statistical side, the bootstrap estimates the sampling distribution of a prespecified random variable from the observed data~\\cite{efron1979}.",
+   "binding": "evidence:E-efron1979"
+  },
+  {
+   "sentence": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor~\\cite{jcgm2008}.",
+   "binding": "evidence:E-jcgm2008"
+  },
+  {
+   "sentence": "None of these studies resolved the uncertainty quantification of Monte Carlo estimates for a confined, layered disk followed across temperature.",
+   "binding": "evidence:E-chain"
+  }
+ ]
+}

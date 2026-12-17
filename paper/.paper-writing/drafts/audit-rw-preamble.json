@@ -1,0 +1,59 @@
+{
+ "verdicts": [
+  {
+   "bullet": "[block: rw-preamble] A preamble that reviews a family, or that carries a citation.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A paragraph that does not close on a limitation, other than the preamble and the synthesis pointer.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A limitation attributed without a citation.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A paragraph over 300 words.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An artefact that appears before any reference to it.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A result of this study, or a comparison with its values.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A citation used as a noun phrase.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A citation anywhere but at the end of the sentence it supports.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An equation.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "The gap of this section and the gap of the introduction disagreeing.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

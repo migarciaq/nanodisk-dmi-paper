@@ -1,29 +1,53 @@
 {
- "latex": "Other studies use the topological charge as a diagnostic of textures and of the transitions between them. Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture~\\cite{zhang2020}. In the parallel tempering study above, critical temperatures were evaluated from the topological susceptibility~\\cite{bottcher2018}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter of the loop at low temperature and to its area at high temperature~\\cite{tang2025}. For skyrmionic structures, the topological charge is generally believed to be conserved and hard to alter~\\cite{niu2025}. What remains open is whether the charge, followed in the interior of a confined, layered disk, changes across the temperature maxima of a thermodynamic response or stays constant while the texture rearranges.\n",
+ "latex": "Because the charge is not an integer near the edge, the topological charge as a diagnostic is the second route to the same specific problem, the topological charge under open boundaries. Besides the topological charge, the vorticity number and the helicity number, which completely characterize the accompanying topological spin texture, describe a skyrmion~\\cite{zhang2020}. The topological charge of skyrmionic structures is generally believed to be conserved in a given structure and hard to alter~\\cite{niu2025}. It has nonetheless been controlled experimentally at room temperature with a DMI of alternating sign~\\cite{niu2025}. Critical temperatures have been evaluated from the topological susceptibility~\\cite{bottcher2018}. Under open boundaries, however, the charge near the edge of a confined element is not an integer.\n\nMicromagnetic simulations of FeGe nanocylinders have applied fields at angles from $1^{\\circ}$ to $91^{\\circ}$ relative to the cylinder axis~\\cite{saavedra2026}. In those nanocylinders the topological charge is near unity below a critical field angle and vanishes above it~\\cite{saavedra2026}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter at low temperature and to the area at high temperature~\\cite{tang2025}. Metadynamics has mapped the free energy of a thin magnetic film as a function of its topological charge and its magnetization~\\cite{charalampidis2023}. These diagnostics leave open how the charge is to be read near the edge of a confined element, where it is not an integer. None of these studies resolved the charge of a confined, layered disk followed across temperature.\n",
  "bindings": [
   {
-   "sentence": "Other studies use the topological charge as a diagnostic of textures and of the transitions between them.",
-   "binding": "structural"
+   "sentence": "Because the charge is not an integer near the edge, the topological charge as a diagnostic is the second route to the same specific problem, the topological charge under open boundaries.",
+   "binding": "evidence:E-chain"
   },
   {
-   "sentence": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture~\\cite{zhang2020}.",
+   "sentence": "Besides the topological charge, the vorticity number and the helicity number, which completely characterize the accompanying topological spin texture, describe a skyrmion~\\cite{zhang2020}.",
    "binding": "evidence:E-zhang2020"
   },
   {
-   "sentence": "In the parallel tempering study above, critical temperatures were evaluated from the topological susceptibility~\\cite{bottcher2018}.",
-   "binding": "evidence:E-bottcher2018"
-  },
-  {
-   "sentence": "In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter of the loop at low temperature and to its area at high temperature~\\cite{tang2025}.",
-   "binding": "evidence:E-tang2025"
-  },
-  {
-   "sentence": "For skyrmionic structures, the topological charge is generally believed to be conserved and hard to alter~\\cite{niu2025}.",
+   "sentence": "The topological charge of skyrmionic structures is generally believed to be conserved in a given structure and hard to alter~\\cite{niu2025}.",
    "binding": "evidence:E-niu2025"
   },
   {
-   "sentence": "What remains open is whether the charge, followed in the interior of a confined, layered disk, changes across the temperature maxima of a thermodynamic response or stays constant while the texture rearranges.",
-   "binding": "evidence:E-study"
+   "sentence": "It has nonetheless been controlled experimentally at room temperature with a DMI of alternating sign~\\cite{niu2025}.",
+   "binding": "evidence:E-niu2025-b"
+  },
+  {
+   "sentence": "Critical temperatures have been evaluated from the topological susceptibility~\\cite{bottcher2018}.",
+   "binding": "evidence:E-bottcher2018"
+  },
+  {
+   "sentence": "Under open boundaries, however, the charge near the edge of a confined element is not an integer.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Micromagnetic simulations of FeGe nanocylinders have applied fields at angles from $1^{\\circ}$ to $91^{\\circ}$ relative to the cylinder axis~\\cite{saavedra2026}.",
+   "binding": "evidence:E-saavedra2026-b"
+  },
+  {
+   "sentence": "In those nanocylinders the topological charge is near unity below a critical field angle and vanishes above it~\\cite{saavedra2026}.",
+   "binding": "evidence:E-saavedra2026"
+  },
+  {
+   "sentence": "In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter at low temperature and to the area at high temperature~\\cite{tang2025}.",
+   "binding": "evidence:E-tang2025"
+  },
+  {
+   "sentence": "Metadynamics has mapped the free energy of a thin magnetic film as a function of its topological charge and its magnetization~\\cite{charalampidis2023}.",
+   "binding": "evidence:E-charalampidis2023"
+  },
+  {
+   "sentence": "These diagnostics leave open how the charge is to be read near the edge of a confined element, where it is not an integer.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "None of these studies resolved the charge of a confined, layered disk followed across temperature.",
+   "binding": "evidence:E-chain"
   }
  ]
 }

@@ -1,33 +1,61 @@
 {
- "latex": "Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\\cite{bottcher2018}. Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\\cite{saikia2024}. For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\\cite{garanin2024}. Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\\cite{okigami2025}. Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\\cite{mohylna2023}. What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.\n",
+ "latex": "Finite-temperature Monte Carlo of chiral spin models answers the first specific problem, the finite-size thermodynamic signatures of systems with DMI. For the three-dimensional Heisenberg model with DMI on a simple cubic lattice, Monte Carlo simulations obtain the thermodynamic behaviour in the thermodynamic limit~\\cite{albuquerque2024}. That route combines the Metropolis algorithm with single histogram reweighting and finite-size scaling analyses~\\cite{albuquerque2024}. On a square lattice, a Monte Carlo study of the XY ferromagnet with DMI shows how the interaction changes the double-peaked specific heat~\\cite{banerjee2026}. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\\cite{bottcher2018}. In a confined element, however, a maximum of the susceptibility does not by itself establish a phase transition.\n\nMonte Carlo estimates of the magnetic entropy change point to a weak, fluctuation-driven first-order transition before the skyrmion crystal forms~\\cite{saikia2024}. For a two-dimensional skyrmion lattice of more than a million spins, Monte Carlo shows a sharp one-step solid-liquid transition in temperature and field~\\cite{garanin2024}. When skyrmions are treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state~\\cite{garanin2022}. In a frustrated triangular-lattice Heisenberg model, Monte Carlo shows that a larger sixfold anisotropy enlarges the skyrmion-crystal region of the temperature-field diagram~\\cite{okigami2025}. Classical Monte Carlo of a square-lattice Heisenberg ferromagnet with DMI has also followed how electric and magnetic fields together act on its skyrmion phases~\\cite{velawac2026}. Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins~\\cite{mohylna2023}. Yet the finiteness of the system tends to destabilize ordering~\\cite{mohylna2023}. None of these studies resolved how such signatures behave for a confined, layered disk followed across temperature.\n",
  "bindings": [
   {
-   "sentence": "Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models.",
-   "binding": "structural"
+   "sentence": "Finite-temperature Monte Carlo of chiral spin models answers the first specific problem, the finite-size thermodynamic signatures of systems with DMI.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "For the three-dimensional Heisenberg model with DMI on a simple cubic lattice, Monte Carlo simulations obtain the thermodynamic behaviour in the thermodynamic limit~\\cite{albuquerque2024}.",
+   "binding": "evidence:E-albuquerque2024"
+  },
+  {
+   "sentence": "That route combines the Metropolis algorithm with single histogram reweighting and finite-size scaling analyses~\\cite{albuquerque2024}.",
+   "binding": "evidence:E-albuquerque2024-b"
+  },
+  {
+   "sentence": "On a square lattice, a Monte Carlo study of the XY ferromagnet with DMI shows how the interaction changes the double-peaked specific heat~\\cite{banerjee2026}.",
+   "binding": "evidence:E-banerjee2026"
   },
   {
    "sentence": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\\cite{bottcher2018}.",
    "binding": "evidence:E-bottcher2018"
   },
   {
-   "sentence": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\\cite{saikia2024}.",
+   "sentence": "In a confined element, however, a maximum of the susceptibility does not by itself establish a phase transition.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Monte Carlo estimates of the magnetic entropy change point to a weak, fluctuation-driven first-order transition before the skyrmion crystal forms~\\cite{saikia2024}.",
    "binding": "evidence:E-saikia2024"
   },
   {
-   "sentence": "For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\\cite{garanin2024}.",
+   "sentence": "For a two-dimensional skyrmion lattice of more than a million spins, Monte Carlo shows a sharp one-step solid-liquid transition in temperature and field~\\cite{garanin2024}.",
    "binding": "evidence:E-garanin2024"
   },
   {
-   "sentence": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\\cite{okigami2025}.",
+   "sentence": "When skyrmions are treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state~\\cite{garanin2022}.",
+   "binding": "evidence:E-garanin2022"
+  },
+  {
+   "sentence": "In a frustrated triangular-lattice Heisenberg model, Monte Carlo shows that a larger sixfold anisotropy enlarges the skyrmion-crystal region of the temperature-field diagram~\\cite{okigami2025}.",
    "binding": "evidence:E-okigami2025"
   },
   {
-   "sentence": "Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\\cite{mohylna2023}.",
+   "sentence": "Classical Monte Carlo of a square-lattice Heisenberg ferromagnet with DMI has also followed how electric and magnetic fields together act on its skyrmion phases~\\cite{velawac2026}.",
+   "binding": "evidence:E-velawac2026"
+  },
+  {
+   "sentence": "Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins~\\cite{mohylna2023}.",
    "binding": "evidence:E-mohylna2023"
   },
   {
-   "sentence": "What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.",
-   "binding": "evidence:E-study"
+   "sentence": "Yet the finiteness of the system tends to destabilize ordering~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna2023-b"
+  },
+  {
+   "sentence": "None of these studies resolved how such signatures behave for a confined, layered disk followed across temperature.",
+   "binding": "evidence:E-chain"
   }
  ]
 }

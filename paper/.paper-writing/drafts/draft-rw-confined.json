@@ -1,29 +1,61 @@
 {
- "latex": "Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures. Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\\cite{reichhardt2022}. In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\\cite{wan2025}. In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\\cite{birch2020}. A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\\cite{niu2025}. What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.\n",
+ "latex": "Starting from that unresolved confined disk, the study of chiral textures in confined nanodots, including anisotropy, answers the second specific problem, the topological charge under open boundaries. Confined geometries can host clusters containing multiple skyrmions~\\cite{wan2025}. Such nanodots have been examined as the field and a uniaxial anisotropy were varied~\\cite{wan2025}. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}. Helical states have been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}. In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\\cite{nanodots2024}. Those simulations, however, fix the temperature at a single low value~\\cite{nanodots2024}.\n\nA DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics~\\cite{niu2025}. Multilayer nanostructures that stabilize skyrmions draw interest as building blocks of magnetic tunnel junctions~\\cite{toh2024}. Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy~\\cite{gruszecki2023}. In Cu$_2$OSeO$_3$, a cubic anisotropy that grows strong at low temperature makes tilted spirals emerge from the conical state and makes skyrmions more stable~\\cite{crisanti2023}. Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases~\\cite{leonov2026}. Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets~\\cite{kathyat2024}. Near the edge of a confined element, however, the topological charge is not an integer, and none of these studies resolved how it behaves for a confined, layered disk followed across temperature.\n",
  "bindings": [
   {
-   "sentence": "Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures.",
-   "binding": "structural"
+   "sentence": "Starting from that unresolved confined disk, the study of chiral textures in confined nanodots, including anisotropy, answers the second specific problem, the topological charge under open boundaries.",
+   "binding": "evidence:E-chain"
   },
   {
-   "sentence": "Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\\cite{reichhardt2022}.",
-   "binding": "evidence:E-reichhardt2022"
-  },
-  {
-   "sentence": "In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\\cite{wan2025}.",
+   "sentence": "Confined geometries can host clusters containing multiple skyrmions~\\cite{wan2025}.",
    "binding": "evidence:E-wan2025"
   },
   {
-   "sentence": "In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\\cite{birch2020}.",
+   "sentence": "Such nanodots have been examined as the field and a uniaxial anisotropy were varied~\\cite{wan2025}.",
+   "binding": "evidence:E-wan2025-b"
+  },
+  {
+   "sentence": "Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}.",
+   "binding": "evidence:E-confinement2023"
+  },
+  {
+   "sentence": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}.",
    "binding": "evidence:E-birch2020"
   },
   {
-   "sentence": "A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\\cite{niu2025}.",
+   "sentence": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\\cite{nanodots2024}.",
+   "binding": "evidence:E-nanodots2024"
+  },
+  {
+   "sentence": "Those simulations, however, fix the temperature at a single low value~\\cite{nanodots2024}.",
+   "binding": "evidence:E-nanodots2024-b"
+  },
+  {
+   "sentence": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics~\\cite{niu2025}.",
    "binding": "evidence:E-niu2025"
   },
   {
-   "sentence": "What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.",
-   "binding": "evidence:E-study"
+   "sentence": "Multilayer nanostructures that stabilize skyrmions draw interest as building blocks of magnetic tunnel junctions~\\cite{toh2024}.",
+   "binding": "evidence:E-toh2024"
+  },
+  {
+   "sentence": "Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy~\\cite{gruszecki2023}.",
+   "binding": "evidence:E-gruszecki2023"
+  },
+  {
+   "sentence": "In Cu$_2$OSeO$_3$, a cubic anisotropy that grows strong at low temperature makes tilted spirals emerge from the conical state and makes skyrmions more stable~\\cite{crisanti2023}.",
+   "binding": "evidence:E-crisanti2023"
+  },
+  {
+   "sentence": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases~\\cite{leonov2026}.",
+   "binding": "evidence:E-leonov2026"
+  },
+  {
+   "sentence": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets~\\cite{kathyat2024}.",
+   "binding": "evidence:E-kathyat2024"
+  },
+  {
+   "sentence": "Near the edge of a confined element, however, the topological charge is not an integer, and none of these studies resolved how it behaves for a confined, layered disk followed across temperature.",
+   "binding": "evidence:E-chain"
   }
  ]
 }

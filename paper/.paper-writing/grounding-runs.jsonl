@@ -90,3 +90,8 @@
 {"timestamp": "2026-12-17T16:05:53.451950+00:00", "block_id": "introduction.block-4b", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T16:05:53.931887+00:00", "block_id": "introduction.block-5", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T16:05:54.397981+00:00", "block_id": "introduction.block-6", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:09:42.862043+00:00", "block_id": "related-work.rw-preamble", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:09:43.846973+00:00", "block_id": "related-work.rw-finite-temperature", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:09:44.384702+00:00", "block_id": "related-work.rw-confined", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:09:44.936886+00:00", "block_id": "related-work.rw-topological-charge", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:10:38.217012+00:00", "block_id": "related-work.rw-gpu-uncertainty", "status": "unmeasured", "subjects": 0}

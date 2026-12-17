@@ -1,0 +1,13 @@
+{
+ "latex": "This section follows four families of prior work in the order of the subsections below: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; and GPU-accelerated atomistic simulation and statistical error. It closes with the fronts that remain open and a comparison table.\n",
+ "bindings": [
+  {
+   "sentence": "This section follows four families of prior work in the order of the subsections below: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; and GPU-accelerated atomistic simulation and statistical error.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "It closes with the fronts that remain open and a comparison table.",
+   "binding": "structural"
+  }
+ ]
+}

@@ -33,5 +33,40 @@
   "via": "write",
   "fired": [],
   "judged_at": "2026-12-17T16:05:54.398116+00:00"
+ },
+ "related-work.rw-preamble": {
+  "digest": "0bf0a62527e9ee1ddaec8857d6c62a4e3eaebb5993b67f89081627ed01f336c9",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:09:42.862166+00:00"
+ },
+ "related-work.rw-finite-temperature": {
+  "digest": "18eee96f4f2c26c5849e4142335d277243028603d07260346735ca947d667835",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:09:43.847098+00:00"
+ },
+ "related-work.rw-confined": {
+  "digest": "92e5a260ee981cf3a4c42e325765d4ade23eaa540d5c85365690bebbd2c5299f",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:09:44.384837+00:00"
+ },
+ "related-work.rw-topological-charge": {
+  "digest": "3c6d4ecf200ee25de844e09fd713dbd4bd83ae1b1b40786a44af99c843eb7a65",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:09:44.937042+00:00"
+ },
+ "related-work.rw-gpu-uncertainty": {
+  "digest": "db9c46235e23eca54e6de705d69a4352fda2ab686d79208acb63c7607d84788a",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:10:38.217119+00:00"
  }
 }

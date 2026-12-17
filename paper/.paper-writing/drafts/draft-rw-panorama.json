@@ -1,0 +1,29 @@
+{
+ "latex": "The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation of models with the Dzyaloshinskii--Moriya interaction (DMI). Skyrmions were found first in bulk crystals lacking inversion symmetry, and the range of host systems has since grown to films, heterostructures, nanowires and nanodots~\\cite{back2020}. The search for host materials, which began among acentric magnets with antisymmetric exchange, now also covers centrosymmetric compounds~\\cite{tokura2021}. In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete~\\cite{reichhardt2022}. A review in 2020 judged that the understanding of basic skyrmion properties had advanced more slowly than the synthesis of host materials~\\cite{bogdanov2020}. For confined, layered elements, the stated problem is therefore to characterize such textures across temperature by atomistic Monte Carlo simulation.\n",
+ "bindings": [
+  {
+   "sentence": "The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation of models with the Dzyaloshinskii--Moriya interaction (DMI).",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Skyrmions were found first in bulk crystals lacking inversion symmetry, and the range of host systems has since grown to films, heterostructures, nanowires and nanodots~\\cite{back2020}.",
+   "binding": "evidence:E-back2020"
+  },
+  {
+   "sentence": "The search for host materials, which began among acentric magnets with antisymmetric exchange, now also covers centrosymmetric compounds~\\cite{tokura2021}.",
+   "binding": "evidence:E-tokura2021"
+  },
+  {
+   "sentence": "In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete~\\cite{reichhardt2022}.",
+   "binding": "evidence:E-reichhardt2022"
+  },
+  {
+   "sentence": "A review in 2020 judged that the understanding of basic skyrmion properties had advanced more slowly than the synthesis of host materials~\\cite{bogdanov2020}.",
+   "binding": "evidence:E-bogdanov2020"
+  },
+  {
+   "sentence": "For confined, layered elements, the stated problem is therefore to characterize such textures across temperature by atomistic Monte Carlo simulation.",
+   "binding": "evidence:E-chain"
+  }
+ ]
+}

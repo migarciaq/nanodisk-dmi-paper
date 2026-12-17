@@ -69,24 +69,34 @@ The remainder of this paper is organized as follows: Section~\ref{sec:related-wo
 %% paper-writing block introduction.block-6 end
 
 \section{Related Work}\label{sec:related-work}
-%% paper-writing block related-work.rw-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-preamble begin sha256=0bf0a62527e9ee1ddaec8857d6c62a4e3eaebb5993b67f89081627ed01f336c9
+This section follows four families of prior work in the order of the subsections below: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; and GPU-accelerated atomistic simulation and statistical error. It closes with the fronts that remain open and a comparison table.
 %% paper-writing block related-work.rw-preamble end
 %% paper-writing block related-work.rw-panorama begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block related-work.rw-panorama end
 \subsection{Finite-temperature Monte Carlo of chiral spin models}\label{sec:rw-finite-temperature}
-%% paper-writing block related-work.rw-finite-temperature begin sha256=951029fd0420c0b24b5f526ba2976d28aae57ae4eb3cac604e4e9a265e2b2456
-Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\cite{bottcher2018}. Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\cite{saikia2024}. For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\cite{garanin2024}. Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\cite{okigami2025}. Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\cite{mohylna2023}. What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.
+%% paper-writing block related-work.rw-finite-temperature begin sha256=18eee96f4f2c26c5849e4142335d277243028603d07260346735ca947d667835
+Finite-temperature Monte Carlo of chiral spin models answers the first specific problem, the finite-size thermodynamic signatures of systems with DMI. For the three-dimensional Heisenberg model with DMI on a simple cubic lattice, Monte Carlo simulations obtain the thermodynamic behaviour in the thermodynamic limit~\cite{albuquerque2024}. That route combines the Metropolis algorithm with single histogram reweighting and finite-size scaling analyses~\cite{albuquerque2024}. On a square lattice, a Monte Carlo study of the XY ferromagnet with DMI shows how the interaction changes the double-peaked specific heat~\cite{banerjee2026}. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\cite{bottcher2018}. In a confined element, however, a maximum of the susceptibility does not by itself establish a phase transition.
+
+Monte Carlo estimates of the magnetic entropy change point to a weak, fluctuation-driven first-order transition before the skyrmion crystal forms~\cite{saikia2024}. For a two-dimensional skyrmion lattice of more than a million spins, Monte Carlo shows a sharp one-step solid-liquid transition in temperature and field~\cite{garanin2024}. When skyrmions are treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state~\cite{garanin2022}. In a frustrated triangular-lattice Heisenberg model, Monte Carlo shows that a larger sixfold anisotropy enlarges the skyrmion-crystal region of the temperature-field diagram~\cite{okigami2025}. Classical Monte Carlo of a square-lattice Heisenberg ferromagnet with DMI has also followed how electric and magnetic fields together act on its skyrmion phases~\cite{velawac2026}. Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins~\cite{mohylna2023}. Yet the finiteness of the system tends to destabilize ordering~\cite{mohylna2023}. None of these studies resolved how such signatures behave for a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-finite-temperature end
 \subsection{Chiral textures in confined nanodots}\label{sec:rw-confined}
-%% paper-writing block related-work.rw-confined begin sha256=216e842db3978be600ae9eb1e7f75f12974a1a4c0d013f908f452c650c8b4c3a
-Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures. Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\cite{reichhardt2022}. In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\cite{wan2025}. In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\cite{birch2020}. A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\cite{niu2025}. What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.
+%% paper-writing block related-work.rw-confined begin sha256=92e5a260ee981cf3a4c42e325765d4ade23eaa540d5c85365690bebbd2c5299f
+Starting from that unresolved confined disk, the study of chiral textures in confined nanodots, including anisotropy, answers the second specific problem, the topological charge under open boundaries. Confined geometries can host clusters containing multiple skyrmions~\cite{wan2025}. Such nanodots have been examined as the field and a uniaxial anisotropy were varied~\cite{wan2025}. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. Helical states have been observed at equilibrium at low field in confined FeGe lamellae~\cite{birch2020}. In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\cite{nanodots2024}. Those simulations, however, fix the temperature at a single low value~\cite{nanodots2024}.
+
+A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics~\cite{niu2025}. Multilayer nanostructures that stabilize skyrmions draw interest as building blocks of magnetic tunnel junctions~\cite{toh2024}. Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy~\cite{gruszecki2023}. In Cu$_2$OSeO$_3$, a cubic anisotropy that grows strong at low temperature makes tilted spirals emerge from the conical state and makes skyrmions more stable~\cite{crisanti2023}. Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases~\cite{leonov2026}. Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets~\cite{kathyat2024}. Near the edge of a confined element, however, the topological charge is not an integer, and none of these studies resolved how it behaves for a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-confined end
 \subsection{The topological charge as a diagnostic}\label{sec:rw-topological-charge}
-%% paper-writing block related-work.rw-topological-charge begin sha256=c4c5a9048fa915475599f4b1cb213e4b0b161962e1943b4281326ca507fd59c8
-Other studies use the topological charge as a diagnostic of textures and of the transitions between them. Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture~\cite{zhang2020}. In the parallel tempering study above, critical temperatures were evaluated from the topological susceptibility~\cite{bottcher2018}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter of the loop at low temperature and to its area at high temperature~\cite{tang2025}. For skyrmionic structures, the topological charge is generally believed to be conserved and hard to alter~\cite{niu2025}. What remains open is whether the charge, followed in the interior of a confined, layered disk, changes across the temperature maxima of a thermodynamic response or stays constant while the texture rearranges.
+%% paper-writing block related-work.rw-topological-charge begin sha256=3c6d4ecf200ee25de844e09fd713dbd4bd83ae1b1b40786a44af99c843eb7a65
+Because the charge is not an integer near the edge, the topological charge as a diagnostic is the second route to the same specific problem, the topological charge under open boundaries. Besides the topological charge, the vorticity number and the helicity number, which completely characterize the accompanying topological spin texture, describe a skyrmion~\cite{zhang2020}. The topological charge of skyrmionic structures is generally believed to be conserved in a given structure and hard to alter~\cite{niu2025}. It has nonetheless been controlled experimentally at room temperature with a DMI of alternating sign~\cite{niu2025}. Critical temperatures have been evaluated from the topological susceptibility~\cite{bottcher2018}. Under open boundaries, however, the charge near the edge of a confined element is not an integer.
+
+Micromagnetic simulations of FeGe nanocylinders have applied fields at angles from $1^{\circ}$ to $91^{\circ}$ relative to the cylinder axis~\cite{saavedra2026}. In those nanocylinders the topological charge is near unity below a critical field angle and vanishes above it~\cite{saavedra2026}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter at low temperature and to the area at high temperature~\cite{tang2025}. Metadynamics has mapped the free energy of a thin magnetic film as a function of its topological charge and its magnetization~\cite{charalampidis2023}. These diagnostics leave open how the charge is to be read near the edge of a confined element, where it is not an integer. None of these studies resolved the charge of a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-topological-charge end
 \subsection{GPU-accelerated atomistic simulation and statistical error}\label{sec:rw-gpu-uncertainty}
-%% paper-writing block related-work.rw-gpu-uncertainty begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-gpu-uncertainty begin sha256=db9c46235e23eca54e6de705d69a4352fda2ab686d79208acb63c7607d84788a
+Beyond the charge, the family of GPU-accelerated atomistic simulation and statistical error answers the third specific problem, the uncertainty quantification of Monte Carlo estimates. Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes than a single GPU allows~\cite{lepadatu2023}. In a 2021 study, parallel atomistic Monte Carlo algorithms running on a GPU were reported as typically over 200 times faster than their serial counterparts~\cite{lepadatu2021large}. Those algorithms were tested on very large lattices, chosen so that finite-size effects stay small~\cite{lepadatu2021large}. GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs~\cite{chen2023kernel}. The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics~\cite{muller2019spirit}. Uncertainty quantification of Monte Carlo estimates is the problem these accelerations leave to be addressed.
+
+GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer~\cite{mohylna2023}. At the micromagnetic scale, a Monte Carlo algorithm has been written to run entirely in parallel on GPUs~\cite{lepadatu2021mc}. Alongside hardware acceleration, the family includes the tools that turn replicated runs into a statistical error. On the statistical side, the bootstrap estimates the sampling distribution of a prespecified random variable from the observed data~\cite{efron1979}. The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor~\cite{jcgm2008}. None of these studies resolved the uncertainty quantification of Monte Carlo estimates for a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-gpu-uncertainty end
 %% paper-writing block related-work.rw-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block related-work.rw-closing end
@@ -863,7 +873,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=f4a97329cf72302016c45ac21ae30fcfa607fd540ee70143410a6ed61cdec3e6
+%% paper-writing provenance begin sha256=a2a62abcb6442ee0015d6070ce897aeeb589e56ed1c07e7b66d34d180c72f344
 %% {
 %%   "records": [
 %%     {
@@ -1147,27 +1157,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-16T21:21:04.861222+00:00"
 %%     },
 %%     {
-%%       "block": "related-work.rw-confined",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
-%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
-%%       "generation": 24,
-%%       "written": "2026-12-16T21:21:05.354396+00:00"
-%%     },
-%%     {
-%%       "block": "related-work.rw-finite-temperature",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
-%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
-%%       "generation": 24,
-%%       "written": "2026-12-16T21:21:05.835291+00:00"
-%%     },
-%%     {
-%%       "block": "related-work.rw-topological-charge",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
-%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
-%%       "generation": 24,
-%%       "written": "2026-12-16T21:21:06.316995+00:00"
-%%     },
-%%     {
 %%       "block": "related-work.rw-cubic-anisotropy",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
 %%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
@@ -1208,6 +1197,41 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:05:54.395133+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-preamble",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:09:42.859257+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-finite-temperature",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:09:43.843847+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-confined",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:09:44.381587+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-topological-charge",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:09:44.934121+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-gpu-uncertainty",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:10:38.214519+00:00"
 %%     }
 %%   ]
 %% }

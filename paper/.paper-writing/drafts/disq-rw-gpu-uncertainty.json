@@ -1,0 +1,15 @@
+[
+ "A paragraph that does not close on a limitation, other than the preamble and the synthesis pointer.",
+ "[block: rw-finite-temperature, rw-confined, rw-topological-charge, rw-gpu-uncertainty] A family subsection with fewer than 2 or more than 3 paragraphs, or omitting foundations, main methods, or main challenges.",
+ "[block: rw-finite-temperature, rw-confined, rw-topological-charge, rw-gpu-uncertainty] A family subsection that does not name the problem it answers, or does not close on what none of its studies resolved.",
+ "[block: rw-finite-temperature, rw-confined, rw-topological-charge, rw-gpu-uncertainty] Fewer than 5 or more than 10 distinct works cited in a family subsection.",
+ "A limitation attributed without a citation.",
+ "A paragraph over 300 words.",
+ "An artefact that appears before any reference to it.",
+ "A result of this study, or a comparison with its values.",
+ "A citation used as a noun phrase.",
+ "A citation anywhere but at the end of the sentence it supports.",
+ "An equation.",
+ "The gap of this section and the gap of the introduction disagreeing.",
+ "A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field."
+]
