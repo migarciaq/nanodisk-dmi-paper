@@ -1,0 +1,18 @@
+[
+ "An equation, a figure, or a table.",
+ "More than one paragraph of contextualization.",
+ "A specific problem answered by neither a contribution nor an analysis in the evaluation.",
+ "A problem named in private vocabulary instead of the accepted terminology of the field.",
+ "This section's gap and the Related Work section's closing gap disagreeing.",
+ "A panorama paragraph added to the introduction.",
+ "[block: block-4a, block-4b, block-5] A property declared in block 4 with no evaluation named in block 5.",
+ "[block: block-2, block-4a, block-4b, block-5] A property named differently in blocks 2, 4 and 5.",
+ "A contribution item that opens in bold or as a description label.",
+ "[block: block-5] A figure, percentage, or value in block 5.",
+ "[block: block-5] Block 5 omitting the comparisons, the criteria, or the potential impact.",
+ "[block: block-4a, block-4b, block-5, block-6] A citation anywhere from block 4 onward, other than 4a's citation of the prior work the study extends.",
+ "A citation placed anywhere but at the end of the sentence it supports.",
+ "A citation used as a noun phrase.",
+ "Block 6 missing, or naming sections that do not exist, or repeating one.",
+ "An introduction deviating from the canonical seven-paragraph sequence."
+]

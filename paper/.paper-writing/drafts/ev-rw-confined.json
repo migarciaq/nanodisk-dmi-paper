@@ -1,27 +1,39 @@
 [
  {
-  "id": "E-study",
+  "id": "E-chain",
   "regime": "none",
-  "source": "paper/main.tex blocks introduction.intro-objectives, introduction.intro-evidence-gap and methods.m-model-definition (written)",
-  "quote": "This study: a confined five-layer cylindrical nanodisk (classical Heisenberg spins, simple cubic lattice, open boundaries) with Dzyaloshinskii-Moriya interaction on the in-plane bonds of every layer, a cubic anisotropy restricted to interior sites and a field along +z, cooled from 20 K to 0.1 K by Metropolis Monte Carlo; the question is whether the interior topological charge changes across the maxima of chi(T). Open question stated in the introduction: whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge."
+  "source": "sections/03-introduction.md and sections/03b-related-work.md, settled chain (operator-approved)",
+  "quote": "General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Specific problems: P1 finite-size thermodynamic signatures (in a confined element a maximum of the susceptibility does not by itself establish a phase transition); P2 topological charge under open boundaries (near the edge of a confined element the charge is not an integer); P3 uncertainty quantification of Monte Carlo estimates. Families in order: finite-temperature Monte Carlo of chiral spin models (answers P1); chiral textures in confined nanodots, including anisotropy (answers P2); the topological charge as a diagnostic (answers P2); GPU-accelerated atomistic simulation and statistical error (answers P3). Subsection titles: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; GPU-accelerated atomistic simulation and statistical error."
  },
  {
-  "id": "E-intro",
-  "regime": "none",
-  "source": "paper/main.tex block introduction.intro-evidence-gap (written)",
-  "quote": "The introduction already presents, with their system and what each leaves open: the 3D Heisenberg model with DMI in the thermodynamic limit [albuquerque2024], the XY ferromagnet with DMI on a square lattice [banerjee2026], small thin plates with vanishing boundary DMI [confinement2023], Finsler-geometry nanodots at a single low temperature [nanodots2024], and FeGe nanocylinders across field angles [saavedra2026]. Related work must not present these again with the same content."
- },
- {
-  "id": "E-reichhardt2022",
+  "id": "E-confinement2023",
   "regime": "discovery",
-  "source": "cite key reichhardt2022; claim: Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.",
-  "quote": "Pinning and dynamic e\ufb00ects of skyrmions interacting with disordered or ordered substrates are of technological importance for skyrmion applications"
+  "source": "cite key confinement2023; claim: Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+  "quote": "zero Dzyaloshinskii\u2013Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing sky"
+ },
+ {
+  "id": "E-nanodots2024",
+  "regime": "discovery",
+  "source": "cite key nanodots2024; claim: In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
+ },
+ {
+  "id": "E-nanodots2024-b",
+  "regime": "discovery",
+  "source": "cite key nanodots2024; claim: The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+  "quote": "The temperature is fixed to \ud835\udc47 =0.5 in all simulations"
  },
  {
   "id": "E-wan2025",
   "regime": "discovery",
   "source": "cite key wan2025; claim: Confined geometries can host clusters containing multiple skyrmions.",
   "quote": "In confined geometries, however, more complex configurations can emerge, such as multi-\u03c0 skyrmions6,20 and clusters containing multiple skyrmions21"
+ },
+ {
+  "id": "E-wan2025-b",
+  "regime": "discovery",
+  "source": "cite key wan2025; claim: Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+  "quote": "under varying magnetic fields and uniaxial anisotropies"
  },
  {
   "id": "E-birch2020",
@@ -34,5 +46,35 @@
   "regime": "discovery",
   "source": "cite key niu2025; claim: A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.",
   "quote": "enables a new degree of freedom to control their dynamics via a novel DMI confinement effect"
+ },
+ {
+  "id": "E-toh2024",
+  "regime": "discovery",
+  "source": "cite key toh2024; claim: Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices.",
+  "quote": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest due to their relevance to magnetic tunnel junction (MTJ) devices for"
+ },
+ {
+  "id": "E-gruszecki2023",
+  "regime": "discovery",
+  "source": "cite key gruszecki2023; claim: Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy.",
+  "quote": "for large Dzyaloshinskii\u2013Moriya interaction values, spin spirals with periods of tens of nanometers are the preferred state; for small Dzyaloshinskii\u2013Moriya interaction values and large anisotropies, stripe domain patterns with over a thousand times larger period are preferable"
+ },
+ {
+  "id": "E-crisanti2023",
+  "regime": "discovery",
+  "source": "cite key crisanti2023; claim: In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.",
+  "quote": "a strong cubic anisotropy induces an abrupt appearance of the tilted spirals out of the conical state and enhances the stability of skyrmions"
+ },
+ {
+  "id": "E-leonov2026",
+  "regime": "discovery",
+  "source": "cite key leonov2026; claim: Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+  "quote": "magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases"
+ },
+ {
+  "id": "E-kathyat2024",
+  "regime": "discovery",
+  "source": "cite key kathyat2024; claim: Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets.",
+  "quote": "competing nearestneighbor exchange interaction and scalar chiral magnetic interaction give rise to the emergence of biskyrmions"
  }
 ]

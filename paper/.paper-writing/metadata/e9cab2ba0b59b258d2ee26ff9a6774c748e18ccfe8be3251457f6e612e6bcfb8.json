@@ -1,0 +1,15 @@
+{
+  "identifier": "10.1038/s42254-020-0203-7",
+  "resolver": "asta",
+  "metadata_digest": "e9cab2ba0b59b258d2ee26ff9a6774c748e18ccfe8be3251457f6e612e6bcfb8",
+  "title": "Physical foundations and basic properties of magnetic skyrmions",
+  "doi": "10.1038/s42254-020-0203-7",
+  "year": 2020,
+  "full_text_url": null,
+  "authors": [
+    "A. N. Bogdanov",
+    "C. Panagopoulos"
+  ],
+  "venue": "Nature Reviews Physics",
+  "abstract": "Magnetic skyrmions (or vortices) are spatially inhomogeneous spin textures localized in nanoscale cylindrical regions. Their small size and unique stability make skyrmions attractive for the study of spin topology and technologies wherein information is carried by the electron spin in addition to, or instead of, the electron charge. Despite advances in the synthesis of materials in which axisymmetric magnetic skyrmions can be stabilized and characterized, there has been relatively slow progress in elucidating the basic properties. This Perspective aims to bridge this gap by delivering a brief, accessible guide to the physical principles governing magnetic skyrmions. Magnetic skyrmions, two-dimensional nanometre-scale localized states, are promising candidates for new technological applications. This Perspective surveys the progress in this field and offers a brief, accessible guide to the basic physical principles of magnetic skyrmions."
+}

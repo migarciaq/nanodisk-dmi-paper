@@ -1,0 +1,25 @@
+{
+ "latex": "\\begin{itemize}\n\\item GPU-accelerated Monte Carlo engine: it evaluates the same Hamiltonian within days where the earlier CPU Fortran code needed months, which makes the replicate campaign affordable and resolves the uncertainty quantification of Monte Carlo estimates.\n\\item Interior topological charge: it computes the Berg--L\\\"uscher charge on sites away from the open boundary, averaged over layers and runs, which resolves the topological charge under open boundaries.\n\\item Prespecified classification of the susceptibility maxima: it labels each maximum as a texture rearrangement or a topological change from the change of the interior charge across it, with a rule fixed in the protocol before any run, which resolves the finite-size thermodynamic signatures.\n\\item GUM uncertainty budget with bootstrap resampling: it combines type A uncertainty from the replicates, type B uncertainty from the engine resolution and a bootstrap over runs, so that every reported value carries its expanded uncertainty or bootstrap interval, which resolves the uncertainty quantification of Monte Carlo estimates.\n\\end{itemize}\n",
+ "bindings": [
+  {
+   "sentence": "\\begin{itemize}\n\\item GPU-accelerated Monte Carlo engine: it evaluates the same Hamiltonian within days where the earlier CPU Fortran code needed months, which makes the replicate campaign affordable and resolves the uncertainty quantification of Monte Carlo estimates.",
+   "binding": "evidence:E-components"
+  },
+  {
+   "sentence": "\\item Interior topological charge: it computes the Berg--L\\\"uscher charge on sites away from the open boundary, averaged over layers and runs, which resolves the topological charge under open boundaries.",
+   "binding": "evidence:E-components"
+  },
+  {
+   "sentence": "\\item Prespecified classification of the susceptibility maxima: it labels each maximum as a texture rearrangement or a topological change from the change of the interior charge across it, with a rule fixed in the protocol before any run, which resolves the finite-size thermodynamic signatures.",
+   "binding": "evidence:E-components"
+  },
+  {
+   "sentence": "\\item GUM uncertainty budget with bootstrap resampling: it combines type A uncertainty from the replicates, type B uncertainty from the engine resolution and a bootstrap over runs, so that every reported value carries its expanded uncertainty or bootstrap interval, which resolves the uncertainty quantification of Monte Carlo estimates.",
+   "binding": "evidence:E-components"
+  },
+  {
+   "sentence": "\\end{itemize}",
+   "binding": "structural"
+  }
+ ]
+}

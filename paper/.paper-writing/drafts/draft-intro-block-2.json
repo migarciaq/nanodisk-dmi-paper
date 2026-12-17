@@ -1,0 +1,49 @@
+{
+ "latex": "Atomistic spin models include the exchange interaction, the DMI and the magnetocrystalline anisotropy~\\cite{goerzen2022}. The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian that combines exchange, DMI, anisotropy and the Zeeman field~\\cite{hamiltonian2026}. Markov chain Monte Carlo has also been carried to the micromagnetic scale, where it computes finite-temperature equilibrium configurations~\\cite{lepadatu2021mc}. Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour in the thermodynamic limit~\\cite{albuquerque2024}. The finiteness of a spin system, however, tends to destabilize its ordering~\\cite{mohylna2023}. Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility~\\cite{bottcher2018}. The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. The first specific problem concerns finite-size thermodynamic signatures: in a confined element, a maximum of the susceptibility does not by itself establish a phase transition. The second is the topological charge under open boundaries, since near the edge of a confined element the charge is not an integer. The third is uncertainty quantification of Monte Carlo estimates. An adequate study therefore requires a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates.\n",
+ "bindings": [
+  {
+   "sentence": "Atomistic spin models include the exchange interaction, the DMI and the magnetocrystalline anisotropy~\\cite{goerzen2022}.",
+   "binding": "evidence:E-goerzen2022"
+  },
+  {
+   "sentence": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian that combines exchange, DMI, anisotropy and the Zeeman field~\\cite{hamiltonian2026}.",
+   "binding": "evidence:E-hamiltonian2026"
+  },
+  {
+   "sentence": "Markov chain Monte Carlo has also been carried to the micromagnetic scale, where it computes finite-temperature equilibrium configurations~\\cite{lepadatu2021mc}.",
+   "binding": "evidence:E-lepadatu2021mc"
+  },
+  {
+   "sentence": "Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour in the thermodynamic limit~\\cite{albuquerque2024}.",
+   "binding": "evidence:E-albuquerque2024"
+  },
+  {
+   "sentence": "The finiteness of a spin system, however, tends to destabilize its ordering~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna2023"
+  },
+  {
+   "sentence": "Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility~\\cite{bottcher2018}.",
+   "binding": "evidence:E-bottcher2018"
+  },
+  {
+   "sentence": "The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "The first specific problem concerns finite-size thermodynamic signatures: in a confined element, a maximum of the susceptibility does not by itself establish a phase transition.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "The second is the topological charge under open boundaries, since near the edge of a confined element the charge is not an integer.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "The third is uncertainty quantification of Monte Carlo estimates.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "An adequate study therefore requires a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates.",
+   "binding": "evidence:E-chain"
+  }
+ ]
+}

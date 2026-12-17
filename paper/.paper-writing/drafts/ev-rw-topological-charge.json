@@ -1,15 +1,9 @@
 [
  {
-  "id": "E-study",
+  "id": "E-chain",
   "regime": "none",
-  "source": "paper/main.tex blocks introduction.intro-objectives, introduction.intro-evidence-gap and methods.m-model-definition (written)",
-  "quote": "This study: a confined five-layer cylindrical nanodisk (classical Heisenberg spins, simple cubic lattice, open boundaries) with Dzyaloshinskii-Moriya interaction on the in-plane bonds of every layer, a cubic anisotropy restricted to interior sites and a field along +z, cooled from 20 K to 0.1 K by Metropolis Monte Carlo; the question is whether the interior topological charge changes across the maxima of chi(T). Open question stated in the introduction: whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge."
- },
- {
-  "id": "E-intro",
-  "regime": "none",
-  "source": "paper/main.tex block introduction.intro-evidence-gap (written)",
-  "quote": "The introduction already presents, with their system and what each leaves open: the 3D Heisenberg model with DMI in the thermodynamic limit [albuquerque2024], the XY ferromagnet with DMI on a square lattice [banerjee2026], small thin plates with vanishing boundary DMI [confinement2023], Finsler-geometry nanodots at a single low temperature [nanodots2024], and FeGe nanocylinders across field angles [saavedra2026]. Related work must not present these again with the same content."
+  "source": "sections/03-introduction.md and sections/03b-related-work.md, settled chain (operator-approved)",
+  "quote": "General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Specific problems: P1 finite-size thermodynamic signatures (in a confined element a maximum of the susceptibility does not by itself establish a phase transition); P2 topological charge under open boundaries (near the edge of a confined element the charge is not an integer); P3 uncertainty quantification of Monte Carlo estimates. Families in order: finite-temperature Monte Carlo of chiral spin models (answers P1); chiral textures in confined nanodots, including anisotropy (answers P2); the topological charge as a diagnostic (answers P2); GPU-accelerated atomistic simulation and statistical error (answers P3). Subsection titles: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; GPU-accelerated atomistic simulation and statistical error."
  },
  {
   "id": "E-zhang2020",
@@ -18,21 +12,45 @@
   "quote": "one could calculate the vorticity number Qv and the helicity number Qh, which completely characterize the topological spin texture accompanying the topological charge Q"
  },
  {
+  "id": "E-niu2025",
+  "regime": "discovery",
+  "source": "cite key niu2025; claim: The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
+  "quote": "it is generally believed that Q is conserved in a given magnetic skyrmionic structure and is hard to alter"
+ },
+ {
+  "id": "E-niu2025-b",
+  "regime": "discovery",
+  "source": "cite key niu2025; claim: The topological charge of skyrmionic structures has been controlled experimentally at room temperature with a DMI of alternating sign.",
+  "quote": "we experimentally realize the control of Q of magnetic skyrmionic structures at room temperature"
+ },
+ {
   "id": "E-bottcher2018",
   "regime": "discovery",
   "source": "cite key bottcher2018; claim: Critical temperatures were evaluated from the topological susceptibility.",
   "quote": "We evaluate the critical temperatures using the topological susceptibility"
  },
  {
+  "id": "E-saavedra2026",
+  "regime": "discovery",
+  "source": "cite key saavedra2026; claim: In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.",
+  "quote": "Topological charge analysis confirms that below the critical angle, slices exhibit values near unity, while above it, the topological character vanishes"
+ },
+ {
+  "id": "E-saavedra2026-b",
+  "regime": "discovery",
+  "source": "cite key saavedra2026; claim: The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.",
+  "quote": "subjected to fields applied at angles from 1\u25e6 to 91\u25e6 relative to the cylinder axis"
+ },
+ {
   "id": "E-tang2025",
   "regime": "discovery",
-  "source": "cite key tang2025; claim: In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+  "source": "cite key tang2025; claim: In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
   "quote": "the fluctuation is proportional to the perimeter of the loop at low temperatures while it is proportional to the area of the loop at high temperatures"
  },
  {
-  "id": "E-niu2025",
+  "id": "E-charalampidis2023",
   "regime": "discovery",
-  "source": "cite key niu2025; claim: The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
-  "quote": "it is generally believed that Q is conserved in a given magnetic skyrmionic structure and is hard to alter"
+  "source": "cite key charalampidis2023; claim: Metadynamics computes the free energy surface of a magnetic thin film in terms of the topological charge and the magnetization.",
+  "quote": "we use metadynamics to calculate the free energy surface of a magnetic thin film in terms of the topological charge and magnetization"
  }
 ]

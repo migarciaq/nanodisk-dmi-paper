@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1103/physrevb.105.214435",
+  "resolver": "openalex",
+  "metadata_digest": "b3e78fcfe1251b4f28f9988420ba253758a98e256654a7dfa1a7331f807836e1",
+  "title": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+  "doi": "https://doi.org/10.1103/physrevb.105.214435",
+  "year": 2022,
+  "full_text_url": "https://hdl.handle.net/20.500.11815/3978",
+  "authors": [
+    "Moritz A. Goerzen",
+    "Stephan von Malottki",
+    "Grzegorz Kwiatkowski",
+    "Pavel F. Bessarab",
+    "Stefan G. Heinze"
+  ],
+  "venue": "Physical review. B./Physical review. B",
+  "abstract": "We provide a theoretical background for electric-field-assisted thermally activated writing and deleting of magnetic skyrmions in ultrathin transition-metal films. We apply an atomistic spin model, which includes the exchange interaction, the Dzyaloshinskii-Moriya interaction, and the magnetocrystalline anisotropy energy. The strengths of the magnetic interactions are taken from density functional theory (DFT) calculations for a Pd/Fe bilayer on the Ir(111) surface. We systematically vary all magnetic interactions up to $\\ifmmode\\pm\\else\\textpm\\fi{}10%$ treating the magnetoelectric effect in linear response. The critical magnetic fields marking the onset of the skyrmion phase and the field-polarized phase shift considerably upon varying the interaction constants due to the electric field. Based on harmonic transition state theory, we calculate the transition rates for skyrmion nucleation and annihilation, which are in good agreement with experimental values for Pd/Fe/Ir(111). The field-dependent variation of energy barriers and preexponential factors leads to large changes of the transition rates, which are accompanied by changes in skyrmion radii. Finally, we simulate the electric-field-dependent writing and deleting of magnetic skyrmions in Pd/Fe/Ir(111) based on the master equation and transition rates obtained using the magnetic interactions calculated via DFT for electric fields of $\\mathcal{E}=\\ifmmode\\pm\\else\\textpm\\fi{}0.5$ V/\\AA{}. The magnetic-field-dependent skyrmion probability follows a Fermi-Dirac distribution function of the free energy difference of the skyrmion state and the ferromagnetic (FM) state. The probability function for the opposite electric field directions is in striking agreement with experimental results [Romming et al., Science 341, 636 (2013)]."
+}

@@ -1,0 +1,29 @@
+{
+ "latex": "A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated runs at every grid point. The GPU-accelerated Monte Carlo engine is compared with the earlier CPU code, and topological change with texture rearrangement at each maximum. The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and the expanded uncertainty of every value. An exploratory reference database of earlier runs complements them through its textures. The interior charge stayed constant across most maxima, so here a susceptibility maximum alone does not mark a topological transition. A confined, layered element thus needs a topological criterion to call a phase transition, and the protocol, charge definition and uncertainty budget can be reused elsewhere.\n",
+ "bindings": [
+  {
+   "sentence": "A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated runs at every grid point.",
+   "binding": "evidence:E-evaluation"
+  },
+  {
+   "sentence": "The GPU-accelerated Monte Carlo engine is compared with the earlier CPU code, and topological change with texture rearrangement at each maximum.",
+   "binding": "evidence:E-evaluation"
+  },
+  {
+   "sentence": "The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and the expanded uncertainty of every value.",
+   "binding": "evidence:E-evaluation"
+  },
+  {
+   "sentence": "An exploratory reference database of earlier runs complements them through its textures.",
+   "binding": "evidence:E-evaluation"
+  },
+  {
+   "sentence": "The interior charge stayed constant across most maxima, so here a susceptibility maximum alone does not mark a topological transition.",
+   "binding": "evidence:E-evaluation"
+  },
+  {
+   "sentence": "A confined, layered element thus needs a topological criterion to call a phase transition, and the protocol, charge definition and uncertainty budget can be reused elsewhere.",
+   "binding": "evidence:E-evaluation"
+  }
+ ]
+}

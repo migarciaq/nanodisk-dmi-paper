@@ -1,0 +1,16 @@
+{
+  "identifier": "10.1088/1361-648x/ae7e30",
+  "resolver": "asta",
+  "metadata_digest": "e73ad186188b7644ce96a394d5cc169579220e72e2347818f2e8b74a9ee41d8c",
+  "title": "Interplay of electric and magnetic fields in skyrmion phases of the classical Heisenberg model on a square lattice",
+  "doi": "10.1088/1361-648X/ae7e30",
+  "year": 2025,
+  "full_text_url": null,
+  "authors": [
+    "Atilio Vela Wac",
+    "F. G. G\u00f3mez Albarrac\u00edn",
+    "D. Cabra"
+  ],
+  "venue": "Journal of Physics: Condensed Matter",
+  "abstract": "Magnetic skyrmions are topologically stable spin textures that can be stabilized by Dzyaloshinskii\u2013Moriya interaction and manipulated by external fields, making them promising for low-dissipation spintronic applications. In magnetoelectric (ME) materials, electric fields provide an additional control mechanism through spin\u2013polarization coupling. Here we investigate, using classical Monte Carlo simulations, the combined effects of magnetic and electric fields on skyrmion phases in a ferromagnetic (FM) Heisenberg model on the square lattice with Dzyaloshinskii\u2013Moriya interaction and ME coupling via the d\u2013p hybridization mechanism. We analyze spin and dipolar textures, structure factors, magnetization, polarization, and scalar chirality for different field orientations and strengths, identifying FM, ferroelectric, spiral, skyrmion crystal, skyrmion gas, and bimeron (Bm) phases, as well as the field-driven transitions between them. We show that electric fields strongly reshape the stability region and internal structure of chiral phases, inducing skyrmion deformation, transmutation into Bms, and shifts of the chiral window in magnetic field. Concomitant changes in magnetization and polarization across phase boundaries reflect the intrinsic ME coupling characteristic of type-II multiferroics. Our results highlight the role of localized ME entities, such as skyrmions carrying electric quadrupolar textures, in mediating electric-field control of topological magnetic states, providing a microscopic framework relevant to multiferroic skyrmion-host materials."
+}

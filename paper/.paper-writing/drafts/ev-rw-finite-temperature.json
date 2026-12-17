@@ -1,15 +1,27 @@
 [
  {
-  "id": "E-study",
+  "id": "E-chain",
   "regime": "none",
-  "source": "paper/main.tex blocks introduction.intro-objectives, introduction.intro-evidence-gap and methods.m-model-definition (written)",
-  "quote": "This study: a confined five-layer cylindrical nanodisk (classical Heisenberg spins, simple cubic lattice, open boundaries) with Dzyaloshinskii-Moriya interaction on the in-plane bonds of every layer, a cubic anisotropy restricted to interior sites and a field along +z, cooled from 20 K to 0.1 K by Metropolis Monte Carlo; the question is whether the interior topological charge changes across the maxima of chi(T). Open question stated in the introduction: whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge."
+  "source": "sections/03-introduction.md and sections/03b-related-work.md, settled chain (operator-approved)",
+  "quote": "General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Specific problems: P1 finite-size thermodynamic signatures (in a confined element a maximum of the susceptibility does not by itself establish a phase transition); P2 topological charge under open boundaries (near the edge of a confined element the charge is not an integer); P3 uncertainty quantification of Monte Carlo estimates. Families in order: finite-temperature Monte Carlo of chiral spin models (answers P1); chiral textures in confined nanodots, including anisotropy (answers P2); the topological charge as a diagnostic (answers P2); GPU-accelerated atomistic simulation and statistical error (answers P3). Subsection titles: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; GPU-accelerated atomistic simulation and statistical error."
  },
  {
-  "id": "E-intro",
-  "regime": "none",
-  "source": "paper/main.tex block introduction.intro-evidence-gap (written)",
-  "quote": "The introduction already presents, with their system and what each leaves open: the 3D Heisenberg model with DMI in the thermodynamic limit [albuquerque2024], the XY ferromagnet with DMI on a square lattice [banerjee2026], small thin plates with vanishing boundary DMI [confinement2023], Finsler-geometry nanodots at a single low temperature [nanodots2024], and FeGe nanocylinders across field angles [saavedra2026]. Related work must not present these again with the same content."
+  "id": "E-albuquerque2024",
+  "regime": "discovery",
+  "source": "cite key albuquerque2024; claim: Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+  "quote": "has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
+ },
+ {
+  "id": "E-albuquerque2024-b",
+  "regime": "discovery",
+  "source": "cite key albuquerque2024; claim: Metropolis Monte Carlo combined with single histogram reweighting and finite-size scaling was used for the three-dimensional Heisenberg model with DMI.",
+  "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic beha"
+ },
+ {
+  "id": "E-banerjee2026",
+  "regime": "discovery",
+  "source": "cite key banerjee2026; claim: A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
+  "quote": "shows how the double-peaked specific heat profiles changes in presence of DMI"
  },
  {
   "id": "E-bottcher2018",
@@ -26,8 +38,14 @@
  {
   "id": "E-garanin2024",
   "regime": "discovery",
-  "source": "cite key garanin2024; claim: Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+  "source": "cite key garanin2024; claim: Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
   "quote": "The skyrmion lattice exhibits a sharp one-step transition between solid and liquid phases on temperature and the magnetic field"
+ },
+ {
+  "id": "E-garanin2022",
+  "regime": "discovery",
+  "source": "cite key garanin2022; claim: In Monte Carlo of skyrmions treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state.",
+  "quote": "A perfect skyrmion lattice prepared at $T=0$, on raising temperature undergoes a first-order melting transition into a polyhexatic state"
  },
  {
   "id": "E-okigami2025",
@@ -36,9 +54,21 @@
   "quote": "Monte Carlo simulations reveal that a larger anisotropy tends to enhance the stability region of the skyrmion crystal in the temperature--magnetic-field phase diagram"
  },
  {
+  "id": "E-velawac2026",
+  "regime": "discovery",
+  "source": "cite key velawac2026; claim: Classical Monte Carlo of a ferromagnetic Heisenberg model on the square lattice with DMI studies the combined effect of magnetic and electric fields on skyrmion phases.",
+  "quote": "using classical Monte Carlo simulations, the combined effects of magnetic and electric fields on skyrmion phases in a ferromagnetic (FM) Heisenberg model on the square lattice"
+ },
+ {
   "id": "E-mohylna2023",
   "regime": "discovery",
-  "source": "cite key mohylna2023; claim: Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
-  "quote": "the helical (HL) phase with chiral stripes rotating in the x-y plane"
+  "source": "cite key mohylna2023; claim: Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins.",
+  "quote": "in the pure finite systems, down to sizes comprising merely tens of particles"
+ },
+ {
+  "id": "E-mohylna2023-b",
+  "regime": "discovery",
+  "source": "cite key mohylna2023; claim: The finiteness of the system tends to destabilize ordering.",
+  "quote": "both the presence of magnetic vacancies as well as the finiteness of the system tend to destabilize any ordering"
  }
 ]

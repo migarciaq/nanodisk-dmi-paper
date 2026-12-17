@@ -1,0 +1,15 @@
+{
+  "identifier": "2208.06618",
+  "resolver": "asta",
+  "metadata_digest": "e049cf00117a251268e081b3cf62a2859d384e6ec7957f362d30376761f97ec2",
+  "title": "Polyhexatic and polycrystalline states of skyrmion lattices",
+  "doi": "10.1103/PhysRevB.107.014419",
+  "year": 2022,
+  "full_text_url": null,
+  "authors": [
+    "D. Garanin",
+    "E. Chudnovsky"
+  ],
+  "venue": "Physical Review B",
+  "abstract": "Abstract We report Monte Carlo studies of lattices of up to $10^{5}$ skyrmions treated as particles with negative core energy and repulsive interaction obtained from a microscopic spin model. Temperature dependence of translational and orientational correlations has been investigated for different experimental protocols and initial conditions. Cooling the skyrmion liquid from fully disordered high-temperature state results in the formation of a skyrmion polycrystal. A perfect skyrmion lattice prepared at $T=0$, on raising temperature undergoes a first-order melting transition into a polyhexatic state that consists of large orientationally ordered domains of fluctuating shape. On the further increasing temperature, these domains decrease in size, leading to a fully disordered liquid of skyrmions."
+}

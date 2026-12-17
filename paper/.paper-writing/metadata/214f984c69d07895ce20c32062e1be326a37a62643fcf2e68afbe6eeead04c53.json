@@ -1,0 +1,19 @@
+{
+  "identifier": "10.1016/j.jmmm.2021.168594",
+  "resolver": "asta",
+  "metadata_digest": "214f984c69d07895ce20c32062e1be326a37a62643fcf2e68afbe6eeead04c53",
+  "title": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+  "doi": "10.1016/j.jmmm.2021.168594",
+  "year": 2022,
+  "full_text_url": null,
+  "authors": [
+    "X. Batlle",
+    "C. Moya",
+    "M. Escoda-Torroella",
+    "\u00d3. Iglesias",
+    "A. Fraile Rodr\u00edguez",
+    "A. Labarta"
+  ],
+  "venue": "2023 IEEE International Magnetic Conference - Short Papers (INTERMAG Short Papers)",
+  "abstract": "Some of the synthesis methods and physical properties of iron oxide-based magnetic nanoparticles such as Fe3- xO4 and CoxFe3-xO4 are reviewed because of their interest in health, environmental applications, and ultra-high density magnetic recording. Unlike high crystalline quality nanoparticles larger than a few nanometers that show bulk-like magnetic and electronic properties, nanostructures with increasing structural defects yield a progressive worsening of their general performance due to frozen magnetic disorder and local breaking of their crystalline symmetry. Thus, it is shown that single-crystal, monophasic nanoparticles do not exhibit significant surface or finite-size effects, such as spin canting, reduced saturation magnetization, high closure magnetic fields, hysteresis loop shift, or dead magnetic layer, features which are mostly associated with crystallographic-defective systems. Besides, the key role of the nanoparticle coating, surface anisotropy, and inter-particle interactions are discussed. Finally, the results of some single particle techniques -magnetic force microscopy, X-ray photoemission electron microscopy, and electron magnetic chiral dichroism- that allow studying individual nanoparticles down to sub-nanometer resolution with element, valence, and magnetic selectivity, are presented. All in all, the intimate, fundamental correlation of the nanostructure (crystalline, chemical, magnetic\u2026) to the physical properties of the nanoparticles is ascertained."
+}

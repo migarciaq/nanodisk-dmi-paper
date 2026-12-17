@@ -1,0 +1,62 @@
+[
+ {
+  "id": "E-chain",
+  "regime": "none",
+  "source": "sections/03-introduction.md and sections/03b-related-work.md, settled chain (operator-approved)",
+  "quote": "General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Specific problems: P1 finite-size thermodynamic signatures (in a confined element a maximum of the susceptibility does not by itself establish a phase transition); P2 topological charge under open boundaries (near the edge of a confined element the charge is not an integer); P3 uncertainty quantification of Monte Carlo estimates. Families in order: finite-temperature Monte Carlo of chiral spin models (answers P1); chiral textures in confined nanodots, including anisotropy (answers P2); the topological charge as a diagnostic (answers P2); GPU-accelerated atomistic simulation and statistical error (answers P3). Subsection titles: Finite-temperature Monte Carlo of chiral spin models; Chiral textures in confined nanodots; The topological charge as a diagnostic; GPU-accelerated atomistic simulation and statistical error."
+ },
+ {
+  "id": "E-lepadatu2023",
+  "regime": "discovery",
+  "source": "cite key lepadatu2023; claim: Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+  "quote": "can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a sing"
+ },
+ {
+  "id": "E-lepadatu2021large",
+  "regime": "discovery",
+  "source": "cite key lepadatu2021large; claim: Parallel atomistic Monte Carlo algorithms on a GPU are typically over 200 times faster than the serial ones.",
+  "quote": "the parallel Monte Carlo algorithms are typically over 200 times faster"
+ },
+ {
+  "id": "E-lepadatu2021large-b",
+  "regime": "discovery",
+  "source": "cite key lepadatu2021large; claim: The parallel algorithms were tested in large-scale systems, where finite-size effects are reduced.",
+  "quote": "Implementation and testing of the algorithms was carried out in large-scale systems, where finite-size effects are reduced"
+ },
+ {
+  "id": "E-chen2023kernel",
+  "regime": "discovery",
+  "source": "cite key chen2023kernel; claim: GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
+  "quote": "GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs"
+ },
+ {
+  "id": "E-muller2019spirit",
+  "regime": "discovery",
+  "source": "cite key muller2019spirit; claim: The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+  "quote": "The framework offers performant CPU and GPU parallelizations"
+ },
+ {
+  "id": "E-mohylna2023",
+  "regime": "discovery",
+  "source": "cite key mohylna2023; claim: GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer.",
+  "quote": "By employing GPU-implemented hybrid Monte Carlo simulations"
+ },
+ {
+  "id": "E-lepadatu2021mc",
+  "regime": "discovery",
+  "source": "cite key lepadatu2021mc; claim: A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
+  "quote": "The algorithm is fully parallel, can be executed on graphical processing units"
+ },
+ {
+  "id": "E-efron1979",
+  "regime": "discovery",
+  "source": "cite key efron1979; claim: The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+  "quote": "estimate the sampling distribution of some prespecified random variable R(X, F), on the basis of the observed data x"
+ },
+ {
+  "id": "E-jcgm2008",
+  "regime": "discovery",
+  "source": "cite key jcgm2008; claim: The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
+  "quote": "The expanded uncertainty U is obtained by multiplying the combined standard uncertainty uc(y) by a coverage factor k"
+ }
+]

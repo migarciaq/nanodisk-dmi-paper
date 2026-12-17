@@ -1,0 +1,62 @@
+[
+ {
+  "id": "E-system",
+  "regime": "none",
+  "source": "paper/main.tex methods.m-design and methods.m-model-definition (written)",
+  "quote": "A classical Heisenberg model of a cylindrical nanodisk on a simple cubic lattice, input radius 20.3 lattice units over five layers (6,525 sites), open boundaries in every direction, with exchange J = 1 meV, Dzyaloshinskii-Moriya interaction on the in-plane bonds, a cubic anisotropy on interior (bulk) sites only and a Zeeman field along +z; cooled from 20 K to 0.1 K by sequential-cooling Metropolis Monte Carlo."
+ },
+ {
+  "id": "E-chain",
+  "regime": "none",
+  "source": "sections/03-introduction.md, Settled chain for this paper (operator-approved)",
+  "quote": "P1 finite-size thermodynamic signatures: in a confined element a maximum of the susceptibility does not by itself establish a phase transition. P2 topological charge under open boundaries: near the edge of a confined element the charge is not an integer. P3 uncertainty quantification of Monte Carlo estimates. General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Requirements: a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates. Contributions in methods order: GPU-accelerated Monte Carlo engine (answers P3 by making the replicate campaign affordable); Interior topological charge (answers P2); Prespecified classification of the susceptibility maxima (answers P1); GUM uncertainty budget with bootstrap resampling (answers P3)."
+ },
+ {
+  "id": "E-hamiltonian2026",
+  "regime": "discovery",
+  "source": "cite key hamiltonian2026; claim: The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, Dzyaloshinskii-Moriya interaction, anisotropy and Zeeman field.",
+  "quote": "Magnetic nanodots host topological spin textures whose stability is dictated by an extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshins"
+ },
+ {
+  "id": "E-goerzen2022",
+  "regime": "discovery",
+  "source": "cite key goerzen2022; claim: Atomistic spin models include the exchange interaction, the Dzyaloshinskii-Moriya interaction and the magnetocrystalline anisotropy.",
+  "quote": "We apply an atomistic spin model, which includes the exchange interaction, the Dzyaloshinskii-Moriya interaction, and the magnetocrystalline anisotropy energy"
+ },
+ {
+  "id": "E-lepadatu2021mc",
+  "regime": "discovery",
+  "source": "cite key lepadatu2021mc; claim: Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale.",
+  "quote": "An efficient method for computing thermodynamic equilibrium states at the micromagnetic length scale is introduced, using the Markov chain Monte Carlo method"
+ },
+ {
+  "id": "E-albuquerque2024",
+  "regime": "discovery",
+  "source": "cite key albuquerque2024; claim: Metropolis Monte Carlo with histogram reweighting and finite-size scaling is used to obtain the thermodynamic behaviour in the thermodynamic limit.",
+  "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic beha"
+ },
+ {
+  "id": "E-mohylna2023",
+  "regime": "discovery",
+  "source": "cite key mohylna2023; claim: The finiteness of a spin system tends to destabilize its ordering.",
+  "quote": "both the presence of magnetic vacancies as well as the finiteness of the system tend to destabilize any ordering"
+ },
+ {
+  "id": "E-bottcher2018",
+  "regime": "discovery",
+  "source": "cite key bottcher2018; claim: Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility.",
+  "quote": "We evaluate the critical temperatures using the topological susceptibility"
+ },
+ {
+  "id": "E-efron1979",
+  "regime": "discovery",
+  "source": "cite key efron1979; claim: The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+  "quote": "estimate the sampling distribution of some prespecified random variable R(X, F), on the basis of the observed data x"
+ },
+ {
+  "id": "E-jcgm2008",
+  "regime": "discovery",
+  "source": "cite key jcgm2008; claim: The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
+  "quote": "The expanded uncertainty U is obtained by multiplying the combined standard uncertainty uc(y) by a coverage factor k"
+ }
+]

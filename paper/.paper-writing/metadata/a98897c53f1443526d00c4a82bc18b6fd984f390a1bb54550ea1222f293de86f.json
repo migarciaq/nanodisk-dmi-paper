@@ -1,0 +1,32 @@
+{
+  "identifier": "10.1088/1361-6463/ab8418",
+  "resolver": "asta",
+  "metadata_digest": "a98897c53f1443526d00c4a82bc18b6fd984f390a1bb54550ea1222f293de86f",
+  "title": "The 2020 skyrmionics roadmap",
+  "doi": "10.1088/1361-6463/ab8418",
+  "year": 2019,
+  "full_text_url": null,
+  "authors": [
+    "C. Back",
+    "V. Cros",
+    "H. Ebert",
+    "K. Everschor-Sitte",
+    "A. Fert",
+    "M. Garst",
+    "Tian-Ping Ma",
+    "S. Mankovsky",
+    "T. Monchesky",
+    "M. Mostovoy",
+    "N. Nagaosa",
+    "S. Parkin",
+    "C. Pfleiderer",
+    "N. Reyren",
+    "A. Rosch",
+    "Y. Taguchi",
+    "Y. Tokura",
+    "K. von Bergmann",
+    "J. Zang"
+  ],
+  "venue": "Journal of Physics D: Applied Physics",
+  "abstract": "The notion of non-trivial topological winding in condensed matter systems represents a major area of present-day theoretical and experimental research. Magnetic materials offer a versatile platform that is particularly amenable for the exploration of topological spin solitons in real space such as skyrmions. First identified in non-centrosymmetric bulk materials, the rapidly growing zoology of materials systems hosting skyrmions and related topological spin solitons includes bulk compounds, surfaces, thin films, heterostructures, nano-wires and nano-dots. This underscores an exceptional potential for major breakthroughs ranging from fundamental questions to applications as driven by an interdisciplinary exchange of ideas between areas in magnetism which traditionally have been pursued rather independently. The skyrmionics Roadmap provides a review of the present state of the art and the wide range of research directions and strategies currently under way. These are, for instance, motivated by the identification of the fundamental structural properties of skyrmions and related textures, processes of nucleation and annihilation in the presence of non-trivial topological winding, an exceptionally efficient coupling to spin currents generating spin transfer torques at tiny current densities, as well as the capability to purpose-design broad-band spin dynamic and logic devices."
+}

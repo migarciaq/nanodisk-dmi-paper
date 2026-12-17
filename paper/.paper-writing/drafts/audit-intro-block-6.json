@@ -1,0 +1,64 @@
+{
+ "verdicts": [
+  {
+   "bullet": "An equation, a figure, or a table.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "More than one paragraph of contextualization.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A specific problem answered by neither a contribution nor an analysis in the evaluation.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A problem named in private vocabulary instead of the accepted terminology of the field.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "This section's gap and the Related Work section's closing gap disagreeing.",
+   "verdict": "undecidable",
+   "span": ""
+  },
+  {
+   "bullet": "A panorama paragraph added to the introduction.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A contribution item that opens in bold or as a description label.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "[block: block-4a, block-4b, block-5, block-6] A citation anywhere from block 4 onward, other than 4a's citation of the prior work the study extends.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A citation placed anywhere but at the end of the sentence it supports.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "A citation used as a noun phrase.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "Block 6 missing, or naming sections that do not exist, or repeating one.",
+   "verdict": "clear",
+   "span": ""
+  },
+  {
+   "bullet": "An introduction deviating from the canonical seven-paragraph sequence.",
+   "verdict": "clear",
+   "span": ""
+  }
+ ]
+}

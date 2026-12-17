@@ -1,0 +1,14 @@
+{
+  "identifier": "10.1063/5.0059745",
+  "resolver": "asta",
+  "metadata_digest": "6a00356a5c82058fd9e3cea532f9c8b1ac388fa4240b3d8ee16a317f9721a022",
+  "title": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau\u2013Lifshitz\u2013Bloch equation for computation of large-scale thermodynamic equilibrium states",
+  "doi": "10.1063/5.0059745",
+  "year": 2021,
+  "full_text_url": null,
+  "authors": [
+    "S. Lepadatu"
+  ],
+  "venue": "Journal of Applied Physics",
+  "abstract": "An efficient method for computing thermodynamic equilibrium states at the micromagnetic length scale is introduced, using the Markov chain Monte Carlo method. Trial moves include not only rotations of vectors, but also a change in their magnetization length. The method is parameterized using the longitudinal susceptibility, reproduces the same Maxwell-Boltzmann distribution as the stochastic Landau-Lifshitz-Bloch equation, and is applicable both below and above the Curie temperature. The algorithm is fully parallel, can be executed on graphical processing units, and efficiently includes the long range dipolar interaction. This method is generally useful for computing finite-temperature relaxation states both for uniform and non-uniform temperature profiles, and can be considered as complementary to zero-temperature micromagnetic energy minimization solvers, with comparable computation time. Compared to the dynamic approach it is shown the micromagnetic Monte Carlo method is up to almost 20 times faster. Moreover, unlike quasi-zero temperature approaches which do not take into account the magnetization length distribution and stochasticity, the method is better suited for structures with unbroken symmetry around the applied field axis, granular films, and at higher temperatures and fields. In particular, applications to finite-temperature hysteresis loop modelling, chiral magnetic thin films, granular magnetic media, and artificial spin ices are discussed."
+}

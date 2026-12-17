@@ -40,37 +40,58 @@ The simulations covered one disk size and a single cooling schedule, so incomple
 %% paper-writing block title-and-keywords.keywords end
 
 \section{Introduction}\label{sec:introduction}
-%% paper-writing block introduction.intro-context begin sha256=7663b61e506f05653f67e0971dd544a9950eec292a69401d17a37b227d145b9b
-Magnetic skyrmions stabilized in multilayer nanostructures are studied for magnetic tunnel junction devices in memory and unconventional computing~\cite{toh2024}. When such textures are confined to a small element, the confinement lowers the magnetic field needed to form a skyrmion~\cite{confinement2023}. In a nanodot, which textures are stable is set by an extended Heisenberg Hamiltonian that combines symmetric exchange, the Dzyaloshinskii--Moriya interaction, magnetocrystalline anisotropy and the Zeeman field~\cite{hamiltonian2026}.
+%% paper-writing block introduction.block-1 begin sha256=eb92e64d8c7a5096aa3eb639a3fe40653b9388db8b262f465392273a9fc1c028
+Chiral magnetic textures such as skyrmions are non-uniform spin structures confined to cylindrical regions a few nanometres across~\cite{bogdanov2020}. The systems that host skyrmions and related topological spin solitons range from bulk compounds and thin films to heterostructures, nanowires and nanodots~\cite{back2020}. The topology of a skyrmion can give it metastability through topological protection and motion driven by low electric currents~\cite{tokura2021}. Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing~\cite{toh2024}. More broadly, the electrical control of magnetization has brought magnetic random-access memories into consumer electronics~\cite{fert2024}. The same field points to skyrmion-based devices and components for neuromorphic computing as further device concepts~\cite{fert2024}. In confined geometries, the confinement effect decreases the magnetic field necessary for skyrmion formation~\cite{confinement2023}. At the nanoscale, surface anisotropy also plays a key role in the magnetic properties of nanoparticles~\cite{batlle2022}. At finite temperature, thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii--Moriya interaction (DMI) and the anisotropy that define skyrmion stability~\cite{charalampidis2023}. The stability of such textures at finite temperature in a confined, layered element is therefore the general need that motivates a thermodynamic characterization.
+%% paper-writing block introduction.block-1 end
+%% paper-writing block introduction.block-2 begin sha256=42f84f6089c6d349038f08101f47143b581bf723d4c1501e9abb80b79b40b1b3
 
-At finite temperature, for the three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction, Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour of the bulk system~\cite{albuquerque2024}. In a two-dimensional XY ferromagnet, the same interaction changes the double-peaked profile of the specific heat~\cite{banerjee2026}. In FeGe nanocylinders, micromagnetic simulations show that the topological charge separates skyrmion-mediated magnetization reversal from a trivial helical mode~\cite{saavedra2026}.
-%% paper-writing block introduction.intro-context end
-%% paper-writing block introduction.intro-evidence-gap begin sha256=8a1fdfc30eea8367dc2839d4139204be2bad2328ea61090a4b0dcb561bd6c97c
-The closest studies each simulate part of this problem. The three-dimensional Heisenberg model with Dzyaloshinskii--Moriya interaction on a simple cubic lattice has been studied with Monte Carlo simulations aimed at the thermodynamic limit~\cite{albuquerque2024}, that is, at the bulk rather than at a confined element. A Monte Carlo study of the XY ferromagnet with the same interaction was carried out on a square lattice~\cite{banerjee2026}, a planar model without layers or lateral boundaries. Monte Carlo simulations of small thin plates trace the confinement effect to a vanishing Dzyaloshinskii--Moriya coupling on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. Monte Carlo simulations of nanodots based on Finsler geometry map confined, incomplete and target skyrmions with the temperature fixed at a single low value~\cite{nanodots2024}. The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis~\cite{saavedra2026}, so the topological charge there is followed across field angles, not across temperatures.
+Atomistic spin models include the exchange interaction, the DMI and the magnetocrystalline anisotropy~\cite{goerzen2022}. The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian that combines exchange, DMI, anisotropy and the Zeeman field~\cite{hamiltonian2026}. Markov chain Monte Carlo has also been carried to the micromagnetic scale, where it computes finite-temperature equilibrium configurations~\cite{lepadatu2021mc}. Metropolis Monte Carlo with histogram reweighting and finite-size scaling yields the thermodynamic behaviour in the thermodynamic limit~\cite{albuquerque2024}. The finiteness of a spin system, however, tends to destabilize its ordering~\cite{mohylna2023}. Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility~\cite{bottcher2018}. The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. The first specific problem concerns finite-size thermodynamic signatures: in a confined element, a maximum of the susceptibility does not by itself establish a phase transition. The second is the topological charge under open boundaries, since near the edge of a confined element the charge is not an integer. The third is uncertainty quantification of Monte Carlo estimates. An adequate study therefore requires a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates.
+%% paper-writing block introduction.block-2 end
+%% paper-writing block introduction.block-3 begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.block-3 end
+%% paper-writing block introduction.block-4a begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block introduction.block-4a end
+%% paper-writing block introduction.block-4b begin sha256=774756eab83f0706aa118950d56bc2eec87c889f9c0e77089d196dfc1c99b608
+\begin{itemize}
+\item GPU-accelerated Monte Carlo engine: it evaluates the same Hamiltonian within days where the earlier CPU Fortran code needed months, which makes the replicate campaign affordable and resolves the uncertainty quantification of Monte Carlo estimates.
+\item Interior topological charge: it computes the Berg--L\"uscher charge on sites away from the open boundary, averaged over layers and runs, which resolves the topological charge under open boundaries.
+\item Prespecified classification of the susceptibility maxima: it labels each maximum as a texture rearrangement or a topological change from the change of the interior charge across it, with a rule fixed in the protocol before any run, which resolves the finite-size thermodynamic signatures.
+\item GUM uncertainty budget with bootstrap resampling: it combines type A uncertainty from the replicates, type B uncertainty from the engine resolution and a bootstrap over runs, so that every reported value carries its expanded uncertainty or bootstrap interval, which resolves the uncertainty quantification of Monte Carlo estimates.
+\end{itemize}
+%% paper-writing block introduction.block-4b end
+%% paper-writing block introduction.block-5 begin sha256=8dce225ff7e9dc7479d6cd808d763e1251c2372faefc28772d9223baa31c04f4
 
-These studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge, as a phase transition would, or a rearrangement of the texture at constant charge.
-%% paper-writing block introduction.intro-evidence-gap end
-%% paper-writing block introduction.intro-objectives begin sha256=cd0059a3697c7141a5ee40434853e749995c6c17904c23937475b401aca2bc3b
-We set out to answer the research question of the study protocol: in a confined five-layer cylindrical nanodisk with Dzyaloshinskii--Moriya interaction, a cubic anisotropy restricted to interior sites and a fixed exchange coupling $J = 1$~meV, does the interior topological charge change across the maxima of $\chi(T)$ during cooling from 20~K to 0.1~K, as a phase transition would require, or does it stay constant, as a rearrangement of the texture predicts? The primary observable is the change of the interior Berg--L\"uscher topological charge across each maximum of $\chi(T)$, with the charge taken at sites no farther than $R - 3$ from the disk axis and averaged over the layers and the runs. The secondary observables are the number and temperatures of the maxima of $\chi(T)$ over the whole cooling curve and the magnetization at 0.1~K normalized to saturation. The two outcomes of the research question, a change of the charge or a constant charge at each maximum, were set down in the protocol before any run of the GPU campaign, and the protocol states no other hypothesis.
-%% paper-writing block introduction.intro-objectives end
-%% paper-writing block introduction.intro-skeleton begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-%% paper-writing block introduction.intro-skeleton end
+A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated runs at every grid point. The GPU-accelerated Monte Carlo engine is compared with the earlier CPU code, and topological change with texture rearrangement at each maximum. The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and the expanded uncertainty of every value. An exploratory reference database of earlier runs complements them through its textures. The interior charge stayed constant across most maxima, so here a susceptibility maximum alone does not mark a topological transition. A confined, layered element thus needs a topological criterion to call a phase transition, and the protocol, charge definition and uncertainty budget can be reused elsewhere.
+%% paper-writing block introduction.block-5 end
+%% paper-writing block introduction.block-6 begin sha256=eb80f268f6990e496287b485ba14f8c8025e53189e0b7d4413c58db29ebffa83
+
+The remainder of this paper is organized as follows: Section~\ref{sec:related-work} reviews prior studies, Section~\ref{sec:methods} describes the model and procedures, Section~\ref{sec:results} presents the results, Section~\ref{sec:discussion} interprets them, Section~\ref{sec:limitations} states the limitations. Finally, Section~\ref{sec:conclusions} gives the concluding remarks.
+%% paper-writing block introduction.block-6 end
+
 \section{Related Work}\label{sec:related-work}
-%% paper-writing block related-work.rw-context begin sha256=ea1407c0504860e52aad826e39015edd6f3fad23d93569cf837fd5fdd05ae2e3
-Four families of work bear on the question of this study, namely how temperature and confinement select chiral textures and how those textures are told apart. Chiral textures respond to competing influences, since the energy scales of skyrmion-skyrmion interactions, sample disorder, temperature and drive magnitude compete in skyrmion assemblies~\cite{reichhardt2022}. The closest studies were introduced above, so the paragraphs that follow treat confinement, finite-temperature Monte Carlo signatures, the topological charge as a diagnostic, and cubic anisotropy in turn.
-%% paper-writing block related-work.rw-context end
-%% paper-writing block related-work.rw-confined begin sha256=216e842db3978be600ae9eb1e7f75f12974a1a4c0d013f908f452c650c8b4c3a
-Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures. Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\cite{reichhardt2022}. In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\cite{wan2025}. In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\cite{birch2020}. A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\cite{niu2025}. What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.
-%% paper-writing block related-work.rw-confined end
+%% paper-writing block related-work.rw-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-preamble end
+%% paper-writing block related-work.rw-panorama begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-panorama end
+\subsection{Finite-temperature Monte Carlo of chiral spin models}\label{sec:rw-finite-temperature}
 %% paper-writing block related-work.rw-finite-temperature begin sha256=951029fd0420c0b24b5f526ba2976d28aae57ae4eb3cac604e4e9a265e2b2456
 Monte Carlo studies at finite temperature read the thermodynamic signatures of chiral spin models. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases~\cite{bottcher2018}. Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions~\cite{saikia2024}. For a two-dimensional skyrmion lattice, Monte Carlo shows a sharp one-step transition between solid and liquid phases as temperature and field vary~\cite{garanin2024}. Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field phase diagram~\cite{okigami2025}. Simulations of a Heisenberg layer with DMI have also produced a helical phase with chiral stripes rotating in the x-y plane~\cite{mohylna2023}. What remains open is how a thermodynamic response behaves when the same cooling is applied to a confined, layered disk with open boundaries.
 %% paper-writing block related-work.rw-finite-temperature end
+\subsection{Chiral textures in confined nanodots}\label{sec:rw-confined}
+%% paper-writing block related-work.rw-confined begin sha256=216e842db3978be600ae9eb1e7f75f12974a1a4c0d013f908f452c650c8b4c3a
+Work on confined geometries, such as nanodots, lamellae and patterned films, asks how boundaries shape chiral textures. Skyrmions interacting with disordered or ordered substrates display pinning and dynamic effects that are of technological importance for skyrmion applications~\cite{reichhardt2022}. In confined geometries, more complex configurations can emerge than isolated skyrmions, among them clusters containing multiple skyrmions~\cite{wan2025}. In confined FeGe lamellae, the helical state has been observed at equilibrium at low applied field, as a continuous rotation of spins orthogonal to a propagation vector~\cite{birch2020}. A landscape of Dzyaloshinskii--Moriya interaction (DMI) with alternating signs confines skyrmionic structures and controls their dynamics~\cite{niu2025}. What remains open is how the texture of a confined, layered disk with interior cubic anisotropy rearranges when it is followed across temperature.
+%% paper-writing block related-work.rw-confined end
+\subsection{The topological charge as a diagnostic}\label{sec:rw-topological-charge}
 %% paper-writing block related-work.rw-topological-charge begin sha256=c4c5a9048fa915475599f4b1cb213e4b0b161962e1943b4281326ca507fd59c8
 Other studies use the topological charge as a diagnostic of textures and of the transitions between them. Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture~\cite{zhang2020}. In the parallel tempering study above, critical temperatures were evaluated from the topological susceptibility~\cite{bottcher2018}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter of the loop at low temperature and to its area at high temperature~\cite{tang2025}. For skyrmionic structures, the topological charge is generally believed to be conserved and hard to alter~\cite{niu2025}. What remains open is whether the charge, followed in the interior of a confined, layered disk, changes across the temperature maxima of a thermodynamic response or stays constant while the texture rearranges.
 %% paper-writing block related-work.rw-topological-charge end
-%% paper-writing block related-work.rw-cubic-anisotropy begin sha256=11f0e376f7285329894bc1fa35d96dff310771f8a8cc46d31192da2ad68ec0c8
-Cubic anisotropy has its own line of work on how helical and skyrmion textures are selected. In Cu$_2$OSeO$_3$, a strong cubic anisotropy at low temperature induces an abrupt appearance of tilted spirals out of the conical state and enhances the stability of skyrmions~\cite{crisanti2023}. Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and provides the key mechanism stabilizing low-temperature skyrmion phases~\cite{leonov2026}. Nanodots have been studied under varying magnetic fields and uniaxial anisotropies~\cite{wan2025}. What remains open is how a cubic anisotropy restricted to the interior sites of a confined, layered disk acts on the texture as the disk is cooled.
-%% paper-writing block related-work.rw-cubic-anisotropy end
+\subsection{GPU-accelerated atomistic simulation and statistical error}\label{sec:rw-gpu-uncertainty}
+%% paper-writing block related-work.rw-gpu-uncertainty begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-gpu-uncertainty end
+%% paper-writing block related-work.rw-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-closing end
+%% paper-writing block related-work.rw-synthesis begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-synthesis end
 
 \section{Methods}\label{sec:methods}
 
@@ -443,9 +464,9 @@ During the preparation of this work the authors used Gemini and Claude in order 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=4be415824734ecced97186210015ec046a3bef332d611de3fea78ddb45ad19fb
+%% paper-writing declarations begin sha256=7bb7d72147272851f50fd8fb0dc40dfba2e4412a9bf5071998dc8c45fb7e9e1c
 %% {
-%%   "generation": 26,
+%%   "generation": 32,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -677,11 +698,172 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "kind": "fact",
 %%       "recorded": "2026-12-17T15:48:52.945996+00:00",
 %%       "resolution": "Introduction; Related Work; Methods; Results; Discussion; Limitations; Conclusions"
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "methods.m-protocol",
+%%           "fact": "protocol",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ]
+%%         },
+%%         {
+%%           "block": "methods.m-observables",
+%%           "fact": "outcomes",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "results.r-observables",
+%%           "fact": "outcomes",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "methods.m-replicates-grid",
+%%           "fact": "sample",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "methods.m-analysis",
+%%           "fact": "analysis-plan",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "introduction.block-1",
+%%           "fact": "protocol",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "introduction.block-4b",
+%%           "fact": "protocol",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "introduction.block-4b",
+%%           "fact": "outcomes",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "analysis-plan",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "outcomes",
+%%           "sections": [
+%%             "Study protocol: interior topological charge across the susceptibility maxima"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd",
+%%       "fixed": true,
+%%       "generation": 27,
+%%       "id": "separation::protocol::study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined::study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-17T16:04:13.345811+00:00",
+%%       "revision": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+%%       "root": "protocol",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "fact": "protocol",
+%%       "fixed": true,
+%%       "generation": 28,
+%%       "id": "introduction.block-1::protocol",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-17T16:04:13.621009+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "fact": "protocol",
+%%       "fixed": true,
+%%       "generation": 29,
+%%       "id": "introduction.block-4b::protocol",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-17T16:04:13.872671+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "fact": "outcomes",
+%%       "fixed": true,
+%%       "generation": 30,
+%%       "id": "introduction.block-4b::outcomes",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-17T16:04:14.132635+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "fact": "analysis-plan",
+%%       "fixed": true,
+%%       "generation": 31,
+%%       "id": "introduction.block-5::analysis-plan",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-17T16:04:14.390408+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "fact": "outcomes",
+%%       "fixed": true,
+%%       "generation": 32,
+%%       "id": "introduction.block-5::outcomes",
+%%       "kind": "binding",
+%%       "lineage": "study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined",
+%%       "recorded": "2026-12-17T16:04:14.658807+00:00",
+%%       "sections": [
+%%         "Study protocol: interior topological charge across the susceptibility maxima"
+%%       ]
 %%     }
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=e3f551e5a016689660faeb84eeb7728844454b2a49f90b8838d4d766e6afc6fc
+%% paper-writing provenance begin sha256=f4a97329cf72302016c45ac21ae30fcfa607fd540ee70143410a6ed61cdec3e6
 %% {
 %%   "records": [
 %%     {
@@ -991,6 +1173,41 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
 %%       "generation": 24,
 %%       "written": "2026-12-16T21:21:06.806492+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:05:52.485945+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-2",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:05:52.966642+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:05:53.449103+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:05:53.929106+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-6",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:05:54.395133+00:00"
 %%     }
 %%   ]
 %% }
