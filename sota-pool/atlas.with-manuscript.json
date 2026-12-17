@@ -1540,10 +1540,22 @@
       "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "saikia2024",
+          "claim": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s02",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.134430",
             "quote": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds",
@@ -1935,10 +1947,29 @@
       "title": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature",
+        "related-work.rw-topological-charge"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "bottcher2018",
+          "claim": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "bottcher2018",
+          "claim": "Critical temperatures were evaluated from the topological susceptibility.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s05",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature, related-work.rw-topological-charge]",
           "evidence": {
             "origin": "10.1088/1367-2630/aae282",
             "quote": "We use an atomistic spin model derived from density functional theory calculations for the ultra-thin film Pd/Fe/Ir(111)",
@@ -2181,10 +2212,29 @@
       "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-context"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "reichhardt2022",
+          "claim": "Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-context",
+          "cite_key": "reichhardt2022",
+          "claim": "The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s07",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-context]",
           "evidence": {
             "origin": "10.1103/revmodphys.94.035005",
             "quote": "This overview treats magnetic skyrmions and skyrmion assemblies",
@@ -2304,10 +2354,29 @@
       "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-topological-charge"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "niu2025",
+          "claim": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "niu2025",
+          "claim": "The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s08",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-topological-charge]",
           "evidence": {
             "origin": "10.1038/s41467-025-58529-4",
             "quote": "Magnetic skyrmionic structures, including magnetic skyrmions and antiskyrmions, are characterized by swirling spin textures with non-trivial topologies.",
@@ -2945,9 +3014,30 @@
     {
       "cited": true,
       "citing_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "related-work.rw-finite-temperature",
         "results.r-reference-states"
       ],
       "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "mohylna2023",
@@ -2958,7 +3048,7 @@
       "id": "s13",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: results.r-reference-states]",
+          "detail": "The paper [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, related-work.rw-finite-temperature, results.r-reference-states]",
           "evidence": {
             "origin": "10.3390/magnetochemistry9040101",
             "quote": "By employing GPU-implemented hybrid Monte Carlo simulations, we study the robustness of the skyrmion lattice phase (SkX) in a frustrated Heisenberg antiferromagnetic (AFM) layer",
@@ -4062,10 +4152,22 @@
       "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s22",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "arxiv:2403.00151",
             "quote": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins.",
@@ -4308,10 +4410,22 @@
       "title": "Polyhexatic and Polycrystalline States of Skyrmion Lattices"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "okigami2025",
+          "claim": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s24",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "arxiv:2511.20060",
             "quote": "We study the finite-temperature stability of skyrmion crystals in frustrated magnets by analyzing the momentum-space exchange interaction of a classical Heisenberg model on a triangular lattice.",
@@ -4431,10 +4545,22 @@
       "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-topological-charge"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s25",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-topological-charge]",
           "evidence": {
             "origin": "arxiv:2501.01051",
             "quote": "Here we investigate whether similar mechanism works in two-dimensional Heisenberg model",
@@ -4554,10 +4680,22 @@
       "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "crisanti2023",
+          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and stabilizes skyrmions.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s26",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-cubic-anisotropy]",
           "evidence": {
             "origin": "10.1103/physrevresearch.5.033033",
             "quote": "Here we present a systematic study of the stability and ordering of these low-temperature magnetic states.",
@@ -4677,10 +4815,22 @@
       "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s27",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-cubic-anisotropy]",
           "evidence": {
             "origin": "10.1103/645q-nz7t",
             "quote": "We revisit the phenomenological Dzyaloshinskii framework",
@@ -5050,9 +5200,30 @@
     {
       "cited": true,
       "citing_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "related-work.rw-confined",
         "results.r-reference-states"
       ],
       "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "birch2020",
@@ -5064,7 +5235,7 @@
       "identifier": "10.1038/s41467-020-15474-8",
       "planets": [
         {
-          "detail": "Real-space imaging of confined magnetic skyrmion tubes [📚 Cited in: results.r-reference-states]",
+          "detail": "Real-space imaging of confined magnetic skyrmion tubes [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, results.r-reference-states]",
           "evidence": {
             "origin": "10.1038/s41467-020-15474-8",
             "quote": "Real-space imaging of confined magnetic skyrmion tubes",
@@ -5077,7 +5248,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: results.r-reference-states",
+          "detail": "Cited in manuscript: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, results.r-reference-states",
           "evidence": {
             "origin": "10.1038/s41467-020-15474-8",
             "quote": "Real-space imaging of confined magnetic skyrmion tubes",
@@ -5090,14 +5261,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing birch2020: results.r-reference-states",
+          "detail": "Sections citing birch2020: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, results.r-reference-states",
           "evidence": {
             "origin": "10.1038/s41467-020-15474-8",
             "quote": "Real-space imaging of confined magnetic skyrmion tubes",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: results.r-reference-states",
+          "label": "Cited in: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, results.r-reference-states",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -5129,7 +5300,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in results.r-reference-states",
+          "detail": "Prior work cited in conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, results.r-reference-states",
           "evidence": {
             "origin": "10.1038/s41467-020-15474-8",
             "quote": "Real-space imaging of confined magnetic skyrmion tubes",
@@ -5142,14 +5313,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae. · Helical states have been observed at equilibrium at low field in confined FeGe lamellae. · Helical states have been observed at equilibrium at low field in confined FeGe lamellae. · Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
           "evidence": {
             "origin": "10.1038/s41467-020-15474-8",
             "quote": "Real-space imaging of confined magnetic skyrmion tubes",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 1",
+          "label": "Claims: 4",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -6231,9 +6402,43 @@
     {
       "cited": true,
       "citing_blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "related-work.rw-confined",
+        "related-work.rw-cubic-anisotropy",
         "results.r-reference-states"
       ],
       "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "wan2025",
+          "claim": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "wan2025",
+          "claim": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "wan2025",
@@ -6251,7 +6456,7 @@
       "identifier": "10.1038/s42005-025-02173-3",
       "planets": [
         {
-          "detail": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature [📚 Cited in: results.r-reference-states]",
+          "detail": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, related-work.rw-cubic-anisotropy, results.r-reference-states]",
           "evidence": {
             "origin": "10.1038/s42005-025-02173-3",
             "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
@@ -6264,7 +6469,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: results.r-reference-states",
+          "detail": "Cited in manuscript: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, related-work.rw-cubic-anisotropy, results.r-reference-states",
           "evidence": {
             "origin": "10.1038/s42005-025-02173-3",
             "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
@@ -6277,14 +6482,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing wan2025: results.r-reference-states",
+          "detail": "Sections citing wan2025: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, related-work.rw-cubic-anisotropy, results.r-reference-states",
           "evidence": {
             "origin": "10.1038/s42005-025-02173-3",
             "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: results.r-reference-states",
+          "label": "Cited in: conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, related-work.rw-cubic-anisotropy, results.r-reference-states",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -6316,7 +6521,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in results.r-reference-states",
+          "detail": "Prior work cited in conclusions.concl-future, discussion.d-interpretation, related-work.rw-confined, related-work.rw-cubic-anisotropy, results.r-reference-states",
           "evidence": {
             "origin": "10.1038/s42005-025-02173-3",
             "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
@@ -6329,14 +6534,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "detail": "Confined geometries can host clusters containing multiple skyrmions. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
           "evidence": {
             "origin": "10.1038/s42005-025-02173-3",
             "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 2",
+          "label": "Claims: 7",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -6362,9 +6567,16 @@
     {
       "cited": true,
       "citing_blocks": [
+        "related-work.rw-topological-charge",
         "results.r-reference-states"
       ],
       "claims": [
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "zhang2020",
+          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "zhang2020",
@@ -6376,7 +6588,7 @@
       "identifier": "10.1088/1361-648X/ab5488",
       "planets": [
         {
-          "detail": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications [📚 Cited in: results.r-reference-states]",
+          "detail": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications [📚 Cited in: related-work.rw-topological-charge, results.r-reference-states]",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
@@ -6389,7 +6601,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: results.r-reference-states",
+          "detail": "Cited in manuscript: related-work.rw-topological-charge, results.r-reference-states",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
@@ -6402,14 +6614,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing zhang2020: results.r-reference-states",
+          "detail": "Sections citing zhang2020: related-work.rw-topological-charge, results.r-reference-states",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: results.r-reference-states",
+          "label": "Cited in: related-work.rw-topological-charge, results.r-reference-states",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -6441,7 +6653,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in results.r-reference-states",
+          "detail": "Prior work cited in related-work.rw-topological-charge, results.r-reference-states",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
@@ -6454,14 +6666,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture. · Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 1",
+          "label": "Claims: 2",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"

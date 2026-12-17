@@ -20,10 +20,31 @@
     },
     {
       "blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "related-work.rw-confined",
         "results.r-reference-states"
       ],
       "cite_key": "birch2020",
       "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "birch2020",
+          "claim": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "birch2020",
@@ -229,10 +250,44 @@
     },
     {
       "blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "related-work.rw-confined",
+        "related-work.rw-cubic-anisotropy",
         "results.r-reference-states"
       ],
       "cite_key": "wan2025",
       "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "wan2025",
+          "claim": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "wan2025",
+          "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "wan2025",
+          "claim": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "wan2025",
@@ -252,10 +307,17 @@
     },
     {
       "blocks": [
+        "related-work.rw-topological-charge",
         "results.r-reference-states"
       ],
       "cite_key": "zhang2020",
       "claims": [
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "zhang2020",
+          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "zhang2020",
@@ -271,23 +333,19 @@
   "generated_from": {
     "atlas.json": "009085e8d0b525fb63b100f0274ac2488eff232b7edf8d343fe2aae2a77e9e8e",
     "candidates.json": "0859810b4c1e95db1596fb2c969216f426b711de94457a92cd12edd4b9a5af07",
-    "evidence": "9572a1bc933ba5de8b8c7918901dea1e074525d68c8ee13c1ff65aefdf39bc16",
-    "main.tex": "30828cfc8f6cd13c6c6984f638a6d6decf46c2177408dd921790ca9665264ea3",
-    "refs.bib": "c9e559b4bc3ac998f2a2977c869bb32b99a6d3827ed4e3ae2f95e337ef0daa8b"
+    "evidence": "cda1a24cf8cced6117d771eddd1b35d9be8cc29707f503373d1210496016da21",
+    "main.tex": "8e55eaed5ffc33ea0821061225556c1380797ed80aae1c0e821240335f31f93b",
+    "refs.bib": "df7de7b771f3673fae90467e427b3424a5637169c429cb938efd378da7251a44"
   },
   "schema": "papersmith.atlas-manuscript/v1",
   "summary": {
-    "cited_keys": 17,
-    "cited_systems": 5,
+    "cited_keys": 26,
+    "cited_systems": 14,
     "extra_cited": 12,
     "systems_total": 28,
     "uncited_systems": [
-      "s02",
       "s03",
-      "s05",
       "s06",
-      "s07",
-      "s08",
       "s09",
       "s11",
       "s14",
@@ -298,12 +356,7 @@
       "s19",
       "s20",
       "s21",
-      "s22",
       "s23",
-      "s24",
-      "s25",
-      "s26",
-      "s27",
       "s28"
     ]
   },
@@ -355,12 +408,28 @@
       "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "cite_keys": [
+        "saikia2024"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "saikia2024",
+          "claim": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s02",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "saikia2024",
+          "via": "evidence"
+        }
+      ],
       "title": "Anomalous magnetoentropic response of skrymion crystals"
     },
     {
@@ -412,12 +481,35 @@
       "title": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-finite-temperature",
+        "related-work.rw-topological-charge"
+      ],
+      "cite_keys": [
+        "bottcher2018"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "bottcher2018",
+          "claim": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "bottcher2018",
+          "claim": "Critical temperatures were evaluated from the topological susceptibility.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s05",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "bottcher2018",
+          "via": "evidence"
+        }
+      ],
       "title": "B–T phase diagram of Pd/Fe/Ir(111) computed with parallel tempering Monte Carlo"
     },
     {
@@ -430,21 +522,67 @@
       "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-context"
+      ],
+      "cite_keys": [
+        "reichhardt2022"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "reichhardt2022",
+          "claim": "Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-context",
+          "cite_key": "reichhardt2022",
+          "claim": "The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s07",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "reichhardt2022",
+          "via": "evidence"
+        }
+      ],
       "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-topological-charge"
+      ],
+      "cite_keys": [
+        "niu2025"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "niu2025",
+          "claim": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "niu2025",
+          "claim": "The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s08",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "niu2025",
+          "via": "evidence"
+        }
+      ],
       "title": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems"
     },
     {
@@ -517,6 +655,9 @@
     },
     {
       "blocks": [
+        "conclusions.concl-future",
+        "discussion.d-interpretation",
+        "related-work.rw-finite-temperature",
         "results.r-reference-states"
       ],
       "cite_keys": [
@@ -524,6 +665,24 @@
       ],
       "cited": true,
       "claims": [
+        {
+          "block": "conclusions.concl-future",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "discussion.d-interpretation",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "mohylna2023",
+          "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "mohylna2023",
@@ -613,12 +772,28 @@
       "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "cite_keys": [
+        "garanin2024"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s22",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "garanin2024",
+          "via": "evidence"
+        }
+      ],
       "title": "Solid-Liquid Transition in a Skyrmion Matter"
     },
     {
@@ -631,39 +806,103 @@
       "title": "Polyhexatic and Polycrystalline States of Skyrmion Lattices"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "cite_keys": [
+        "okigami2025"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "okigami2025",
+          "claim": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s24",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "okigami2025",
+          "via": "evidence"
+        }
+      ],
       "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-topological-charge"
+      ],
+      "cite_keys": [
+        "tang2025"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s25",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "tang2025",
+          "via": "evidence"
+        }
+      ],
       "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "cite_keys": [
+        "crisanti2023"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "crisanti2023",
+          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and stabilizes skyrmions.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s26",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "crisanti2023",
+          "via": "evidence"
+        }
+      ],
       "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "cite_keys": [
+        "leonov2026"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s27",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "leonov2026",
+          "via": "evidence"
+        }
+      ],
       "title": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment"
     },
     {
