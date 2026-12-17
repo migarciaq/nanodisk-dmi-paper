@@ -135,3 +135,7 @@
 {"timestamp": "2026-12-17T17:03:08.176308+00:00", "block_id": "back-matter.bm-code-availability", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T17:03:08.514730+00:00", "block_id": "back-matter.bm-supplementary-materials", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T17:03:08.856156+00:00", "block_id": "methods.m-reference-database", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T21:07:25.141853+00:00", "block_id": "introduction.block-5", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T21:07:25.662587+00:00", "block_id": "introduction.block-4b", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T21:07:26.629027+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 5, "decided": 5, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-17T21:07:27.421691+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}

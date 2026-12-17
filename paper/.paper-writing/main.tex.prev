@@ -489,9 +489,9 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=7bb7d72147272851f50fd8fb0dc40dfba2e4412a9bf5071998dc8c45fb7e9e1c
+%% paper-writing declarations begin sha256=d48179b32d63d364c4bd6f73899142ed3165435891ed17104bf7b28c4dd37f3c
 %% {
-%%   "generation": 32,
+%%   "generation": 34,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -626,17 +626,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "kind": "fact",
 %%       "recorded": "2026-12-11T01:06:00.432080+00:00",
 %%       "resolution": "protocol v02 (locked)"
-%%     },
-%%     {
-%%       "basis": {
-%%         "protocol": "83dace9c8fb2c9001d49b41173ddfc91bbf2d51ae821a8629aa845a45fa8f802"
-%%       },
-%%       "fixed": true,
-%%       "generation": 8,
-%%       "id": "outcomes",
-%%       "kind": "fact",
-%%       "recorded": "2026-12-11T01:06:00.734101+00:00",
-%%       "resolution": "O1 primary; O2, O3 secondary (protocol v02)"
 %%     },
 %%     {
 %%       "basis": {
@@ -884,47 +873,30 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "sections": [
 %%         "Study protocol: interior topological charge across the susceptibility maxima"
 %%       ]
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "83dace9c8fb2c9001d49b41173ddfc91bbf2d51ae821a8629aa845a45fa8f802"
+%%       },
+%%       "fixed": true,
+%%       "generation": 34,
+%%       "id": "outcomes",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-17T20:59:27.398810+00:00",
+%%       "resolution": "primary: O1 -- interior topological charge Q; secondary: O2, O3"
 %%     }
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=1aefcee3fa6aa81c1b9771807469383459d042e6de5feff0c87897631c6beb46
+%% paper-writing provenance begin sha256=ddb28f35844a964f94281aa69dd13c8a4551a5336620188a08daab6ba9f21178
 %% {
 %%   "records": [
-%%     {
-%%       "block": "introduction.intro-context",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:26:51.059061+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.intro-evidence-gap",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:29:10.250367+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.intro-objectives",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:31.095097+00:00"
-%%     },
 %%     {
 %%       "block": "limitations.lim-protocol-deviations",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
 %%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
 %%       "generation": 22,
 %%       "written": "2026-12-14T16:56:13.390384+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-reference-database",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "f9721a580db9ab1a873b22f1d4bcc9f73c03e7045c93b7dfe40c9c35daf18b2d",
-%%       "generation": 22,
-%%       "written": "2026-12-15T19:56:43.425710+00:00"
 %%     },
 %%     {
 %%       "block": "results.r-reference-states",
@@ -941,20 +913,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-15T20:45:15.046552+00:00"
 %%     },
 %%     {
-%%       "block": "related-work.rw-context",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
-%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
-%%       "generation": 24,
-%%       "written": "2026-12-16T21:21:04.861222+00:00"
-%%     },
-%%     {
-%%       "block": "related-work.rw-cubic-anisotropy",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
-%%       "contract_sha256": "207edc741ea7a6314e05bf1251882df24bf629d6b5b972efa7de3ce280da4d26",
-%%       "generation": 24,
-%%       "written": "2026-12-16T21:21:06.806492+00:00"
-%%     },
-%%     {
 %%       "block": "introduction.block-1",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
 %%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
@@ -967,20 +925,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:05:52.966642+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-4b",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:05:53.449103+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-5",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:05:53.929106+00:00"
 %%     },
 %%     {
 %%       "block": "introduction.block-6",
@@ -1100,13 +1044,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:28.459539+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:29.295406+00:00"
 %%     },
 %%     {
 %%       "block": "methods.m-uncertainty",
@@ -1282,6 +1219,34 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
 %%       "generation": 32,
 %%       "written": "2026-12-17T17:03:08.511927+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-reference-database",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:08.853249+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 34,
+%%       "written": "2026-12-17T21:07:25.138976+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
+%%       "generation": 34,
+%%       "written": "2026-12-17T21:07:25.659849+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 34,
+%%       "written": "2026-12-17T21:07:26.626517+00:00"
 %%     }
 %%   ]
 %% }

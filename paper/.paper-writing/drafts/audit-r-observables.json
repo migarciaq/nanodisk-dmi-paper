@@ -7,7 +7,7 @@
   },
   {
    "bullet": "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
-   "verdict": "undecidable",
+   "verdict": "clear",
    "span": ""
   },
   {
