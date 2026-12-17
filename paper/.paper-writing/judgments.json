@@ -96,5 +96,12 @@
   "via": "write",
   "fired": [],
   "judged_at": "2026-12-17T16:25:13.618204+00:00"
+ },
+ "introduction.block-3": {
+  "digest": "8aa235993dea5db47627d428ddad19217eeaf7aeec8651f42509637dea2d6ed9",
+  "contract": "c0460b10ce8d065d33e1a290b2c9adda7529ca29472d74fab454680dff326adb",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:26:30.128157+00:00"
  }
 }

@@ -104,7 +104,9 @@ Beyond the charge, the family of GPU-accelerated atomistic simulation and statis
 
 GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer~\cite{mohylna2023}. At the micromagnetic scale, a Monte Carlo algorithm has been written to run entirely in parallel on GPUs~\cite{lepadatu2021mc}. Alongside hardware acceleration, the family includes the tools that turn replicated runs into a statistical error. On the statistical side, the bootstrap estimates the sampling distribution of a prespecified random variable from the observed data~\cite{efron1979}. The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor~\cite{jcgm2008}. None of these studies resolved the uncertainty quantification of Monte Carlo estimates for a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-gpu-uncertainty end
-%% paper-writing block related-work.rw-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-closing begin sha256=f69f44dcdc533435ee2c8a703e484167e3ed36736e6f5d5a44ab721c469ae86e
+
+Three fronts therefore remain open, one for each stated problem: the finite-size thermodynamic signatures of a confined element, the topological charge under open boundaries, and the uncertainty quantification of Monte Carlo estimates. For the thermodynamic signatures, the open front is a matter of scope rather than mechanism, because a confined, layered disk followed across temperature is the setting that none of the reviewed families covered. This study attacks all three together, for a confined, layered nanodisk followed across temperature. Until they are met together, a susceptibility maximum, an edge charge that is not an integer and a Monte Carlo estimate without a stated uncertainty stay unresolved for such an element.
 %% paper-writing block related-work.rw-closing end
 %% paper-writing block related-work.rw-synthesis begin sha256=8a7608251d0238f485395b727873fd4bee3545744e7d8a1f055ce0db2a0cf2b3
 Table~\ref{tab:rw-synthesis} compares representative works of each family with this study on the system, confinement or layering, the temperature sweep, the topological charge, the interior charge and the uncertainty budget.
@@ -903,7 +905,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=9bbf056b8be8cdde0c25f08f8cb961f7cb4b316a4a5b71e90b2654f7791b219f
+%% paper-writing provenance begin sha256=f2c21e600dd4da913d9d7a3bec5c5d84f6b68705e80377cf50deba1711703f8e
 %% {
 %%   "records": [
 %%     {
@@ -1283,6 +1285,13 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:24:01.677208+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-closing",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:25:13.615235+00:00"
 %%     }
 %%   ]
 %% }
