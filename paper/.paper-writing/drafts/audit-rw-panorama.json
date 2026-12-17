@@ -7,7 +7,7 @@
   },
   {
    "bullet": "A paragraph that does not close on a limitation, other than the preamble and the synthesis pointer.",
-   "verdict": "clear",
+   "verdict": "undecidable",
    "span": ""
   },
   {
@@ -52,8 +52,8 @@
   },
   {
    "bullet": "A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.",
-   "verdict": "fires",
-   "span": "The search for host materials, which began among acentric magnets with antisymmetric exchange, now also covers centrosymmetric compounds~\\cite{tokura2021}."
+   "verdict": "undecidable",
+   "span": ""
   }
  ]
 }

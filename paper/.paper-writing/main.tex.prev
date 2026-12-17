@@ -93,7 +93,10 @@ Because the charge is not an integer near the edge, the topological charge as a 
 Micromagnetic simulations of FeGe nanocylinders have applied fields at angles from $1^{\circ}$ to $91^{\circ}$ relative to the cylinder axis~\cite{saavedra2026}. In those nanocylinders the topological charge is near unity below a critical field angle and vanishes above it~\cite{saavedra2026}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop is proportional to the perimeter at low temperature and to the area at high temperature~\cite{tang2025}. Metadynamics has mapped the free energy of a thin magnetic film as a function of its topological charge and its magnetization~\cite{charalampidis2023}. These diagnostics leave open how the charge is to be read near the edge of a confined element, where it is not an integer. None of these studies resolved the charge of a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-topological-charge end
 \subsection{GPU-accelerated atomistic simulation and statistical error}\label{sec:rw-gpu-uncertainty}
-%% paper-writing block related-work.rw-gpu-uncertainty begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-gpu-uncertainty begin sha256=db9c46235e23eca54e6de705d69a4352fda2ab686d79208acb63c7607d84788a
+Beyond the charge, the family of GPU-accelerated atomistic simulation and statistical error answers the third specific problem, the uncertainty quantification of Monte Carlo estimates. Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes than a single GPU allows~\cite{lepadatu2023}. In a 2021 study, parallel atomistic Monte Carlo algorithms running on a GPU were reported as typically over 200 times faster than their serial counterparts~\cite{lepadatu2021large}. Those algorithms were tested on very large lattices, chosen so that finite-size effects stay small~\cite{lepadatu2021large}. GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs~\cite{chen2023kernel}. The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics~\cite{muller2019spirit}. Uncertainty quantification of Monte Carlo estimates is the problem these accelerations leave to be addressed.
+
+GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer~\cite{mohylna2023}. At the micromagnetic scale, a Monte Carlo algorithm has been written to run entirely in parallel on GPUs~\cite{lepadatu2021mc}. Alongside hardware acceleration, the family includes the tools that turn replicated runs into a statistical error. On the statistical side, the bootstrap estimates the sampling distribution of a prespecified random variable from the observed data~\cite{efron1979}. The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor~\cite{jcgm2008}. None of these studies resolved the uncertainty quantification of Monte Carlo estimates for a confined, layered disk followed across temperature.
 %% paper-writing block related-work.rw-gpu-uncertainty end
 %% paper-writing block related-work.rw-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block related-work.rw-closing end
@@ -870,7 +873,7 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=ce31f741357d7de72088bbc5bd85feefe181d437fabefe1668adc341bdef0cb4
+%% paper-writing provenance begin sha256=a2a62abcb6442ee0015d6070ce897aeeb589e56ed1c07e7b66d34d180c72f344
 %% {
 %%   "records": [
 %%     {
@@ -1222,6 +1225,13 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:09:44.934121+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-gpu-uncertainty",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:10:38.214519+00:00"
 %%     }
 %%   ]
 %% }

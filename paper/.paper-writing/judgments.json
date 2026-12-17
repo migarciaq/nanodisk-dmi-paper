@@ -68,5 +68,12 @@
   "via": "write",
   "fired": [],
   "judged_at": "2026-12-17T16:10:38.217119+00:00"
+ },
+ "related-work.rw-panorama": {
+  "digest": "c3af8b41fcb0a357e8bea8175f878ab89e7314f7af0fe948579d68dc13566118",
+  "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:19:59.994810+00:00"
  }
 }

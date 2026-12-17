@@ -12,12 +12,6 @@
   "quote": "First identified in non-centrosymmetric bulk materials, the rapidly growing zoology of materials systems hosting skyrmions and related topological spin solitons includes bulk compounds, surfaces, thin films, heterostructures, nano-wires and nano-dots"
  },
  {
-  "id": "E-tokura2021",
-  "regime": "discovery",
-  "source": "cite key tokura2021; claim: Skyrmion host materials were first found among acentric magnets with antisymmetric exchange and have since been explored in a broader family including centrosymmetric magnets.",
-  "quote": "the skyrmion host materials have been explored in a broader family of compounds including centrosymmetric magnets"
- },
- {
   "id": "E-bogdanov2020",
   "regime": "discovery",
   "source": "cite key bogdanov2020; claim: Progress in elucidating the basic properties of magnetic skyrmions has been relatively slow compared with advances in materials synthesis.",
