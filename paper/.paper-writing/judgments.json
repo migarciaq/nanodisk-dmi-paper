@@ -77,11 +77,11 @@
   "judged_at": "2026-12-17T16:19:59.994810+00:00"
  },
  "related-work.rw-synthesis": {
-  "digest": "8a7608251d0238f485395b727873fd4bee3545744e7d8a1f055ce0db2a0cf2b3",
+  "digest": "f02d88d6fc6fb225a21b7d63a0c38777830eb65f6c88765ed8c8923f14879e20",
   "contract": "4a368887382fa291ef64da774166a33e57454f93cff35d525c8ac46d1029d033",
   "via": "write",
   "fired": [],
-  "judged_at": "2026-12-17T16:24:01.189145+00:00"
+  "judged_at": "2026-12-17T16:59:45.500920+00:00"
  },
  "introduction.block-4a": {
   "digest": "78499ef2db125a8744d28752a000be72f682a80e7bcbaeef63d6bab0fc10bb8e",
@@ -124,5 +124,215 @@
   "via": "write",
   "fired": [],
   "judged_at": "2026-12-17T16:43:09.385391+00:00"
+ },
+ "methods.m-design": {
+  "digest": "8e111adcdbd2a60f4d94ba8cc48488f91ed79d8ab8ff8ff4bbc60b2530284816",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:26.922084+00:00"
+ },
+ "methods.m-model-definition": {
+  "digest": "982f7920ff24c23b05a768c48390de0cd52903a801cb1db36d98c105a62dc012",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:27.279762+00:00"
+ },
+ "methods.m-replicates-grid": {
+  "digest": "7fd8bdb6d1cb5d12dc57e5d9c7a4c43072f0ccfffc8e15cae4a80626e6592c9a",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:28.103456+00:00"
+ },
+ "methods.m-calibration": {
+  "digest": "819af81fe43d5ebfe8642d2a58dd951003ef60d46e7a80e400c799da16da80ba",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:28.462547+00:00"
+ },
+ "methods.m-observables": {
+  "digest": "bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:29.298071+00:00"
+ },
+ "methods.m-uncertainty": {
+  "digest": "10cfab1d7aeb66527105cd79c716e9e44a27c57865e68372dcd8ca7680a6d31c",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:29.669708+00:00"
+ },
+ "results.r-calibration": {
+  "digest": "61cd79751b89e172566c83b4ca27e57f54b510a6adba360776dd940215b75ab9",
+  "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:40.552186+00:00"
+ },
+ "results.r-model-verification": {
+  "digest": "28452618afc774164db217c5db36d7a95f110ea2163be15ff1660feee881ee0e",
+  "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:02:06.473077+00:00"
+ },
+ "results.r-observables": {
+  "digest": "72cca849d177a2c8d69f9b0bfc38c7163cc66e89b0c93e2b90f555a1890a3835",
+  "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:41.717066+00:00"
+ },
+ "results.r-uncertainty-budgets": {
+  "digest": "da125998b6196a88321cf1ad18a5b224999f4f43e8c24205975aaddbc9a05faa",
+  "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:42.087503+00:00"
+ },
+ "results.r-parameter-sweeps": {
+  "digest": "353a81abaa47c4982e7f2ba9ebd3f8e87b21b71447bacfec07cf27cd8a785eed",
+  "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:42.467595+00:00"
+ },
+ "abstract.abs-background-objectives": {
+  "digest": "4fb2f63634eed5d7b53aa03c3ac630c7e57648355fdaa113cdc23b58da15c076",
+  "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:43.176320+00:00"
+ },
+ "abstract.abs-methods": {
+  "digest": "d87861a59807973b503e1531b0acc0094404717ce0834534de906e8e72d06a66",
+  "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:43.549959+00:00"
+ },
+ "abstract.abs-results": {
+  "digest": "f717f9eb390559bbc4130bdc5aaecbc5d4a1b3e90f5d5a66ab3726a06033f109",
+  "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:43.916783+00:00"
+ },
+ "abstract.abs-conclusions": {
+  "digest": "aa3cc2d795a0cc4da9b1f635435a3184b1b2d26b49dd36fa32aad0cd76a3f382",
+  "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:44.306364+00:00"
+ },
+ "title-and-keywords.title": {
+  "digest": "14693aee4f0e95ac992584ce4b83a103a860e3fafcd7375070d05371b4d28ec3",
+  "contract": "7e3dc290cdd74f904d2f762cefbefe9407b70062facd2b02f51c90d82f45ceb6",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:44.706222+00:00"
+ },
+ "title-and-keywords.keywords": {
+  "digest": "9659c2658b8f8a5e20f34f24acf301e805ead0f8c9c4476a76478d9dde6bfbd1",
+  "contract": "7e3dc290cdd74f904d2f762cefbefe9407b70062facd2b02f51c90d82f45ceb6",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:45.092380+00:00"
+ },
+ "discussion.d-key-results": {
+  "digest": "4261000cfabab4c7d91a4617a925b88641c31f14b189f970c7288d2d4e1903da",
+  "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:55.400226+00:00"
+ },
+ "discussion.d-interpretation": {
+  "digest": "35c6380ee52689baff99bfe1e6b3a7c6dccd889cda1976e112a5f6abbf50f803",
+  "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:55.814808+00:00"
+ },
+ "discussion.d-validity-range": {
+  "digest": "54d8e330c8634d51a0231deac7eb467944bda8a5d72e6a3c77dd68d87ebc9067",
+  "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:56.224599+00:00"
+ },
+ "discussion.d-implications": {
+  "digest": "7907a73cd2c704be43ec1030f337b6b43f9c7e10c7e018fe7150123f9989e43b",
+  "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:56.623040+00:00"
+ },
+ "conclusions.concl-future": {
+  "digest": "abdc75fbeea0fcbc4834875675442f847aecdd4b8c24fd74e8ca980b7cb64019",
+  "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T16:59:57.032455+00:00"
+ },
+ "conclusions.concl-answers": {
+  "digest": "ea34a53b30dba1161f73a227cefdad0853c8587a3079076a270f0bde5b738574",
+  "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:02:06.125708+00:00"
+ },
+ "back-matter.bm-conflicts-of-interest": {
+  "digest": "0303a5cb9d6a2b81afbd41b6f78d0736128a269573354d935ea44dd437f00bed",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:06.811268+00:00"
+ },
+ "back-matter.bm-author-contributions": {
+  "digest": "6504030b36e2e8eb663a2c79316a085a4834394e5339ac9e721c77a303542694",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:07.150126+00:00"
+ },
+ "back-matter.bm-funding": {
+  "digest": "f0e887b6d596f659b1cef6844961684307b2cfe98613e2118529defd21e3f311",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:07.494414+00:00"
+ },
+ "back-matter.bm-data-availability": {
+  "digest": "181e9982a3bd0bddd6929cf9c4290b05400b7810987ace7c4d8a1d1904efcf1d",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:07.833808+00:00"
+ },
+ "back-matter.bm-code-availability": {
+  "digest": "b5d7f8e40223fb3d92d23cd24473e6f691f8b89c3089df5776f3b37fb16cda0f",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:08.176498+00:00"
+ },
+ "back-matter.bm-supplementary-materials": {
+  "digest": "9c0a9c43f453e558fb019701699d8d64e2f094b5d8041949cff1b278daada0be",
+  "contract": "4c9a7e77c601757fd16679edd1aefcecff60d612ade19eaef01e79bfb67c64aa",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:08.514878+00:00"
+ },
+ "methods.m-reference-database": {
+  "digest": "d3093b82bbd02e9b3ca97f32ad3d99afd06447a541e8cf3d82fa8423afe4631c",
+  "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
+  "via": "write",
+  "fired": [],
+  "judged_at": "2026-12-17T17:03:08.856325+00:00"
  }
 }

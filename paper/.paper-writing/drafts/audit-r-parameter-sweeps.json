@@ -6,8 +6,8 @@
    "span": ""
   },
   {
-   "bullet": "A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
-   "verdict": "clear",
+   "bullet": "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
+   "verdict": "undecidable",
    "span": ""
   },
   {
@@ -22,7 +22,7 @@
   },
   {
    "bullet": "A confirmatory claim supported by an entry the analysis log labels exploratory, or an exploratory sweep not labelled exploratory.",
-   "verdict": "clear",
+   "verdict": "undecidable",
    "span": ""
   },
   {
@@ -36,7 +36,7 @@
    "span": ""
   },
   {
-   "bullet": "An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.",
+   "bullet": "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.",
    "verdict": "clear",
    "span": ""
   }

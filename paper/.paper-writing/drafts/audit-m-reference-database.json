@@ -32,7 +32,7 @@
   },
   {
    "bullet": "A model parameter without its value, unit and source, or a simulation without its convergence study.",
-   "verdict": "undecidable",
+   "verdict": "clear",
    "span": ""
   },
   {

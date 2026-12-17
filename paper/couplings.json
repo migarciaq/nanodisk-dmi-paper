@@ -1,4 +1,13 @@
 {
+  "artefacts": {
+    "results_artefacts": [
+      "exploratory reference database"
+    ],
+    "setup_cells": [
+      "study design and model",
+      "exploratory reference database"
+    ]
+  },
   "blocks": {
     "abs-background-objectives": "4fb2f63634eed5d7b53aa03c3ac630c7e57648355fdaa113cdc23b58da15c076",
     "abs-conclusions": "aa3cc2d795a0cc4da9b1f635435a3184b1b2d26b49dd36fa32aad0cd76a3f382",
@@ -119,9 +128,41 @@
   "facts": {
     "contributions": [
       "GPU-accelerated Monte Carlo engine",
-      "Interior topological charge",
-      "Prespecified classification of the susceptibility maxima",
+      "interior topological charge",
+      "prespecified classification of the susceptibility maxima",
       "GUM uncertainty budget with bootstrap resampling"
+    ],
+    "limitations": [
+      "one disk size",
+      "no convergence study in sweeps per temperature or cooling step",
+      "unresolved maxima of chi(T)",
+      "topological changes exposed to the run count",
+      "engine checked only against the Fortran curves",
+      "reference database without an uncertainty budget"
+    ]
+  },
+  "future_work": {
+    "directions": [
+      {
+        "cite_key": "nanodots2024",
+        "id": "other-disk-sizes",
+        "limitation": "one disk size"
+      },
+      {
+        "cite_key": "lepadatu2023",
+        "id": "equilibration-convergence",
+        "limitation": "no convergence study in sweeps per temperature or cooling step"
+      },
+      {
+        "cite_key": "albuquerque2024",
+        "id": "histogram-reweighting",
+        "limitation": "unresolved maxima of chi(T)"
+      },
+      {
+        "cite_key": "wan2025",
+        "id": "repeat-reference-survey",
+        "limitation": "reference database without an uncertainty budget"
+      }
     ]
   },
   "spelling": "american"

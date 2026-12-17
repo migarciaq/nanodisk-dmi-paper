@@ -1,12 +1,12 @@
 {
- "latex": "This research was funded by Universidad Nacional de Colombia, Sede Manizales, project Hermes 62642. The project is titled \\foreignlanguage{spanish}{\\textit{Aprendizaje automático aplicado a la predicción eficiente de propiedades magnéticas de nanopartículas como soporte a la generación de dispositivos electrónicos}}.\n",
+ "latex": "This research was funded by Universidad Nacional de Colombia, Sede Manizales, project Hermes 62642. The project is titled \\foreignlanguage{spanish}{\\textit{Aprendizaje autom\u00e1tico aplicado a la predicci\u00f3n eficiente de propiedades magn\u00e9ticas de nanopart\u00edculas como soporte a la generaci\u00f3n de dispositivos electr\u00f3nicos}}.\n",
  "bindings": [
   {
    "sentence": "This research was funded by Universidad Nacional de Colombia, Sede Manizales, project Hermes 62642.",
    "binding": "declaration:grant-code"
   },
   {
-   "sentence": "The project is titled \\foreignlanguage{spanish}{\\textit{Aprendizaje automático aplicado a la predicción eficiente de propiedades magnéticas de nanopartículas como soporte a la generación de dispositivos electrónicos}}.",
+   "sentence": "The project is titled \\foreignlanguage{spanish}{\\textit{Aprendizaje autom\u00e1tico aplicado a la predicci\u00f3n eficiente de propiedades magn\u00e9ticas de nanopart\u00edculas como soporte a la generaci\u00f3n de dispositivos electr\u00f3nicos}}.",
    "binding": "declaration:grant-title"
   }
  ]

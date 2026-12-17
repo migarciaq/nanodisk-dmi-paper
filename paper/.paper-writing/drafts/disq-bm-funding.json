@@ -1,0 +1,22 @@
+[
+ "An author with no role.",
+ "A role attributed without the author confirming it.",
+ "An AI tool listed as an author, or holding a CRediT role.",
+ "A grant title or code reproduced from memory rather than copied.",
+ "Funding placed against the venue's rule \u2014 a separate block where the venue puts it in the acknowledgements, or the reverse.",
+ "A repository URL that does not resolve, or that holds code unable to produce the reported numbers.",
+ "A missing access date on the URL.",
+ "A data availability statement claiming public data that is not public.",
+ "Code availability folded into the data statement.",
+ "An approval code or consent claim not copied from the approval record.",
+ "A known interested affiliation left undeclared.",
+ "A declaration placed after the references, or an appendix placed before them.",
+ "An appendix or supplementary item that no body section references.",
+ "An appendix that fits in one page instead of sitting in the body section that needs it.",
+ "Two declarations run together in one paragraph.",
+ "Appendix content that contradicts the experimental setup.",
+ "A highlight that states something the conclusions do not, or a number differing from the results.",
+ "No AI-use declaration.",
+ "An AI-use declaration whose tools, uses, or sections contradict the pipeline's AI-usage record, or that omits the Methods sentence when agents generated or ran code or experiments.",
+ "An AI-use declaration placed against the venue's rule."
+]

@@ -112,8 +112,8 @@ GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice o
 
 Three fronts therefore remain open, one for each stated problem: the finite-size thermodynamic signatures of a confined element, the topological charge under open boundaries, and the uncertainty quantification of Monte Carlo estimates. For the thermodynamic signatures, the open front is a matter of scope rather than mechanism, because a confined, layered disk followed across temperature is the setting that none of the reviewed families covered. This study attacks all three together, for a confined, layered nanodisk followed across temperature. Until they are met together, a susceptibility maximum, an edge charge that is not an integer and a Monte Carlo estimate without a stated uncertainty stay unresolved for such an element.
 %% paper-writing block related-work.rw-closing end
-%% paper-writing block related-work.rw-synthesis begin sha256=8a7608251d0238f485395b727873fd4bee3545744e7d8a1f055ce0db2a0cf2b3
-Table~\ref{tab:rw-synthesis} compares representative works of each family with this study on the system, confinement or layering, the temperature sweep, the topological charge, the interior charge and the uncertainty budget.
+%% paper-writing block related-work.rw-synthesis begin sha256=f02d88d6fc6fb225a21b7d63a0c38777830eb65f6c88765ed8c8923f14879e20
+Table~\ref{tab:rw-synthesis} compares representative works of each family with this study, whose contributions are the GPU-accelerated Monte Carlo engine, the interior topological charge, the prespecified classification of the susceptibility maxima and the GUM uncertainty budget with bootstrap resampling, on the system, confinement or layering, the temperature sweep, the topological charge, the interior charge and the uncertainty budget.
 \begin{table}[t]
 \centering
 \caption{Representative works of each family compared with this study on confinement, temperature sweep, topological charge, interior charge and uncertainty budget}\label{tab:rw-synthesis}
@@ -308,29 +308,10 @@ $T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty)
 \end{tabular}
 \end{table}
 %% paper-writing block results.r-calibration end
-%% paper-writing block results.r-model-verification begin sha256=f8bd5385be81515cfde9239c1397e3950292d6fe891dbd714c1cfcc760a5467f
+%% paper-writing block results.r-model-verification begin sha256=28452618afc774164db217c5db36d7a95f110ea2163be15ff1660feee881ee0e
 The campaign achieved the full grid of the protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run of every point is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run in the campaign output is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1, with a distinct seed per grid point and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code, through the uncertainties of both engines, is reported above (Table~\ref{tab:calibration}).
 
-Convergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\chi(T)$ and the class of $\Delta Q_k$ at every maximum of the full analysis with the decision rule of the protocol (Table~\ref{tab:convergence}). These analyses are exploratory, and the statistics below are descriptive, with no uncertainty budget.
-
-\begin{table}[t]
-\centering
-\caption{Convergence in the number of runs: 20 random subsets per size of the 100 runs at each of the 112 grid points, compared with the 100-run result; descriptive.}
-\label{tab:convergence}
-\footnotesize
-\begin{tabular}{lcc}
-\hline
-Comparison & 25 runs & 50 runs \\
-\hline
-$M_0$: RMS deviation (predicted by sampling) & 0.0046 (0.0047) & 0.0026 (0.0027) \\
-$M_0$: deviation within twice the predicted value & 94.9\,\% & 96.0\,\% \\
-Resolved $\chi$ maxima found within 0.2 K & 153 of 160 & 159 of 160 \\
-Unresolved $\chi$ maxima found within 1 K & 1808 of 2560 & 2062 of 2560 \\
-Topological changes kept topological & 179 of 260 & 193 of 260 \\
-Texture rearrangements turned topological & 324 of 2460 & 133 of 2460 \\
-\hline
-\end{tabular}
-\end{table}
+Convergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\chi(T)$ and the class of $\Delta Q_k$ at every maximum of the full analysis with the decision rule of the protocol (Supplementary Table~S2). These analyses are exploratory, and the statistics below are descriptive, with no uncertainty budget.
 
 For $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling without replacement from the 100 runs. Of the 160 subset comparisons at the eight resolved maxima of $\chi(T)$, a subset maximum lay within 0.2~K at 153 with 25 runs and at 159 with 50, and the largest distance was 0.8~K and 0.3~K. At the unresolved maxima a subset maximum lay within 1~K at 1808 of 2560 comparisons with 25 runs and at 2062 with 50. For the change of the interior charge, the 13 topological changes stayed topological at 179 of 260 comparisons with 25 runs and at 193 with 50, while texture rearrangements became topological at 324 of 2460 comparisons with 25 runs and at 133 with 50.
 %% paper-writing block results.r-model-verification end
@@ -470,8 +451,8 @@ The runs depart from the Fortran code that produced the reference curves in thre
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
-%% paper-writing block conclusions.concl-answers begin sha256=506ca7230ae8fd9a22ee758cc50d74f0356a7d326816495c5e7baa62d435b6f7
-For the disk and the grid of the protocol, the interior topological charge stayed constant across most maxima of $\chi(T)$: 123 of the 136 maxima were texture rearrangements and 13 were topological changes, the largest in magnitude being $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$~meV and $K_{\mathrm{DM}} = 1$~meV. The grid points showed up to four maxima of $\chi(T)$ between 2.7~K and 19.8~K, eight of them resolved, such as $T_1 = 14.40 \pm 0.12$~K ($k = 1.97$, 95\,\% level) at zero field and DMI with $K_{\mathrm{An1}} = 0.30$~meV. The low-temperature magnetization fell as the DMI grew, and at $K_{\mathrm{DM}} = 1$~meV in series~A it rose with the field from $M_0 = 0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level).
+%% paper-writing block conclusions.concl-answers begin sha256=ea34a53b30dba1161f73a227cefdad0853c8587a3079076a270f0bde5b738574
+For the disk and the grid of the protocol, the interior topological charge stayed constant across most maxima of $\chi(T)$: 123 of the 136 maxima were texture rearrangements and 13 were topological changes, the largest in magnitude being $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$~meV and $K_{\mathrm{DM}} = 1$~meV. The grid points showed up to four maxima of $\chi(T)$ each, eight of them resolved, such as $T_1 = 14.40 \pm 0.12$~K ($k = 1.97$, 95\,\% level) at zero field and DMI with $K_{\mathrm{An1}} = 0.30$~meV. The low-temperature magnetization fell as the DMI grew, and at $K_{\mathrm{DM}} = 1$~meV in series~A it rose with the field from $M_0 = 0.05237 \pm 0.00077$ to $0.6189 \pm 0.0012$ ($k = 1.98$, 95\,\% level).
 %% paper-writing block conclusions.concl-answers end
 %% paper-writing block conclusions.concl-future begin sha256=abdc75fbeea0fcbc4834875675442f847aecdd4b8c24fd74e8ca980b7cb64019
 Four of the six limitations point to a next step. Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\cite{nanodots2024}. Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\cite{lepadatu2023}, would make it affordable. Because most maxima of $\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget. Because the reference database rests on single earlier runs without an uncertainty budget, its exploratory states only suggest that the stripes multiply and narrow as $K_{\mathrm{DM}}$ grows and give way to clusters of round cores under the field. Repeating that survey with the protocol's engine, many runs per point and the interior charge would turn these texture classes into a tested result, in the confined geometries where clusters of multiple skyrmions are reported~\cite{wan2025}.
@@ -498,13 +479,11 @@ The code that produced the reported numbers, the Nanodiscos repository at commit
 
 The authors declare no competing interests.
 %% paper-writing block back-matter.bm-conflicts-of-interest end
-%% paper-writing block back-matter.bm-supplementary-materials begin sha256=f347596ab4ca22c2c3afd6b644f5089bd7d57f52e25d76dab3c65e67007500db
-
-
-Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=9c0a9c43f453e558fb019701699d8d64e2f094b5d8041949cff1b278daada0be
+Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\mathrm{ex}} = 0$ for three values of $K_{\mathrm{An1}}$ and at fixed $K_{\mathrm{An1}}$ for several fields $H_{\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\mathrm{An1}}$, $H_{\mathrm{ex}}$, the $K_{\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file. Supplementary Table S2 gives the convergence of the results in the number of runs, from random subsets of 25 and 50 of the 100 runs at every grid point compared with the 100-run result, and it is in the same Supplementary Information file.
 %% paper-writing block back-matter.bm-supplementary-materials end
-%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=d6e03239c813d733d66c15ca00fb4948fb397e0f5d70ce5d27d9868efca30a07
-During the preparation of this work the authors used Gemini and Claude in order to enhance the writing style, draft sections of the manuscript and write the simulation and analysis code. After using these tools/services, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=883caac7013c8bbd69f298e556bc522ee6a1df29a8a5757d32c1e3a37fadc43a
+During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework~\cite{perezrosero2026papersmith} (version 0.91.1, \url{https://github.com/LIAUNAL/papersmith-ai}) and run in Claude Code with Claude Opus and in Antigravity with Gemini to enhance the writing style, draft sections of the manuscript and write and run the simulation and analysis code, in the Introduction, Related Work, Methods, Results, Discussion, Limitations and Conclusions. After using papersmith, the authors reviewed and edited all generated content at its approval gates and take full responsibility for the content of this publication.
 %% paper-writing block back-matter.bm-ai-use-declaration end
 
 \bibliographystyle{unsrtnat}
@@ -909,51 +888,9 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=0655677e5664c0114b88e2cb5bf605c5f99fe8675de2708cc4f3e99e5d9c3cee
+%% paper-writing provenance begin sha256=1aefcee3fa6aa81c1b9771807469383459d042e6de5feff0c87897631c6beb46
 %% {
 %%   "records": [
-%%     {
-%%       "block": "back-matter.bm-conflicts-of-interest",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 15,
-%%       "written": "2026-12-11T19:34:53.952823+00:00"
-%%     },
-%%     {
-%%       "block": "back-matter.bm-author-contributions",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 19,
-%%       "written": "2026-12-11T21:19:59.869655+00:00"
-%%     },
-%%     {
-%%       "block": "back-matter.bm-funding",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 19,
-%%       "written": "2026-12-11T21:20:00.486206+00:00"
-%%     },
-%%     {
-%%       "block": "back-matter.bm-data-availability",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 21,
-%%       "written": "2026-12-11T21:35:02.118456+00:00"
-%%     },
-%%     {
-%%       "block": "back-matter.bm-code-availability",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 21,
-%%       "written": "2026-12-11T21:35:02.702554+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-implications",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
-%%       "generation": 21,
-%%       "written": "2026-12-11T22:20:12.442929+00:00"
-%%     },
 %%     {
 %%       "block": "introduction.intro-context",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
@@ -969,144 +906,11 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-11T22:29:10.250367+00:00"
 %%     },
 %%     {
-%%       "block": "abstract.abs-background-objectives",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:51:57.999438+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-conclusions",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:51:59.412133+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-results",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
-%%       "generation": 22,
-%%       "written": "2026-12-11T22:52:27.540442+00:00"
-%%     },
-%%     {
-%%       "block": "back-matter.bm-ai-use-declaration",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 22,
-%%       "written": "2026-12-12T13:17:55.335609+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-uncertainty",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:08.540904+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-calibration",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:09.162117+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-calibration",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:09.787947+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-key-results",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:03:14.039428+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-design",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:20.115461+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-model-definition",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:20.819264+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:21.982058+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-replicates-grid",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "8bafe4100fcc984ce86915e37a4e30e5c8244465b42ef0069a211f0dc9f26f08",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:25.148574+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-model-verification",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:28.123150+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:29.165959+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-parameter-sweeps",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:29.825662+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-uncertainty-budgets",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "dc2beb0e21fa67e2fbdfaedfc0e13b9e807458455195751c7ad8b32def872c4d",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:30.444232+00:00"
-%%     },
-%%     {
 %%       "block": "introduction.intro-objectives",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
 %%       "contract_sha256": "958239b050b6e9786cbf899c6414b4926e37e334b297bc1e3405cbd2df8e0f41",
 %%       "generation": 22,
 %%       "written": "2026-12-14T16:39:31.095097+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-validity-range",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:31.848617+00:00"
-%%     },
-%%     {
-%%       "block": "conclusions.concl-answers",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
-%%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:32.503471+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-methods",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "e71010112ef9fed23c1fd4a59319ae799947935710c9ce2663cf01fe8e0fecfa",
-%%       "generation": 22,
-%%       "written": "2026-12-14T16:39:33.119455+00:00"
 %%     },
 %%     {
 %%       "block": "limitations.lim-protocol-deviations",
@@ -1130,46 +934,11 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-15T20:18:02.730586+00:00"
 %%     },
 %%     {
-%%       "block": "back-matter.bm-supplementary-materials",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
-%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
-%%       "generation": 22,
-%%       "written": "2026-12-15T20:18:03.114869+00:00"
-%%     },
-%%     {
 %%       "block": "limitations.lim-reported",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
 %%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
 %%       "generation": 22,
 %%       "written": "2026-12-15T20:45:15.046552+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-interpretation",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "439b30f9f46d7f28e41fb89a8b9f9813fa33b55779fb23d407d9172c7d8c69bb",
-%%       "generation": 22,
-%%       "written": "2026-12-15T20:45:15.418854+00:00"
-%%     },
-%%     {
-%%       "block": "conclusions.concl-future",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
-%%       "contract_sha256": "b8dfc50b1d46613a77094813d1bb1c293819d1ed15b77bef7e3dc3d3e59baabb",
-%%       "generation": 22,
-%%       "written": "2026-12-15T20:45:15.802372+00:00"
-%%     },
-%%     {
-%%       "block": "title-and-keywords.title",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/01-title-and-keywords.md",
-%%       "contract_sha256": "f9b9fcb292f6d570c1277b995203e7cb3204904523c349e1b76405307b2d8b30",
-%%       "generation": 22,
-%%       "written": "2026-12-15T20:53:43.142794+00:00"
-%%     },
-%%     {
-%%       "block": "title-and-keywords.keywords",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/01-title-and-keywords.md",
-%%       "contract_sha256": "f9b9fcb292f6d570c1277b995203e7cb3204904523c349e1b76405307b2d8b30",
-%%       "generation": 24,
-%%       "written": "2026-12-15T20:56:44.443320+00:00"
 %%     },
 %%     {
 %%       "block": "related-work.rw-context",
@@ -1263,13 +1032,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "written": "2026-12-17T16:19:59.991848+00:00"
 %%     },
 %%     {
-%%       "block": "related-work.rw-synthesis",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
-%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:24:01.186193+00:00"
-%%     },
-%%     {
 %%       "block": "introduction.block-4a",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
 %%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
@@ -1303,6 +1065,223 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:37:03.771384+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-ai-use-declaration",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:43:09.382299+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-design",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:26.918837+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-model-definition",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:27.276900+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-replicates-grid",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:28.100558+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-calibration",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:28.459539+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:29.295406+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-uncertainty",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:29.666926+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-calibration",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:40.549359+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:41.714424+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-uncertainty-budgets",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:42.084629+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-parameter-sweeps",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:42.464747+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-background-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:43.173611+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-methods",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:43.546342+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:43.913246+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-conclusions",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:44.303185+00:00"
+%%     },
+%%     {
+%%       "block": "title-and-keywords.title",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/01-title-and-keywords.md",
+%%       "contract_sha256": "1867def41a71082f7ac954cd3f87c91ee04228ed4da05c7c29553d0f491537b2",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:44.703412+00:00"
+%%     },
+%%     {
+%%       "block": "title-and-keywords.keywords",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/01-title-and-keywords.md",
+%%       "contract_sha256": "1867def41a71082f7ac954cd3f87c91ee04228ed4da05c7c29553d0f491537b2",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:45.089555+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-synthesis",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03b-related-work.md",
+%%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:45.498074+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-key-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:55.397304+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-interpretation",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:55.811939+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-validity-range",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:56.220996+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-implications",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:56.619698+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-future",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
+%%       "generation": 32,
+%%       "written": "2026-12-17T16:59:57.028672+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-answers",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:02:06.122601+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-model-verification",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:02:06.469824+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-conflicts-of-interest",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:06.807982+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-author-contributions",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:07.146983+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-funding",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:07.491391+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-data-availability",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:07.830894+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-code-availability",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:08.173334+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-supplementary-materials",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/10-back-matter.md",
+%%       "contract_sha256": "a5fe9cac7feec11311038e4cdbc5f3668be776e0a130291c1ef155ba4df58dd4",
+%%       "generation": 32,
+%%       "written": "2026-12-17T17:03:08.511927+00:00"
 %%     }
 %%   ]
 %% }

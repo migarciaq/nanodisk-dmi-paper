@@ -1,5 +1,5 @@
 {
- "latex": "\n\nSupplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\\mathrm{ex}} = 0$ for three values of $K_{\\mathrm{An1}}$ and at fixed $K_{\\mathrm{An1}}$ for several fields $H_{\\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\\mathrm{An1}}$, $H_{\\mathrm{ex}}$, the $K_{\\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.",
+ "latex": "Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\\mathrm{ex}} = 0$ for three values of $K_{\\mathrm{An1}}$ and at fixed $K_{\\mathrm{An1}}$ for several fields $H_{\\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article. Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\\mathrm{An1}}$, $H_{\\mathrm{ex}}$, the $K_{\\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file. Supplementary Table S2 gives the convergence of the results in the number of runs, from random subsets of 25 and 50 of the 100 runs at every grid point compared with the 100-run result, and it is in the same Supplementary Information file.\n",
  "bindings": [
   {
    "sentence": "Supplementary Figure S1 shows the out-of-plane spin component $s_z$ of the first layer at several temperatures, in chains of similar snapshots rather than recorded cooling paths, at $H_{\\mathrm{ex}} = 0$ for three values of $K_{\\mathrm{An1}}$ and at fixed $K_{\\mathrm{An1}}$ for several fields $H_{\\mathrm{ex}}$, and it is in the Supplementary Information file that accompanies the online version of the article.",
@@ -7,6 +7,10 @@
   },
   {
    "sentence": "Supplementary Table S1 lists the run settings of the reference database point by point, namely $K_{\\mathrm{An1}}$, $H_{\\mathrm{ex}}$, the $K_{\\mathrm{DM}}$ values, the Monte Carlo steps per temperature, the averaged steps and the number of runs, and it is in the same Supplementary Information file.",
+   "binding": "evidence:E-sup-file"
+  },
+  {
+   "sentence": "Supplementary Table S2 gives the convergence of the results in the number of runs, from random subsets of 25 and 50 of the 100 runs at every grid point compared with the 100-run result, and it is in the same Supplementary Information file.",
    "binding": "evidence:E-sup-file"
   }
  ]

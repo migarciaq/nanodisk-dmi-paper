@@ -1,0 +1,11 @@
+[
+ "A table of two columns or two rows whose values a plot, or the sentence, could carry.",
+ "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
+ "A value with no registered data file, budget or analysis-log entry behind it.",
+ "A calibration check against known values not reported, or a failed one left out.",
+ "A confirmatory claim supported by an entry the analysis log labels exploratory, or an exploratory sweep not labelled exploratory.",
+ "A simulated value called measured.",
+ "A primary observable other than the locked protocol's, or a planned observable silently left out.",
+ "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.",
+ "[block: r-sample-characterization, r-model-verification] A variant block (`r-sample-characterization`, `r-model-verification`) written in a workspace of another variant."
+]

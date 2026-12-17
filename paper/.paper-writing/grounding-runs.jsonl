@@ -103,3 +103,35 @@
 {"timestamp": "2026-12-17T16:37:02.782423+00:00", "block_id": "methods.m-protocol", "status": "measured", "subjects": 6, "decided": 6, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-17T16:37:03.774095+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 6, "decided": 5, "undecidable": 1, "downgraded": 0}
 {"timestamp": "2026-12-17T16:43:09.385230+00:00", "block_id": "back-matter.bm-ai-use-declaration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:26.921898+00:00", "block_id": "methods.m-design", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:27.279607+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:28.103286+00:00", "block_id": "methods.m-replicates-grid", "status": "measured", "subjects": 7, "decided": 6, "undecidable": 1, "downgraded": 0}
+{"timestamp": "2026-12-17T16:59:28.462391+00:00", "block_id": "methods.m-calibration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:29.297907+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 5, "decided": 5, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-17T16:59:29.669556+00:00", "block_id": "methods.m-uncertainty", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:40.552051+00:00", "block_id": "results.r-calibration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:40.905669+00:00", "block_id": "results.r-model-verification", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:41.716955+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:42.087353+00:00", "block_id": "results.r-uncertainty-budgets", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:42.467462+00:00", "block_id": "results.r-parameter-sweeps", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:43.176209+00:00", "block_id": "abstract.abs-background-objectives", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:43.549760+00:00", "block_id": "abstract.abs-methods", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:43.916647+00:00", "block_id": "abstract.abs-results", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:44.306238+00:00", "block_id": "abstract.abs-conclusions", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:44.706105+00:00", "block_id": "title-and-keywords.title", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:45.092275+00:00", "block_id": "title-and-keywords.keywords", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:45.500795+00:00", "block_id": "related-work.rw-synthesis", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:55.400102+00:00", "block_id": "discussion.d-key-results", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:55.814699+00:00", "block_id": "discussion.d-interpretation", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:56.224484+00:00", "block_id": "discussion.d-validity-range", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:56.622864+00:00", "block_id": "discussion.d-implications", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T16:59:57.032238+00:00", "block_id": "conclusions.concl-future", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:02:06.125563+00:00", "block_id": "conclusions.concl-answers", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:02:06.472904+00:00", "block_id": "results.r-model-verification", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:06.811079+00:00", "block_id": "back-matter.bm-conflicts-of-interest", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:07.149957+00:00", "block_id": "back-matter.bm-author-contributions", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:07.494243+00:00", "block_id": "back-matter.bm-funding", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:07.833629+00:00", "block_id": "back-matter.bm-data-availability", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:08.176308+00:00", "block_id": "back-matter.bm-code-availability", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:08.514730+00:00", "block_id": "back-matter.bm-supplementary-materials", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-17T17:03:08.856156+00:00", "block_id": "methods.m-reference-database", "status": "unmeasured", "subjects": 0}

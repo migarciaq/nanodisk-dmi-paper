@@ -27,7 +27,7 @@
   },
   {
    "bullet": "A repository URL that does not resolve, or that holds code unable to produce the reported numbers.",
-   "verdict": "clear",
+   "verdict": "undecidable",
    "span": ""
   },
   {

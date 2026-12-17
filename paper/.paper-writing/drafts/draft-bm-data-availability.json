@@ -1,8 +1,8 @@
 {
- "latex": "The raw campaign output, the Fortran reference data and the study records are available at \\url{https://doi.org/10.5281/zenodo.25098904} (Zenodo record, published and open).\n",
+ "latex": "The raw campaign output, the Fortran reference data and the study records are available at \\url{https://doi.org/10.5281/zenodo.25098904} (Zenodo record, published and open; checked 2026-12-11).\n",
  "bindings": [
   {
-   "sentence": "The raw campaign output, the Fortran reference data and the study records are available at \\url{https://doi.org/10.5281/zenodo.25098904} (Zenodo record, published and open).",
+   "sentence": "The raw campaign output, the Fortran reference data and the study records are available at \\url{https://doi.org/10.5281/zenodo.25098904} (Zenodo record, published and open; checked 2026-12-11).",
    "binding": "declaration:repository-url"
   }
  ]
