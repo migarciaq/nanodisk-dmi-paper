@@ -44,19 +44,19 @@
  {
   "id": "E-maps-meta",
   "regime": "none",
-  "source": "paper/Figures/ref_maps.pdf, placed from analysis/log.jsonl A0084 (paper_reference_figures.map_states); Data/provenance.csv",
-  "quote": "Two maps of final states at 0.1 K, s_z of the first layer. (a) H_ex=0: K_An 0, 0.05, ..., 0.45 against K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; 88 runs; where a point holds two runs the longer one is drawn; the cells K_An=0.45 at K_DM=0.80 and 1.00 have no run and are empty. (b) K_An=0.05, field along +z: H_ex 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 against K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; 63 runs. Each cell is the final state of one run."
+  "source": "paper/Figures/ref_maps.pdf, placed from analysis/log.jsonl A0088 (paper_reference_figures.map_states); Data/provenance.csv",
+  "quote": "Two maps of final states at 0.1 K, s_z of the first layer. (a) H_ex=0: K_An 0, 0.05, ..., 0.40 against K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; 81 runs; where a point holds two runs the longer one is drawn; the K_An=0.45 row, which has no run at K_DM=0.80 and 1.00, is left out so that every cell holds a run. (b) K_An=0.05, field along +z: H_ex 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 against K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; 63 runs. Each cell is the final state of one run."
  },
  {
   "id": "E-maps-a",
   "regime": "none",
-  "source": "inspection of paper/Figures/ref_maps.pdf panel (a) (log A0074)",
-  "quote": "At K_DM=0.05 every disc is uniform: out of plane (red or blue, both signs) at K_An=0.05, 0.15, 0.20 and 0.45, in plane (green) at K_An=0.10, 0.25, 0.30, 0.35, 0.40, and at K_An=0 out of plane with a colour intensity that fades towards the rim. At K_DM=0.10 the discs are uniform out of plane, uniform in plane, or split by one domain wall into two halves of opposite s_z. At K_DM=0.15 and 0.20 one or two straight stripes cross the disc. At K_DM=0.33 three to five stripes appear, some joined by Y-shaped junctions. At K_DM=0.45 and 0.60 the stripes bend and branch into labyrinths. At K_DM=0.80 and 1.00 every disc holds straight, parallel, narrow stripes, the same at every K_An. Stripes are narrower as K_DM grows."
+  "source": "inspection of paper/Figures/ref_maps.pdf panel (a) (log A0088)",
+  "quote": "At K_DM=0.05 every disc is uniform: out of plane (red or blue, both signs) at K_An=0.05, 0.15 and 0.20, in plane (green) at K_An=0.10, 0.25, 0.30, 0.35, 0.40, and at K_An=0 out of plane with a colour intensity that fades towards the rim. At K_DM=0.10 the discs are uniform out of plane, uniform in plane, or split by one domain wall into two halves of opposite s_z. At K_DM=0.15 and 0.20 one or two straight stripes cross the disc. At K_DM=0.33 three to five stripes appear, some joined by Y-shaped junctions. At K_DM=0.45 and 0.60 the stripes bend and branch into labyrinths. At K_DM=0.80 and 1.00 every disc holds straight, parallel, narrow stripes, the same at every K_An. Stripes are narrower as K_DM grows."
  },
  {
   "id": "E-maps-b",
   "regime": "none",
-  "source": "inspection of paper/Figures/ref_maps.pdf panel (b) (log A0084); analysis/reference-figures/reference_readings.json field_map_cores (log A0086, exploratory; regions of the first layer with s_z < -0.5)",
+  "source": "inspection of paper/Figures/ref_maps.pdf panel (b) (log A0088); analysis/reference-figures/reference_readings.json field_map_cores (log A0086, exploratory; regions of the first layer with s_z < -0.5)",
   "quote": "Up to K_DM=0.20 every disc is uniform and aligned with the field at every H_ex. At K_DM=0.33 a single central skyrmion appears at H_ex=0.05 and the disc is uniform from H_ex=0.10. At K_DM=0.45: two elongated cores at H_ex=0.05, two round cores at 0.10, uniform from 0.15. At K_DM=0.60: labyrinth-like stripes at H_ex=0.05, five round cores at 0.10, four or five cores at 0.15 and 0.20, uniform from 0.30. At K_DM=1.00: parallel stripes at H_ex=0.05 to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30, 0.40 and 0.50. At K_DM=0.80: parallel stripes at H_ex=0.05, stripes mixed with cores at 0.10, clusters of cores at 0.15, 0.20, 0.30 and 0.40 with 12, 10, 8 and 7 reversed regions (s_z < -0.5, first layer), and a uniform disc at 0.50. No biskyrmion appears in either map."
  },
  {
