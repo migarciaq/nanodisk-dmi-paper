@@ -17,52 +17,11 @@
       "citations": "resolution"
     },
     {
-      "id": "m-sample-matrix",
-      "requires_facts": [],
-      "requires_declarations": [],
-      "citations": "resolution",
-      "optional": true
-    },
-    {
       "id": "m-model-definition",
       "requires_facts": [],
       "requires_declarations": [],
       "citations": "resolution",
       "optional": true
-    },
-    {
-      "id": "m-reference-database",
-      "requires_facts": [],
-      "requires_declarations": [],
-      "citations": "none"
-    },
-    {
-      "id": "m-protocol",
-      "requires_facts": [
-        {
-          "value": "protocol",
-          "source": {
-            "file": "sections/04-methods.md",
-            "quote": "The protocol is the revision the operator locked, named with its location and every amendment to it."
-          }
-        }
-      ],
-      "requires_declarations": [],
-      "citations": "none"
-    },
-    {
-      "id": "m-observables",
-      "requires_facts": [
-        {
-          "value": "outcomes",
-          "source": {
-            "file": "sections/04-methods.md",
-            "quote": "The outcomes are the primary observable and the secondary observables of the locked protocol, each with its measurand, its unit and how it was measured or computed."
-          }
-        }
-      ],
-      "requires_declarations": [],
-      "citations": "none"
     },
     {
       "id": "m-replicates-grid",
@@ -79,16 +38,38 @@
       "citations": "resolution"
     },
     {
+      "id": "m-protocol",
+      "requires_facts": [
+        {
+          "value": "protocol",
+          "source": {
+            "file": "sections/04-methods.md",
+            "quote": "The protocol is the revision the operator locked, named with its location and every amendment to it."
+          }
+        }
+      ],
+      "requires_declarations": [],
+      "citations": "none"
+    },
+    {
       "id": "m-calibration",
       "requires_facts": [],
       "requires_declarations": [],
       "citations": "resolution"
     },
     {
-      "id": "m-uncertainty",
-      "requires_facts": [],
+      "id": "m-observables",
+      "requires_facts": [
+        {
+          "value": "outcomes",
+          "source": {
+            "file": "sections/04-methods.md",
+            "quote": "The outcomes are the primary observable and the secondary observables of the locked protocol, each with its measurand, its unit and how it was measured or computed."
+          }
+        }
+      ],
       "requires_declarations": [],
-      "citations": "resolution"
+      "citations": "none"
     },
     {
       "id": "m-analysis",
@@ -103,6 +84,25 @@
       ],
       "requires_declarations": [],
       "citations": "resolution"
+    },
+    {
+      "id": "m-uncertainty",
+      "requires_facts": [],
+      "requires_declarations": [],
+      "citations": "resolution"
+    },
+    {
+      "id": "m-reference-database",
+      "requires_facts": [],
+      "requires_declarations": [],
+      "citations": "none"
+    },
+    {
+      "id": "m-sample-matrix",
+      "requires_facts": [],
+      "requires_declarations": [],
+      "citations": "resolution",
+      "optional": true
     }
   ]
 }

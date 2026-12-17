@@ -73,6 +73,8 @@ Cubic anisotropy has its own line of work on how helical and skyrmion textures a
 %% paper-writing block related-work.rw-cubic-anisotropy end
 
 \section{Methods}\label{sec:methods}
+
+\subsection{Study design and model}\label{sec:m-design}
 %% paper-writing block methods.m-design begin sha256=8e111adcdbd2a60f4d94ba8cc48488f91ed79d8ab8ff8ff4bbc60b2530284816
 The study is a sequential-cooling Monte Carlo simulation of a classical Heisenberg model of the nanodisk, run over a parameter space of three Hamiltonian terms: the Zeeman field $H_{\mathrm{ex}}$, the DMI constant $K_{\mathrm{DM}}$ and the cubic anisotropy $K_{\mathrm{An1}}$, all in meV and crossed in the two series of Table~\ref{tab:grid}, whose values are set by the study protocol. Every other condition is held fixed in all runs: the exchange coupling $J = 1$~meV fixed by the protocol, the field along $+z$ ($\gamma = 90^\circ$), the disk of input radius 20.3 lattice units over five layers with open boundaries in every direction, and the cooling schedule. Each run cools from 20~K to 0.1~K in steps of 0.1~K, 200 temperatures in all, and at each temperature performs 1,690 full lattice sweeps of thermalization followed by 1,690 sweeps over which the observables are averaged. Every run starts from its own random spin state with its own seed. The model itself, the source of each parameter and the convergence study are given with the model definition below.
 
@@ -95,23 +97,6 @@ where the exchange sum runs over the six nearest neighbours within and between l
 
 The model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, the same release at every grid point. The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K. The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results. That study is exploratory, since the protocol does not plan it. No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.
 %% paper-writing block methods.m-model-definition end
-%% paper-writing block methods.m-reference-database begin sha256=d3093b82bbd02e9b3ca97f32ad3d99afd06447a541e8cf3d82fa8423afe4631c
-The reference database is the model's earlier set of cooling runs; it is not part of the protocol, and its analyses are exploratory. The runs were produced with a Fortran code. Each run starts from a random spin state and is cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates. Sites are selected at random for each update. Every temperature receives at least 10,000 Monte Carlo steps, with averages over at least the second half of the steps, and every point holds at least 100 runs. Supplementary Table S1 lists the settings of every point. The curves of Fig.~\ref{fig:ref-curves-kan} and Fig.~\ref{fig:ref-curves-hex} are means over the runs of each point. The state panels of Fig.~\ref{fig:ref-states} drawn from final states and every cell of the maps in Fig.~\ref{fig:ref-maps} show the final configuration at 0.1~K of one run of their point. Where a point holds two runs, the longer one is shown. Runs the records mark as excluded, those with an in-plane field, are left out. Panels (a)--(g) of Fig.~\ref{fig:ref-states} come from one stored cooling path of the three-dimensional state database.
-%% paper-writing block methods.m-reference-database end
-%% paper-writing block methods.m-protocol begin sha256=57504b6f2c030315374c2aa0e463838d87565f1fadcb9079d9854603817f3862
-The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
-
-The runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. The protocol also fixes the computation of the interior charge $Q$: one Berg-L\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.
-
-The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.
-%% paper-writing block methods.m-protocol end
-%% paper-writing block methods.m-observables begin sha256=bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08
-The protocol names three outcomes: a primary observable and two secondary ones. The primary observable is the interior topological charge $Q$ of Berg and L\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs. It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\chi(T)$. For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products. The sum divided by $4\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.
-
-The first secondary observable is the number of maxima of $\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin. We computed $\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\langle M^2\rangle - \langle |M|\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports. Only the positions of its maxima enter this observable, so $\chi$ is given in arbitrary units.
-
-The second secondary observable is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\mathrm{K})$, normalized to saturation and therefore dimensionless. For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point give its $M_0$. No observable was added after the protocol was fixed.
-%% paper-writing block methods.m-observables end
 %% paper-writing block methods.m-replicates-grid begin sha256=7fd8bdb6d1cb5d12dc57e5d9c7a4c43072f0ccfffc8e15cae4a80626e6592c9a
 The parameter space of the study is spanned by two series of the study protocol, each crossing the DMI constant $K_{\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\ref{tab:grid}). Series~A crosses seven values of the field $H_{\mathrm{ex}}$ with seven values of $K_{\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\mathrm{An1}} = 0.05$~meV, for 49 grid points. Series~B crosses nine values of $K_{\mathrm{An1}}$ with seven values of $K_{\mathrm{DM}}$ at zero field, for 63 grid points.
 
@@ -134,18 +119,31 @@ Grid points & 49 & 63 \\
 
 At each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all. Each run is a separate realization of the cooling: it starts from its own random spin state with its own seed, so the runs of a grid point are independent replicates and not repeated readings of one state. The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series. With this choice $Q(T)$ is computed in the same runs as $M(T)$ and $\chi(T)$, and the new curves can be compared with the reference curves at every grid point.
 %% paper-writing block methods.m-replicates-grid end
+
+\subsection{GPU-accelerated Monte Carlo engine}\label{sec:m-engine}
+%% paper-writing block methods.m-protocol begin sha256=57504b6f2c030315374c2aa0e463838d87565f1fadcb9079d9854603817f3862
+The simulations followed a written protocol, fixed before the runs, that set the research question, the outcomes, the parameter grid, the number of runs and the analysis plan.
+
+The runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days. The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001. The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code. The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run. The protocol also fixes the computation of the interior charge $Q$: one Berg-L\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.
+
+The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.
+%% paper-writing block methods.m-protocol end
 %% paper-writing block methods.m-calibration begin sha256=819af81fe43d5ebfe8642d2a58dd951003ef60d46e7a80e400c799da16da80ba
 We checked the simulation engine against known values before any outcome was analysed. No analytical solution or benchmark case was reproduced. The known values are measured ones: the run-mean curves of the earlier CPU Fortran code that produced the reference database. Of the 112 grid points, 108 have a Fortran curve with the same field, DMI and anisotropy, and 4 points of series B have none. At each matched point the comparison takes the difference of the $|M|(T)$ curves, the temperatures of the peaks of $C_v(T)$ and $\chi(T)$ above 1~K, the relation between the two energy curves and the ratio of the two specific heats.
 
 For the engine, the standard error of each curve comes from the 100 runs, and the uncertainty of the $C_v$ peak temperature from a bootstrap over the runs. The Fortran database stores run means only, so its noise is taken as the residual scale of its own curve, and its $C_v$ peak temperature is given an interval by a parametric bootstrap of a smooth fit with resampled residuals. Both evaluations treat the temperatures of a curve as independent, which the continuous cooling is not. The Fortran code counts each pair term of the specific heat twice, so its $C_v$ is about four times that of the engine; the comparison therefore uses peak temperatures and the ratio of the two curves, not their absolute values. No uncertainty is stated for the engine itself; the uncertainty of its outputs is evaluated from the replicates, as described below. These calibration analyses are exploratory, because the calibration is not an outcome of the protocol, and their results are given in the Results.
 %% paper-writing block methods.m-calibration end
-%% paper-writing block methods.m-uncertainty begin sha256=10cfab1d7aeb66527105cd79c716e9e44a27c57865e68372dcd8ca7680a6d31c
-The uncertainties follow the GUM~\cite{jcgm2008}, in which the expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor $k$. Each of the two secondary outcomes has its own budget. The primary outcome has none, because the protocol states its decision rule through a bootstrap confidence interval and not through an expanded uncertainty.
 
-For the low-temperature magnetization the measurement model is direct: $M_0$ at a grid point is the mean of the 100 run values of $|M|$ at 0.1~K. We computed one budget for each of the 112 grid points, with two inputs of sensitivity coefficient 1. The type A component is the repeatability, the standard deviation of the 100 run values divided by $\sqrt{100}$, with 99 degrees of freedom. The type B component is the resolution of the engine output, $1.2\times10^{-7}$, taken as a rectangular distribution of full width equal to the resolution, so that its standard uncertainty is $1.2\times10^{-7}/(2\sqrt{3})$, with infinite degrees of freedom. The two inputs are uncorrelated, since the runs start from independent random states with their own seeds and the resolution does not depend on the run. The combined standard uncertainty is the root sum of squares of the two components, the effective degrees of freedom from the Welch--Satterthwaite formula lie between 99.00 and 99.02 at every point, and the coverage factor is the Student $t$ quantile for a level of confidence of 95\,\%, $k = 1.984$. No uncertainty is stated for the engine itself, so no further component enters the budget.
+\subsection{Interior topological charge}\label{sec:m-charge}
+%% paper-writing block methods.m-observables begin sha256=bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08
+The protocol names three outcomes: a primary observable and two secondary ones. The primary observable is the interior topological charge $Q$ of Berg and L\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs. It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\chi(T)$. For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products. The sum divided by $4\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.
 
-For the maxima of $\chi(T)$ the measurand is the temperature $T_k$ of each maximum of $\chi(T)$, with the model $T_k = T_{\mathrm{peak}} + \delta_{\mathrm{res}}$. The type A component is the standard deviation of the peak temperature over the 10,000 bootstrap resamples of whole runs used to locate the maxima, with $n - 1 = 99$ degrees of freedom. The type B component is the 0.1~K resolution of the temperature axis divided by $2\sqrt{3}$, that is 0.0289~K, with infinite degrees of freedom. The two are combined in quadrature, the effective degrees of freedom follow from the Welch--Satterthwaite formula, and the expanded uncertainty uses the Student $t$ factor for 95\,\% confidence at those degrees of freedom, which ranges from 1.964 to 1.983 over the 136 maxima. The type A component counts only the resamples that place a peak within $\pm 0.2$~K of the maximum. For the 128 maxima found in fewer than 95\,\% of the resamples it is conditional on detection and underestimates the scatter, and each budget row carries a flag that says so.
-%% paper-writing block methods.m-uncertainty end
+The first secondary observable is the number of maxima of $\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin. We computed $\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\langle M^2\rangle - \langle |M|\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports. Only the positions of its maxima enter this observable, so $\chi$ is given in arbitrary units.
+
+The second secondary observable is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\mathrm{K})$, normalized to saturation and therefore dimensionless. For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point give its $M_0$. No observable was added after the protocol was fixed.
+%% paper-writing block methods.m-observables end
+
+\subsection{Prespecified classification of the susceptibility maxima}\label{sec:m-classification}
 %% paper-writing block methods.m-analysis begin sha256=e7951b383c91753c4da3cdbb525763d0f394b72d1ac4f57acbf488a1c95575af
 The analysis follows the primary model of the protocol. For every maximum $k$ of $\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\Delta Q_k = \langle Q\rangle(T_k - 0.5~\mathrm{K}) - \langle Q\rangle(T_k + 0.5~\mathrm{K})$, the average taken over the runs of that point, and its 95\,\% confidence interval is obtained by bootstrap over the runs. A maximum counts as a texture rearrangement when that interval includes zero and $|\Delta Q_k| < 0.5$; otherwise it counts as a topological change. The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure. Only runs that finish the whole cooling schedule are used, and a grid point enters the $\Delta Q_k$ analysis when its $\chi(T)$ has at least one maximum between 0.1 and 20~K. A run that does not finish is repeated with a new seed.
 
@@ -153,6 +151,20 @@ The bootstrap of Efron~\cite{efron1979} estimates the sampling distribution of a
 
 The analyses ran in Python 3.12.16 with NumPy 2.5.4, with the code deposited in the record given under Code Availability. Every analysis run is recorded with checksums of its code, inputs and outputs in an analysis record included in that deposit. The analyses of the three outcomes of the protocol are confirmatory. The comparison of the engine with the Fortran reference curves and the model-verification analyses, the convergence study in the number of runs among them, are not outcomes of the protocol and are exploratory.
 %% paper-writing block methods.m-analysis end
+
+\subsection{GUM uncertainty budget with bootstrap resampling}\label{sec:m-uncertainty}
+%% paper-writing block methods.m-uncertainty begin sha256=10cfab1d7aeb66527105cd79c716e9e44a27c57865e68372dcd8ca7680a6d31c
+The uncertainties follow the GUM~\cite{jcgm2008}, in which the expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor $k$. Each of the two secondary outcomes has its own budget. The primary outcome has none, because the protocol states its decision rule through a bootstrap confidence interval and not through an expanded uncertainty.
+
+For the low-temperature magnetization the measurement model is direct: $M_0$ at a grid point is the mean of the 100 run values of $|M|$ at 0.1~K. We computed one budget for each of the 112 grid points, with two inputs of sensitivity coefficient 1. The type A component is the repeatability, the standard deviation of the 100 run values divided by $\sqrt{100}$, with 99 degrees of freedom. The type B component is the resolution of the engine output, $1.2\times10^{-7}$, taken as a rectangular distribution of full width equal to the resolution, so that its standard uncertainty is $1.2\times10^{-7}/(2\sqrt{3})$, with infinite degrees of freedom. The two inputs are uncorrelated, since the runs start from independent random states with their own seeds and the resolution does not depend on the run. The combined standard uncertainty is the root sum of squares of the two components, the effective degrees of freedom from the Welch--Satterthwaite formula lie between 99.00 and 99.02 at every point, and the coverage factor is the Student $t$ quantile for a level of confidence of 95\,\%, $k = 1.984$. No uncertainty is stated for the engine itself, so no further component enters the budget.
+
+For the maxima of $\chi(T)$ the measurand is the temperature $T_k$ of each maximum of $\chi(T)$, with the model $T_k = T_{\mathrm{peak}} + \delta_{\mathrm{res}}$. The type A component is the standard deviation of the peak temperature over the 10,000 bootstrap resamples of whole runs used to locate the maxima, with $n - 1 = 99$ degrees of freedom. The type B component is the 0.1~K resolution of the temperature axis divided by $2\sqrt{3}$, that is 0.0289~K, with infinite degrees of freedom. The two are combined in quadrature, the effective degrees of freedom follow from the Welch--Satterthwaite formula, and the expanded uncertainty uses the Student $t$ factor for 95\,\% confidence at those degrees of freedom, which ranges from 1.964 to 1.983 over the 136 maxima. The type A component counts only the resamples that place a peak within $\pm 0.2$~K of the maximum. For the 128 maxima found in fewer than 95\,\% of the resamples it is conditional on detection and underestimates the scatter, and each budget row carries a flag that says so.
+%% paper-writing block methods.m-uncertainty end
+
+\subsection{Exploratory reference database}\label{sec:m-reference}
+%% paper-writing block methods.m-reference-database begin sha256=d3093b82bbd02e9b3ca97f32ad3d99afd06447a541e8cf3d82fa8423afe4631c
+The reference database is the model's earlier set of cooling runs; it is not part of the protocol, and its analyses are exploratory. The runs were produced with a Fortran code. Each run starts from a random spin state and is cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates. Sites are selected at random for each update. Every temperature receives at least 10,000 Monte Carlo steps, with averages over at least the second half of the steps, and every point holds at least 100 runs. Supplementary Table S1 lists the settings of every point. The curves of Fig.~\ref{fig:ref-curves-kan} and Fig.~\ref{fig:ref-curves-hex} are means over the runs of each point. The state panels of Fig.~\ref{fig:ref-states} drawn from final states and every cell of the maps in Fig.~\ref{fig:ref-maps} show the final configuration at 0.1~K of one run of their point. Where a point holds two runs, the longer one is shown. Runs the records mark as excluded, those with an in-plane field, are left out. Panels (a)--(g) of Fig.~\ref{fig:ref-states} come from one stored cooling path of the three-dimensional state database.
+%% paper-writing block methods.m-reference-database end
 
 \section{Results}\label{sec:results}
 %% paper-writing block results.r-reference-states begin sha256=509cabb97c64019da7984dab600e69ec34f61c8b0e63c06b2c2ef8cd2ee3fe28
@@ -431,9 +443,9 @@ During the preparation of this work the authors used Gemini and Claude in order 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=6fd8550ef1d01b961794ca936b27646ede6a16d67a771873b76e3eb465649685
+%% paper-writing declarations begin sha256=4be415824734ecced97186210015ec046a3bef332d611de3fea78ddb45ad19fb
 %% {
-%%   "generation": 24,
+%%   "generation": 26,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -643,22 +655,6 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "value": "https://doi.org/10.5281/zenodo.25098904 (Zenodo record, published and open; checked 2026-12-11). It holds the code snapshot of the Nanodiscos repository at commit b1c6e3d, the raw output of the v02 campaign (spin-colour-kernel 1.5.1, commit 2b841b5), the Fortran reference data and the study records."
 %%     },
 %%     {
-%%       "condition": {
-%%         "ignore": [
-%%           "scientific-reports"
-%%         ],
-%%         "path": "paper/venues",
-%%         "type": "directory-empty-except"
-%%       },
-%%       "declined": true,
-%%       "fixed": true,
-%%       "generation": 22,
-%%       "id": "skeleton",
-%%       "kind": "fact",
-%%       "reason": "Scientific Reports fixes the section order, so a roadmap paragraph is redundant",
-%%       "recorded": "2026-12-11T22:25:02.704123+00:00"
-%%     },
-%%     {
 %%       "fixed": true,
 %%       "generation": 23,
 %%       "id": "keyword-bounds",
@@ -673,6 +669,14 @@ During the preparation of this work the authors used Gemini and Claude in order 
 %%       "kind": "declaration",
 %%       "recorded": "2026-12-15T20:56:01.157682+00:00",
 %%       "value": "None required by Scientific Reports"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 26,
+%%       "id": "skeleton",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-17T15:48:52.945996+00:00",
+%%       "resolution": "Introduction; Related Work; Methods; Results; Discussion; Limitations; Conclusions"
 %%     }
 %%   ]
 %% }
