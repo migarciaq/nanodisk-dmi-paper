@@ -32,7 +32,7 @@
           }
         },
         {
-          "target": "introduction.intro-objectives",
+          "target": "introduction.block-4b",
           "source": {
             "file": "sections/08-conclusions.md",
             "quote": "The contributions are answered in the order of the objectives, each by its confirmatory result."
@@ -137,5 +137,5 @@ No paper of this line has been measured yet: the rules below carry the group's w
 
 | Block | Depends on |
 |---|---|
-| `conclusions.concl-answers` — The contributions are answered in the order of the objectives, each by its confirmatory result. | `introduction.intro-objectives` |
+| `conclusions.concl-answers` — The contributions are answered in the order of the objectives, each by its confirmatory result. | `introduction.block-4b` |
 | `conclusions.concl-future` — The limitations bound every conclusion; each future direction answers one of them. | `limitations.lim-reported` |

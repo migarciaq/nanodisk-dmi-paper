@@ -25,7 +25,7 @@
       "citations": "none",
       "after": [
         {
-          "target": "introduction.intro-objectives",
+          "target": "introduction.block-4b",
           "source": {
             "file": "sections/02-abstract.md",
             "quote": "The background and objectives come from the study's contributions and its research question."
@@ -167,5 +167,5 @@ No paper of this line has been measured yet: the rules below carry the group's w
 
 | Block | Depends on |
 |---|---|
-| `abstract.abs-background-objectives` — The background and objectives come from the study's contributions and its research question. | `introduction.intro-objectives` |
+| `abstract.abs-background-objectives` — The background and objectives come from the study's contributions and its research question. | `introduction.block-4b` |
 | `abstract.abs-conclusions` — The limitations of what is reported come from the limitations section. | `limitations.lim-reported` |

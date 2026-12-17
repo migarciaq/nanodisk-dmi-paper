@@ -6,49 +6,104 @@
     "value": "argument",
     "source": {
       "file": "sections/03b-related-work.md",
-      "quote": "Related work places the study among the families of existing work and says what each family leaves open for a confined, layered disk at finite temperature."
+      "quote": "Every claim here belongs to someone else's work, and the section argues what those works together leave unsolved"
     }
   },
   "blocks": [
     {
-      "id": "rw-context",
-      "requires_facts": [],
+      "id": "rw-preamble",
+      "requires_facts": [
+        {
+          "value": "problem-statement",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "It names the subsections that follow and their order"
+          }
+        }
+      ],
       "requires_declarations": [],
-      "citations": "discovery"
+      "citations": "none",
+      "after": [
+        {
+          "target": "introduction.block-2",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "It names the subsections that follow and their order"
+          }
+        }
+      ]
     },
     {
-      "id": "rw-confined",
-      "requires_facts": [],
+      "id": "rw-panorama",
+      "requires_facts": [
+        {
+          "value": "problem-statement",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Take the general problem and state the whole trajectory the literature travelled"
+          }
+        }
+      ],
       "requires_declarations": [],
       "citations": "discovery",
       "after": [
         {
-          "target": "related-work.rw-context",
+          "target": "related-work.rw-preamble",
           "source": {
             "file": "sections/03b-related-work.md",
-            "quote": "The confined-textures family covers chiral textures stabilized by confinement in nanodots and nanostructures."
+            "quote": "Take the general problem and state the whole trajectory the literature travelled"
+          }
+        },
+        {
+          "target": "introduction.block-2",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Take the general problem and state the whole trajectory the literature travelled"
           }
         }
       ]
     },
     {
       "id": "rw-finite-temperature",
-      "requires_facts": [],
+      "requires_facts": [
+        {
+          "value": "problem-statement",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        }
+      ],
       "requires_declarations": [],
       "citations": "discovery",
       "after": [
         {
-          "target": "related-work.rw-confined",
+          "target": "related-work.rw-panorama",
           "source": {
             "file": "sections/03b-related-work.md",
-            "quote": "The finite-temperature family covers Monte Carlo studies of spin models with Dzyaloshinskii-Moriya interaction and their thermodynamic signatures."
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        },
+        {
+          "target": "introduction.block-2",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
           }
         }
       ]
     },
     {
-      "id": "rw-topological-charge",
-      "requires_facts": [],
+      "id": "rw-confined",
+      "requires_facts": [
+        {
+          "value": "problem-statement",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        }
+      ],
       "requires_declarations": [],
       "citations": "discovery",
       "after": [
@@ -56,14 +111,59 @@
           "target": "related-work.rw-finite-temperature",
           "source": {
             "file": "sections/03b-related-work.md",
-            "quote": "The topological-charge family covers the use of the topological charge as a diagnostic of textures and transitions."
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        },
+        {
+          "target": "introduction.block-2",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
           }
         }
       ]
     },
     {
-      "id": "rw-cubic-anisotropy",
-      "requires_facts": [],
+      "id": "rw-topological-charge",
+      "requires_facts": [
+        {
+          "value": "problem-statement",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        }
+      ],
+      "requires_declarations": [],
+      "citations": "discovery",
+      "after": [
+        {
+          "target": "related-work.rw-confined",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        },
+        {
+          "target": "introduction.block-2",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rw-gpu-uncertainty",
+      "requires_facts": [
+        {
+          "value": "problem-statement",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        }
+      ],
       "requires_declarations": [],
       "citations": "discovery",
       "after": [
@@ -71,7 +171,59 @@
           "target": "related-work.rw-topological-charge",
           "source": {
             "file": "sections/03b-related-work.md",
-            "quote": "The cubic-anisotropy family covers helical and skyrmion textures under cubic anisotropy."
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        },
+        {
+          "target": "introduction.block-2",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Each family established in paragraphs 3 and 4 of the introduction receives its own subsection"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rw-closing",
+      "requires_facts": [],
+      "requires_declarations": [],
+      "citations": "none",
+      "after": [
+        {
+          "target": "related-work.rw-gpu-uncertainty",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Name the fronts left open, one per stated problem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rw-synthesis",
+      "requires_facts": [
+        {
+          "value": "contributions",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Its dimensions are the properties on which the study's contributions answer the stated problems"
+          }
+        }
+      ],
+      "requires_declarations": [],
+      "citations": "resolution",
+      "after": [
+        {
+          "target": "related-work.rw-closing",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Its dimensions are the properties on which the study's contributions answer the stated problems"
+          }
+        },
+        {
+          "target": "introduction.block-4b",
+          "source": {
+            "file": "sections/03b-related-work.md",
+            "quote": "Its dimensions are the properties on which the study's contributions answer the stated problems"
           }
         }
       ]
@@ -81,79 +233,124 @@
 ---
 # Related Work (lab and simulation line)
 
-Related work places the study among the families of existing work and says what each family leaves open for a confined, layered disk at finite temperature.
+**Extent** 820–1700 words
+**Does not carry** equations
+**Carries** one subsection per family of the settled chain, and one synthesis table of 7–12 works
 
-**Extent** 600–800 words · 4 or 5 paragraphs, no subheadings, no table
+Every claim here belongs to someone else's work, and the section argues what those works together leave unsolved.
 
-## Block `rw-context`
+Adapted from the experimental line's Related Work contract. The families are the four of
+the settled chain in `sections/03-introduction.md`, in its order:
 
-The context paragraph frames the families of related work around the question of the study. One short paragraph naming the four families that follow and the axis that joins them: chiral textures, how temperature and confinement select them, and how they are told apart. It may cite, but it states no result of this study.
+1. `rw-finite-temperature` — finite-temperature Monte Carlo of spin models with Dzyaloshinskii–Moriya interaction, bulk or planar (answers P1, finite-size thermodynamic signatures).
+2. `rw-confined` — chiral textures in confined nanodots, including anisotropy (answers P2, topological charge under open boundaries).
+3. `rw-topological-charge` — the topological charge as a diagnostic (answers P2).
+4. `rw-gpu-uncertainty` — GPU-accelerated atomistic spin simulation and statistical error (answers P3, uncertainty quantification).
 
-## Block `rw-confined`
+## Global structural rule
 
-The confined-textures family covers chiral textures stabilized by confinement in nanodots and nanostructures. For each work: the system, the method (Monte Carlo, micromagnetics, experiment), what it found, and what it leaves open for a confined, layered disk at finite temperature.
+1. preamble
+2. general panorama of the problem
+3. one subsection per family
+4. closing: open fronts and the gap
+5. synthesis artefact
 
-## Block `rw-finite-temperature`
+The cut between this section and the introduction: the introduction's block 3 keeps,
+per family, its primary methods and the limitation that motivates the contribution;
+everything else that attacked the same problem is a variant, and it lives here. Each family established in paragraphs 3 and 4 of the introduction receives its own subsection.
 
-The finite-temperature family covers Monte Carlo studies of spin models with Dzyaloshinskii-Moriya interaction and their thermodynamic signatures. For each work: the lattice or system, the sampling method, the thermodynamic quantity it followed (specific heat, susceptibility, entropy, melting), and what it leaves open for a confined element.
+## Block `rw-preamble`
 
-## Block `rw-topological-charge`
+One paragraph of about 40 words, two sentences, no citations. It names the subsections that follow and their order. It is the only paragraph that does not close on a limitation.
 
-The topological-charge family covers the use of the topological charge as a diagnostic of textures and transitions. For each work: how the charge or the related topological numbers were computed, across which control parameter, and what that leaves open about temperature maxima of a thermodynamic response.
+## Block `rw-panorama`
 
-## Block `rw-cubic-anisotropy`
+One paragraph, about 150 words, before the first subsection. Take the general problem and state the whole trajectory the literature travelled. It is panorama, not review: it develops no family and attributes no limitation to a particular one.
 
-The cubic-anisotropy family covers helical and skyrmion textures under cubic anisotropy. For each work: the material or model, the anisotropy considered, the textures found, and what it leaves open for an anisotropy restricted to the interior sites of a confined disk.
+## Family blocks (`rw-finite-temperature`, `rw-confined`, `rw-topological-charge`, `rw-gpu-uncertainty`)
+
+Each is a `\subsection{...}` of 2 to 3 paragraphs, 130–300 words each, carrying the triad:
+
+1. **Foundations** — theoretical roots, the model or quantity involved, and its operational assumptions.
+2. **Main methods** — the representative studies and methods, with their system and method.
+3. **Main challenges** — what the family leaves unresolved for the stated problem.
+
+Each subsection opens by naming its problem and starts from the close of the previous
+one. Every paragraph closes on the limitation of its family, and each subsection closes
+on what none of its studies resolved. The subsections weigh about the same. Each cites
+5 to 10 distinct works. Introduction and Related Work together cite 30 to 40 references.
+
+## Block `rw-closing`
+
+One paragraph, 100–125 words, 3 to 5 sentences: a recapitulation. Name the fronts left open, one per stated problem, and state which of them this study attacks. When a gap is one of scope (a bulk system, a fixed temperature, a planar lattice) rather than of mechanism, say so explicitly.
+
+## Block `rw-synthesis`
+
+A comparison table of 7 to 12 works, with this study as the last row, preceded by a
+one-sentence pointer paragraph that names the dimensions in the body. Its dimensions are the properties on which the study's contributions answer the stated problems: for example confinement and layers, temperature sweep, topological charge, interior charge definition, uncertainty budget. Every family has at least one row. Cells are a symbol or at most three words; a table note decodes every symbol. `booktabs` with `tabularx` at `\linewidth`, never scaled.
+
+## Thematic, not catalogue
+
+The subject of the sentences is the family or the capability, not an individual work.
+A citation used as a noun phrase is the marker of a catalogue.
+
+## Citations
+
+At the end of the sentence it supports; never as a noun phrase; two to six per
+paragraph; every limitation attributed to prior work carries a citation.
 
 ## LIA house style
 
-No paper of this line has been measured yet: the rules below carry the group's writing rules from the experimental and observational lines to a laboratory or simulation study, and the extent at the top of this contract stays the target. They read the records the line keeps: the locked protocol revision `protocol/study-protocol-<slug>-vNN.md` and `study/protocol.lock.json`, the instrument records `study/instruments.json`, the raw data registrations `study/measurements.json`, the uncertainty budgets `study/uncertainty/<quantity>.json` and the analysis log `analysis/log.jsonl`.
+Sentences average 21–27 words. One voice for the whole paper. Transitions come from the
+relation between claims; a stock connector is the exception.
 
-**Measured size.** None yet; the extent above follows the group's method papers, whose introductions run four to six paragraphs.
-
-**Human boundaries (every section of this line).**
-
-- **No generated data.** The assistant never generates measurements or data: every measured value, simulated output, uncertainty and estimate in the paper comes from the operator's records (the raw data files registered in `study/measurements.json`, the budgets under `study/uncertainty/`, the outputs the analysis log hashes, the runs of the operator's model code among them), never from a value typed by hand, a run the operator did not plan, or a simulation presented as a measurement. A value without a record is left out and reported as missing.
-- **Human decisions.** The decisions on the sample matrix or the model, the parameter grid, the instruments and their calibration, data collection and the choice of the primary observable stay human: the paper reports the locked protocol and the operator's records and never proposes, changes or completes any of them.
-
-**Writing (every section of this line).**
-
-- **Sentences average 18–27 words.** One claim and its qualifier per sentence.
-- **One voice.** First person plural for what the study did (*we deposited*, *we measured*, *we simulated*), past tense for every step that was run, present tense for what the results show.
-- **Citations are numeric, in square brackets, and close the claim they support** (`[4]`, `[7,9]`, `[12–15]`). A citation is never the grammatical subject of a sentence.
-- **A value carries its uncertainty.** Every measured or computed value is written with its expanded uncertainty, its coverage factor and its unit; the uncertainty keeps at most two significant digits and the value is rounded to the same decimal place.
-- **A simulation is not a measurement.** A simulated value is called simulated or computed, never measured, and a model output is compared with a measurement only through both uncertainties.
-- **Transitions come from the relation between claims.** A stock connector (*In addition*, *Furthermore*, *Additionally*, *Moreover*) is the exception: never the same one twice within five sentences.
-- **No promotional adjectives.** *Revolutionary*, *transformative*, *pivotal*, *comprehensive*, *crucial*, *novel* say nothing a reader can check; state what the data show instead.
-- **A table has at least three columns and three rows.** A two-column or two-row table is a grid with nothing to cross: values across conditions become a plot with error bars, and one or two values go in the sentence. The plot is drawn by a script from the study's records, its provenance recorded with `paper_cli.py figure provenance`, and placed with `paper_cli.py place`.
-- **Every number comes from a record.** Values and uncertainties from `study/uncertainty/<quantity>.json`, instrument data from `study/instruments.json`, fits and sweeps from the outputs of the analysis log, planned values (replicates, parameter grid, observables, analysis plan) from the locked protocol revision, never recounted or retyped by hand.
-
-
-## Disqualifiers
-
-- A claim about another work without a citation that holds it.
-- A result of this study reported in related work: results belong to the results section.
-- A comparison of another work with the values of this study: comparisons belong to the discussion.
-- A family with no cited work, or a work cited without the system and method it used.
-- A work presented again with the same content that the introduction already gives it.
-- A citation used as the subject of a sentence.
-- A gap stated as a lack (*few studies have examined*) without naming the works that leave it open.
-
-## Sources
-
-- The ingested papers under `guidance/` and the resolved abstracts of the state-of-the-art pool, each quoted verbatim in its evidence record.
-
-## Inputs
+## Inputs per block
 
 ### External inputs
 
-None: every block reads the ingested papers and the resolved abstracts of the pool.
+None: every block reads the ingested papers and the resolved abstracts.
 
 ### Internal chain
 
 | Block | Depends on |
 |---|---|
-| `related-work.rw-confined` — The confined-textures family covers chiral textures stabilized by confinement in nanodots and nanostructures. | `related-work.rw-context` |
-| `related-work.rw-finite-temperature` — The finite-temperature family covers Monte Carlo studies of spin models with Dzyaloshinskii-Moriya interaction and their thermodynamic signatures. | `related-work.rw-confined` |
-| `related-work.rw-topological-charge` — The topological-charge family covers the use of the topological charge as a diagnostic of textures and transitions. | `related-work.rw-finite-temperature` |
-| `related-work.rw-cubic-anisotropy` — The cubic-anisotropy family covers helical and skyrmion textures under cubic anisotropy. | `related-work.rw-topological-charge` |
+| `related-work.rw-preamble` — announces the subsections | `introduction.block-2` — the problem statement |
+| `related-work.rw-panorama` — the general problem | `related-work.rw-preamble` |
+| `related-work.rw-panorama` — the general problem | `introduction.block-2` — the problem statement |
+| `related-work.rw-finite-temperature` — family F1 | `related-work.rw-panorama` |
+| `related-work.rw-finite-temperature` — family F1 | `introduction.block-2` — the problem statement |
+| `related-work.rw-confined` — family F2 | `related-work.rw-finite-temperature` |
+| `related-work.rw-confined` — family F2 | `introduction.block-2` — the problem statement |
+| `related-work.rw-topological-charge` — family F3 | `related-work.rw-confined` |
+| `related-work.rw-topological-charge` — family F3 | `introduction.block-2` — the problem statement |
+| `related-work.rw-gpu-uncertainty` — family F4 | `related-work.rw-topological-charge` |
+| `related-work.rw-gpu-uncertainty` — family F4 | `introduction.block-2` — the problem statement |
+| `related-work.rw-closing` — the open fronts | `related-work.rw-gpu-uncertainty` |
+| `related-work.rw-synthesis` — the comparison table | `related-work.rw-closing` — the open fronts |
+| `related-work.rw-synthesis` — the comparison table | `introduction.block-4b` — the contributions it tabulates |
+
+The gap of `rw-closing` and the joint gap of the introduction's block 3 state the same
+claim at different depths and must agree.
+
+## Disqualifiers
+
+- [block: rw-preamble] A preamble that reviews a family, or that carries a citation.
+- [block: rw-panorama] A panorama that attributes a limitation to a particular family.
+- A paragraph that does not close on a limitation, other than the preamble and the synthesis pointer.
+- [block: rw-finite-temperature, rw-confined, rw-topological-charge, rw-gpu-uncertainty] A family subsection with fewer than 2 or more than 3 paragraphs, or omitting foundations, main methods, or main challenges.
+- [block: rw-finite-temperature, rw-confined, rw-topological-charge, rw-gpu-uncertainty] A family subsection that does not name the problem it answers, or does not close on what none of its studies resolved.
+- [block: rw-finite-temperature, rw-confined, rw-topological-charge, rw-gpu-uncertainty] Fewer than 5 or more than 10 distinct works cited in a family subsection.
+- A limitation attributed without a citation.
+- A paragraph over 300 words.
+- [block: rw-closing] Fronts named in the closing that do not match the stated problems.
+- [block: rw-synthesis] Fewer than 7 or more than 12 works in the synthesis table, this study's row not counted, or a family with no row.
+- [block: rw-synthesis] A column not tied to a contribution or property the study declares, or one every row shares.
+- [block: rw-synthesis] A sentence as a table cell, or a symbol the table note does not decode.
+- [block: rw-synthesis] Dimensions named only in the table header and not in the body.
+- An artefact that appears before any reference to it.
+- A result of this study, or a comparison with its values.
+- A citation used as a noun phrase.
+- A citation anywhere but at the end of the sentence it supports.
+- An equation.
+- The gap of this section and the gap of the introduction disagreeing.
+- A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.

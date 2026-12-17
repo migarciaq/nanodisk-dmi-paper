@@ -25,7 +25,7 @@
       "citations": "none",
       "after": [
         {
-          "target": "introduction.intro-objectives",
+          "target": "introduction.block-4b",
           "source": {
             "file": "sections/01-title-and-keywords.md",
             "quote": "The contributions of the study, its objectives and what it measured or simulated, decide the title."
@@ -132,4 +132,4 @@ No paper of this line has been measured yet: the rules below carry the group's w
 
 | Block | Depends on |
 |---|---|
-| `title-and-keywords.title` — The contributions of the study, its objectives and what it measured or simulated, decide the title. | `introduction.intro-objectives` |
+| `title-and-keywords.title` — The contributions of the study, its objectives and what it measured or simulated, decide the title. | `introduction.block-4b` |

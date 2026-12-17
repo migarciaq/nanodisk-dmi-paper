@@ -32,7 +32,7 @@
           }
         },
         {
-          "target": "introduction.intro-objectives",
+          "target": "introduction.block-4b",
           "source": {
             "file": "sections/06-discussion.md",
             "quote": "The contributions are revisited one by one with the confirmatory result that answers each objective."
@@ -55,7 +55,7 @@
       "citations": "discovery",
       "after": [
         {
-          "target": "introduction.intro-evidence-gap",
+          "target": "introduction.block-3",
           "source": {
             "file": "sections/06-discussion.md",
             "quote": "The gap the introduction stated is the yardstick: say how far the results close it."
@@ -166,5 +166,5 @@ No paper of this line has been measured yet: the rules below carry the group's w
 
 | Block | Depends on |
 |---|---|
-| `discussion.d-key-results` — The contributions are revisited one by one with the confirmatory result that answers each objective. | `introduction.intro-objectives` |
-| `discussion.d-interpretation` — The gap the introduction stated is the yardstick: say how far the results close it. | `introduction.intro-evidence-gap` |
+| `discussion.d-key-results` — The contributions are revisited one by one with the confirmatory result that answers each objective. | `introduction.block-4b` |
+| `discussion.d-interpretation` — The gap the introduction stated is the yardstick: say how far the results close it. | `introduction.block-3` |
