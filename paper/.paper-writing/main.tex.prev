@@ -888,7 +888,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=ddb28f35844a964f94281aa69dd13c8a4551a5336620188a08daab6ba9f21178
+%% paper-writing provenance begin sha256=0c956d99a439a4bafbe5a36ebbc1e9e97d9167a5b6c9c836e817c55857ecd981
 %% {
 %%   "records": [
 %%     {
@@ -1058,13 +1058,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:40.549359+00:00"
-%%     },
-%%     {
-%%       "block": "results.r-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:41.714424+00:00"
 %%     },
 %%     {
 %%       "block": "results.r-uncertainty-budgets",
@@ -1247,6 +1240,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "eb43cb06b2165ddb5b2c83b886256bb71b4d739a5e4d238d2ba72c47deda44d6",
 %%       "generation": 34,
 %%       "written": "2026-12-17T21:07:26.626517+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
+%%       "generation": 34,
+%%       "written": "2026-12-17T21:07:27.419030+00:00"
 %%     }
 %%   ]
 %% }
