@@ -1784,6 +1784,28 @@ def _preamble_statements(preamble: str) -> list:
     return statements
 
 
+_OPTIONED_LOAD_RE = re.compile(r"^\\(?:usepackage|RequirePackage)(\[[^\]]*\])\{([^}]*)\}\s*$", re.DOTALL)
+
+
+def defer_optioned_loads(lines: list) -> tuple:
+    """`(lines, deferred package names)`: under a publisher class each package
+    the canonical preamble loads with options is loaded only if the class has
+    not loaded it already, since the class may load it with options of its own
+    (natbib, geometry, hyperref) and the second load would be an option clash."""
+    out, deferred = [], []
+    for text in lines:
+        match = _OPTIONED_LOAD_RE.match(text.strip())
+        if not match:
+            out.append(text)
+            continue
+        options = match.group(1)
+        names = [name.strip() for name in match.group(2).split(",") if name.strip()]
+        out.append("\\makeatletter\n" + "\n".join(
+            f"\\@ifpackageloaded{{{name}}}{{}}{{\\usepackage{options}{{{name}}}}}" for name in names) + "\n\\makeatother")
+        deferred.extend(names)
+    return out, sorted(set(deferred))
+
+
 def build_preamble(manuscript: Manuscript, family: str) -> tuple:
     """`(kept lines, skipped package names, dropped statements)`: the canonical
     preamble minus the class line, the packages the venue class owns or
@@ -2058,6 +2080,8 @@ APPENDIX_BLOCKS = frozenset({f"{BACK_SECTION}.bm-appendices"})
 AI_USE_BLOCK = f"{BACK_SECTION}.bm-ai-use-declaration"
 #: `build`'s own ordering token for the appendices, emitted after the references.
 APPENDICES_ITEM = "back-matter:appendices"
+#: Marks a content section with no written block: its pairs travel, its heading does not.
+RETIRED_ITEM = {"retired": True}
 _REFERENCES_LINE_RE = re.compile(
     r"^[ \t]*\\(?:bibliography\{|begin\{thebibliography\}|printbibliography\b)", re.MULTILINE
 )
@@ -2150,6 +2174,9 @@ def build(paper_dir: Path, slug: str, clock=_clock) -> dict:
                      "check them against the journal's author format before submitting")
 
     preamble_lines, skipped, dropped = build_preamble(manuscript, family)
+    deferred: list = []
+    if family == "generic" and class_name.lower() not in ("article", "report", "book"):
+        preamble_lines, deferred = defer_optioned_loads(preamble_lines)
     front_report: dict = {"family": family}
     pre_front, front = _front_matter(family, manuscript, front_report)
 
@@ -2198,6 +2225,12 @@ def build(paper_dir: Path, slug: str, clock=_clock) -> dict:
     moved = frozenset([HIGHLIGHTS_BLOCK]) if moved_highlights(family, manuscript) else frozenset()
     back_written = any(b["written"] for b in manuscript.section_blocks(BACK_SECTION) if b["id"] not in moved)
     declarations_text, appendices_text = _back_matter_parts(manuscript, moved) if back_written else ("", "")
+    # a content section whose blocks are all empty was folded into another one
+    # by the operator: it prints no heading, but its empty block pairs still
+    # travel byte for byte, so the venue file keeps every canonical block once
+    retired = [s for s in manuscript.sections
+               if s not in FRONT_SECTIONS and s != BACK_SECTION and s not in manuscript.written_sections()]
+    ordered += [(s, RETIRED_ITEM) for s in retired]
     if declarations_text:
         ordered.append(back_entry)
     ordered.append(references_entry)
@@ -2213,6 +2246,9 @@ def build(paper_dir: Path, slug: str, clock=_clock) -> dict:
             continue
         if sid == APPENDICES_ITEM:
             chunks.append(appendices_text + "\n")
+            continue
+        if section is RETIRED_ITEM:
+            chunks.append(manuscript.region(sid).decode("utf-8") + "\n")
             continue
         title = section["title"] if section else None
         heading = _retitle_heading(manuscript.headings.get(sid), title, sid)
@@ -2269,7 +2305,7 @@ def build(paper_dir: Path, slug: str, clock=_clock) -> dict:
         "sections": {"order": [s for s, _ in ordered if s not in ("references", APPENDICES_ITEM)],
                      "extra_kept": extra_kept, "missing": missing,
                      "appendices_after_references": bool(appendices_text)},
-        "preamble": {"skipped": skipped, "dropped": dropped},
+        "preamble": {"skipped": skipped, "dropped": dropped, "deferred": deferred},
         "front_matter": front_report, "bibliography_style": bst, "notes": notes,
         "figure_print": figure_print,
     }

@@ -1,8 +1,8 @@
 {
-  "approved_at": "2026-12-11T15:55:05.454489+00:00",
-  "plan_sha256": "d4991d1941b389018255282c2092ff0001f5be951c9ec67cf4ea2a77696a16ea",
+  "approved_at": "2026-12-18T20:55:01.586038+00:00",
+  "plan_sha256": "929ca05a387d33c756a869ed358f1c31cf306aa359ae9cc79e960548793431f0",
   "schema": 1,
   "slug": "scientific-reports",
-  "statement": "Sí, apruebo el plan",
+  "statement": "sí, apruebo el plan",
   "via": "cli"
 }

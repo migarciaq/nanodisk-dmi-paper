@@ -1381,168 +1381,56 @@
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "fam",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "app",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "ai",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "prob",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "nov",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "res",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "sun",
-      "from_system": "kathyat2024",
+      "from_system": "metropolis1953",
       "rel": "supports",
       "to": "concl",
-      "to_system": "kathyat2024"
+      "to_system": "metropolis1953"
     },
     {
       "from": "fam",
       "from_system": "jcgm2008",
-      "rel": "shares-family-with",
-      "to": "fam",
-      "to_system": "kathyat2024"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "fam",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "app",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "ai",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "prob",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "nov",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "res",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "lepadatu2021mc",
-      "rel": "supports",
-      "to": "concl",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "fam",
-      "from_system": "kathyat2024",
-      "rel": "shares-family-with",
-      "to": "fam",
-      "to_system": "lepadatu2021mc"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "fam",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "app",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "ai",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "prob",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "nov",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "res",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "sun",
-      "from_system": "metropolis1953",
-      "rel": "supports",
-      "to": "concl",
-      "to_system": "metropolis1953"
-    },
-    {
-      "from": "fam",
-      "from_system": "lepadatu2021mc",
       "rel": "shares-family-with",
       "to": "fam",
       "to_system": "metropolis1953"
@@ -2077,22 +1965,10 @@
       "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-finite-temperature",
-          "cite_key": "saikia2024",
-          "claim": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s02",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.134430",
             "quote": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds",
@@ -2212,22 +2088,10 @@
       "title": "Anomalous magnetoentropic response of skrymion crystals"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-finite-temperature",
-          "cite_key": "velawac2026",
-          "claim": "Classical Monte Carlo of a ferromagnetic Heisenberg model on the square lattice with DMI studies the combined effect of magnetic and electric fields on skyrmion phases.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s03",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1088/1361-648x/ae7e30",
             "quote": "Here we investigate, using classical Monte Carlo simulations, the combined effects of magnetic and electric fields on skyrmion phases",
@@ -2788,36 +2652,10 @@
       "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-confined",
-        "related-work.rw-context",
-        "related-work.rw-panorama"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-confined",
-          "cite_key": "reichhardt2022",
-          "claim": "Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-context",
-          "cite_key": "reichhardt2022",
-          "claim": "The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-panorama",
-          "cite_key": "reichhardt2022",
-          "claim": "In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s07",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-context, related-work.rw-panorama]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1103/revmodphys.94.035005",
             "quote": "This overview treats magnetic skyrmions and skyrmion assemblies",
@@ -2937,35 +2775,10 @@
       "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-confined",
-        "related-work.rw-topological-charge"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-confined",
-          "cite_key": "niu2025",
-          "claim": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-topological-charge",
-          "cite_key": "niu2025",
-          "claim": "The topological charge of skyrmionic structures has been controlled experimentally at room temperature with a DMI of alternating sign.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-topological-charge",
-          "cite_key": "niu2025",
-          "claim": "The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s08",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-topological-charge]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1038/s41467-025-58529-4",
             "quote": "Magnetic skyrmionic structures, including magnetic skyrmions and antiskyrmions, are characterized by swirling spin textures with non-trivial topologies.",
@@ -3085,22 +2898,10 @@
       "title": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-confined"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-confined",
-          "cite_key": "gruszecki2023",
-          "claim": "Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s09",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-confined]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1038/s41598-023-28271-2",
             "quote": "Texture-based magnonics focuses on the utilization of spin waves in magnetization textures to process information.",
@@ -4438,29 +4239,10 @@
       "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "introduction.block-3",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "claims": [
-        {
-          "block": "introduction.block-3",
-          "cite_key": "chen2023kernel",
-          "claim": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-gpu-uncertainty",
-          "cite_key": "chen2023kernel",
-          "claim": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s19",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-gpu-uncertainty]",
+          "detail": "The paper",
           "evidence": {
             "origin": "arxiv:2308.07487",
             "quote": "we perform the simulation on the graphics processing unit (GPU)",
@@ -4721,22 +4503,10 @@
       "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-gpu-uncertainty",
-          "cite_key": "muller2019spirit",
-          "claim": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s21",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-gpu-uncertainty]",
+          "detail": "The paper",
           "evidence": {
             "origin": "arxiv:1901.11350",
             "quote": "framework is designed for atomic scale spin simulations of magnetic systems of arbitrary geometry and magnetic structure",
@@ -4856,35 +4626,10 @@
       "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "introduction.block-3",
-        "related-work.rw-finite-temperature"
-      ],
-      "claims": [
-        {
-          "block": "introduction.block-3",
-          "cite_key": "garanin2024",
-          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-finite-temperature",
-          "cite_key": "garanin2024",
-          "claim": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-finite-temperature",
-          "cite_key": "garanin2024",
-          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s22",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-finite-temperature]",
+          "detail": "The paper",
           "evidence": {
             "origin": "arxiv:2403.00151",
             "quote": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins.",
@@ -5004,22 +4749,10 @@
       "title": "Solid-Liquid Transition in a Skyrmion Matter"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-finite-temperature",
-          "cite_key": "garanin2022",
-          "claim": "In Monte Carlo of skyrmions treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s23",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
+          "detail": "The paper",
           "evidence": {
             "origin": "arxiv:2208.06618",
             "quote": "We report Monte Carlo studies of lattices of up to",
@@ -5139,22 +4872,10 @@
       "title": "Polyhexatic and Polycrystalline States of Skyrmion Lattices"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-finite-temperature",
-          "cite_key": "okigami2025",
-          "claim": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s24",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
+          "detail": "The paper",
           "evidence": {
             "origin": "arxiv:2511.20060",
             "quote": "We study the finite-temperature stability of skyrmion crystals in frustrated magnets by analyzing the momentum-space exchange interaction of a classical Heisenberg model on a triangular lattice.",
@@ -5274,35 +4995,10 @@
       "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "introduction.block-3",
-        "related-work.rw-topological-charge"
-      ],
-      "claims": [
-        {
-          "block": "introduction.block-3",
-          "cite_key": "tang2025",
-          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-topological-charge",
-          "cite_key": "tang2025",
-          "claim": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-topological-charge",
-          "cite_key": "tang2025",
-          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s25",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-topological-charge]",
+          "detail": "The paper",
           "evidence": {
             "origin": "arxiv:2501.01051",
             "quote": "Here we investigate whether similar mechanism works in two-dimensional Heisenberg model",
@@ -5422,36 +5118,10 @@
       "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "introduction.block-3",
-        "related-work.rw-confined",
-        "related-work.rw-cubic-anisotropy"
-      ],
-      "claims": [
-        {
-          "block": "introduction.block-3",
-          "cite_key": "crisanti2023",
-          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-confined",
-          "cite_key": "crisanti2023",
-          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-cubic-anisotropy",
-          "cite_key": "crisanti2023",
-          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and stabilizes skyrmions.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s26",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-confined, related-work.rw-cubic-anisotropy]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1103/physrevresearch.5.033033",
             "quote": "Here we present a systematic study of the stability and ordering of these low-temperature magnetic states.",
@@ -5571,29 +5241,10 @@
       "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
     },
     {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-confined",
-        "related-work.rw-cubic-anisotropy"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-confined",
-          "cite_key": "leonov2026",
-          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-cubic-anisotropy",
-          "cite_key": "leonov2026",
-          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
-          "verdict": "holds"
-        }
-      ],
       "id": "s27",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-cubic-anisotropy]",
+          "detail": "The paper",
           "evidence": {
             "origin": "10.1103/645q-nz7t",
             "quote": "We revisit the phenomenological Dzyaloshinskii framework",
@@ -7466,270 +7117,6 @@
       "source_url": "https://doi.org/https://doi.org/10.59161/jcgm100-2008e",
       "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
       "year": 2008
-    },
-    {
-      "cited": true,
-      "citing_blocks": [
-        "related-work.rw-confined",
-        "results.r-reference-states"
-      ],
-      "claims": [
-        {
-          "block": "related-work.rw-confined",
-          "cite_key": "kathyat2024",
-          "claim": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets.",
-          "verdict": "holds"
-        },
-        {
-          "block": "results.r-reference-states",
-          "cite_key": "kathyat2024",
-          "claim": "Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
-          "verdict": "holds"
-        }
-      ],
-      "id": "kathyat2024",
-      "identifier": "10.1103/PhysRevB.110.144409",
-      "planets": [
-        {
-          "detail": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets [📚 Cited in: related-work.rw-confined, results.r-reference-states]",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "sun",
-          "label": "kathyat2024 (2024)",
-          "orbit": 0,
-          "provenance": "stated",
-          "slot": "sun"
-        },
-        {
-          "detail": "Cited in manuscript: related-work.rw-confined, results.r-reference-states",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "fam",
-          "label": "Manuscript Citations",
-          "orbit": 2,
-          "provenance": "grouped",
-          "slot": "family"
-        },
-        {
-          "detail": "Sections citing kathyat2024: related-work.rw-confined, results.r-reference-states",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "app",
-          "label": "Cited in: related-work.rw-confined, results.r-reference-states",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "topic_app"
-        },
-        {
-          "detail": "Cited literature: kathyat2024 (2024)",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "ai",
-          "label": "Referenced Literature",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "topic_ai"
-        },
-        {
-          "detail": "Contextual foundation for manuscript: Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "prob",
-          "label": "Theoretical Context",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "problem"
-        },
-        {
-          "detail": "Prior work cited in related-work.rw-confined, results.r-reference-states",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "nov",
-          "label": "Literature Foundation",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "novelty"
-        },
-        {
-          "detail": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets. · Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "res",
-          "label": "Claims: 2",
-          "orbit": 3,
-          "provenance": "stated",
-          "slot": "result"
-        },
-        {
-          "detail": "BibTeX key: kathyat2024 (Year: 2024)",
-          "evidence": {
-            "origin": "10.1103/PhysRevB.110.144409",
-            "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-            "retrieved": "2026-11-02"
-          },
-          "id": "concl",
-          "label": "Key: kathyat2024",
-          "orbit": 3,
-          "provenance": "stated",
-          "slot": "conclusion"
-        }
-      ],
-      "source_url": "https://doi.org/10.1103/physrevb.110.144409",
-      "title": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-      "year": 2024
-    },
-    {
-      "cited": true,
-      "citing_blocks": [
-        "introduction.block-2",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "claims": [
-        {
-          "block": "introduction.block-2",
-          "cite_key": "lepadatu2021mc",
-          "claim": "Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-gpu-uncertainty",
-          "cite_key": "lepadatu2021mc",
-          "claim": "A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
-          "verdict": "holds"
-        }
-      ],
-      "id": "lepadatu2021mc",
-      "identifier": "10.1063/5.0059745",
-      "planets": [
-        {
-          "detail": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states [📚 Cited in: introduction.block-2, related-work.rw-gpu-uncertainty]",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "sun",
-          "label": "lepadatu2021mc (2021)",
-          "orbit": 0,
-          "provenance": "stated",
-          "slot": "sun"
-        },
-        {
-          "detail": "Cited in manuscript: introduction.block-2, related-work.rw-gpu-uncertainty",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "fam",
-          "label": "Manuscript Citations",
-          "orbit": 2,
-          "provenance": "grouped",
-          "slot": "family"
-        },
-        {
-          "detail": "Sections citing lepadatu2021mc: introduction.block-2, related-work.rw-gpu-uncertainty",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "app",
-          "label": "Cited in: introduction.block-2, related-work.rw-gpu-uncertainty",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "topic_app"
-        },
-        {
-          "detail": "Cited literature: lepadatu2021mc (2021)",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "ai",
-          "label": "Referenced Literature",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "topic_ai"
-        },
-        {
-          "detail": "Contextual foundation for manuscript: Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "prob",
-          "label": "Theoretical Context",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "problem"
-        },
-        {
-          "detail": "Prior work cited in introduction.block-2, related-work.rw-gpu-uncertainty",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "nov",
-          "label": "Literature Foundation",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "novelty"
-        },
-        {
-          "detail": "Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale. · A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "res",
-          "label": "Claims: 2",
-          "orbit": 3,
-          "provenance": "stated",
-          "slot": "result"
-        },
-        {
-          "detail": "BibTeX key: lepadatu2021mc (Year: 2021)",
-          "evidence": {
-            "origin": "10.1063/5.0059745",
-            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
-            "retrieved": "2026-11-02"
-          },
-          "id": "concl",
-          "label": "Key: lepadatu2021mc",
-          "orbit": 3,
-          "provenance": "stated",
-          "slot": "conclusion"
-        }
-      ],
-      "source_url": "https://doi.org/10.1063/5.0059745",
-      "title": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states",
-      "year": 2021
     },
     {
       "cited": true,

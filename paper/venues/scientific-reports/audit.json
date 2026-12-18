@@ -1,31 +1,6 @@
 {
-  "canonical_sha256": "48594b8c68546228827384ccffc090560411c9f07ae91cb1d814102b349b629a",
+  "canonical_sha256": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
   "findings": [
-    {
-      "basis": "measured",
-      "blocks": [
-        "abstract.abs-background-objectives",
-        "abstract.abs-methods",
-        "abstract.abs-results",
-        "abstract.abs-conclusions"
-      ],
-      "id": "over-limit:abstract_words",
-      "kind": "over-limit",
-      "message": "the manuscript measures 217 for abstract_words; the venue's maximum is 200",
-      "resolved_by": "text-change",
-      "severity": "blocker",
-      "smith": {
-        "unit": "count",
-        "value": 217
-      },
-      "subject": "abstract_words",
-      "venue": {
-        "max": 200,
-        "min": null,
-        "quote": "The abstract should be no more than 200 words",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
     {
       "basis": "structure",
       "blocks": [],
@@ -647,15 +622,6 @@
         "introduction.block-4a",
         "introduction.block-4b",
         "introduction.block-5",
-        "introduction.block-6",
-        "related-work.rw-preamble",
-        "related-work.rw-panorama",
-        "related-work.rw-finite-temperature",
-        "related-work.rw-confined",
-        "related-work.rw-topological-charge",
-        "related-work.rw-gpu-uncertainty",
-        "related-work.rw-closing",
-        "related-work.rw-synthesis",
         "methods.m-design",
         "methods.m-model-definition",
         "methods.m-replicates-grid",
@@ -674,20 +640,16 @@
         "discussion.d-key-results",
         "discussion.d-interpretation",
         "discussion.d-validity-range",
-        "discussion.d-implications",
-        "limitations.lim-reported",
-        "limitations.lim-protocol-deviations",
-        "conclusions.concl-answers",
-        "conclusions.concl-future"
+        "discussion.d-implications"
       ],
       "id": "over-limit:main_text_words",
       "kind": "over-limit",
-      "message": "the manuscript measures 10679 for main_text_words; the venue's maximum is 4500",
+      "message": "the manuscript measures 6983 for main_text_words; the venue's maximum is 4500",
       "resolved_by": "text-change",
       "severity": "major",
       "smith": {
         "unit": "count",
-        "value": 10679
+        "value": 6983
       },
       "subject": "main_text_words",
       "venue": {
@@ -728,66 +690,41 @@
     {
       "basis": "structure",
       "blocks": [
-        "limitations.lim-reported",
-        "limitations.lim-protocol-deviations"
+        "methods.m-design",
+        "methods.m-model-definition",
+        "methods.m-replicates-grid",
+        "methods.m-protocol",
+        "methods.m-calibration",
+        "methods.m-observables",
+        "methods.m-analysis",
+        "methods.m-uncertainty",
+        "methods.m-reference-database"
       ],
-      "id": "extra-section:limitations",
-      "kind": "extra-section",
-      "message": "smith writes a 'limitations' section the venue's structure does not list; the build keeps it after the venue's sections",
-      "resolved_by": "operator-decision",
+      "id": "out-of-order:section-order",
+      "kind": "out-of-order",
+      "message": "the venue orders its sections differently from smith's base template; the venue build transposes them, the canonical order is untouched",
+      "resolved_by": "build",
       "severity": "minor",
       "smith": {
-        "contract": true,
-        "written": true
-      },
-      "subject": "limitations",
-      "venue": {
-        "quote": null,
-        "sections": [
-          "back-matter",
-          "conclusions",
-          "discussion",
+        "displaced": [
+          "methods"
+        ],
+        "order": [
           "introduction",
           "methods",
-          "references",
-          "results"
-        ],
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "related-work.rw-preamble",
-        "related-work.rw-panorama",
-        "related-work.rw-finite-temperature",
-        "related-work.rw-confined",
-        "related-work.rw-topological-charge",
-        "related-work.rw-gpu-uncertainty",
-        "related-work.rw-closing",
-        "related-work.rw-synthesis"
-      ],
-      "id": "extra-section:related-work",
-      "kind": "extra-section",
-      "message": "smith writes a 'related-work' section the venue's structure does not list; the build keeps it after the venue's sections",
-      "resolved_by": "operator-decision",
-      "severity": "minor",
-      "smith": {
-        "contract": false,
-        "written": true
+          "results",
+          "discussion"
+        ]
       },
-      "subject": "related-work",
+      "subject": "section-order",
       "venue": {
-        "quote": null,
-        "sections": [
-          "back-matter",
-          "conclusions",
-          "discussion",
+        "order": [
           "introduction",
-          "methods",
-          "references",
-          "results"
+          "results",
+          "discussion",
+          "methods"
         ],
+        "quote": "We don't impose word limits on the description of methods.",
         "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
       }
     },
@@ -826,15 +763,6 @@
         "introduction.block-4a",
         "introduction.block-4b",
         "introduction.block-5",
-        "introduction.block-6",
-        "related-work.rw-preamble",
-        "related-work.rw-panorama",
-        "related-work.rw-finite-temperature",
-        "related-work.rw-confined",
-        "related-work.rw-topological-charge",
-        "related-work.rw-gpu-uncertainty",
-        "related-work.rw-closing",
-        "related-work.rw-synthesis",
         "methods.m-design",
         "methods.m-model-definition",
         "methods.m-replicates-grid",
@@ -853,21 +781,17 @@
         "discussion.d-key-results",
         "discussion.d-interpretation",
         "discussion.d-validity-range",
-        "discussion.d-implications",
-        "limitations.lim-reported",
-        "limitations.lim-protocol-deviations",
-        "conclusions.concl-answers",
-        "conclusions.concl-future"
+        "discussion.d-implications"
       ],
       "id": "over-limit:main_text_words:contract",
       "kind": "over-limit",
-      "message": "smith's contract lets main_text_words reach 7730; the venue's maximum is 4500",
+      "message": "smith's contract lets main_text_words reach 6880; the venue's maximum is 4500",
       "resolved_by": "operator-decision",
       "severity": "minor",
       "smith": {
         "conflict": false,
-        "max": 7730,
-        "min": 3480
+        "max": 6880,
+        "min": 3150
       },
       "subject": "main_text_words",
       "venue": {
@@ -938,19 +862,19 @@
       }
     }
   ],
-  "generated_at": "2026-12-18T20:33:43.811149+00:00",
+  "generated_at": "2026-12-18T21:28:35.162964+00:00",
   "measurements": {
-    "abstract_words": 217,
-    "figures": 8,
+    "abstract_words": 200,
+    "figures": 5,
     "keywords": 6,
-    "main_text_words": 10679,
+    "main_text_words": 6983,
     "pages": null,
-    "references": 41,
-    "tables": 6,
+    "references": 26,
+    "tables": 3,
     "title_words": 20
   },
   "needs_plan": true,
-  "requirements_sha256": "268b30cb645a4625bfcde431c0fc1ec7abd68962ecb8fcaf97d73d43d17d7283",
+  "requirements_sha256": "db6e2f7f99e76b9d2f86bba7f0e2e9c811dd2107fd6851a70b7dc6cfe7501dc1",
   "schema": 1,
   "sections_sha256": "8ec991e381ec452dda828a0bd0110d34cc7a03d0be18dc23c5964a6d22c960ca",
   "slug": "scientific-reports",
@@ -958,12 +882,9 @@
     "bibliography_style": "unsrtnat",
     "content_sections": [
       "introduction",
-      "related-work",
       "methods",
       "results",
-      "discussion",
-      "limitations",
-      "conclusions"
+      "discussion"
     ],
     "contract_sections": [
       "title-and-keywords",
@@ -996,9 +917,9 @@
     ]
   },
   "summary": {
-    "blocker": 1,
+    "blocker": 0,
     "major": 35,
-    "minor": 8,
-    "total": 44
+    "minor": 7,
+    "total": 42
   }
 }

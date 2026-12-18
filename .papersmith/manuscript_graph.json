@@ -69,11 +69,6 @@
       "from": "sota:s01",
       "rel": "extends",
       "to": "pillar:C1"
-    },
-    {
-      "from": "sota:s25",
-      "rel": "extends",
-      "to": "pillar:C2"
     }
   ],
   "generated_from": {
@@ -81,7 +76,7 @@
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "paper/.paper-writing/evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
     "paper/couplings.json": "67c3d40fe8a2fab5e5a51e71d01898bd97fdd4c28d4e318a69bf4d7fbe75b29c",
-    "paper/main.tex": "48594b8c68546228827384ccffc090560411c9f07ae91cb1d814102b349b629a",
+    "paper/main.tex": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
     "paper/refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
@@ -324,44 +319,6 @@
     },
     {
       "cite_keys": [
-        "saikia2024"
-      ],
-      "detail": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
-      "id": "sota:s02",
-      "label": "Anomalous magnetoentropic response of skrymion crystals",
-      "paper_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "source": {
-        "locator": "systems[s02]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "velawac2026"
-      ],
-      "detail": "Classical Monte Carlo of a ferromagnetic Heisenberg model on the square lattice with DMI studies the combined effect of magnetic and electric fields on skyrmion phases.",
-      "id": "sota:s03",
-      "label": "Interplay of electric and magnetic fields in skyrmion phases of the classical Heisenberg model on a square lattice",
-      "paper_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "source": {
-        "locator": "systems[s03]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "banerjee2026"
       ],
       "detail": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
@@ -397,66 +354,6 @@
       ],
       "source": {
         "locator": "systems[s05]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "reichhardt2022"
-      ],
-      "detail": "Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.; The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.; In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete.",
-      "id": "sota:s07",
-      "label": "Statics and dynamics of skyrmions interacting with disorder and nanostructures",
-      "paper_blocks": [
-        "related-work.rw-confined",
-        "related-work.rw-context",
-        "related-work.rw-panorama"
-      ],
-      "source": {
-        "locator": "systems[s07]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "niu2025"
-      ],
-      "detail": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.; The topological charge of skyrmionic structures has been controlled experimentally at room temperature with a DMI of alternating sign.; The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
-      "id": "sota:s08",
-      "label": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems",
-      "paper_blocks": [
-        "related-work.rw-confined",
-        "related-work.rw-topological-charge"
-      ],
-      "source": {
-        "locator": "systems[s08]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "gruszecki2023"
-      ],
-      "detail": "Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy.",
-      "id": "sota:s09",
-      "label": "Influence of Dzyaloshinskii–Moriya interaction and perpendicular anisotropy on spin waves propagation in stripe domain patterns and spin spirals",
-      "paper_blocks": [
-        "related-work.rw-confined"
-      ],
-      "source": {
-        "locator": "systems[s09]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -532,26 +429,6 @@
     },
     {
       "cite_keys": [
-        "chen2023kernel"
-      ],
-      "detail": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.; GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
-      "id": "sota:s19",
-      "label": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core",
-      "paper_blocks": [
-        "introduction.block-3",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "systems[s19]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "lepadatu2021large"
       ],
       "detail": "Parallel atomistic Monte Carlo algorithms on a GPU are typically over 200 times faster than the serial ones.; The parallel algorithms were tested in large-scale systems, where finite-size effects are reduced.",
@@ -562,144 +439,6 @@
       ],
       "source": {
         "locator": "systems[s20]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "muller2019spirit"
-      ],
-      "detail": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
-      "id": "sota:s21",
-      "label": "Spirit: Multifunctional Framework for Atomistic Spin Simulations",
-      "paper_blocks": [
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "systems[s21]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "garanin2024"
-      ],
-      "detail": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
-      "id": "sota:s22",
-      "label": "Solid-Liquid Transition in a Skyrmion Matter",
-      "paper_blocks": [
-        "introduction.block-3",
-        "related-work.rw-finite-temperature"
-      ],
-      "source": {
-        "locator": "systems[s22]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "garanin2022"
-      ],
-      "detail": "In Monte Carlo of skyrmions treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state.",
-      "id": "sota:s23",
-      "label": "Polyhexatic and Polycrystalline States of Skyrmion Lattices",
-      "paper_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "source": {
-        "locator": "systems[s23]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "okigami2025"
-      ],
-      "detail": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
-      "id": "sota:s24",
-      "label": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space",
-      "paper_blocks": [
-        "related-work.rw-finite-temperature"
-      ],
-      "source": {
-        "locator": "systems[s24]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "tang2025"
-      ],
-      "detail": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.; In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.; In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
-      "id": "sota:s25",
-      "label": "Fluctuations of topological charges in two-dimensional classical Heisenberg model",
-      "paper_blocks": [
-        "introduction.block-3",
-        "related-work.rw-topological-charge"
-      ],
-      "source": {
-        "locator": "systems[s25]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "crisanti2023"
-      ],
-      "detail": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.; In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.; In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and stabilizes skyrmions.",
-      "id": "sota:s26",
-      "label": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3",
-      "paper_blocks": [
-        "introduction.block-3",
-        "related-work.rw-confined",
-        "related-work.rw-cubic-anisotropy"
-      ],
-      "source": {
-        "locator": "systems[s26]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "leonov2026"
-      ],
-      "detail": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.; Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
-      "id": "sota:s27",
-      "label": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment",
-      "paper_blocks": [
-        "related-work.rw-confined",
-        "related-work.rw-cubic-anisotropy"
-      ],
-      "source": {
-        "locator": "systems[s27]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -958,48 +697,6 @@
       ],
       "source": {
         "locator": "jcgm2008",
-        "path": "paper/refs.bib"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "kathyat2024"
-      ],
-      "detail": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets.; Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
-      "id": "sota:cite:kathyat2024",
-      "label": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
-      "outside_pool": true,
-      "paper_blocks": [
-        "related-work.rw-confined",
-        "results.r-reference-states"
-      ],
-      "source": {
-        "locator": "kathyat2024",
-        "path": "paper/refs.bib"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "lepadatu2021mc"
-      ],
-      "detail": "Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale.; A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
-      "id": "sota:cite:lepadatu2021mc",
-      "label": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states",
-      "outside_pool": true,
-      "paper_blocks": [
-        "introduction.block-2",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "lepadatu2021mc",
         "path": "paper/refs.bib"
       },
       "status": {
@@ -1383,10 +1080,10 @@
       "novelty_concept": 6,
       "pillar": 3,
       "problem": 1,
-      "sota": 41,
+      "sota": 26,
       "topic": 1
     },
-    "edges": 15,
+    "edges": 14,
     "missing": [
       "base_concept",
       "finding",
