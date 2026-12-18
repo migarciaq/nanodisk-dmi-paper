@@ -141,6 +141,207 @@
         "The pending Zenodo version-2 DOI is not rated."
       ],
       "report": "SUMMARY. The paper uses a GPU Metropolis Monte Carlo engine to cool 100 independent runs at each of 112 grid points of a five-layer DMI nanodisk (series A: field x DMI, series B: anisotropy x DMI) and classifies each of 136 chi maxima by the change of an interior Berg-Luscher charge: 123 texture rearrangements, 13 topological changes, none at the 8 resolved maxima. Secondary outcomes are the maxima temperatures Tk and the final magnetisation M0, each with a GUM budget; a reference database of earlier Fortran runs is reported as exploratory. RUBRIC measurement-science, modelling-simulation variant, gum-reporting checklist. DERIVED OVERALL: minor concerns (five criteria limited, none inadequate). RECOMMENDATION: Major revision, because the limiting items bear directly on the headline claim.\n\nRECORDS vs PAPER (matched). study/uncertainty/M0.json: 112 budgets, eff dof 99.00000-99.017, k = 1.984, U range 7.43e-6 to 0.0214, median 7.5e-4; Table 4 point B_H0.00_D0.00_K0.30: 0.99759510 +/- 1.0078e-5, u_A 5.08e-6; Series A K_DM = 1: 0.05237 +/- 0.00077 and 0.6189 +/- 0.0012 as printed. analysis/o2-tk/tk_budget.csv: 136 rows; the Table 5 row (u_A 0.0506, u_B 0.0289, u_c 0.0583, nu_eff 173.8, k 1.974, U 0.115) matches. analysis/log.jsonl: 106 entries, G-CALIBRATION (A0001-A0004, 2026-12-10 15:35) exploratory and earlier than the first O3 entry (15:47:56); O1/O2/O3 confirmatory; reference-database and model-verification exploratory, matching Section 3.4. Protocol v02 amended 2026-12-09 for the GPU engine, and the paper declares it. No number checked was found without a record. Only M0.json sits in study/uncertainty; the Tk budgets are in analysis/.\n\nMEASUREMENT-SCIENCE FINDINGS. (1) Uncertainty is repeatability only. Quote: 'No uncertainty is stated for the engine itself, so no further component enters the budget.' Table 3 shows engine-vs-Fortran differences of up to 0.01 in |M| RMS and 6.2 K in chi-peak temperature, several times the quoted U (median 7.5e-4 and 0.13 K). A GUM budget omitting a bias already measured by the authors understates U; add a component or declare the exclusion. (2) The 'calibration' is a comparison with another code with a known factor-4 error in Cv and reference noise estimated from curve residuals; the Cv-peak agreement test ('contained zero at all 108 points') has low power given the peak sits near 14.3 K at almost every point and sigma about 0.3 K. (3) chi maxima, which drive the primary outcome, have no demonstrated agreement. (4) Equilibration and schedule are untested (Limitations, second), yet the Abstract and Conclusions give a negative answer to the research question. The Abstract hedges it ('Within these bounds'), so the framing is calibrated, not over-hedged, but the evidential gap is large. (5) 128 of 136 U values are lower bounds; the only resolved maxima are 8, all at K_DM = 0 or two special points.\n\nCOHERENCE. Contributions in the Introduction match Methods and Results, and all numbers traced are in records. Three weaknesses: Results opens with exploratory reference-database textures and Table 3 before the confirmatory outcome; the first contribution claim 'within days where the earlier CPU Fortran code needed months' has no timing record cited except '50.7 h' of computation (Methods) and no Fortran timing in any record I opened; and Related Work repeats the sentence 'none of these studies resolved ...' at the end of every subsection (serves no stated contribution beyond the table).\n\nADVERSARIAL CITATION CHECKS. Not verified as hallucinated: [6], [15], [20], [24], [26] resolve to sota-pool/candidates.json DOIs; [40] resolves to guidance/methods/aickin-1996. Metadata mismatches to fix: [2] (2020 roadmap, year 2019), [5] (RMP volume 96 is 2024, year 2023), [6] (year 2022, DOI 2023), [7] (IEEE INTERMAG venue with a JMMM DOI, year 2022), [20] (year 2023, DOI 2024), [22] (GUM without JCGM number), [8] and [37] (no venue). 'Holm's step-down procedure [40]' cites a secondary source. No hidden instructions to a reviewer were found in the text. AI use is disclosed in the back matter.\n\nPAPER FORMAT (noted, not rated). The compiled PDF is the version read; author names and funding appear in the back matter although the target venue is Scientific Reports; word and page limits set aside by the operator.\n\nQUESTIONS FOR THE OPERATOR. (a) Can a run with 2x and 4x sweeps per temperature be done on the 13 topological points and the 8 resolved maxima, to test whether Delta Q is stable to equilibration? (b) Is there a second reference (analytical limit, small-lattice exact result, or independent code) for chi-peak positions, so that the 6.2 K differences can be assigned either to the reference or to the engine? (c) Will engine-vs-Fortran bias enter the M0 and Tk budgets, and if not, which sentence of the Methods states the exclusion? (d) Where are the Fortran and GPU wall-clock records behind 'months' and 'days'? (e) Which licence covers data, code and the engine source in the v2 deposit?"
+    },
+    {
+      "round": 2,
+      "date": "2026-12-18",
+      "rubric": "measurement-science",
+      "recommendation": "Major revision",
+      "design_validity": {
+        "rating": "limited",
+        "justification": "The prespecified design can test whether the run-mean interior charge changes across each chi maximum for this one disk: 'At each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all.' It still has no convergence test in the schedule: 'No study of the number of sweeps per temperature or of the temperature step was run'. A new problem concerns the measurand. analysis/o1-o2/o1_delta_q.csv gives the run-mean interior Q at the headline maximum (H_ex = 0.40, K_DM = 1, T_k = 14.0 K) as -10.42 at 13.5 K and -9.08 at 14.5 K. Eight of the 13 'topological changes' lie between 13.1 and 14.4 K. The paper never reports these Q levels or the curve <Q>(T). A Delta Q of about -1.3 over 1 K may therefore be the temperature slope of a non-integer, thermally averaged lattice charge, not a topological event. The |Delta Q| < 0.5 cut is given without a reason that relates it to that slope."
+      },
+      "calibration_traceability": {
+        "rating": "limited",
+        "justification": "Nothing has changed since round 1. study/instruments.json still records 'calibration_certificate': 'analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)', which is a comparison with another code. The paper says so: 'No analytical solution or benchmark case was reproduced.' Yet it still calls the comparison 'These calibration analyses'. The 0.1 K 'resolution of the temperature axis' is the cooling grid step. A new finding concerns the reference itself. The paper says the schedule 'matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001'. That holds only in part: Supplementary Table S1 lists most series-B reference points with K_DM >= 0.20 at '12000 & 6001--12000', and the protocol records 'Slice B: ... 12,000 sweeps averaged from sweep 6001 (89 points)'. At those points the reference was not run on the same schedule as the engine."
+      },
+      "uncertainty": {
+        "rating": "limited",
+        "justification": "The budgets reproduce the records. study/uncertainty/M0.json gives 0.66646 with U = 0.00582 (k = 1.9842) for the reported '0.666 +/- 0.006', and 0.05237 with U = 0.00077 for '0.05237 +/- 0.00077'. The gaps from round 1 remain. Only repeatability enters the budget: 'No uncertainty is stated for the engine itself, so no further component enters the budget.' Against that, Table 3 shows an M RMS difference of up to 0.01 and chi-peak differences of up to 6.2 K. For 128 of 136 maxima, U is 'a lower bound'. The primary outcome has no budget: 'The primary outcome has none'. Serial correlation is ignored: 'Both evaluations treat the temperatures of a curve as independent'. The type B term (3.5e-8 against a type A term of 5.1e-6) has no effect on the result."
+      },
+      "reproducibility": {
+        "rating": "limited",
+        "justification": "The analysis record is strong: 106 log entries carrying checksums, the seed 20261210, B = 10,000, and 'Python 3.12.16 with NumPy 2.5.4'. Gaps remain. The availability statements ('available at https://doi.org/10.5281/zenodo.25098904 (Zenodo record, published and open...)') name no licence. The engine is identified only as 'spin-colour-kernel 1.5.1', while the protocol cites a repository and commit 2b841b5 that the paper does not. The smoothing ('Curves are means over the runs of each point, smoothed.') and the peak-finding rule are not specified. The Ashman rule is said to be 'a threshold calibrated by simulation' without saying which simulation."
+      },
+      "agreement": {
+        "rating": "limited",
+        "justification": "Table 3 supports M ('0.06 of points beyond k = 2 (median)') and the Cv peak ('108 of 108'). The paper reports no agreement for the observable the primary outcome depends on: 'T of chi peak ... not assessable (no reference uncertainty) ... 6.2'. analysis/g-calibration/compare_fortran.txt names the eight points above 2 K, among them B_H0.00_D0.45_K0.10 (engine 12.6 K, Fortran 6.4 K), B_H0.00_D0.45_K0.15 (5.9 K against 12.1 K) and B_H0.00_D0.33_K0.05 (11.4 K against 6.5 K). The signs differ, which looks like a swap between a high- and a low-temperature maximum rather than a shift. All eight are reference points that Table S1 lists at 12,000 steps, where the schedules differ. The paper explains neither fact."
+      },
+      "overall_rating": "minor concerns",
+      "checklist": "gum-reporting",
+      "checklist_gaps": [
+        {
+          "item": "1",
+          "gap": "Still open. GUM [22] is cited without its JCGM 100:2008 number. JCGM 101 is not cited, although propagation is by bootstrap. Holm is cited through [40] (Aickin and Gensler 1996) instead of Holm (1979). The Berg-Luscher charge, named in Sections 1 and 3.3, has no citation. Fix in Sections 3.3-3.5 and the reference list."
+        },
+        {
+          "item": "2",
+          "gap": "Still open. The paper does not state how the primary outcome and its interval are computed as a result with an uncertainty ('no GUM budget was computed for it'), how the chi curve and its maxima are computed (the scale factor and the peak-finding rule), or the smoothing of Figs. 3-4. Add these to Sections 3.3-3.5."
+        },
+        {
+          "item": "3",
+          "gap": "Still open. The components are repeatability and resolution only. Engine-vs-reference bias, equilibration and schedule, update order and the chi scale factor are neither included nor bounded ('No uncertainty is stated for the engine itself'). Add these components to Section 3.5, or bound them there from Table 3."
+        },
+        {
+          "item": "4",
+          "gap": "Still open. Peak detection, curve smoothing, the construction of the run-mean chi and the selection of the interior zone (R-3 and 17 lattice units) cannot be repeated from the text. Give the algorithm, or the deposited script name and version."
+        },
+        {
+          "item": "5",
+          "gap": "Still open. The paper gives no source or reason for kB = 0.086173404 meV/K (CODATA 2018 gives 0.08617333 meV/K), the chi scale constant, the 'about four times' Fortran Cv factor, |Delta Q| < 0.5, the +/-0.5 K window, Ashman > 4 with 5 %, or R-3 and 17 lattice units."
+        },
+        {
+          "item": "6",
+          "gap": "Still open. T_k is the peak of a chi in arbitrary units, and 'maximum' (its prominence and window) is not defined. M0 depends on the cooling schedule (3,380 sweeps, last 1,690, 0.1 K steps). The protocol states that 'Low-temperature states are those selected by the cooling protocol, not equilibrium ground states'; state this condition in the definition of M0."
+        },
+        {
+          "item": "7",
+          "gap": "Still open. Several reported values carry no uncertainty: 'at most 0.071 at every point with K_DM >= 0.33', the Table 3 medians and maxima, the branch statistics of Fig. 8 and the convergence counts. Label each one as descriptive where it is stated, or add its uncertainty."
+        },
+        {
+          "item": "8",
+          "gap": "Still open. No relative uncertainty is given where M0 is small (about 0.01-0.07 for K_DM >= 0.33). Add a relative U column to the supplement."
+        },
+        {
+          "item": "11",
+          "gap": "The caption of Table 6 states 'U is the GUM expanded uncertainty at the 95 % level (k = 1.98)' for T_k values, but Table 5 uses k = 1.97, and the text gives k for the 136 maxima as ranging 'from 1.964 to 1.983'. State the k of each row, or the range."
+        },
+        {
+          "item": "12",
+          "gap": "Still open. The 95 % level rests on a Student t factor, but for 128 maxima the type A term is 'conditional on detection', so the level is not demonstrated. Give a coverage check, for example from the 25- and 50-run subsets, or state where U is quoted that the level is not established."
+        },
+        {
+          "item": "13",
+          "gap": "Still open. M0, chi(T), T_k and Q come from the same 100 runs per point, and no covariance is reported. State the covariance, or argue that it does not affect the claims."
+        },
+        {
+          "item": "14",
+          "gap": "Mostly consistent. Exceptions: '0.666 +/- 0.006' should read 0.6665 +/- 0.0058 to give U to two digits, and in 'median of 0.001' the RMS difference has a single digit."
+        },
+        {
+          "item": "15",
+          "gap": "Still open. Only one budget per quantity is shown (Tables 4-5). The 112 M0 budgets and 136 T_k budgets are not in the supplement, and the T_k budgets are in analysis/o2-tk/tk_budget.csv, not in study/uncertainty/. Put both sets in the supplement and cite their files."
+        },
+        {
+          "item": "16",
+          "gap": "Still open. The paper does not examine the correlation within one cooling run for T_k and Q; it is acknowledged only for the calibration curves ('treat the temperatures of a curve as independent'). State how this correlation enters the T_k budget."
+        },
+        {
+          "item": "17",
+          "gap": "The type A term of T_k, a bootstrap standard deviation, is given 'n - 1 = 99 degrees of freedom' without derivation. Justify this value, or use a bootstrap coverage interval instead."
+        },
+        {
+          "item": "18",
+          "gap": "Still open. The paper writes no measurement model for Delta Q. The program that computes the observables is cited only as 'spin-colour-kernel 1.5.1'. Cite its repository and commit 2b841b5, as the protocol does."
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "item": "Add an engine-bias component to the uncertainty of M0 and Tk, or state its exclusion and bound it from Table 3. Quote to correct: 'No uncertainty is stated for the engine itself, so no further component enters the budget.' Table 3 shows RMS M differences up to 0.01 against a median U of 7.5e-4, and chi-peak differences up to 6.2 K against a median U of 0.13 K.",
+          "verdict": "not resolved",
+          "evidence": "Section 3.5 still reads: 'No uncertainty is stated for the engine itself, so no further component enters the budget.' No engine-bias component or bound has been added. The M0 U range is unchanged: 'ranged from 7.4 x 10^-6 to 0.021, with a median of 7.5 x 10^-4'. paper/main.tex last changed in commit a2bd586 (2026-12-17), before round 1 (122b482, 2026-12-18)."
+        },
+        {
+          "rank": 2,
+          "item": "Run a convergence study in sweeps per temperature and in the cooling step (at least on the resolved and the 13 topological points), or downgrade the headline. The Abstract's 'a susceptibility maximum alone does not mark a topological transition in this disk' sits beside 'incomplete equilibration is not excluded'. Without it the 123 'texture rearrangements' may be frozen charge.",
+          "verdict": "not resolved",
+          "evidence": "No convergence study in the schedule has been added: 'Convergence was examined in the number of runs only, not in the number of sweeps per temperature.' The headline is unchanged: 'incomplete equilibration is not excluded. Within these bounds, a susceptibility maximum alone does not mark a topological transition in this disk.'"
+        },
+        {
+          "rank": 3,
+          "item": "Close the chi agreement gap that the primary outcome depends on. Quote: 'for the peak temperatures of chi(T) no such agreement was shown.' Give the chi-peak differences with a reference uncertainty (for example from a second engine-vs-engine replicate set or an analytical or benchmark case), and add a benchmark whose answer is known, since 'No analytical solution or benchmark case was reproduced.'",
+          "verdict": "not resolved",
+          "evidence": "Discussion: 'for the peak temperatures of chi(T) no such agreement was shown.' Table 3 still reads 'not assessable (no reference uncertainty)' with a maximum of 6.2 K. Methods: 'No analytical solution or benchmark case was reproduced.'"
+        },
+        {
+          "rank": 4,
+          "item": "Make the calibration record honest in instruments.json and the paper. 'Calibration certificate: analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)' is a code-to-code comparison. Rename it a comparison with a reference code, drop 'calibration' wording that implies traceability, and treat the 0.1 K 'resolution' of sck151-T as a grid step, with its rectangular term justified as discretisation.",
+          "verdict": "not resolved",
+          "evidence": "study/instruments.json still records 'calibration_certificate': 'analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)', and git shows no change to study/ after 122b482. The paper still writes 'These calibration analyses are exploratory, because the calibration is not an outcome of the protocol' and 'the 0.1 K resolution of the temperature axis'."
+        },
+        {
+          "rank": 5,
+          "item": "Specify the computation of chi and its maxima: the smoothing in Figs. 3-4, the peak-detection rule, the scale factor, and the source of the thresholds (R-3, 17 lattice units, |Delta Q| < 0.5, +/-0.5 K, Ashman > 4 and 5 %). Give a coverage check of the 95 % interval for Tk, since 128 of 136 U values are 'a lower bound'.",
+          "verdict": "not resolved",
+          "evidence": "The peak rule is still only 'The maxima are the peaks of the run-mean chi(T)'. Figs. 3-4 still say only 'smoothed'. The Ashman rule is still 'a threshold calibrated by simulation'. No coverage check has been added: 'so their expanded uncertainty is a lower bound.'"
+        },
+        {
+          "rank": 6,
+          "item": "Restructure Results so the confirmatory outcomes (Delta Q, maxima, M0 with budgets) come first and the exploratory reference-database textures follow. Currently 'The results of this block come from the reference database ... and are exploratory' opens the section, and the primary result starts at about the 25th paragraph. Replace the table-style Table 3 and the two budget tables by a figure of agreement (difference with band against T or K_DM) and put the full budgets in the supplement.",
+          "verdict": "not resolved",
+          "evidence": "Results still open with 'The results of this block come from the reference database ... and are exploratory', and the confirmatory part starts only after the convergence paragraph ('We report the outcomes of the protocol in its order'). Tables 3, 4 and 5 are still tables, and no agreement figure has been added."
+        },
+        {
+          "rank": 7,
+          "item": "Complete reproducibility: state licences for data and code in the availability statements, confirm that the spin-colour-kernel source and its RNG seeding are in the deposit, move the Tk budgets into the GUM store or cite their file, and (after the pending v2 deposit) update the DOI. Fix reference metadata that does not match, for example [2] year 2019 with a 2020 roadmap title, [5] volume 96 DOI with year 2023, [6] year 2022 with a 2023 DOI, [7] a 2023 IEEE venue with a JMMM DOI, and cite Holm (1979) directly.",
+          "verdict": "not resolved",
+          "evidence": "The availability statements still give no licence: 'available at https://doi.org/10.5281/zenodo.25098904 (Zenodo record, published and open; checked 2026-12-11)'. The reference metadata is unchanged: [2] 'The 2020 skyrmionics roadmap ... 2019', [5] '2023. doi: 10.1103/RevModPhys.96.015005', [6] '2022. doi: 10.1016/j.jmmm.2023.170819', [7] 'INTERMAG Short Papers), 2022. doi: 10.1016/j.jmmm.2021.168594'. Holm is still cited only through [40]."
+        }
+      ],
+      "revisions": [
+        {
+          "rank": 1,
+          "text": "Run a convergence study in sweeps per temperature and in the cooling step, at least at the 8 resolved maxima and the 13 topological changes, or weaken the headline. As written, 'a susceptibility maximum alone does not mark a topological transition in this disk' cannot be separated from a charge frozen by 'incomplete equilibration', which 'is not excluded'.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 2,
+          "text": "Report the run-mean interior charge <Q>(T) and its level at each maximum, and show that Delta Q measures a topological event rather than the thermal slope of a non-integer lattice charge. At H_ex = 0.40, K_DM = 1, o1_delta_q.csv gives Q = -10.42 at 13.5 K and -9.08 at 14.5 K, and 8 of the 13 topological changes lie at 13.1-14.4 K. Give the reason for the |Delta Q| < 0.5 cut, for example by comparing it with dQ/dT away from any maximum.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 3,
+          "text": "Close the chi agreement gap that the primary outcome depends on. The eight points with a chi-peak difference above 2 K (compare_fortran.txt) all sit at reference points that Table S1 lists at 12,000 steps, where the engine schedule is not matched, and their signs suggest a swap between two maxima. Either compare at schedule-matched points or rerun those eight with the 12,000-step equivalent. Report the differences with an uncertainty, and add one benchmark with a known answer, since 'No analytical solution or benchmark case was reproduced.' Correct the sentence 'this matches the Fortran schedule of 10,000 steps' to say which points it covers.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 4,
+          "text": "Add an engine-bias component to the M0 and T_k budgets, or state that it is excluded and bound its size from Table 3. The sentence to correct is 'No uncertainty is stated for the engine itself, so no further component enters the budget.' Against median U values of 7.5e-4 and 0.13 K, Table 3 shows RMS M differences of up to 0.01 and chi-peak differences of up to 6.2 K.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 5,
+          "text": "Specify how chi and its maxima are computed: the smoothing of Figs. 3-4, the peak-detection rule and the scale constant. Give the source of R-3, 17 lattice units, |Delta Q| < 0.5, +/-0.5 K, Ashman > 4 and the 5 % rule, and of kB. Add a coverage check of the 95 % T_k interval, since 128 of 136 U values are 'a lower bound', and justify the 99 degrees of freedom given to the bootstrap term.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 6,
+          "text": "Bring the claims of the Introduction into line with what was measured. Contribution 1 says the engine 'resolves the uncertainty quantification of Monte Carlo estimates', and the claim that the CPU code 'needed months' has no timing record in study/, analysis/ or implementations/. Contribution 4 says 'every reported value carries its expanded uncertainty or bootstrap interval', which the Results contradict ('No result of the database carries an uncertainty budget'). Write 'classified as texture rearrangements' instead of '123 were texture rearrangements'. Cite Berg and Luscher, and the engine repository and commit, stating who developed the engine.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 7,
+          "text": "Describe the calibration record accurately in instruments.json and in the paper. Call 'analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)' a comparison with a reference code, not a calibration certificate, and treat the 0.1 K 'resolution' as a grid step whose rectangular term is justified as discretisation.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 8,
+          "text": "Reorder the Results so that the confirmatory outcomes (Delta Q, the maxima, M0) come first and the exploratory reference database follows. Remove the internal wording 'The results of this block' and the dangling 'this subsection', since Results has no subsections. Replace Table 3 with a figure of the engine-reference differences against K_DM with their bands, and move the full budgets to the supplement.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 9,
+          "text": "Complete the reproducibility record: give the licences for data and code, confirm that the engine source and its seeding of the random-number streams are deposited, move the T_k budgets into the GUM store or cite their file, and update the DOI after the v2 deposit. Correct the reference metadata of [2], [5], [6], [7], [20] (2023 against a 2024 DOI) and [27] (2022 against PRB 107), and cite Holm (1979) directly.",
+          "status": "pending",
+          "note": ""
+        }
+      ],
+      "excluded": [
+        "The ingested reference texts are not on disk: guidance/ holds only data-paper/, and the evidence records point to missing files such as 'guidance/results/wan2025/wan2025.md'. Citations were therefore checked against the abstracts in sota-pool/candidates.json and against the verbatim quotes stored in paper/.paper-writing/evidence, not against the full texts.",
+        "The numbers in the 100-run CSV files and the bootstrap resamples were not recomputed. Only the M0 values (four points against study/uncertainty/M0.json) and the O1 counts and extremes (against analysis/o1-o2/o1_delta_q.csv) were matched.",
+        "The supplementary figure S1 and the textures of the reference database were not judged image by image.",
+        "The figure redraw in commit dfd5e48 (before round 1) was not compared pixel by pixel."
+      ],
+      "report": "ROUND 2, measurement-science rubric (lab-simulation, modelling-simulation variant). Read: paper/main.pdf (pdftotext, 31 pages, compiled 2026-12-18 08:22 from the unchanged main.tex), paper/main.tex section list, paper/supplementary/supplementary.tex, the locked protocol v02, study/instruments.json, study/uncertainty/M0.json, analysis/o1-o2/o1_delta_q.csv, analysis/o2-tk/tk_budget.csv, analysis/g-calibration/compare_fortran.txt, sota-pool/candidates.json, the evidence records and round 1 in .papersmith/paper_review.json. git log -3 -- paper/main.tex shows a2bd586 (2026-12-17) as the last change, before round 1 (122b482, 2026-12-18). Since then only d1f2e15 (which tracks the PDF and the protocol files) has touched paper/, and study/ is unchanged. All seven revisions of round 1 are therefore unresolved.\n\nSUMMARY. The paper simulates a classical Heisenberg nanodisk (6,525 sites, five layers, open boundaries) with DMI, interior cubic anisotropy and an axial field. A GPU Metropolis engine cools 100 independent runs from 20 K to 0.1 K at each of 112 grid points on two lines of parameter space. A rule fixed in advance classifies each maximum of chi(T) as a texture rearrangement or a topological change, from the bootstrap interval of the change of the run-mean interior Berg-Luscher charge over +/-0.5 K. Of 136 maxima, 123 are classified as rearrangements and 13 as topological changes; none of the 13 lies at one of the 8 resolved maxima. M0 and T_k carry GUM budgets. The engine is compared with an earlier Fortran code.\n\nCRITERIA. All five are limited (overall: minor concerns), as in round 1. The justifications quote the paper and the records. Two findings are new in this round. (a) The schedule-matching claim covers only part of the reference: Table S1 lists most series-B points at '12000 & 6001--12000', and all eight chi-peak differences above 2 K occur at such points. (b) The headline topological changes occur at large absolute Q levels near the ordering region (Q = -10.42 at 13.5 K and -9.08 at 14.5 K at H_ex = 0.40, K_DM = 1), so Delta Q over 1 K may measure the thermal slope of a non-integer charge.\n\nPERTINENCE. The motivation is stated: 'it is unknown whether a maximum of the susceptibility during cooling marks a change of topology' (Abstract), and 'a maximum of the susceptibility does not by itself establish a phase transition' (Introduction). The question matters to finite-temperature studies of confined chiral magnets that read phase boundaries from chi maxima, and the Discussion states what follows from the answer: 'a study that uses the maxima of chi(T) as phase boundaries in a confined nanodisk should test the charge across them.'\n\nNOVELTY (pool of 28 candidates plus the cited works; ingested full texts not on disk).\nC1, the GPU engine: the closest work is pool #19 (Lepadatu et al. 2021): 'the parallel Monte Carlo algorithms are typically over 200 times faster'. Pool #20 (Spirit) 'offers performant CPU and GPU parallelizations'. A GPU checkerboard Metropolis engine is therefore not new. Its use here is the means of the study, and the engine itself is an external release that the paper does not cite.\nC2, the interior charge: the closest is pool #24 (Tang and Shi 2025), the 'fluctuation of skyrmion number inside a loop', a charge counted inside a region. Pool #4 (Bottcher et al. 2018) 'evaluate[s] the critical temperatures using the topological susceptibility'. Restricting the charge to sites at least 3 lattice units from the edge of an open-boundary disk is novel as far as the pool reaches, but the Berg-Luscher method has no citation.\nC3, the prespecified classification of chi maxima by Delta Q: the closest is pool #4, which identifies an 'intermediate region with finite topological charge' between phases. Reference [30] (Wan et al. 2025) maps 'multistability regions' and 'discontinuous transitions' in nanodots, which bears on the M0 branches of Fig. 8, yet the paper cites [30] only for clusters of skyrmions. A rule, fixed in a protocol, that tests the charge across every chi maximum of a confined disk is novel as far as the pool reaches. The pool covers bulk and thin-film Monte Carlo, confined nanodots, GPU codes and the topological charge; it holds no work on uncertainty analysis of spin Monte Carlo.\nC4, GUM with bootstrap: the methods are standard ([21], [22]). The new part is their application to per-point replicates, which is a reporting practice rather than a new method.\nIn Table 1, [6] is marked '.' for the temperature sweep, while its abstract says 'the skyrmion phase extends to the low-temperature region'. Check that mark.\n\nCOHERENCE. (1) Contribution 4 claims 'every reported value carries its expanded uncertainty or bootstrap interval', but the Results state 'No result of the database carries an uncertainty budget', and the Table 3, Fig. 8 and convergence statistics are 'descriptive, with no uncertainty budget'. (2) Contribution 1 claims the engine 'resolves the uncertainty quantification of Monte Carlo estimates'; a faster engine provides replicates but quantifies nothing. 'The earlier CPU Fortran code needed months' has no timing record (grep over study/, analysis/, implementations/ and kaggle-inbox/), and '50.7 h of computation' is found only in the draft JSON. (3) Section 3.2 says 'this matches the Fortran schedule of 10,000 steps', which Table S1 contradicts at most series-B points with K_DM >= 0.20. (4) Results says 'All values in this subsection', but Results has no subsections, and 'The results of this block' exposes internal wording. (5) Contribution 4 attributes type B to 'the engine resolution', but for T_k the type B term is the 0.1 K grid step.\n\nADJUSTED NOVELTY CONCORDANCE. The title is neutral ('Topological charge across susceptibility maxima ...') and claims no advantage. The abstract leads with what the confirmatory analysis supports and bounds it ('one disk size and a single cooling schedule, so incomplete equilibration is not excluded'). Three statements go further than the evidence. (i) 'Of 136 susceptibility maxima ... 123 were texture rearrangements': the rule labels a maximum a rearrangement when it fails to detect a change in 1 K, so 'were classified as' is the claim the evidence supports. (ii) 'a susceptibility maximum alone does not mark a topological transition in this disk': this generalises from 128 unresolved maxima, an untested schedule, and a chi whose peaks disagree with the reference by up to 6.2 K. (iii) The Introduction's 'resolves' phrasing for C1 and C4 (see COHERENCE). Methods, Discussion, Limitations and Conclusions keep the calibrated framing ('the answer is mostly negative', 'closes the gap only in part'). The study protocol lists no hypotheses beyond the research question, and the confirmatory outcomes O1-O3 match the analysis log (O1 6, O2 4, O3 10 confirmatory entries).\n\nOVER-HEDGED. The equilibration caveat appears in the Abstract, Discussion, Limitations and Conclusions, and the list of departures from the Fortran code is repeated between Section 3.2 and Limitations. One statement in Limitations, and a reference to it elsewhere, would do. The confirmatory M0 result is clear and could open the Results.\n\nADVERSARIAL CITATION AND HALLUCINATION CHECKS. Eight cited claims were matched against pool abstracts: [12] 'Metropolis algorithm, combined with single histogram reweighting', [14] 'topological susceptibility', [18] 'proportional to the perimeter', [20] 'up to 25-fold', [37] 'over 200 times faster', [32] 'Q is conserved ... hard to alter', [24] 'double-peaked specific heat', [4] 'magnetic tunnel junction'; all hold. The evidence records for [30] hold verbatim, but [30] is cited for a statement it attributes to its own ref. 21, which makes it a secondary source. HALLUCINATION-class: 'the earlier CPU Fortran code needed months' - no record holds a CPU timing, and the protocol states it only as motivation. HALLUCINATION-class (metadata): [5] year 2023 with DOI RevModPhys.96 (2024); [7] '2023 IEEE ... INTERMAG' venue with JMMM DOI 2021.168594 and year 2022; [2] title '2020 ... roadmap' with year 2019; [6] year 2022 with 2023 DOI; [20] 2023 with jocs.2024 DOI; [27] 2022 with PRB 107. The abstract and table numbers checked against records all match: 136/13/8, -1.34 (-1.67, -0.99), +0.56 (0.21, 0.91), texture median 0.068 and max 0.46, M0 0.666/0.00582, 0.05237/0.00077, 0.6189/0.0012. No hidden instructions to reviewers were found.\n\nGUM-REPORTING CHECKLIST. checklist_cli reports 18 items needing judgement and 0 satisfied. Gaps are listed by item number in checklist_gaps (1-8, 11-18). Items 9 and 10 are adequately reported.\n\nQUESTIONS FOR THE OPERATOR. (1) What is <Q>(T) at the 13 topological changes away from the maximum: is Delta Q larger than the change of Q over any 1 K at the same point? If not, the classification measures the slope of Q, and the score of design validity goes down. (2) At the eight chi-peak outliers, does each code show both maxima and choose a different one as the largest? If so, agreement improves once the maxima are compared one by one. (3) Can a 2x-sweep rerun at the 13 topological and 8 resolved points be afforded (about 19 GPU-hours, scaled from the stated 50.7 h for 112 points)? A stable classification would move design validity towards adequate. (4) Who developed and maintains spin-colour-kernel, and is its source in the Zenodo deposit?"
     }
   ]
 }
