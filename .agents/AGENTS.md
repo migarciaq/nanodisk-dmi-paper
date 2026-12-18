@@ -1,6 +1,6 @@
 # Computational Study of Magnetic Phase Transitions in Nanodisk with Dzyaloshinskii-Moriya Interaction — Antigravity Rules
 
-Generated from `.claude/` by `papersmith` 0.91.1.
+Generated from `.claude/` by `papersmith` 0.92.0.
 
 - Treat `papersmith.yaml` as the workspace configuration.
 - Treat `.claude/agents/` as the canonical agent definition tree. Antigravity
