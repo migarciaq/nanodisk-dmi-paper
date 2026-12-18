@@ -16,6 +16,14 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
   - Related coherence items from round 5: M0 refers to the protocol's cooling; M0 in the Discussion's engine summary; "Four families" against "three problems"; the uncited confined-element sentence; Fig. 1a in the Supplementary Note; NumPy aligned with env/cpu.conda-lock.yml (2.5.5).
   - Out of scope: reference volume and pages (smith metadata has no such fields), new citations (not ingested), licences, authors, papersmith version.
 
+- S6. Resolve what is pending after round 6 that text can fix. The user's request: "piedes resolver lo pendiente?"
+  - introduction.block-3: mohylna2023 worded to its own model; efron1979 cited at the end of its sentence.
+  - The abstract at most 200 words in the rendered count.
+  - The Discussion's nanodots2024 sentence narrowed to what its abstract states.
+  - Blocked, not in scope:
+    - The energy-slope definition: compare_fortran.py is not in any reachable repository.
+    - Reference volume and pages: `bib build` refuses un-ingested references and guidance/ is empty.
+
 ## Tasks
 - [x] T1 S1. Affinity and viability: done by venue-adapter (verdict: viable after the round-4 data items). Route: delegated.
 - [x] T2 S3. Store the revised requirements, re-run diff and store the plan; operator approval. Route: inline.
@@ -27,6 +35,7 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
 - [x] T7 S5. smith 0.92.6: Springer Nature front matter. Route: inline (smith repo).
 - [x] T8 S5. Block corrections, Results and back-matter headings, supplement. Route: delegated writer (parallel with T7, disjoint repos).
 - [x] T9 S5. Contract recheck of changed blocks, verify, venue build and compile, judge round 6, style audit. Route: inline plus auditor agents.
+- [x] T10 S6. Three text fixes, recheck, build, compile. Route: inline.
 
 ## Log
 - L1 (2026-12-18), the user: "luego mira la afinidad del paper para la revista scientific reports y si lo ces viable para dicha revista, descarta la plantilla y ajusta el paper a ese formato"
@@ -62,3 +71,11 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
   - Style 0.050 (clear), flow 0.402 (uneven).
   - Venue PDF 21 pages, canonical 21 pages, supplement 10, all 0 errors. verify exits 0.
   - Still owed: energy-slope definition (operator question), abstract at 203 words by whitespace count, nanodots2024 in the Discussion cited for size, reference locators (smith metadata), licences, Delta Q analysis, known-value case, convergence.
+- L11 (2026-12-18), the user: "piedes resolver lo pendiente?"
+- L12: T10 done.
+  - introduction.block-3 is now judged: mohylna2023 is named with its own model, and efron1979 and jcgm2008 each end their own sentence.
+  - The abstract renders at 197 words.
+  - abs-background-objectives fired once on "as a phase transition requires" (a claim the body does not make); one correction, then judged.
+  - The Discussion now cites nanodots2024 for the surface effect of small nanodots.
+  - All 38 blocks judged; verify 0; venue PDF and canonical PDF 21 pages each, 0 errors, 0 overfull. Style 0.050, flow 0.402.
+  - Blocked: the energy-slope definition (María; compare_fortran.py) and the reference locators (`bib build` needs the ingested PDFs).

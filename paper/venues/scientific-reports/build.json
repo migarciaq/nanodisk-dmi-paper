@@ -6,11 +6,11 @@
       "id": "title-and-keywords.title"
     },
     {
-      "digest": "b3ad41dd8dc7bb18bf5427d6f535b076fba4bc2ae8aa5a5dab30b20b79b45bd1",
+      "digest": "83027e731fb84e329cbb1ab0fd36d8c6a476cd46cab873f906aa955ca6ab3330",
       "id": "abstract.abs-background-objectives"
     },
     {
-      "digest": "2689c6842e89963e4ca1de8eb73aaabd5244e0ffe27958d5fecbb02f2d2ccd83",
+      "digest": "c6305065cc1c43328ca19e3ad7cafa70de2a98b1aaac4cf33dd869617801b7f8",
       "id": "abstract.abs-methods"
     },
     {
@@ -18,7 +18,7 @@
       "id": "abstract.abs-results"
     },
     {
-      "digest": "1be828b033985e98ea8fc9729e35f6b0ef4671f25dd3504eb6c30de86861f288",
+      "digest": "c00803cf1fca5a383ef85ef2eec84915c0f0640eaed296063aa1452ba6a53cdc",
       "id": "abstract.abs-conclusions"
     },
     {
@@ -34,7 +34,7 @@
       "id": "introduction.block-2"
     },
     {
-      "digest": "91a1ce97f2bbf669429e1579da68b92fc7ffb0adad774de21b59e52fc009b387",
+      "digest": "3d95f25cee3f05152985192b60ea265b4a0f043a51f2de6a6e002e6eea1858ef",
       "id": "introduction.block-3"
     },
     {
@@ -154,7 +154,7 @@
       "id": "discussion.d-interpretation"
     },
     {
-      "digest": "e91ae0a9c073117176dcd5007e69a51202410e45f5044ab41745af8284c3fd62",
+      "digest": "12f227843d7c5074e0e7ca66ffc5539f5e04030f3d289cb2836fccc5defe5367",
       "id": "discussion.d-validity-range"
     },
     {
@@ -206,8 +206,8 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-18T22:13:21.551139+00:00",
-  "canonical_sha256": "641ee9de9f7f5dae41e9fcbb4a8cc2c1766d84dd6e5a2a58c3b420a83a974624",
+  "built_at": "2026-12-18T22:28:44.653021+00:00",
+  "canonical_sha256": "b49f910c798c99230b28ce30eccac6d93a2223900723f93a3d174da6994242f8",
   "document_class": "sn-jnl",
   "family": "springer",
   "figure_print": {
@@ -292,7 +292,7 @@
   "notes": [
     "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "9bc5a40893680ec1af8f653480d86668e30affc9f1104af007bae337723b2f19",
+  "output_sha256": "02559a8641bb087ef6759086e258977b1911e96e2495049b38e0ef5daf40cea7",
   "preamble": {
     "deferred": [
       "babel",

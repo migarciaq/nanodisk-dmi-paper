@@ -98,20 +98,11 @@
   "judged_at": "2026-12-18T19:30:24.076275+00:00"
  },
  "introduction.block-3": {
-  "digest": "91a1ce97f2bbf669429e1579da68b92fc7ffb0adad774de21b59e52fc009b387",
+  "digest": "3d95f25cee3f05152985192b60ea265b4a0f043a51f2de6a6e002e6eea1858ef",
   "contract": "c0460b10ce8d065d33e1a290b2c9adda7529ca29472d74fab454680dff326adb",
   "via": "recheck",
-  "fired": [
-   {
-    "bullet": "A citation placed anywhere but at the end of the sentence it supports.",
-    "span": "replicated runs can be turned into a stated uncertainty by bootstrap resampling~\\cite{efron1979} and the GUM~\\cite{jcgm2008}, but none of the GPU studies attaches an uncertainty budget to the estimates it accelerates."
-   },
-   {
-    "bullet": "[block: block-1, block-2, block-3] A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.",
-    "span": "hybrid Monte Carlo shows that a skyrmion lattice survives in finite clusters although finiteness tends to destabilize ordering"
-   }
-  ],
-  "judged_at": "2026-12-18T21:49:05.068078+00:00"
+  "fired": [],
+  "judged_at": "2026-12-18T22:28:30.363557+00:00"
  },
  "methods.m-protocol": {
   "digest": "db9b002b7370f4eaedac3fafd3d5fad03051674faa8f31248488c944192f4172",
@@ -212,18 +203,18 @@
   "judged_at": "2026-12-18T21:08:45.541854+00:00"
  },
  "abstract.abs-background-objectives": {
-  "digest": "b3ad41dd8dc7bb18bf5427d6f535b076fba4bc2ae8aa5a5dab30b20b79b45bd1",
+  "digest": "83027e731fb84e329cbb1ab0fd36d8c6a476cd46cab873f906aa955ca6ab3330",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:42.240195+00:00"
+  "judged_at": "2026-12-18T22:29:06.619071+00:00"
  },
  "abstract.abs-methods": {
-  "digest": "2689c6842e89963e4ca1de8eb73aaabd5244e0ffe27958d5fecbb02f2d2ccd83",
+  "digest": "c6305065cc1c43328ca19e3ad7cafa70de2a98b1aaac4cf33dd869617801b7f8",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:42.415589+00:00"
+  "judged_at": "2026-12-18T22:28:29.922832+00:00"
  },
  "abstract.abs-results": {
   "digest": "fe31574d10342d6715d99fd53a31856e1441bc4dcadb84150493fa108683d72b",
@@ -233,11 +224,11 @@
   "judged_at": "2026-12-18T21:08:42.562964+00:00"
  },
  "abstract.abs-conclusions": {
-  "digest": "1be828b033985e98ea8fc9729e35f6b0ef4671f25dd3504eb6c30de86861f288",
+  "digest": "c00803cf1fca5a383ef85ef2eec84915c0f0640eaed296063aa1452ba6a53cdc",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:42.710002+00:00"
+  "judged_at": "2026-12-18T22:28:30.144282+00:00"
  },
  "title-and-keywords.title": {
   "digest": "14693aee4f0e95ac992584ce4b83a103a860e3fafcd7375070d05371b4d28ec3",
@@ -268,11 +259,11 @@
   "judged_at": "2026-12-18T21:08:45.851971+00:00"
  },
  "discussion.d-validity-range": {
-  "digest": "e91ae0a9c073117176dcd5007e69a51202410e45f5044ab41745af8284c3fd62",
+  "digest": "12f227843d7c5074e0e7ca66ffc5539f5e04030f3d289cb2836fccc5defe5367",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:44:38.436428+00:00"
+  "judged_at": "2026-12-18T22:28:30.636272+00:00"
  },
  "discussion.d-implications": {
   "digest": "c9844d6eb3472b7c6bb244930e1a156e3b1e1aeaf7819f16edaec280741e5253",
