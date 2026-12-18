@@ -7,11 +7,11 @@
   "judged_at": "2026-12-18T21:18:31.308651+00:00"
  },
  "introduction.block-2": {
-  "digest": "1a8ec098a5d01abfb68e3fb14e36a41de2b363f34aff4d6ba993f6b90dcaed2e",
+  "digest": "7b76c34860cdb42feb811f512143108568f13055a9c6d991c6dc3271e92806b2",
   "contract": "c0460b10ce8d065d33e1a290b2c9adda7529ca29472d74fab454680dff326adb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:15:31.602357+00:00"
+  "judged_at": "2026-12-18T21:49:04.893955+00:00"
  },
  "introduction.block-4b": {
   "digest": "5b2b627e33a70f9d2c80b43a2e966a5795112bd16c801ade6d69ab79b57361ec",
@@ -98,11 +98,20 @@
   "judged_at": "2026-12-18T19:30:24.076275+00:00"
  },
  "introduction.block-3": {
-  "digest": "92ec873f36d18db70113c0c816a5fc476e43a3c98501d8d95598c45bb152203c",
+  "digest": "91a1ce97f2bbf669429e1579da68b92fc7ffb0adad774de21b59e52fc009b387",
   "contract": "c0460b10ce8d065d33e1a290b2c9adda7529ca29472d74fab454680dff326adb",
   "via": "recheck",
-  "fired": [],
-  "judged_at": "2026-12-18T21:08:43.157604+00:00"
+  "fired": [
+   {
+    "bullet": "A citation placed anywhere but at the end of the sentence it supports.",
+    "span": "replicated runs can be turned into a stated uncertainty by bootstrap resampling~\\cite{efron1979} and the GUM~\\cite{jcgm2008}, but none of the GPU studies attaches an uncertainty budget to the estimates it accelerates."
+   },
+   {
+    "bullet": "[block: block-1, block-2, block-3] A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.",
+    "span": "hybrid Monte Carlo shows that a skyrmion lattice survives in finite clusters although finiteness tends to destabilize ordering"
+   }
+  ],
+  "judged_at": "2026-12-18T21:49:05.068078+00:00"
  },
  "methods.m-protocol": {
   "digest": "db9b002b7370f4eaedac3fafd3d5fad03051674faa8f31248488c944192f4172",
@@ -112,11 +121,11 @@
   "judged_at": "2026-12-18T21:08:44.018276+00:00"
  },
  "methods.m-analysis": {
-  "digest": "5de687bf0b06f8a87fe697083bb847537d5a4bfe9e8241cdbbc895c6e5c6a931",
+  "digest": "72b3294c8c1e6274db411a6eff81643afdc6f20185a0c4f23b6b75631a06c4a3",
   "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:44.169507+00:00"
+  "judged_at": "2026-12-18T21:45:49.483281+00:00"
  },
  "back-matter.bm-ai-use-declaration": {
   "digest": "63445697f3f0c6f02b22e2a159550b6fabe42f95610e50d9b07ee038e3ffad7c",
@@ -154,11 +163,11 @@
   "judged_at": "2026-12-18T20:04:29.530225+00:00"
  },
  "methods.m-observables": {
-  "digest": "bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08",
+  "digest": "4b3ada9c5f27e74d08ddc0827be3677eb8a527a598f0a563ea79c8c7825484b5",
   "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
-  "via": "write",
+  "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-17T21:07:26.629148+00:00"
+  "judged_at": "2026-12-18T21:45:49.314199+00:00"
  },
  "methods.m-uncertainty": {
   "digest": "da3e66a80299085380aba30fb89414ed7fdf30c43b87f57321fefb82935b8c8d",
@@ -168,16 +177,11 @@
   "judged_at": "2026-12-18T21:08:44.322355+00:00"
  },
  "results.r-calibration": {
-  "digest": "fe6ccd052462a6fb233d6add590558251c4639f20d1c99d216d1a536345ed258",
+  "digest": "2a868eca4b644410983e66fe212425346fd5cee1eeb94d357b12f80143d1c0b6",
   "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
   "via": "recheck",
-  "fired": [
-   {
-    "bullet": "A calibration check against known values not reported, or a failed one left out.",
-    "span": "Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points."
-   }
-  ],
-  "judged_at": "2026-12-18T21:18:31.463854+00:00"
+  "fired": [],
+  "judged_at": "2026-12-18T21:44:38.221889+00:00"
  },
  "results.r-model-verification": {
   "digest": "253abe0a6d87ea95874f81c03eb603b8cf005f6bfa5dd15a1a76e128cf2319a9",
@@ -264,18 +268,18 @@
   "judged_at": "2026-12-18T21:08:45.851971+00:00"
  },
  "discussion.d-validity-range": {
-  "digest": "2a8ca462ef2492691cc58c67e95ed09de66c47ec083a45d81ac2cfee4c3d909d",
+  "digest": "e91ae0a9c073117176dcd5007e69a51202410e45f5044ab41745af8284c3fd62",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:15:32.141377+00:00"
+  "judged_at": "2026-12-18T21:44:38.436428+00:00"
  },
  "discussion.d-implications": {
-  "digest": "d230c5f115f7b8226180f1da8d68a12cca39a723428592b1f1f070419e4a8722",
+  "digest": "c9844d6eb3472b7c6bb244930e1a156e3b1e1aeaf7819f16edaec280741e5253",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:46.144260+00:00"
+  "judged_at": "2026-12-18T21:44:38.646625+00:00"
  },
  "conclusions.concl-future": {
   "digest": "4c5ad6d0949b87e762c010658904937ddd84e0ed0e823d6f0f4ca95352b8ec2e",
