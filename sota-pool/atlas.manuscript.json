@@ -613,13 +613,13 @@
     "atlas.json": "009085e8d0b525fb63b100f0274ac2488eff232b7edf8d343fe2aae2a77e9e8e",
     "candidates.json": "0859810b4c1e95db1596fb2c969216f426b711de94457a92cd12edd4b9a5af07",
     "evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
-    "main.tex": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
+    "main.tex": "45e393c6921bee61e5313c8c428d0b95e89867019117c95ddab38ee3676e879f",
     "refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26"
   },
   "schema": "papersmith.atlas-manuscript/v1",
   "summary": {
-    "cited_keys": 26,
-    "cited_systems": 7,
+    "cited_keys": 28,
+    "cited_systems": 9,
     "extra_cited": 19,
     "systems_total": 28,
     "uncited_systems": [
@@ -640,9 +640,7 @@
       "s22",
       "s23",
       "s24",
-      "s25",
       "s26",
-      "s27",
       "s28"
     ]
   },
@@ -1159,12 +1157,41 @@
       "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "introduction.block-3",
+        "related-work.rw-topological-charge"
+      ],
+      "cite_keys": [
+        "tang2025"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "tang2025",
+          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s25",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "tang2025",
+          "via": "evidence"
+        }
+      ],
       "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model"
     },
     {
@@ -1177,12 +1204,35 @@
       "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "cite_keys": [
+        "leonov2026"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s27",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "leonov2026",
+          "via": "evidence"
+        }
+      ],
       "title": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment"
     },
     {

@@ -30,11 +30,11 @@
       "id": "introduction.block-1"
     },
     {
-      "digest": "1a8ec098a5d01abfb68e3fb14e36a41de2b363f34aff4d6ba993f6b90dcaed2e",
+      "digest": "7b76c34860cdb42feb811f512143108568f13055a9c6d991c6dc3271e92806b2",
       "id": "introduction.block-2"
     },
     {
-      "digest": "92ec873f36d18db70113c0c816a5fc476e43a3c98501d8d95598c45bb152203c",
+      "digest": "91a1ce97f2bbf669429e1579da68b92fc7ffb0adad774de21b59e52fc009b387",
       "id": "introduction.block-3"
     },
     {
@@ -106,11 +106,11 @@
       "id": "methods.m-calibration"
     },
     {
-      "digest": "bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08",
+      "digest": "4b3ada9c5f27e74d08ddc0827be3677eb8a527a598f0a563ea79c8c7825484b5",
       "id": "methods.m-observables"
     },
     {
-      "digest": "5de687bf0b06f8a87fe697083bb847537d5a4bfe9e8241cdbbc895c6e5c6a931",
+      "digest": "72b3294c8c1e6274db411a6eff81643afdc6f20185a0c4f23b6b75631a06c4a3",
       "id": "methods.m-analysis"
     },
     {
@@ -126,7 +126,7 @@
       "id": "results.r-reference-states"
     },
     {
-      "digest": "fe6ccd052462a6fb233d6add590558251c4639f20d1c99d216d1a536345ed258",
+      "digest": "2a868eca4b644410983e66fe212425346fd5cee1eeb94d357b12f80143d1c0b6",
       "id": "results.r-calibration"
     },
     {
@@ -154,11 +154,11 @@
       "id": "discussion.d-interpretation"
     },
     {
-      "digest": "2a8ca462ef2492691cc58c67e95ed09de66c47ec083a45d81ac2cfee4c3d909d",
+      "digest": "e91ae0a9c073117176dcd5007e69a51202410e45f5044ab41745af8284c3fd62",
       "id": "discussion.d-validity-range"
     },
     {
-      "digest": "d230c5f115f7b8226180f1da8d68a12cca39a723428592b1f1f070419e4a8722",
+      "digest": "c9844d6eb3472b7c6bb244930e1a156e3b1e1aeaf7819f16edaec280741e5253",
       "id": "discussion.d-implications"
     },
     {
@@ -206,10 +206,10 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-18T21:28:35.429439+00:00",
-  "canonical_sha256": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
+  "built_at": "2026-12-18T22:07:16.787605+00:00",
+  "canonical_sha256": "45e393c6921bee61e5313c8c428d0b95e89867019117c95ddab38ee3676e879f",
   "document_class": "sn-jnl",
-  "family": "generic",
+  "family": "springer",
   "figure_print": {
     "findings": [],
     "layout": {
@@ -281,7 +281,7 @@
       "abstract.abs-results",
       "abstract.abs-conclusions"
     ],
-    "family": "generic",
+    "family": "springer",
     "highlights": null,
     "keywords": "title-and-keywords.keywords",
     "title": "title-and-keywords.title",
@@ -290,9 +290,9 @@
     ]
   },
   "notes": [
-    "no front-matter mapping for the sn-jnl class; the generic \\maketitle layout was used"
+    "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "f63f9d4d597b4859f56933ff47ac0f08e6e6586800e1fd13684d67fa65cd2ba5",
+  "output_sha256": "31d2f3ed774c81394662901300d4dcdf23a819acb37e41d73c2867e79cc2434e",
   "preamble": {
     "deferred": [
       "babel",
