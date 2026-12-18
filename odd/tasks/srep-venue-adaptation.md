@@ -7,6 +7,15 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
 - S3. Follow the approved plan in paper/venues/scientific-reports/plan.md (sha256 929ca05a…): abstract at most 200 words; main text at most 4,500 words with Related Work, Limitations and Conclusions folded in; 8 display items; declarations and the remaining items; then build and compile.
 - S4. No new number or claim: every value comes from a record. Cut detail moves to Methods or the supplement.
 
+- S5. Text pass for the round-5 venue corrections. User request: "haz ahora la pasada de texto con esas correcciones".
+  - The missing first letter of the abstract in the venue PDF. Fix in smith: under sn-jnl, `\abstract{}` and `\keywords{}` go before `\maketitle`.
+  - Results subheadings, and labelled Data availability and Code availability headings. Heading lines outside the blocks; licences stay owed by the operator.
+  - The Discussion's "two reported points" made consistent with the Results.
+  - The duplicated Introduction sentences removed; tang2025 and one cubic-anisotropy reference restored.
+  - results.r-calibration: the energy-slope and Cv-ratio rows restored (compare_fortran.txt lines 115-116).
+  - Related coherence items from round 5: M0 refers to the protocol's cooling; M0 in the Discussion's engine summary; "Four families" against "three problems"; the uncited confined-element sentence; Fig. 1a in the Supplementary Note; NumPy aligned with env/cpu.conda-lock.yml (2.5.5).
+  - Out of scope: reference volume and pages (smith metadata has no such fields), new citations (not ingested), licences, authors, papersmith version.
+
 ## Tasks
 - [x] T1 S1. Affinity and viability: done by venue-adapter (verdict: viable after the round-4 data items). Route: delegated.
 - [x] T2 S3. Store the revised requirements, re-run diff and store the plan; operator approval. Route: inline.
@@ -14,6 +23,10 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
 - [x] T4 S3. Abstract to at most 200 words. Route: same writer, last.
 - [x] T5 S3. Recheck, verify, venue diff, build, compile, page and display-item count. Route: inline.
 - [x] T6 S3. Judge round 5, style audit, commit, push, Pages. Route: inline.
+
+- [x] T7 S5. smith 0.92.6: Springer Nature front matter. Route: inline (smith repo).
+- [x] T8 S5. Block corrections, Results and back-matter headings, supplement. Route: delegated writer (parallel with T7, disjoint repos).
+- [x] T9 S5. Contract recheck of changed blocks, verify, venue build and compile, judge round 6, style audit. Route: inline plus auditor agents.
 
 ## Log
 - L1 (2026-12-18), the user: "luego mira la afinidad del paper para la revista scientific reports y si lo ces viable para dicha revista, descarta la plantilla y ajusta el paper a ese formato"
@@ -39,3 +52,13 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
   - Format met almost everywhere. The technical-soundness bar is not met: Delta Q vs <Q>(T) slope, a known-value case, and convergence are still owed (new analysis or simulation).
   - Text fixes the judge lists for the venue build: the dropped abstract drop cap; Results subheadings; labelled Data and Code availability headings with licences; references with volume, pages and DOI; the Discussion's "two points" against three in the Results; duplicated Introduction sentences from the fold; restoring tang2025 and a cubic-anisotropy reference.
   - Next: operator decisions (licences, authors, APC) and María's analyses; then a text pass for those venue items.
+- L9 (2026-12-18), the user: "haz ahora la pasada de texto con esas correcciones"
+- L10: T7-T9 done.
+  - T7: smith 0.92.6 released (sn-jnl front matter); the venue abstract now starts "Magnetic skyrmions". Project upgraded to 0.92.6.
+  - T8: writer substituted introduction.block-2, block-3, methods.m-observables, m-analysis, results.r-calibration, discussion.d-validity-range and d-implications. It also added the Results subheadings and the labelled back-matter headings, and wrote Fig. 1a/1b out in the supplement.
+  - T8 corrections: the parent corrected the Cv ratio direction to reference/engine. The quartile reading was checked against the 108 rows of compare_fortran.txt.
+  - T9 recheck: 7 blocks audited; 3 fires in block-2/block-3 got one correction batch. block-2 now clear. block-3 is PARTIAL with two new findings on the same bullets (no second correction allowed): mohylna2023 worded wider than its abstract (triangular-lattice antiferromagnet) and \cite{efron1979} mid-sentence.
+  - Judge round 6: Major revision, minor concerns, all criteria limited. It flagged Table 1 overflowing the margin in both builds; fixed with left-aligned p-columns, no overfull hbox left, r-calibration re-audited clear.
+  - Style 0.050 (clear), flow 0.402 (uneven).
+  - Venue PDF 21 pages, canonical 21 pages, supplement 10, all 0 errors. verify exits 0.
+  - Still owed: energy-slope definition (operator question), abstract at 203 words by whitespace count, nanodots2024 in the Discussion cited for size, reference locators (smith metadata), licences, Delta Q analysis, known-value case, convergence.

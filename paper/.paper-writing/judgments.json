@@ -177,11 +177,11 @@
   "judged_at": "2026-12-18T21:08:44.322355+00:00"
  },
  "results.r-calibration": {
-  "digest": "2a868eca4b644410983e66fe212425346fd5cee1eeb94d357b12f80143d1c0b6",
+  "digest": "38d90343b8bed7da8c3098b10bfe0996fd26d1100ac0baefc6ff65e4bcf0dc3a",
   "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:44:38.221889+00:00"
+  "judged_at": "2026-12-18T22:15:04.397430+00:00"
  },
  "results.r-model-verification": {
   "digest": "253abe0a6d87ea95874f81c03eb603b8cf005f6bfa5dd15a1a76e128cf2319a9",

@@ -201,7 +201,7 @@ Fig.~\ref{fig:ref-maps} maps the final states at 0.1~K, through $s_z$ of the fir
 \end{figure}
 %% paper-writing block results.r-reference-states end
 \subsection{Comparison with the Fortran reference code}\label{sec:r-calibration}
-%% paper-writing block results.r-calibration begin sha256=2a868eca4b644410983e66fe212425346fd5cee1eeb94d357b12f80143d1c0b6
+%% paper-writing block results.r-calibration begin sha256=38d90343b8bed7da8c3098b10bfe0996fd26d1100ac0baefc6ff65e4bcf0dc3a
 
 We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the four points without a reference curve all belong to series~B and were not compared. This comparison is exploratory. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget (Table~\ref{tab:calibration}).
 
@@ -212,15 +212,15 @@ For the run-averaged magnetization curves, the difference at each temperature wa
 \caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points. For the last two rows the median is that of the quantity itself, with its interquartile range (IQR).}
 \label{tab:calibration}
 \footnotesize
-\begin{tabular}{lccc}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}@{}}
 \hline
 Check & Within combined uncertainty & Median & Maximum \\
 \hline
 $|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\
 $T$ of $C_v$ peak, $|\Delta T|$ (K) & 108 of 108 (95\,\% interval contains 0) & 0.3 & 1.3 \\
 $T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\
-Energy curves, slope of the relation between engine and reference & not assessed & 0.116 (IQR 0.102--0.138) & --- \\
-Specific heat, ratio reference/engine & not assessed & 3.977 (IQR 3.792--3.999) & --- \\
+$E(T)$, slope engine vs.\ reference & not assessed & 0.116 (IQR 0.102--0.138) & --- \\
+$C_v(T)$, ratio reference/engine & not assessed & 3.977 (IQR 3.792--3.999) & --- \\
 \hline
 \end{tabular}
 \end{table}

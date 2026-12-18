@@ -126,7 +126,7 @@
       "id": "results.r-reference-states"
     },
     {
-      "digest": "2a868eca4b644410983e66fe212425346fd5cee1eeb94d357b12f80143d1c0b6",
+      "digest": "38d90343b8bed7da8c3098b10bfe0996fd26d1100ac0baefc6ff65e4bcf0dc3a",
       "id": "results.r-calibration"
     },
     {
@@ -206,8 +206,8 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-18T22:07:16.787605+00:00",
-  "canonical_sha256": "45e393c6921bee61e5313c8c428d0b95e89867019117c95ddab38ee3676e879f",
+  "built_at": "2026-12-18T22:13:21.551139+00:00",
+  "canonical_sha256": "641ee9de9f7f5dae41e9fcbb4a8cc2c1766d84dd6e5a2a58c3b420a83a974624",
   "document_class": "sn-jnl",
   "family": "springer",
   "figure_print": {
@@ -292,7 +292,7 @@
   "notes": [
     "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "31d2f3ed774c81394662901300d4dcdf23a819acb37e41d73c2867e79cc2434e",
+  "output_sha256": "9bc5a40893680ec1af8f653480d86668e30affc9f1104af007bae337723b2f19",
   "preamble": {
     "deferred": [
       "babel",
