@@ -22,12 +22,26 @@ Branch: revise/judge-round2-text. Delivery: ask-on-risk. Checks: paper_cli.py (r
   - the smoothing and peak rule, if the code is only in `implementations/` (rev 5);
   - licences, `instruments.json` and the T_k budgets (rev 7 and rev 9).
 
+- S6. Second text pass. The user's request, verbatim: "haz la segunda pasada de texto". It covers the text-only items of judge round 3 (`.papersmith/paper_review.json`, round 3):
+  - the coherence items (1)-(5);
+  - the schedule caveat stated once, with the Abstract not repeating it;
+  - paragraph breaks between blocks;
+  - k in the Table 6 caption, and 0.6665 ± 0.0058 from M0.json;
+  - "50.7 h", which has no record;
+  - the M0 engine-reference difference from compare_fortran.txt (rev 4);
+  - stating that the eight χ outliers are 12,000-step points (rev 2);
+  - the 3 `fired` blocks.
+  S4 still holds: no number without a record.
+
 ## Tasks
 
 - [x] T1 S2,S3,S4. Draft and apply the block revisions and the bibliography fixes. Route: delegated (one bounded writer, by the context backstop; sequential, because every write goes through `main.tex`).
-- [~] T2 S3. `recheck` every changed block with the contract-auditor, then run `verify` and compile the PDF. Route: inline, with the auditor agents.
+- [x] T2 S3. `recheck` every changed block with the contract-auditor, then run `verify` and compile the PDF. Route: inline, with the auditor agents.
 - [x] T3 S1,S2. Judge round 3, the style audit, and the before/after report. Route: delegated (the paper-reviewer and ai-auditor agents).
 - [x] T4 S5. Commit; list the owed items. Route: inline.
+- [x] T5 S6,S4. Second-pass block revisions. Route: delegated (one bounded writer; context backstop).
+- [x] T6 S6. Contract-auditor recheck of the changed blocks (record before any fix; one correction), then verify and compile. Route: inline + auditors.
+- [ ] T7 S6. Judge round 4 and style audit; commit. Route: delegated (paper-reviewer).
 
 ## Log
 
@@ -49,3 +63,8 @@ Branch: revise/judge-round2-text. Delivery: ask-on-risk. Checks: paper_cli.py (r
     - the k in the Table 6 caption, and 0.6665 ± 0.0058;
     - the "50.7 h" figure, which has no record.
 - L6: T4. Owed to María Isabel (S5): ⟨Q⟩(T) and dQ/dT; the eight χ outliers compared one by one or rerun at 12,000 steps; a benchmark; a convergence run at 2× sweeps on 13 + 8 points (about 19 GPU-hours); the peak rule and the smoothing script; licences; the `instruments.json` wording; the T_k budgets moved to study/; ingesting the cited PDFs so `bib refresh` and the Holm, Berg–Lüscher and JCGM 101 citations can run; the record that holds the 50.7 h.
+- L7 (2026-12-18), the user: "haz la segunda pasada de texto"
+- L8 (2026-12-18), the user: "luego actualiza github y smith ui y github pages"
+- L9: T5 and T6 done. 25 blocks changed. Unrecorded claims removed: the "50.7 h" and the "T4" GPUs. The writer's derived count "17 of the 108" was removed by the parent, because no analysis-log entry holds it.
+  - Recheck: all 51 blocks `judged`, 0 fired. `verify` exits 0. Flow 0.325 (`uneven`), style 0.151 (`clear`). PDF: 31 pages, no errors.
+  - Seeds: protocol v02 says "own seed" per run, while model_verification_tables.json records 112 distinct seeds over 112 points. The wording now says only what both support; the judge's Q5 is still for the operator.
