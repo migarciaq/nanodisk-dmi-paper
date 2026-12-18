@@ -79,3 +79,4 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
   - The Discussion now cites nanodots2024 for the surface effect of small nanodots.
   - All 38 blocks judged; verify 0; venue PDF and canonical PDF 21 pages each, 0 errors, 0 overfull. Style 0.050, flow 0.402.
   - Blocked: the energy-slope definition (María; compare_fortran.py) and the reference locators (`bib build` needs the ingested PDFs).
+- L13 (2026-12-18), the user: "podemos resoover lo de las referencias ?" then "sí, publica 0.92.7 y actualiza el proyecto". smith 0.92.7 released (volume, issue, pages; Crossref fallback). Workspace upgraded; `resolve --references --force` gave 25 of 28 cited keys with locators (the other 3: an arXiv preprint, the GUM, the papersmith entry). `bib build` refuses here with ENTRY_NOT_INGESTED: it must run where the ingested PDFs are (Maria), followed by `venue diff` and `venue build`.
