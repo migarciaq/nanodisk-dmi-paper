@@ -1,8 +1,8 @@
 {
-  "commit": "f296cf4681c413cd9ddce2fbf1b1e7447af68466",
+  "commit": "a71e91cbe822bab5fdc48c48d44e3dc54126ec01",
   "dirty": false,
-  "recordedAt": "2026-12-18T20:44:07Z",
+  "recordedAt": "2026-12-18T21:28:34Z",
   "schema": 1,
   "source": "bundled",
-  "version": "0.92.3"
+  "version": "0.92.5"
 }
