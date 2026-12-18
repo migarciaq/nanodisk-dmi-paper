@@ -18,16 +18,17 @@
 \author{}
 \date{}
 \begin{document}
-%% paper-writing block title-and-keywords.title begin sha256=7505cad3df5c06f535eb88ca09b86accf903751fac1673be516cfb037a24b935
+%% paper-writing block title-and-keywords.title begin sha256=6c4216c3f4b87ffb534e46f2feeb7c3e904191e881fe12ad480d6a84ebb459ff
 \title{Topological charge across susceptibility maxima of a confined Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model}
 \author{%
 \begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
 \centering
-Mar\'{i}a Isabel Garc\'{i}a-Quimbayo$^{1}$, Sebastian Mindiola-Garizado$^{1}$, Jorge Iv\'{a}n Montes-Monsalve$^{2}$, Jose Dar\'{i}o Agudelo-Giraldo$^{3}$, and Andr\'{e}s Marino \'{A}lvarez-Meza$^{1,*}$\\[1ex]
+Mar\'{i}a Isabel Garc\'{i}a-Quimbayo$^{1}$, Sebastian Mindiola-Garizado$^{1}$, Jorge Iv\'{a}n Montes-Monsalve$^{2}$, Jose Dar\'{i}o Agudelo-Giraldo$^{3,4}$, and Andr\'{e}s Marino \'{A}lvarez-Meza$^{1,*}$\\[1ex]
 \small
 $^{1}$Laboratorio de Inteligencia Artificial (LIA-UNAL) and Signal Processing and Recognition Group, Universidad Nacional de Colombia, Sede Manizales, Manizales 170003, Colombia\\
 $^{2}$Laboratorio de Inteligencia Artificial (LIA-UNAL) and Departamento de Inform\'{a}tica y Computaci\'{o}n, Universidad Nacional de Colombia, Sede Manizales, Manizales, Colombia\\
-$^{3}$Grupo de Investigaci\'{o}n en F\'{i}sica y Matem\'{a}ticas con \'{E}nfasis en la Formaci\'{o}n de Ingenieros, Departamento de F\'{i}sica y Matem\'{a}ticas, Facultad de Ingenier\'{i}a, Universidad Aut\'{o}noma de Manizales, Manizales 170002, Colombia\\[1ex]
+$^{3}$Departamento de F\'{i}sica, Facultad de Ciencias Exactas y Naturales, Universidad de Caldas, Manizales 170002, Colombia\\
+$^{4}$Grupo de Investigaci\'{o}n en F\'{i}sica y Matem\'{a}ticas con \'{E}nfasis en la Formaci\'{o}n de Ingenieros, Departamento de F\'{i}sica y Matem\'{a}ticas, Facultad de Ingenier\'{i}a, Universidad Aut\'{o}noma de Manizales, Manizales 170002, Colombia\\[1ex]
 E-mails: \texttt{migarciaq@unal.edu.co}, \texttt{smindiola@unal.edu.co}, \texttt{jimontesm@unal.edu.co}, \texttt{josed.agudelog@autonoma.edu.co}, \texttt{amalvarezme@unal.edu.co}\\
 ORCID: Garc\'{i}a-Quimbayo 0009-0006-0604-8648; Montes-Monsalve 0000-0003-0569-0605; Agudelo-Giraldo 0000-0003-2413-3943; \'{A}lvarez-Meza 0000-0003-0308-9576\\
 $^{*}$Corresponding author: \texttt{amalvarezme@unal.edu.co}
