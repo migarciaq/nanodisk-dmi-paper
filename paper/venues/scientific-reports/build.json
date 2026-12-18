@@ -1,0 +1,331 @@
+{
+  "bibliography_style": "sn-nature",
+  "blocks": [
+    {
+      "digest": "14693aee4f0e95ac992584ce4b83a103a860e3fafcd7375070d05371b4d28ec3",
+      "id": "title-and-keywords.title"
+    },
+    {
+      "digest": "b3ad41dd8dc7bb18bf5427d6f535b076fba4bc2ae8aa5a5dab30b20b79b45bd1",
+      "id": "abstract.abs-background-objectives"
+    },
+    {
+      "digest": "2689c6842e89963e4ca1de8eb73aaabd5244e0ffe27958d5fecbb02f2d2ccd83",
+      "id": "abstract.abs-methods"
+    },
+    {
+      "digest": "fe31574d10342d6715d99fd53a31856e1441bc4dcadb84150493fa108683d72b",
+      "id": "abstract.abs-results"
+    },
+    {
+      "digest": "1be828b033985e98ea8fc9729e35f6b0ef4671f25dd3504eb6c30de86861f288",
+      "id": "abstract.abs-conclusions"
+    },
+    {
+      "digest": "9659c2658b8f8a5e20f34f24acf301e805ead0f8c9c4476a76478d9dde6bfbd1",
+      "id": "title-and-keywords.keywords"
+    },
+    {
+      "digest": "e2dcd864c045ad8582925597897ed512d837b0b392546e9339120050ef70a9c6",
+      "id": "introduction.block-1"
+    },
+    {
+      "digest": "1a8ec098a5d01abfb68e3fb14e36a41de2b363f34aff4d6ba993f6b90dcaed2e",
+      "id": "introduction.block-2"
+    },
+    {
+      "digest": "92ec873f36d18db70113c0c816a5fc476e43a3c98501d8d95598c45bb152203c",
+      "id": "introduction.block-3"
+    },
+    {
+      "digest": "1e41d96f5e93f1b8dd334b9983a8822ed833f6df1dc4eb7695b2c4df53c277c5",
+      "id": "introduction.block-4a"
+    },
+    {
+      "digest": "5b2b627e33a70f9d2c80b43a2e966a5795112bd16c801ade6d69ab79b57361ec",
+      "id": "introduction.block-4b"
+    },
+    {
+      "digest": "f972e91b71ecb82aaa4939b7bf2cde574515a9b3b8124c8c42f776b85cf83618",
+      "id": "introduction.block-5"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "introduction.block-6"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-preamble"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-panorama"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-finite-temperature"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-confined"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-topological-charge"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-gpu-uncertainty"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-closing"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "related-work.rw-synthesis"
+    },
+    {
+      "digest": "07a89cdeb298ba3378373c798d58852fc5362b742ed2bb2a6c686dedcf0e4c42",
+      "id": "methods.m-design"
+    },
+    {
+      "digest": "1a9150a28cb049f420f9e474b24d82e2e27ae80e80949c4c5baf0211d1cf77c0",
+      "id": "methods.m-model-definition"
+    },
+    {
+      "digest": "7464782b1d6cb38c4e85bd9dc41e214e3212b3bf89c721b3c39f4675a7b8f3fd",
+      "id": "methods.m-replicates-grid"
+    },
+    {
+      "digest": "db9b002b7370f4eaedac3fafd3d5fad03051674faa8f31248488c944192f4172",
+      "id": "methods.m-protocol"
+    },
+    {
+      "digest": "a672f64a5c99777b88687d0c86476d6be73b40ed882050d854132dc243a70e15",
+      "id": "methods.m-calibration"
+    },
+    {
+      "digest": "bdd89c67e574944be9acb1b92d37c64822cc1c103e3412be5b248dba89bb5d08",
+      "id": "methods.m-observables"
+    },
+    {
+      "digest": "5de687bf0b06f8a87fe697083bb847537d5a4bfe9e8241cdbbc895c6e5c6a931",
+      "id": "methods.m-analysis"
+    },
+    {
+      "digest": "da3e66a80299085380aba30fb89414ed7fdf30c43b87f57321fefb82935b8c8d",
+      "id": "methods.m-uncertainty"
+    },
+    {
+      "digest": "5e52348f2a68dedd6e91d8b868269498bd8849ba1c112a7c4ca34ab76df4d2ee",
+      "id": "methods.m-reference-database"
+    },
+    {
+      "digest": "b4e093119365b0bd35bbf33f1fb88dea8d33ef76940232f561fcc7b129a6510d",
+      "id": "results.r-reference-states"
+    },
+    {
+      "digest": "fe6ccd052462a6fb233d6add590558251c4639f20d1c99d216d1a536345ed258",
+      "id": "results.r-calibration"
+    },
+    {
+      "digest": "253abe0a6d87ea95874f81c03eb603b8cf005f6bfa5dd15a1a76e128cf2319a9",
+      "id": "results.r-model-verification"
+    },
+    {
+      "digest": "8a831d0c9cb185430008cd613c2518eab91d23cb5fb44246cf3845d8286aab96",
+      "id": "results.r-observables"
+    },
+    {
+      "digest": "38c7f0fce7387b759c2ffad6ec9a2b165fb26d8b3f12152fc4f47f5bc558b948",
+      "id": "results.r-uncertainty-budgets"
+    },
+    {
+      "digest": "6fece8bfd1dc6691bcc9c1f224d6d34bd242121d7766f2a91c2d44d8bde14141",
+      "id": "results.r-parameter-sweeps"
+    },
+    {
+      "digest": "250c75fd272988585e03164ad29e4df78caa3303a2312049c7c06a780e5ddd22",
+      "id": "discussion.d-key-results"
+    },
+    {
+      "digest": "c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc",
+      "id": "discussion.d-interpretation"
+    },
+    {
+      "digest": "2a8ca462ef2492691cc58c67e95ed09de66c47ec083a45d81ac2cfee4c3d909d",
+      "id": "discussion.d-validity-range"
+    },
+    {
+      "digest": "d230c5f115f7b8226180f1da8d68a12cca39a723428592b1f1f070419e4a8722",
+      "id": "discussion.d-implications"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "limitations.lim-reported"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "limitations.lim-protocol-deviations"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "conclusions.concl-answers"
+    },
+    {
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "conclusions.concl-future"
+    },
+    {
+      "digest": "6504030b36e2e8eb663a2c79316a085a4834394e5339ac9e721c77a303542694",
+      "id": "back-matter.bm-author-contributions"
+    },
+    {
+      "digest": "f0e887b6d596f659b1cef6844961684307b2cfe98613e2118529defd21e3f311",
+      "id": "back-matter.bm-funding"
+    },
+    {
+      "digest": "181e9982a3bd0bddd6929cf9c4290b05400b7810987ace7c4d8a1d1904efcf1d",
+      "id": "back-matter.bm-data-availability"
+    },
+    {
+      "digest": "b5d7f8e40223fb3d92d23cd24473e6f691f8b89c3089df5776f3b37fb16cda0f",
+      "id": "back-matter.bm-code-availability"
+    },
+    {
+      "digest": "0303a5cb9d6a2b81afbd41b6f78d0736128a269573354d935ea44dd437f00bed",
+      "id": "back-matter.bm-conflicts-of-interest"
+    },
+    {
+      "digest": "934cacfc5e6530e532579272da3a04d66fe361b1074fdc6ef54c6d604ccd6944",
+      "id": "back-matter.bm-supplementary-materials"
+    },
+    {
+      "digest": "63445697f3f0c6f02b22e2a159550b6fabe42f95610e50d9b07ee038e3ffad7c",
+      "id": "back-matter.bm-ai-use-declaration"
+    }
+  ],
+  "built_at": "2026-12-18T21:28:35.429439+00:00",
+  "canonical_sha256": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
+  "document_class": "sn-jnl",
+  "family": "generic",
+  "figure_print": {
+    "findings": [],
+    "layout": {
+      "bodyPt": 10.0,
+      "bodySource": "fallback",
+      "textWidthPt": 455.24409,
+      "textWidthSource": "geometry"
+    },
+    "measured": [
+      {
+        "figure": "paper/Figures/ref_maps.pdf",
+        "kind": "placed",
+        "minPrintedPt": 7.0,
+        "printedWidthPt": 409.72,
+        "slug": "scientific-reports",
+        "smallestPrintedPt": 8.147,
+        "verdict": "pass",
+        "width": "0.9\\textwidth"
+      },
+      {
+        "figure": "paper/Figures/delta_q_map.pdf",
+        "kind": "placed",
+        "minPrintedPt": 7.0,
+        "printedWidthPt": 455.24,
+        "slug": "scientific-reports",
+        "smallestPrintedPt": 8.247,
+        "verdict": "pass",
+        "width": "1\\textwidth"
+      },
+      {
+        "figure": "paper/Figures/chi_maxima.pdf",
+        "kind": "placed",
+        "minPrintedPt": 7.0,
+        "printedWidthPt": 455.24,
+        "slug": "scientific-reports",
+        "smallestPrintedPt": 8.309,
+        "verdict": "pass",
+        "width": "1\\textwidth"
+      },
+      {
+        "figure": "paper/Figures/m0_vs_dmi.pdf",
+        "kind": "placed",
+        "minPrintedPt": 7.0,
+        "printedWidthPt": 455.24,
+        "slug": "scientific-reports",
+        "smallestPrintedPt": 7.728,
+        "verdict": "pass",
+        "width": "1\\textwidth"
+      },
+      {
+        "figure": "paper/Figures/m0_branches.pdf",
+        "kind": "placed",
+        "minPrintedPt": 7.0,
+        "printedWidthPt": 455.24,
+        "slug": "scientific-reports",
+        "smallestPrintedPt": 7.728,
+        "verdict": "pass",
+        "width": "1\\textwidth"
+      }
+    ],
+    "skipped": [],
+    "status": "measured",
+    "unresolved": []
+  },
+  "front_matter": {
+    "abstract": [
+      "abstract.abs-background-objectives",
+      "abstract.abs-methods",
+      "abstract.abs-results",
+      "abstract.abs-conclusions"
+    ],
+    "family": "generic",
+    "highlights": null,
+    "keywords": "title-and-keywords.keywords",
+    "title": "title-and-keywords.title",
+    "unmapped": [
+      "authors"
+    ]
+  },
+  "notes": [
+    "no front-matter mapping for the sn-jnl class; the generic \\maketitle layout was used"
+  ],
+  "output_sha256": "f63f9d4d597b4859f56933ff47ac0f08e6e6586800e1fd13684d67fa65cd2ba5",
+  "preamble": {
+    "deferred": [
+      "babel",
+      "fontenc",
+      "geometry",
+      "hyperref",
+      "inputenc",
+      "natbib"
+    ],
+    "dropped": [
+      "\\onehalfspacing",
+      "\\title{}",
+      "\\author{}",
+      "\\date{}"
+    ],
+    "skipped": []
+  },
+  "requirements_sha256": "db6e2f7f99e76b9d2f86bba7f0e2e9c811dd2107fd6851a70b7dc6cfe7501dc1",
+  "schema": 1,
+  "sections": {
+    "appendices_after_references": false,
+    "extra_kept": [],
+    "missing": [],
+    "order": [
+      "introduction",
+      "results",
+      "discussion",
+      "methods",
+      "related-work",
+      "limitations",
+      "conclusions",
+      "back-matter"
+    ]
+  },
+  "slug": "scientific-reports"
+}

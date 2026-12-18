@@ -1,47 +1,212 @@
 {
   "declarations_required": [
-    {"id": "author-contributions", "quote": "You must supply an Author Contribution Statement as described in the Author responsibilities section of our Editorial and Publishing Policies.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "data-availability", "quote": "You must include a Data Availability Statement in all submitted manuscripts (at the end of the main text, before the References section)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "conflicts", "quote": "You must supply a competing interests statement. If there is no conflict of interest, you should include a statement declaring this.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "funding", "quote": "Please include all funders and carefully check the correctness of the grant or contribution numbers.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "ai-use", "quote": "Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"}
+    {
+      "id": "author-contributions",
+      "quote": "You must supply an Author Contribution Statement as described in the Author responsibilities section of our Editorial and Publishing Policies.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "data-availability",
+      "quote": "You must include a Data Availability Statement in all submitted manuscripts (at the end of the main text, before the References section)",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "conflicts",
+      "quote": "You must supply a competing interests statement. If there is no conflict of interest, you should include a statement declaring this.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "funding",
+      "quote": "Please include all funders and carefully check the correctness of the grant or contribution numbers.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "ai-use",
+      "quote": "Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    }
   ],
-  "document_class": {"name": "sn-jnl", "options": ["pdflatex", "sn-nature"], "quote": "For LaTeX submissions we encourage authors to use the Springer Nature LaTeX template when preparing a submission.", "source": "publisher-template", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
+  "document_class": {
+    "name": "sn-jnl",
+    "options": [
+      "pdflatex",
+      "sn-nature"
+    ],
+    "quote": "For LaTeX submissions we encourage authors to use the Springer Nature LaTeX template when preparing a submission.",
+    "source": "publisher-template",
+    "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+  },
   "extras": [
-    {"id": "cover-letter", "quote": "Your submission must also include: A cover letter", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "abstract-unstructured", "quote": "Abstract should be unstructured, i.e. should not contain sections or subheadings.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "abstract-no-references", "quote": "Please do not include any references or figures in your Abstract.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "no-graphical-abstract", "quote": "Scientific Reports does not support graphical abstracts.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "title-page", "quote": "Your manuscript text file should start with a title page that shows author affiliations and contact information, identifying the corresponding author with an asterisk.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "affiliations-city-country", "quote": "Institutional affiliations should be complete with a city and country.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "no-footnotes", "quote": "Please note, footnotes should not be used.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "no-appendices", "quote": "We do not support inclusion of any additional information or appendices in the main body of the paper; all supplementary information should be included in the dedicated Supplementary Information files.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "supplementary-separate-file", "quote": "Supplementary information should be combined and supplied as a single separate file, preferably in PDF format.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "no-schemes", "quote": "Please note that schemes should not be used and should be presented as figures instead.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "line-page-numbers", "quote": "We do not automatically include page or line numbers in the materials sent to Editors and reviewers. Please consider including those in your manuscript; this can help facilitate the evaluation of the paper and makes giving feedback on specific sections easier.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "latex-compiles-clean", "quote": "Please ensure before submission that the complete .tex file compiles successfully with no errors or warnings.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "llm-use-in-methods", "quote": "Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "figure-legend-length", "quote": "Keep each legend total to no more than 350 words.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "figure-legend-statistics", "quote": "Include a description of the statistical treatment of error analysis in the figure legend.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "figure-lettering", "quote": "Use a clear, sans-serif typeface (for example, Helvetica) for figure lettering.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "figure-panel-labels", "quote": "Figures divided into parts should be labelled with a lower-case, bold letter (a, b, c and so on) in the same type size as used elsewhere in the figure.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "table-max-size", "quote": "Tables (maximum size of one page)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "tables-no-colour", "quote": "We do not support the use of colours in tables.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "tables-statistics-legend", "quote": "Tables that include statistical analysis of data should describe their standards of error analysis and ranges in a table legend.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "equation-references", "quote": "Identify equations that are referred to in the text by parenthetical numbers, such as (1), and refer to them in the manuscript as \"equation (1)\" etc.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "software-version", "quote": "For software, you should state the name, version number and URL.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "statistical-reporting", "quote": "If your paper contains statistical testing, it should state the name of the statistical test, the n value for each statistical analysis, the comparisons of interest, a justification for the use of that test", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "exact-p-values", "quote": "the actual P value for each test (not merely \"significant\" or \"P < 0.05\")", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "significant-needs-p", "quote": "Use of the word \"significant\" should always be accompanied by a P value; otherwise, use \"substantial,\" \"considerable,\" etc.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "multiple-comparisons", "quote": "Multiple comparisons: when making multiple statistical comparisons on a single data set, you should explain how you adjusted the alpha level to avoid an inflated Type I error rate", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "plus-minus-meaning", "quote": "You must state whether a number that follows the ± sign is a standard error (s.e.m.) or a standard deviation (s.d.).", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "checklist-author-contributions-after-references", "quote": "This should be included after the references, and every author's contribution must be listed", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"},
-    {"id": "checklist-competing-interests-heading", "quote": "Competing interests statement is provided in the Manuscript File under the heading", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"},
-    {"id": "checklist-legends-after-references", "quote": "These should be placed at the end of the manuscript, after the references", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"},
-    {"id": "checklist-data-availability-section", "quote": "A Data Availability Statement is provided as a separate section (titled 'Data Availability') at the end of the main text, before the 'References' section.", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"},
-    {"id": "checklist-numbered-references", "quote": "In a numbered list and all in-line citations should be matched back to a reference via numbering within square brackets", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"},
-    {"id": "checklist-abstract-no-citations", "quote": "Does not contain citations", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"},
-    {"id": "checklist-tables-editable", "quote": "Main tables are provided in the Manuscript File, and not as separate files, in an editable format (not embedded as an image in the document)", "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"}
+    {
+      "id": "cover-letter",
+      "quote": "Your submission must also include: A cover letter",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "abstract-unstructured",
+      "quote": "Abstract should be unstructured, i.e. should not contain sections or subheadings.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "abstract-no-references",
+      "quote": "Please do not include any references or figures in your Abstract.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "no-graphical-abstract",
+      "quote": "Scientific Reports does not support graphical abstracts.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "title-page",
+      "quote": "Your manuscript text file should start with a title page that shows author affiliations and contact information, identifying the corresponding author with an asterisk.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "affiliations-city-country",
+      "quote": "Institutional affiliations should be complete with a city and country.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "no-footnotes",
+      "quote": "Please note, footnotes should not be used.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "no-appendices",
+      "quote": "We do not support inclusion of any additional information or appendices in the main body of the paper; all supplementary information should be included in the dedicated Supplementary Information files.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "supplementary-separate-file",
+      "quote": "Supplementary information should be combined and supplied as a single separate file, preferably in PDF format.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "no-schemes",
+      "quote": "Please note that schemes should not be used and should be presented as figures instead.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "line-page-numbers",
+      "quote": "We do not automatically include page or line numbers in the materials sent to Editors and reviewers. Please consider including those in your manuscript; this can help facilitate the evaluation of the paper and makes giving feedback on specific sections easier.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "latex-compiles-clean",
+      "quote": "Please ensure before submission that the complete .tex file compiles successfully with no errors or warnings.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "llm-use-in-methods",
+      "quote": "Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "figure-legend-length",
+      "quote": "Keep each legend total to no more than 350 words.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "figure-legend-statistics",
+      "quote": "Include a description of the statistical treatment of error analysis in the figure legend.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "figure-lettering",
+      "quote": "Use a clear, sans-serif typeface (for example, Helvetica) for figure lettering.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "figure-panel-labels",
+      "quote": "Figures divided into parts should be labelled with a lower-case, bold letter (a, b, c and so on) in the same type size as used elsewhere in the figure.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "table-max-size",
+      "quote": "Tables (maximum size of one page)",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "tables-no-colour",
+      "quote": "We do not support the use of colours in tables.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "tables-statistics-legend",
+      "quote": "Tables that include statistical analysis of data should describe their standards of error analysis and ranges in a table legend.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "equation-references",
+      "quote": "Identify equations that are referred to in the text by parenthetical numbers, such as (1), and refer to them in the manuscript as \"equation (1)\" etc.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "software-version",
+      "quote": "For software, you should state the name, version number and URL.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "statistical-reporting",
+      "quote": "If your paper contains statistical testing, it should state the name of the statistical test, the n value for each statistical analysis, the comparisons of interest, a justification for the use of that test",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "exact-p-values",
+      "quote": "the actual P value for each test (not merely \"significant\" or \"P < 0.05\")",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "significant-needs-p",
+      "quote": "Use of the word \"significant\" should always be accompanied by a P value; otherwise, use \"substantial,\" \"considerable,\" etc.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "multiple-comparisons",
+      "quote": "Multiple comparisons: when making multiple statistical comparisons on a single data set, you should explain how you adjusted the alpha level to avoid an inflated Type I error rate",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "plus-minus-meaning",
+      "quote": "You must state whether a number that follows the ± sign is a standard error (s.e.m.) or a standard deviation (s.d.).",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "checklist-author-contributions-after-references",
+      "quote": "This should be included after the references, and every author's contribution must be listed",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    },
+    {
+      "id": "checklist-competing-interests-heading",
+      "quote": "Competing interests statement is provided in the Manuscript File under the heading",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    },
+    {
+      "id": "checklist-legends-after-references",
+      "quote": "These should be placed at the end of the manuscript, after the references",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    },
+    {
+      "id": "checklist-data-availability-section",
+      "quote": "A Data Availability Statement is provided as a separate section (titled 'Data Availability') at the end of the main text, before the 'References' section.",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    },
+    {
+      "id": "checklist-numbered-references",
+      "quote": "In a numbered list and all in-line citations should be matched back to a reference via numbering within square brackets",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    },
+    {
+      "id": "checklist-abstract-no-citations",
+      "quote": "Does not contain citations",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    },
+    {
+      "id": "checklist-tables-editable",
+      "quote": "Main tables are provided in the Manuscript File, and not as separate files, in an editable format (not embedded as an image in the document)",
+      "url": "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
+    }
   ],
   "guidelines_urls": [
     "https://www.nature.com/srep/author-instructions/submission-guidelines",
@@ -49,23 +214,102 @@
     "https://www.nature.com/documents/srep-checklist-for-initial-submissions.pdf"
   ],
   "limits": {
-    "abstract_words": {"max": 200, "quote": "The abstract should be no more than 200 words", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "figures": {"max": 8, "quote": "Display items are limited to 8 (figures and/or tables).", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "keywords": {"max": 6, "quote": "We allow the use of up to 6 keywords/key phrases that can be used for indexing purposes.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "main_text_words": {"max": 4500, "quote": "The main text should be no more than 4,500 words (not including Abstract, Methods, References and figure legends)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "pages": {"max": 11, "quote": "Articles should ideally be no more than 11 typeset pages", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "references": {"max": 60, "quote": "References (limited to 60 references, though not strictly enforced)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "tables": {"max": 8, "quote": "Display items are limited to 8 (figures and/or tables).", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    "title_words": {"max": 20, "quote": "The title should be no more than 20 words, should describe the main message of the article using a single scientifically accurate sentence, and should not contain puns or idioms", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"}
+    "abstract_words": {
+      "max": 200,
+      "quote": "The abstract should be no more than 200 words",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "figures": {
+      "max": 8,
+      "quote": "Display items are limited to 8 (figures and/or tables).",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "keywords": {
+      "max": 6,
+      "quote": "We allow the use of up to 6 keywords/key phrases that can be used for indexing purposes.",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "main_text_words": {
+      "max": 4500,
+      "quote": "The main text should be no more than 4,500 words (not including Abstract, Methods, References and figure legends)",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "pages": {
+      "max": 11,
+      "quote": "Articles should ideally be no more than 11 typeset pages",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "references": {
+      "max": 60,
+      "quote": "References (limited to 60 references, though not strictly enforced)",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "tables": {
+      "max": 8,
+      "quote": "Display items are limited to 8 (figures and/or tables).",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    "title_words": {
+      "max": 20,
+      "quote": "The title should be no more than 20 words, should describe the main message of the article using a single scientifically accurate sentence, and should not contain puns or idioms",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    }
   },
-  "reference_style": {"bst": "sn-nature", "description": null, "quote": "At Scientific Reports, we use the standard Nature referencing style.", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
+  "reference_style": {
+    "bst": "sn-nature",
+    "description": null,
+    "quote": "At Scientific Reports, we use the standard Nature referencing style.",
+    "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+  },
   "schema": 1,
   "sections": [
-    {"id": "introduction", "order": 1, "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research. However, the following structure will be suitable in many cases: Introduction", "required": false, "title": "Introduction", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "results", "order": 2, "quote": "Results (with subheadings)", "required": false, "title": "Results (with subheadings)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "discussion", "order": 3, "quote": "Discussion (without subheadings)", "required": false, "title": "Discussion (without subheadings)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "methods", "order": 4, "quote": "We don't impose word limits on the description of methods.", "required": false, "title": "Methods", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "back-matter", "order": 5, "quote": "Acknowledgements (optional) Author contributions Data availability statement (mandatory) Additional Information (including a Competing Interests Statement)", "required": true, "title": "Acknowledgements, Author contributions, Data availability statement, Additional Information", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
-    {"id": "references", "order": 6, "quote": "You should then follow the main body of text with: References (limited to 60 references, though not strictly enforced)", "required": true, "title": "References", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"}
+    {
+      "id": "introduction",
+      "order": 1,
+      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research. However, the following structure will be suitable in many cases: Introduction",
+      "required": false,
+      "title": "Introduction",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "results",
+      "order": 2,
+      "quote": "Results (with subheadings)",
+      "required": false,
+      "title": "Results",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "discussion",
+      "order": 3,
+      "quote": "Discussion (without subheadings)",
+      "required": false,
+      "title": "Discussion",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "methods",
+      "order": 4,
+      "quote": "We don't impose word limits on the description of methods.",
+      "required": false,
+      "title": "Methods",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "back-matter",
+      "order": 5,
+      "quote": "Acknowledgements (optional) Author contributions Data availability statement (mandatory) Additional Information (including a Competing Interests Statement)",
+      "required": true,
+      "title": "Declarations",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "references",
+      "order": 6,
+      "quote": "You should then follow the main body of text with: References (limited to 60 references, though not strictly enforced)",
+      "required": true,
+      "title": "References",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    }
   ]
 }
