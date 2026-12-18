@@ -1,6 +1,31 @@
 {
-  "canonical_sha256": "251ebc4149e8f76b1e16fcb38b9700cce98f8120f82488ed255433dd4b01fc2c",
+  "canonical_sha256": "48594b8c68546228827384ccffc090560411c9f07ae91cb1d814102b349b629a",
   "findings": [
+    {
+      "basis": "measured",
+      "blocks": [
+        "abstract.abs-background-objectives",
+        "abstract.abs-methods",
+        "abstract.abs-results",
+        "abstract.abs-conclusions"
+      ],
+      "id": "over-limit:abstract_words",
+      "kind": "over-limit",
+      "message": "the manuscript measures 217 for abstract_words; the venue's maximum is 200",
+      "resolved_by": "text-change",
+      "severity": "blocker",
+      "smith": {
+        "unit": "count",
+        "value": 217
+      },
+      "subject": "abstract_words",
+      "venue": {
+        "max": 200,
+        "min": null,
+        "quote": "The abstract should be no more than 200 words",
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
     {
       "basis": "structure",
       "blocks": [],
@@ -616,17 +641,31 @@
     {
       "basis": "measured",
       "blocks": [
-        "introduction.intro-context",
-        "introduction.intro-evidence-gap",
-        "introduction.intro-objectives",
+        "introduction.block-1",
+        "introduction.block-2",
+        "introduction.block-3",
+        "introduction.block-4a",
+        "introduction.block-4b",
+        "introduction.block-5",
+        "introduction.block-6",
+        "related-work.rw-preamble",
+        "related-work.rw-panorama",
+        "related-work.rw-finite-temperature",
+        "related-work.rw-confined",
+        "related-work.rw-topological-charge",
+        "related-work.rw-gpu-uncertainty",
+        "related-work.rw-closing",
+        "related-work.rw-synthesis",
         "methods.m-design",
         "methods.m-model-definition",
-        "methods.m-protocol",
-        "methods.m-observables",
         "methods.m-replicates-grid",
+        "methods.m-protocol",
         "methods.m-calibration",
-        "methods.m-uncertainty",
+        "methods.m-observables",
         "methods.m-analysis",
+        "methods.m-uncertainty",
+        "methods.m-reference-database",
+        "results.r-reference-states",
         "results.r-calibration",
         "results.r-model-verification",
         "results.r-observables",
@@ -643,12 +682,12 @@
       ],
       "id": "over-limit:main_text_words",
       "kind": "over-limit",
-      "message": "the manuscript measures 6996 for main_text_words; the venue's maximum is 4500",
+      "message": "the manuscript measures 10679 for main_text_words; the venue's maximum is 4500",
       "resolved_by": "text-change",
       "severity": "major",
       "smith": {
         "unit": "count",
-        "value": 6996
+        "value": 10679
       },
       "subject": "main_text_words",
       "venue": {
@@ -717,6 +756,42 @@
       }
     },
     {
+      "basis": "structure",
+      "blocks": [
+        "related-work.rw-preamble",
+        "related-work.rw-panorama",
+        "related-work.rw-finite-temperature",
+        "related-work.rw-confined",
+        "related-work.rw-topological-charge",
+        "related-work.rw-gpu-uncertainty",
+        "related-work.rw-closing",
+        "related-work.rw-synthesis"
+      ],
+      "id": "extra-section:related-work",
+      "kind": "extra-section",
+      "message": "smith writes a 'related-work' section the venue's structure does not list; the build keeps it after the venue's sections",
+      "resolved_by": "operator-decision",
+      "severity": "minor",
+      "smith": {
+        "contract": false,
+        "written": true
+      },
+      "subject": "related-work",
+      "venue": {
+        "quote": null,
+        "sections": [
+          "back-matter",
+          "conclusions",
+          "discussion",
+          "introduction",
+          "methods",
+          "references",
+          "results"
+        ],
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
+    {
       "basis": "contract",
       "blocks": [
         "abstract.abs-background-objectives",
@@ -745,17 +820,31 @@
     {
       "basis": "contract",
       "blocks": [
-        "introduction.intro-context",
-        "introduction.intro-evidence-gap",
-        "introduction.intro-objectives",
+        "introduction.block-1",
+        "introduction.block-2",
+        "introduction.block-3",
+        "introduction.block-4a",
+        "introduction.block-4b",
+        "introduction.block-5",
+        "introduction.block-6",
+        "related-work.rw-preamble",
+        "related-work.rw-panorama",
+        "related-work.rw-finite-temperature",
+        "related-work.rw-confined",
+        "related-work.rw-topological-charge",
+        "related-work.rw-gpu-uncertainty",
+        "related-work.rw-closing",
+        "related-work.rw-synthesis",
         "methods.m-design",
         "methods.m-model-definition",
-        "methods.m-protocol",
-        "methods.m-observables",
         "methods.m-replicates-grid",
+        "methods.m-protocol",
         "methods.m-calibration",
-        "methods.m-uncertainty",
+        "methods.m-observables",
         "methods.m-analysis",
+        "methods.m-uncertainty",
+        "methods.m-reference-database",
+        "results.r-reference-states",
         "results.r-calibration",
         "results.r-model-verification",
         "results.r-observables",
@@ -772,13 +861,13 @@
       ],
       "id": "over-limit:main_text_words:contract",
       "kind": "over-limit",
-      "message": "smith's contract lets main_text_words reach 7250; the venue's maximum is 4500",
+      "message": "smith's contract lets main_text_words reach 7730; the venue's maximum is 4500",
       "resolved_by": "operator-decision",
       "severity": "minor",
       "smith": {
         "conflict": false,
-        "max": 7250,
-        "min": 3180
+        "max": 7730,
+        "min": 3480
       },
       "subject": "main_text_words",
       "venue": {
@@ -830,30 +919,6 @@
     },
     {
       "basis": "measured",
-      "blocks": [
-        "title-and-keywords.keywords"
-      ],
-      "id": "undecidable:keywords",
-      "kind": "undecidable",
-      "message": "keywords could not be measured: the manuscript has no written block for it",
-      "resolved_by": "operator-decision",
-      "severity": "minor",
-      "smith": {
-        "blocks": [
-          "title-and-keywords.keywords"
-        ],
-        "value": null
-      },
-      "subject": "keywords",
-      "venue": {
-        "max": 6,
-        "min": null,
-        "quote": "We allow the use of up to 6 keywords/key phrases that can be used for indexing purposes.",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "measured",
       "blocks": [],
       "id": "undecidable:pages",
       "kind": "undecidable",
@@ -871,52 +936,29 @@
         "quote": "Articles should ideally be no more than 11 typeset pages",
         "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
       }
-    },
-    {
-      "basis": "measured",
-      "blocks": [
-        "title-and-keywords.title"
-      ],
-      "id": "undecidable:title_words",
-      "kind": "undecidable",
-      "message": "title_words could not be measured: the manuscript has no written block for it",
-      "resolved_by": "operator-decision",
-      "severity": "minor",
-      "smith": {
-        "blocks": [
-          "title-and-keywords.title"
-        ],
-        "value": null
-      },
-      "subject": "title_words",
-      "venue": {
-        "max": 20,
-        "min": null,
-        "quote": "The title should be no more than 20 words, should describe the main message of the article using a single scientifically accurate sentence, and should not contain puns or idioms",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
     }
   ],
-  "generated_at": "2026-12-11T22:52:27.848834+00:00",
+  "generated_at": "2026-12-18T20:33:43.811149+00:00",
   "measurements": {
-    "abstract_words": 200,
-    "figures": 4,
-    "keywords": null,
-    "main_text_words": 6996,
+    "abstract_words": 217,
+    "figures": 8,
+    "keywords": 6,
+    "main_text_words": 10679,
     "pages": null,
-    "references": 12,
-    "tables": 7,
-    "title_words": null
+    "references": 41,
+    "tables": 6,
+    "title_words": 20
   },
   "needs_plan": true,
   "requirements_sha256": "268b30cb645a4625bfcde431c0fc1ec7abd68962ecb8fcaf97d73d43d17d7283",
   "schema": 1,
-  "sections_sha256": "e75507bcc74e2d3d2df8dc11278e8acca3525a8fc2c2be826ee8e033bf16425e",
+  "sections_sha256": "8ec991e381ec452dda828a0bd0110d34cc7a03d0be18dc23c5964a6d22c960ca",
   "slug": "scientific-reports",
   "smith": {
     "bibliography_style": "unsrtnat",
     "content_sections": [
       "introduction",
+      "related-work",
       "methods",
       "results",
       "discussion",
@@ -944,6 +986,7 @@
       "title-and-keywords",
       "abstract",
       "introduction",
+      "related-work",
       "methods",
       "results",
       "discussion",
@@ -953,9 +996,9 @@
     ]
   },
   "summary": {
-    "blocker": 0,
+    "blocker": 1,
     "major": 35,
-    "minor": 9,
+    "minor": 8,
     "total": 44
   }
 }
