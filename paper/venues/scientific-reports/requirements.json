@@ -272,16 +272,8 @@
       "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
     },
     {
-      "id": "methods",
-      "order": 2,
-      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research.",
-      "required": false,
-      "title": "Methods",
-      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-    },
-    {
       "id": "results",
-      "order": 3,
+      "order": 2,
       "quote": "Results (with subheadings)",
       "required": false,
       "title": "Results (with subheadings)",
@@ -289,23 +281,23 @@
     },
     {
       "id": "discussion",
-      "order": 4,
+      "order": 3,
       "quote": "Discussion (without subheadings)",
       "required": false,
       "title": "Discussion (without subheadings)",
       "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
     },
     {
-      "id": "conclusions",
-      "order": 5,
-      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research.",
+      "id": "methods",
+      "order": 4,
+      "quote": "We don't impose word limits on the description of methods.",
       "required": false,
-      "title": "Conclusions",
+      "title": "Methods",
       "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
     },
     {
       "id": "back-matter",
-      "order": 6,
+      "order": 5,
       "quote": "Acknowledgements (optional) Author contributions Data availability statement (mandatory) Additional Information (including a Competing Interests Statement)",
       "required": true,
       "title": "Acknowledgements, Author contributions, Data availability statement, Additional Information",
@@ -313,7 +305,7 @@
     },
     {
       "id": "references",
-      "order": 7,
+      "order": 6,
       "quote": "You should then follow the main body of text with: References (limited to 60 references, though not strictly enforced)",
       "required": true,
       "title": "References",

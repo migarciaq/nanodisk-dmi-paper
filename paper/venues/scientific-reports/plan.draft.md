@@ -1,94 +1,82 @@
-# Adjustment plan: scientific-reports
+# Adjustment plan: scientific-reports (revision 2; replaces the plan approved 2026-12-11)
 
-Audit basis: 49 findings (6 blocker, 34 major, 9 minor). Measured: main_text_words 2466, figures 4, tables 5, references 0; title, abstract and keywords unwritten.
-Text changes are applied only after approval, one block at a time through `write` (redactor, contract-auditor, `write --draft --audit`), then `venue diff` is re-run. Nothing below edits a block now.
+Audit basis: audit.json from the `venue diff` run on 2026-12-18 after the revised requirements (Methods after Discussion, no Conclusions entry) were stored. It holds 46 findings: 1 blocker, 35 major, 10 minor.
+Measured: abstract_words 217, title_words 20, keywords 6, figures 8, tables 6, references 41.
+main_text_words 10679 includes Methods. By the venue rule ("not including Abstract, Methods, References and figure legends") the main text is about 7,600 words, counted by hand per section.
+The plan approved on 2026-12-11 was judged against a manuscript of 2,466 words with no abstract. It no longer applies.
 
-## A. Decisions already taken (recorded, not reopened)
+Operator choice, 2026-12-18: adapt the current text now, before the round-4 data items. The numbers stay as the records give them today, so a second pass follows when the new analyses arrive.
 
-1. **Numeric limits are all mandatory.** All eight limits in requirements.json are treated as enforced by the editorial stage. The audit cannot see the combined limit "Display items are limited to 8 (figures and/or tables)." because the schema checks figures and tables separately. The combined count is therefore tracked by hand in item 3 and is not a finding of `audit.json`. Re-count it after every float change.
-2. **Abstract is exactly 200 words** [over-limit:abstract_words:contract] [undecidable:abstract_words]. This meets the venue maximum of 200 and the contract range 200-300. The abstract block gets the 200-word target and carries no references or figures, with no subheadings (see C.ii).
-3. **Display items.** Before adjustment there are 16: 4 figures + 5 tables in main.tex (fig:delta-q-map, fig:chi-maxima, fig:m0-dmi, fig:m0-branches; tab:calibration, tab:convergence, tab:budget-m0, tab:budget-tk, tab:borderline), plus 7 figures from drafts/Draft-v02.docx. The sources are in implementations/Nanodiscos/Chiral-Crossovers/Results/.
-   - (a) Move tab:budget-m0, tab:budget-tk, tab:convergence, tab:calibration and tab:borderline to a separate Supplementary Information PDF, cited as "Supplementary Table S1..S5" [missing-extra:no-appendices] [missing-extra:supplementary-separate-file].
-   - (b) Merge the draft figures as panels: Fig. 2 + Fig. 3 into one figure (panels a, b), and Fig. 4 + Fig. 5 + Fig. 6 + Fig. 7 into one figure (panels a-d: M and chi versus T for several K_An1, spin configurations versus T and K_DM, M and chi versus T for several H_ex, spin configurations versus T and H_ex). Operator decision, 2026-12-11.
-   - (c) The model schematic the methods contract asks for is a figure of its own in the main text. Operator decision, 2026-12-11.
-   - Count after (a), (b) and (c): the main text holds the 4 main.tex figures + draft Fig. 1 + 2 merged figures + the model schematic = 8 figures and 0 tables, so **8 display items, at the limit of 8**. Re-count by hand after every float change, because the audit does not see the combined limit.
-4. **Applied by build, no text change** [class-mismatch:document-class] [reference-style-mismatch:reference-style].
-   - Section order: Introduction, Methods, Results, Discussion, Conclusions, then the declarations and References (see item 5). It matches smith's own order, so the audit reports no ordering finding.
-   - The class becomes sn-jnl with options pdflatex,sn-nature.
-   - The bibliography style becomes sn-nature.
-5. **Section order, Limitations and Conclusions.** Operator decisions, 2026-12-11:
-   - Order: Introduction, Methods, Results, Discussion, Conclusions, declarations, References. requirements.json lists the sections in this order on the venue's own statement that the main body may be organised "in a way that best suits your research".
-   - `limitations` is folded into the Discussion as plain paragraphs, with no subheading, because the venue asks for "Discussion (without subheadings)". This is a `write` rewrite of the discussion and limitations blocks under the discussion contract; it adds no new claims.
-   - `conclusions` stays a section of its own, after the Discussion.
+Labels:
+- WRITE: a text change applied one block at a time through `substitute`, then the contract recheck (`recheck --audit`) of every changed block.
+- BUILD: applied by `venue build`.
+- PRODUCTION: an edit outside the blocks (heading lines, the supplement, figure files).
+- OPERATOR: a fact only the authors can give.
 
-## B. Blockers: declarations and back matter
+The canonical paper itself takes the Scientific Reports structure ("descarta la plantilla"). The work is on a branch, so `git` can restore the smith-template version.
 
-Human gate: the operator records each with `declare`; the assistant never declares on the operator's behalf. After that, each is written through `write` into its `back-matter.bm-*` block.
+## A. Abstract at most 200 words [over-limit:abstract_words] [over-limit:abstract_words:contract]
+WRITE in the four abstract blocks:
+- Cut to at most 200 words by the audit's counter. The contract's 200-300 range then holds only at exactly 200; the venue maximum wins.
+- Keep one unstructured paragraph with no citations and no figures [missing-extra:abstract-unstructured] [missing-extra:abstract-no-references] [missing-extra:checklist-abstract-no-citations].
+- Replace "Most susceptibility maxima came with no change of the interior charge" with the calibrated wording of round 4: no change of the interior charge detectable under the decision rule.
+- Write the abstract last.
 
-| Item | Finding | Block | Venue placement (quoted in audit) |
+## B. Main text at most 4,500 words, in the venue's order [over-limit:main_text_words] [over-limit:main_text_words:contract] [out-of-order:section-order] [extra-section:related-work] [extra-section:limitations] [extra-section:conclusions]
+
+| Venue section | Blocks | Now (about) | Target |
 |---|---|---|---|
-| Author contributions | [missing-declaration:author-contributions] [missing-extra:checklist-author-contributions-after-references] | back-matter.bm-author-contributions | after the references, every author's contribution listed |
-| Competing interests | [missing-declaration:conflicts] [missing-extra:checklist-competing-interests-heading] | back-matter.bm-conflicts-of-interest | under the heading "Additional Information" |
-| Data availability | [missing-declaration:data-availability] [missing-extra:checklist-data-availability-section] | back-matter.bm-data-availability | separate section titled "Data Availability" at the end of the main text, before References |
-| Funding | [missing-declaration:funding] | back-matter.bm-funding | all funders and grant numbers; the operator supplies them |
-| LLM use | [missing-declaration:ai-use] [missing-extra:llm-use-in-methods] | back-matter.bm-ai-use-declaration | documented in Methods |
+| Introduction, with Related Work folded in | introduction.*, related-work.* | 2,525 | at most 1,000 |
+| Results | results.* | 2,777 | at most 1,950 |
+| Discussion, with Limitations and Conclusions folded in, no subheadings | discussion.*, limitations.*, conclusions.* | 1,898 | at most 1,100 |
+| Back matter | back-matter.* | 425 | at most 300 |
+| Counted total | | about 7,600 | at most 4,350 |
+| Methods (not counted, no limit) | methods.* | 2,629 | receives the detail moved out of Results |
 
-- The back-matter section as a whole [missing-section:back-matter] is cleared once the five declarations above are written. Acknowledgements are optional.
-- Questions for the operator, not drafts: funders and grant numbers, the repository URL and DOI for data, and the facts of any LLM use. The assistant has no facts for these.
-- Placement note: `bm-code-availability` and `bm-supplementary-materials` blocks exist but are not mapped to a venue declaration. The operator decides whether to merge code availability into the Data Availability statement.
+1. **Order.** BUILD places Introduction, Results, Discussion, Methods, back matter, References.
+2. **Related Work into the Introduction.** WRITE.
+   - introduction.block-3 becomes the state of the art: one load-bearing comparison per family, with its citations.
+   - introduction.block-6, the roadmap, is emptied, because it names sections that no longer exist.
+   - The related-work blocks are emptied.
+   - The synthesis table moves to the supplement.
+   - Citations that only Related Work carried stay when block-3 keeps the claim. Every key that leaves the paper is listed in the feature log.
+3. **Results at most 1,950.** WRITE.
+   - r-reference-states at most 250: a summary with fig:ref-maps. The panel-by-panel reading moves to a Supplementary Note.
+   - r-calibration at most 350; r-model-verification at most 250; r-observables at most 600 (the primary outcome, cut least); r-uncertainty-budgets at most 200; r-parameter-sweeps at most 300.
+   - Detail that is cut goes to Methods or the supplement, never removed from the record.
+4. **Discussion at most 1,100, no subheadings.** WRITE.
+   - d-key-results and concl-answers become one opening paragraph.
+   - d-validity-range and lim-reported merge; lim-protocol-deviations is folded in briefly.
+   - d-implications and concl-future merge.
+   - The limitations and conclusions blocks are emptied.
+5. **Methods.** WRITE. Receives the LLM-use statement, the software versions with URLs, and what ± means.
+6. **Heading lines.** PRODUCTION. Remove `\section{Related Work}` with its four `\subsection` lines, `\section{Limitations}` and `\section{Conclusions}` from paper/main.tex. Every `\ref` to them is repointed in the blocks.
 
-## C. Remaining requirements (32 major findings of kind missing-extra)
+## C. Display items: 14 to 8 [missing-extra:no-appendices] [missing-extra:supplementary-separate-file]
+Rule: "Display items are limited to 8 (figures and/or tables)."
+- Kept in the main text: fig:delta-q-map, fig:chi-maxima, fig:m0-dmi, fig:m0-branches, fig:ref-maps, tab:grid, tab:calibration, and tab:budget-m0 merged with tab:budget-tk into one table. That makes 5 figures and 3 tables.
+- Moved to the supplement (PRODUCTION in paper/supplementary/supplementary.tex): fig:ref-states, fig:ref-curves-kan, fig:ref-curves-hex, tab:rw-synthesis, tab:borderline.
+- Every `\ref` to a moved item becomes "Supplementary Fig. Sn" or "Supplementary Table Sn" (WRITE).
 
-**(i) Build or template, no text change**
-- [missing-extra:checklist-numbered-references] numbered references in square brackets, from sn-nature.
-- [missing-extra:title-page] title page with the corresponding-author asterisk, from the sn-jnl front matter. The `\author` block must parse (build refuses `TITLE_BLOCK_UNPARSEABLE` otherwise).
-- [missing-extra:affiliations-city-country] each affiliation needs a city and country. The operator confirms them in the author block.
-- [missing-extra:line-page-numbers] enabled by the class option or `\AtBeginDocument{\linenumbers}`, which build keeps.
-- [missing-extra:checklist-legends-after-references] legend placement: confirm in the built file. Caveat in section E.
+## D. Declarations [missing-extra:llm-use-in-methods] [missing-extra:checklist-data-availability-section] [missing-extra:checklist-competing-interests-heading] [missing-extra:checklist-author-contributions-after-references]
+- The LLM use is also stated in methods.m-design, as the venue requires. The back-matter declaration stays.
+- Data Availability and Competing interests keep their blocks; BUILD places them before the References.
+- Author contributions and figure legends after the references [missing-extra:checklist-legends-after-references]: the template's layout is accepted for the initial submission.
 
-**(ii) Text changes through `write`**
-- [missing-extra:abstract-unstructured] [missing-extra:abstract-no-references] [missing-extra:checklist-abstract-no-citations]: the abstract is written in one paragraph, with no `\cite`, no figures and no subheadings.
-- [missing-extra:equation-references]: refer to equations as "equation (1)" throughout results and methods.
-- Statistics, applied to methods, results, figure legends and table legends:
-  - [missing-extra:statistical-reporting]: name the test, the n for each analysis, the comparisons of interest and the justification for the test.
-  - [missing-extra:exact-p-values]: actual P values, not "P < 0.05".
-  - [missing-extra:significant-needs-p]: "significant" only with a P value, otherwise "substantial" or "considerable".
-  - [missing-extra:multiple-comparisons]: explain the alpha adjustment, or state that none was needed.
-  - [missing-extra:plus-minus-meaning]: state whether each value after ± is s.e.m. or s.d. (the GUM budgets must say expanded uncertainty with k).
-  - [missing-extra:software-version]: name, version number and URL for each software package.
-  - [missing-extra:figure-legend-statistics] [missing-extra:tables-statistics-legend]: error-analysis description in each legend.
-  - [missing-extra:figure-legend-length]: each legend at most 350 words (the two merged figures need one combined legend each, the four-panel one still at most 350 words).
-- Title: up to 20 words [undecidable:title_words] [undecidable:extent:title-and-keywords]. The contract Extent allows 10-25 words, which can overshoot the venue by 5, so the title block is written at 20 words or fewer. Keywords: up to 6 [undecidable:keywords]. The contract allows 4-6, which is compatible.
-- No undecidable finding can be measured until title, abstract and keywords are written. Re-run `diff` after they are.
-
-**(iii) Figure and table production**
-- [missing-extra:figure-lettering] sans-serif lettering in every figure.
-- [missing-extra:figure-panel-labels] bold lowercase panel labels a, b, c, d in the same type size, for the two merged figures. Draft Figs. 5 and 7 are raster (JPEG), so check their legibility at print width.
-- [missing-extra:tables-no-colour] no colour in tables.
-- [missing-extra:checklist-tables-editable] [missing-extra:table-max-size] main tables stay as LaTeX tables in the manuscript file, at most one page each.
-- After build, read `figure_print` for `below-print-floor` or `wider-than-text`.
-
-**(iv) Submission package outside the manuscript**
-- [missing-extra:cover-letter] cover letter, written by the operator.
-- [missing-extra:supplementary-separate-file] [missing-extra:no-appendices] a single Supplementary Information PDF holding Tables S1-S5.
-- [missing-extra:latex-compiles-clean] the venue main.tex compiles with no errors or warnings.
-- [undecidable:pages] page count (venue: ideally no more than 11 typeset pages) needs a compiled venue PDF. Measure it after build.
-
-**(v) Satisfied or not applicable (nothing to do, keep it so)**
-- [missing-extra:no-footnotes] the 5 "footnote" hits in main.tex are `\footnotesize` inside tables, not footnotes.
-- [missing-extra:no-graphical-abstract] none exists.
-- [missing-extra:no-schemes] none exists. Any schematic of the model is to be presented as a figure.
-
-## D. Display items (resolved)
-
-All display-item decisions are taken (item A.3). No open question remains in this section.
-
-## E. Inconsistencies and cautions
-- The venue wants Author contributions and Additional Information after the references, and legends after the references. smith's build places the back matter before the bibliography. Check the built file and report the placement before submission [missing-extra:checklist-author-contributions-after-references] [missing-extra:checklist-legends-after-references].
-- The audit measures 2466 main-text words without the draft-docx material the operator is adding. Re-measure after the draft figures and text come in.
+## E. Remaining items
+- WRITE: say once in Methods, and in each legend or table note that carries ±, that ± is the GUM expanded uncertainty U with its k at the 95 % level [missing-extra:plus-minus-meaning]. Add the name, version and URL of the software [missing-extra:software-version]. Add the test name, n, comparisons and the multiplicity statement [missing-extra:statistical-reporting] [missing-extra:multiple-comparisons]. Give P values only where the analysis record holds them [missing-extra:exact-p-values]. Add n and the interval or U to each kept legend [missing-extra:figure-legend-statistics] [missing-extra:tables-statistics-legend]. Use bold a, b panel labels in the captions [missing-extra:figure-panel-labels].
+- BUILD: [class-mismatch:document-class] (sn-jnl), [reference-style-mismatch:reference-style] (sn-nature), [missing-extra:checklist-numbered-references]; compile and read the log [missing-extra:latex-compiles-clean]; measure the pages [undecidable:pages].
+- OPERATOR, still pending; the build proceeds without them:
+  - the author block with affiliations, city and country, and the corresponding author [missing-extra:title-page] [missing-extra:affiliations-city-country];
+  - the cover letter [missing-extra:cover-letter];
+  - the data and code licences;
+  - the papersmith version to declare.
+- Title: it stays at 20 words, the venue maximum [undecidable:extent:title-and-keywords].
+- Already satisfied, kept as they are: [missing-extra:no-footnotes], [missing-extra:significant-needs-p], [missing-extra:equation-references], [missing-extra:no-graphical-abstract], [missing-extra:no-schemes], [missing-extra:tables-no-colour], [missing-extra:checklist-tables-editable], [missing-extra:table-max-size], [missing-extra:figure-legend-length], [missing-extra:figure-lettering] (checked in the build's figure_print), [missing-extra:line-page-numbers] (optional; not added).
 
 ## F. Order of work
-1. Operator records declarations (section B) and the facts that are owed.
-2. `write` applies, block by block: title, abstract (200 words), keywords, limitations folded into the discussion, statistics items, equation references, legends.
-3. Figure merging and the SI PDF are produced outside the manuscript.
-4. Re-run `venue diff`, then `venue build`, compile, measure pages and display items by hand.
+1. Approve this exact text.
+2. Apply B2-B6, C, D and E block by block, then A.
+3. Recheck every changed block; `verify`; `venue diff`.
+4. `venue build`, compile, count pages and display items.
+5. Final judge round 5 and the style audit; commit and push.

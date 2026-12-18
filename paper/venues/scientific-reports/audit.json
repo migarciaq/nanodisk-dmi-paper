@@ -728,6 +728,35 @@
     {
       "basis": "structure",
       "blocks": [
+        "conclusions.concl-answers",
+        "conclusions.concl-future"
+      ],
+      "id": "extra-section:conclusions",
+      "kind": "extra-section",
+      "message": "smith writes a 'conclusions' section the venue's structure does not list; the build keeps it after the venue's sections",
+      "resolved_by": "operator-decision",
+      "severity": "minor",
+      "smith": {
+        "contract": true,
+        "written": true
+      },
+      "subject": "conclusions",
+      "venue": {
+        "quote": null,
+        "sections": [
+          "back-matter",
+          "discussion",
+          "introduction",
+          "methods",
+          "references",
+          "results"
+        ],
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
+    {
+      "basis": "structure",
+      "blocks": [
         "limitations.lim-reported",
         "limitations.lim-protocol-deviations"
       ],
@@ -745,7 +774,6 @@
         "quote": null,
         "sections": [
           "back-matter",
-          "conclusions",
           "discussion",
           "introduction",
           "methods",
@@ -781,13 +809,53 @@
         "quote": null,
         "sections": [
           "back-matter",
-          "conclusions",
           "discussion",
           "introduction",
           "methods",
           "references",
           "results"
         ],
+        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+      }
+    },
+    {
+      "basis": "structure",
+      "blocks": [
+        "methods.m-design",
+        "methods.m-model-definition",
+        "methods.m-replicates-grid",
+        "methods.m-protocol",
+        "methods.m-calibration",
+        "methods.m-observables",
+        "methods.m-analysis",
+        "methods.m-uncertainty",
+        "methods.m-reference-database"
+      ],
+      "id": "out-of-order:section-order",
+      "kind": "out-of-order",
+      "message": "the venue orders its sections differently from smith's base template; the venue build transposes them, the canonical order is untouched",
+      "resolved_by": "build",
+      "severity": "minor",
+      "smith": {
+        "displaced": [
+          "methods"
+        ],
+        "order": [
+          "introduction",
+          "methods",
+          "results",
+          "discussion"
+        ]
+      },
+      "subject": "section-order",
+      "venue": {
+        "order": [
+          "introduction",
+          "results",
+          "discussion",
+          "methods"
+        ],
+        "quote": "We don't impose word limits on the description of methods.",
         "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
       }
     },
@@ -938,7 +1006,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-18T20:33:43.811149+00:00",
+  "generated_at": "2026-12-18T20:49:17.624332+00:00",
   "measurements": {
     "abstract_words": 217,
     "figures": 8,
@@ -950,7 +1018,7 @@
     "title_words": 20
   },
   "needs_plan": true,
-  "requirements_sha256": "268b30cb645a4625bfcde431c0fc1ec7abd68962ecb8fcaf97d73d43d17d7283",
+  "requirements_sha256": "71ff2f161c7d6ab5f98a2bc87ac3f224a5f2f0efb89b6b798c3d89fa2292bd90",
   "schema": 1,
   "sections_sha256": "8ec991e381ec452dda828a0bd0110d34cc7a03d0be18dc23c5964a6d22c960ca",
   "slug": "scientific-reports",
@@ -998,7 +1066,7 @@
   "summary": {
     "blocker": 1,
     "major": 35,
-    "minor": 8,
-    "total": 44
+    "minor": 10,
+    "total": 46
   }
 }
