@@ -23,8 +23,8 @@
 %% paper-writing block title-and-keywords.title end
 \maketitle
 \begin{abstract}
-%% paper-writing block abstract.abs-background-objectives begin sha256=418aed5e380d046bd163f8d39fac9b03393fc1eb5b93679f36741573f7e04e0a
-Magnetic skyrmions in multilayers are studied for memory and computing, but whether a susceptibility maximum during cooling marks a change of topology is unknown. We asked whether a nanodisk's interior topological charge changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.
+%% paper-writing block abstract.abs-background-objectives begin sha256=83027e731fb84e329cbb1ab0fd36d8c6a476cd46cab873f906aa955ca6ab3330
+Magnetic skyrmions in multilayers are studied for memory and computing, but whether a susceptibility maximum during cooling marks a change of topology in a confined element is unknown. We asked whether a nanodisk's interior topological charge changes across each maximum (a topological change) or stays constant (a texture rearrangement).
 %% paper-writing block abstract.abs-background-objectives end
 %% paper-writing block abstract.abs-methods begin sha256=c6305065cc1c43328ca19e3ad7cafa70de2a98b1aaac4cf33dd869617801b7f8
 We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by GPU Metropolis Monte Carlo, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points. The engine was compared with an earlier CPU code, and uncertainties followed the GUM with bootstrap resampling.
@@ -382,9 +382,9 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=d48179b32d63d364c4bd6f73899142ed3165435891ed17104bf7b28c4dd37f3c
+%% paper-writing declarations begin sha256=5180a62d49e6e07b330401cbfab8b1e660ab7d54aac8a79747587e817ff99223
 %% {
-%%   "generation": 34,
+%%   "generation": 36,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -541,14 +541,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "kind": "fact",
 %%       "recorded": "2026-12-11T01:06:01.306489+00:00",
 %%       "resolution": "Delta Q_k bootstrap CI, Holm per point (protocol v02)"
-%%     },
-%%     {
-%%       "fixed": true,
-%%       "generation": 11,
-%%       "id": "author-roles",
-%%       "kind": "declaration",
-%%       "recorded": "2026-12-11T17:11:09.433666+00:00",
-%%       "value": "Authors: María Isabel García-Quimbayo (M.I.G.-Q.); Sebastian Mindiola-G (S.M.-G.); Jorge Iván Montes-Monsalve (J.I.M.-M.); Jose Darío Agudelo-Giraldo (J.D.A.-G.); Andrés Marino Álvarez-Meza (A.M.Á.-M., corresponding author). Roles: Conceptualization: M.I.G.-Q., S.M.-G., J.D.A.-G. and A.M.Á.-M.; Methodology: M.I.G.-Q., S.M.-G., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Software: M.I.G.-Q., J.D.A.-G. and A.M.Á.-M.; Formal analysis: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Investigation: M.I.G.-Q., S.M.-G., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Data curation: S.M.-G.; Visualization: S.M.-G.; Writing - original draft: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Writing - review and editing: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Supervision: J.D.A.-G. and A.M.Á.-M."
 %%     },
 %%     {
 %%       "fixed": true,
@@ -777,6 +769,14 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "kind": "fact",
 %%       "recorded": "2026-12-17T20:59:27.398810+00:00",
 %%       "resolution": "primary: O1 -- interior topological charge Q; secondary: O2, O3"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 36,
+%%       "id": "author-roles",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-18T23:14:34.671665+00:00",
+%%       "value": "Authors: María Isabel García-Quimbayo (M.I.G.-Q.); Sebastian Mindiola-Garizado (S.M.-G.); Jorge Iván Montes-Monsalve (J.I.M.-M.); Jose Darío Agudelo-Giraldo (J.D.A.-G.); Andrés Marino Álvarez-Meza (A.M.Á.-M., corresponding author). Roles: Conceptualization: M.I.G.-Q., S.M.-G., J.D.A.-G. and A.M.Á.-M.; Methodology: M.I.G.-Q., S.M.-G., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Software: M.I.G.-Q., J.D.A.-G. and A.M.Á.-M.; Formal analysis: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Investigation: M.I.G.-Q., S.M.-G., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Data curation: S.M.-G.; Visualization: S.M.-G.; Writing - original draft: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Writing - review and editing: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Supervision: J.D.A.-G. and A.M.Á.-M."
 %%     }
 %%   ]
 %% }
