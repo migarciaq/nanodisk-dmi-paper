@@ -12,8 +12,8 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
 - [x] T2 S3. Store the revised requirements, re-run diff and store the plan; operator approval. Route: inline.
 - [x] T3 S3,S4. Block rewrites per plan sections B-E, the heading lines and the supplement. Route: delegated writer (context backstop).
 - [x] T4 S3. Abstract to at most 200 words. Route: same writer, last.
-- [~] T5 S3. Recheck, verify, venue diff, build, compile, page and display-item count. Route: inline.
-- [ ] T6 S3. Judge round 5, style audit, commit, push, Pages. Route: inline.
+- [x] T5 S3. Recheck, verify, venue diff, build, compile, page and display-item count. Route: inline.
+- [x] T6 S3. Judge round 5, style audit, commit, push, Pages. Route: inline.
 
 ## Log
 - L1 (2026-12-18), the user: "luego mira la afinidad del paper para la revista scientific reports y si lo ces viable para dicha revista, descarta la plantilla y ajusta el paper a ese formato"
@@ -35,3 +35,7 @@ Objective: adapt the current manuscript to the Scientific Reports format. Branch
   - Packages installed in the local TinyTeX: sttools, appendix, threeparttable, vruler, breakurl, hypcap, wrapfig, apacite.
   - Venue PDF: 20 pages, 0 errors, 0 warnings. Canonical PDF: 19 pages. Supplement: 10 pages, not committed (24 MB).
   - Style 0.050 (`clear`), flow 0.402 (`uneven`). `verify` exits 0. Judge round 5 running.
+- L8: Judge round 5 recorded: Major revision, minor concerns, all five criteria limited.
+  - Format met almost everywhere. The technical-soundness bar is not met: Delta Q vs <Q>(T) slope, a known-value case, and convergence are still owed (new analysis or simulation).
+  - Text fixes the judge lists for the venue build: the dropped abstract drop cap; Results subheadings; labelled Data and Code availability headings with licences; references with volume, pages and DOI; the Discussion's "two points" against three in the Results; duplicated Introduction sentences from the fold; restoring tang2025 and a cubic-anisotropy reference.
+  - Next: operator decisions (licences, authors, APC) and María's analyses; then a text pass for those venue items.
