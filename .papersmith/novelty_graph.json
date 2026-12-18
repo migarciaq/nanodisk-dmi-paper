@@ -1,0 +1,289 @@
+{
+  "title": "Novelty graph — Topological charge across susceptibility maxima of a confined Dzyaloshinskii-Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model",
+  "summary": "A classical Heisenberg disk of five layers with Dzyaloshinskii-Moriya interaction $K_{\\mathrm{DM}}$, cubic anisotropy $K_{\\mathrm{An1}}$ and an axial field $H_{\\mathrm{ex}}$ is cooled from 20 K to 0.1 K by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, 100 independent runs at each of 112 grid points of the locked protocol. The primary outcome is the change of the interior topological charge $Q$ across each susceptibility maximum: of 136 maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, none of them at the eight resolved maxima. Within one disk size and one cooling schedule, a susceptibility maximum alone does not mark a topological transition.",
+  "nodes": [
+    {
+      "id": "core",
+      "group": "core",
+      "label": "Topological charge across susceptibility maxima of a confined Dzyaloshinskii-Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model",
+      "category": "Proposal",
+      "badge": "CORE",
+      "desc": "A classical Heisenberg disk of five layers with Dzyaloshinskii-Moriya interaction $K_{\\mathrm{DM}}$, cubic anisotropy $K_{\\mathrm{An1}}$ and an axial field $H_{\\mathrm{ex}}$ is cooled from 20 K to 0.1 K by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, 100 independent runs at each of 112 grid points of the locked protocol. The primary outcome is the change of the interior topological charge $Q$ across each susceptibility maximum: of 136 maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, none of them at the eight resolved maxima. Within one disk size and one cooling schedule, a susceptibility maximum alone does not mark a topological transition."
+    },
+    {
+      "id": "problem",
+      "group": "problem",
+      "label": "Uncharacterized finite-temperature stability of chiral…",
+      "category": "Central problem",
+      "badge": "PROBLEM",
+      "desc": "Uncharacterized finite-temperature stability of chiral textures (isolated skyrmions, skyrmion clusters, helical, labyrinth and mixed edge states) in confined five-layer cylindrical nanodisks under joint variation of $K_{DM}$, $K_{An}$, $H_{ex}$ and $T$ at fixed exchange $J$"
+    },
+    {
+      "id": "DC1",
+      "group": "problem",
+      "label": "Monte Carlo studies of DMI chiral textures use extended…",
+      "category": "Proposed cause",
+      "badge": "DC1",
+      "desc": "Monte Carlo studies of DMI chiral textures use extended periodic lattices, which remove the curved boundary, the edge symmetry breaking and the finite thickness of a confined nanodisk.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "DC2",
+      "group": "problem",
+      "label": "Studies of confined chiral textures are micromagnetic at…",
+      "category": "Proposed cause",
+      "badge": "DC2",
+      "desc": "Studies of confined chiral textures are micromagnetic at zero or fixed temperature and do not follow $M(T)$ and $\\chi(T)$ along a cooling protocol under joint variation of DMI, anisotropy and field.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "DC3",
+      "group": "problem",
+      "label": "Experimental imaging of confined chiral textures (LTEM…",
+      "category": "Proposed cause",
+      "badge": "DC3",
+      "desc": "Experimental imaging of confined chiral textures (LTEM, SP-STM, MFM, XPEEM) is costly and offers limited temperature-resolved access to nanodisks.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "EF1",
+      "group": "problem",
+      "label": "Structure in $\\chi(T)$ is read as a phase transition…",
+      "category": "Potential consequence",
+      "badge": "EF1",
+      "desc": "Structure in $\\chi(T)$ is read as a phase transition without topological evidence that a texture actually changed.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "EF2",
+      "group": "problem",
+      "label": "Chiral states in nanodisks are classified only by visual…",
+      "category": "Potential consequence",
+      "badge": "EF2",
+      "desc": "Chiral states in nanodisks are classified only by visual inspection of spin snapshots.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "EF3",
+      "group": "problem",
+      "label": "Thermal survival windows of confined chiral textures in the…",
+      "category": "Potential consequence",
+      "badge": "EF3",
+      "desc": "Thermal survival windows of confined chiral textures in the DMI-anisotropy-field space remain unknown for device design.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "C1",
+      "group": "novelty",
+      "label": "Thermal observables",
+      "category": "Pillar",
+      "badge": "C1",
+      "desc": "$\\chi(T)$ maxima, their temperatures $T_k$ and $M_0$ along a 20 K to 0.1 K cooling, 100 runs per grid point.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "C2",
+      "group": "novelty",
+      "label": "Topological diagnostics",
+      "category": "Pillar",
+      "badge": "C2",
+      "desc": "Interior Berg-Luscher charge $Q$ and its change $\\Delta Q_k$ across each maximum, with a bootstrap interval.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "C3",
+      "group": "novelty",
+      "label": "Confinement and field geometry",
+      "category": "Pillar",
+      "badge": "C3",
+      "desc": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H1",
+      "group": "novelty",
+      "label": "The disk boundary sets the interior texture",
+      "category": "Hypothesis",
+      "badge": "H1",
+      "desc": "The disk boundary, where broken circular symmetry lets the DMI twist the edge spins, determines the texture adopted in the disk interior.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H2",
+      "group": "novelty",
+      "label": "DMI threshold for modulated textures",
+      "category": "Hypothesis",
+      "badge": "H2",
+      "desc": "Above a DMI threshold $D^*(K_{An}, H_{ex})$ the second-order ferromagnetic ordering gives way to modulated chiral textures on cooling.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H3",
+      "group": "novelty",
+      "label": "Double chi peak is a texture rearrangement",
+      "category": "Hypothesis",
+      "badge": "H3",
+      "desc": "The apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H4",
+      "group": "novelty",
+      "label": "Cubic anisotropy attenuates edge effects",
+      "category": "Hypothesis",
+      "badge": "H4",
+      "desc": "Cubic magnetocrystalline anisotropy, acting only on interior sites, attenuates edge effects without changing the texture class.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r14",
+      "section_ref": "",
+      "paper_blocks": []
+    }
+  ],
+  "links": [
+    {
+      "source": "problem",
+      "target": "core",
+      "relation": "motivates"
+    },
+    {
+      "source": "DC1",
+      "target": "problem",
+      "relation": "causes"
+    },
+    {
+      "source": "DC2",
+      "target": "problem",
+      "relation": "causes"
+    },
+    {
+      "source": "DC3",
+      "target": "problem",
+      "relation": "causes"
+    },
+    {
+      "source": "problem",
+      "target": "EF1",
+      "relation": "leads to"
+    },
+    {
+      "source": "problem",
+      "target": "EF2",
+      "relation": "leads to"
+    },
+    {
+      "source": "problem",
+      "target": "EF3",
+      "relation": "leads to"
+    },
+    {
+      "source": "C1",
+      "target": "core",
+      "relation": "pillar of"
+    },
+    {
+      "source": "C2",
+      "target": "core",
+      "relation": "pillar of"
+    },
+    {
+      "source": "C3",
+      "target": "core",
+      "relation": "pillar of"
+    },
+    {
+      "source": "H1",
+      "target": "C3",
+      "relation": "tests"
+    },
+    {
+      "source": "H2",
+      "target": "C1",
+      "relation": "tests"
+    },
+    {
+      "source": "H3",
+      "target": "C2",
+      "relation": "tests"
+    },
+    {
+      "source": "H4",
+      "target": "C3",
+      "relation": "tests"
+    }
+  ]
+}
