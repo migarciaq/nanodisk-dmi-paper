@@ -765,114 +765,338 @@
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "fam",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "app",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "ai",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "prob",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "nov",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "res",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "sun",
-      "from_system": "birch2020",
+      "from_system": "back2020",
       "rel": "supports",
       "to": "concl",
-      "to_system": "birch2020"
+      "to_system": "back2020"
     },
     {
       "from": "fam",
       "from_system": "aickin1996",
       "rel": "shares-family-with",
       "to": "fam",
+      "to_system": "back2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "batlle2022",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "fam",
+      "from_system": "back2020",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "batlle2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "birch2020",
+      "rel": "supports",
+      "to": "fam",
       "to_system": "birch2020"
     },
     {
       "from": "sun",
-      "from_system": "confinement2023",
-      "rel": "supports",
-      "to": "fam",
-      "to_system": "confinement2023"
-    },
-    {
-      "from": "sun",
-      "from_system": "confinement2023",
+      "from_system": "birch2020",
       "rel": "supports",
       "to": "app",
-      "to_system": "confinement2023"
+      "to_system": "birch2020"
     },
     {
       "from": "sun",
-      "from_system": "confinement2023",
+      "from_system": "birch2020",
       "rel": "supports",
       "to": "ai",
-      "to_system": "confinement2023"
+      "to_system": "birch2020"
     },
     {
       "from": "sun",
-      "from_system": "confinement2023",
+      "from_system": "birch2020",
       "rel": "supports",
       "to": "prob",
-      "to_system": "confinement2023"
+      "to_system": "birch2020"
     },
     {
       "from": "sun",
-      "from_system": "confinement2023",
+      "from_system": "birch2020",
       "rel": "supports",
       "to": "nov",
-      "to_system": "confinement2023"
+      "to_system": "birch2020"
     },
     {
       "from": "sun",
-      "from_system": "confinement2023",
+      "from_system": "birch2020",
       "rel": "supports",
       "to": "res",
-      "to_system": "confinement2023"
+      "to_system": "birch2020"
     },
     {
       "from": "sun",
-      "from_system": "confinement2023",
+      "from_system": "birch2020",
       "rel": "supports",
       "to": "concl",
-      "to_system": "confinement2023"
+      "to_system": "birch2020"
+    },
+    {
+      "from": "fam",
+      "from_system": "batlle2022",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "birch2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "bogdanov2020",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "bogdanov2020"
     },
     {
       "from": "fam",
       "from_system": "birch2020",
       "rel": "shares-family-with",
       "to": "fam",
+      "to_system": "bogdanov2020"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "charalampidis2023",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "fam",
+      "from_system": "bogdanov2020",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "charalampidis2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "sun",
+      "from_system": "confinement2023",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "confinement2023"
+    },
+    {
+      "from": "fam",
+      "from_system": "charalampidis2023",
+      "rel": "shares-family-with",
+      "to": "fam",
       "to_system": "confinement2023"
     },
     {
@@ -933,58 +1157,170 @@
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "fam",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "app",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "ai",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "prob",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "nov",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "res",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "sun",
-      "from_system": "hamiltonian2026",
+      "from_system": "fert2024",
       "rel": "supports",
       "to": "concl",
-      "to_system": "hamiltonian2026"
+      "to_system": "fert2024"
     },
     {
       "from": "fam",
       "from_system": "efron1979",
       "rel": "shares-family-with",
       "to": "fam",
+      "to_system": "fert2024"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "goerzen2022",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "fam",
+      "from_system": "fert2024",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "goerzen2022"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "hamiltonian2026",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "hamiltonian2026"
+    },
+    {
+      "from": "fam",
+      "from_system": "goerzen2022",
+      "rel": "shares-family-with",
+      "to": "fam",
       "to_system": "hamiltonian2026"
     },
     {
@@ -1101,58 +1437,114 @@
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "fam",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "app",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "ai",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "prob",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "nov",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "res",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "sun",
-      "from_system": "metropolis1953",
+      "from_system": "lepadatu2021mc",
       "rel": "supports",
       "to": "concl",
-      "to_system": "metropolis1953"
+      "to_system": "lepadatu2021mc"
     },
     {
       "from": "fam",
       "from_system": "kathyat2024",
       "rel": "shares-family-with",
       "to": "fam",
+      "to_system": "lepadatu2021mc"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "sun",
+      "from_system": "metropolis1953",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "metropolis1953"
+    },
+    {
+      "from": "fam",
+      "from_system": "lepadatu2021mc",
+      "rel": "shares-family-with",
+      "to": "fam",
       "to_system": "metropolis1953"
     },
     {
@@ -1213,59 +1605,171 @@
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "fam",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "app",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "ai",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "prob",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "nov",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "res",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "sun",
-      "from_system": "saavedra2026",
+      "from_system": "perezrosero2026papersmith",
       "rel": "supports",
       "to": "concl",
-      "to_system": "saavedra2026"
+      "to_system": "perezrosero2026papersmith"
     },
     {
       "from": "fam",
       "from_system": "nanodots2024",
       "rel": "shares-family-with",
       "to": "fam",
+      "to_system": "perezrosero2026papersmith"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "fam",
       "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "saavedra2026",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "fam",
+      "from_system": "perezrosero2026papersmith",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "saavedra2026"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "fam",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "app",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "ai",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "prob",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "nov",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "res",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "sun",
+      "from_system": "tokura2021",
+      "rel": "supports",
+      "to": "concl",
+      "to_system": "tokura2021"
+    },
+    {
+      "from": "fam",
+      "from_system": "saavedra2026",
+      "rel": "shares-family-with",
+      "to": "fam",
+      "to_system": "tokura2021"
     },
     {
       "from": "sun",
@@ -1318,7 +1822,7 @@
     },
     {
       "from": "fam",
-      "from_system": "saavedra2026",
+      "from_system": "tokura2021",
       "rel": "shares-family-with",
       "to": "fam",
       "to_system": "wan2025"
@@ -1388,8 +1892,11 @@
       "citing_blocks": [
         "conclusions.concl-future",
         "discussion.d-interpretation",
+        "introduction.block-2",
+        "introduction.block-3",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-finite-temperature"
       ],
       "claims": [
         {
@@ -1405,6 +1912,24 @@
           "verdict": "holds"
         },
         {
+          "block": "introduction.block-2",
+          "cite_key": "albuquerque2024",
+          "claim": "Metropolis Monte Carlo with histogram reweighting and finite-size scaling is used to obtain the thermodynamic behaviour in the thermodynamic limit.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "albuquerque2024",
+          "claim": "Metropolis Monte Carlo combined with single histogram reweighting and finite-size scaling was used for the three-dimensional Heisenberg model with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "albuquerque2024",
+          "claim": "Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+          "verdict": "holds"
+        },
+        {
           "block": "introduction.intro-context",
           "cite_key": "albuquerque2024",
           "claim": "Metropolis Monte Carlo with histogram reweighting and finite-size scaling gives the thermodynamic behaviour of the three-dimensional Heisenberg model with DMI.",
@@ -1415,12 +1940,24 @@
           "cite_key": "albuquerque2024",
           "claim": "Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
           "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "albuquerque2024",
+          "claim": "Metropolis Monte Carlo combined with single histogram reweighting and finite-size scaling was used for the three-dimensional Heisenberg model with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "albuquerque2024",
+          "claim": "Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+          "verdict": "holds"
         }
       ],
       "id": "s01",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
+          "detail": "The paper [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, introduction.block-2, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "10.1103/PhysRevE.109.064113",
             "quote": "The three-dimensional classical Heisenberg model on a simple cubic lattice with Dzyaloshinskii-Moriya (DM) interactions between nearest-neighbors in all directions has been studied using Monte Carlo simulations.",
@@ -1675,10 +2212,22 @@
       "title": "Anomalous magnetoentropic response of skrymion crystals"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "velawac2026",
+          "claim": "Classical Monte Carlo of a ferromagnetic Heisenberg model on the square lattice with DMI studies the combined effect of magnetic and electric fields on skyrmion phases.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s03",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "10.1088/1361-648x/ae7e30",
             "quote": "Here we investigate, using classical Monte Carlo simulations, the combined effects of magnetic and electric fields on skyrmion phases",
@@ -1802,7 +2351,8 @@
       "citing_blocks": [
         "discussion.d-interpretation",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-finite-temperature"
       ],
       "claims": [
         {
@@ -1822,12 +2372,18 @@
           "cite_key": "banerjee2026",
           "claim": "A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
           "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "banerjee2026",
+          "claim": "A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
+          "verdict": "holds"
         }
       ],
       "id": "s04",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
+          "detail": "The paper [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "10.1088/1361-648x/ae8496",
             "quote": "We conduct a detailed Monte Carlo study of such model in a square lattice",
@@ -1949,10 +2505,30 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-2",
+        "introduction.block-3",
         "related-work.rw-finite-temperature",
         "related-work.rw-topological-charge"
       ],
       "claims": [
+        {
+          "block": "introduction.block-2",
+          "cite_key": "bottcher2018",
+          "claim": "Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "bottcher2018",
+          "claim": "Critical temperatures were evaluated from the topological susceptibility.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "bottcher2018",
+          "claim": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.",
+          "verdict": "holds"
+        },
         {
           "block": "related-work.rw-finite-temperature",
           "cite_key": "bottcher2018",
@@ -1969,7 +2545,7 @@
       "id": "s05",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature, related-work.rw-topological-charge]",
+          "detail": "The paper [📚 Cited in: introduction.block-2, introduction.block-3, related-work.rw-finite-temperature, related-work.rw-topological-charge]",
           "evidence": {
             "origin": "10.1088/1367-2630/aae282",
             "quote": "We use an atomistic spin model derived from density functional theory calculations for the ultra-thin film Pd/Fe/Ir(111)",
@@ -2215,7 +2791,8 @@
       "cited": true,
       "citing_blocks": [
         "related-work.rw-confined",
-        "related-work.rw-context"
+        "related-work.rw-context",
+        "related-work.rw-panorama"
       ],
       "claims": [
         {
@@ -2229,12 +2806,18 @@
           "cite_key": "reichhardt2022",
           "claim": "The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.",
           "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-panorama",
+          "cite_key": "reichhardt2022",
+          "claim": "In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete.",
+          "verdict": "holds"
         }
       ],
       "id": "s07",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-context]",
+          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-context, related-work.rw-panorama]",
           "evidence": {
             "origin": "10.1103/revmodphys.94.035005",
             "quote": "This overview treats magnetic skyrmions and skyrmion assemblies",
@@ -2369,6 +2952,12 @@
         {
           "block": "related-work.rw-topological-charge",
           "cite_key": "niu2025",
+          "claim": "The topological charge of skyrmionic structures has been controlled experimentally at room temperature with a DMI of alternating sign.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "niu2025",
           "claim": "The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
           "verdict": "holds"
         }
@@ -2496,10 +3085,22 @@
       "title": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-confined"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "gruszecki2023",
+          "claim": "Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s09",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-confined]",
           "evidence": {
             "origin": "10.1038/s41598-023-28271-2",
             "quote": "Texture-based magnonics focuses on the utilization of spin waves in magnetization textures to process information.",
@@ -2621,20 +3222,34 @@
     {
       "cited": true,
       "citing_blocks": [
-        "introduction.intro-context"
+        "introduction.block-1",
+        "introduction.intro-context",
+        "related-work.rw-confined"
       ],
       "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "toh2024",
+          "claim": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.",
+          "verdict": "holds"
+        },
         {
           "block": "introduction.intro-context",
           "cite_key": "toh2024",
           "claim": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "toh2024",
+          "claim": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices.",
           "verdict": "holds"
         }
       ],
       "id": "s10",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: introduction.intro-context]",
+          "detail": "The paper [📚 Cited in: introduction.block-1, introduction.intro-context, related-work.rw-confined]",
           "evidence": {
             "origin": "10.1103/PhysRevApplied.22.024036",
             "quote": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest",
@@ -2879,11 +3494,25 @@
     {
       "cited": true,
       "citing_blocks": [
-        "conclusions.concl-future"
+        "conclusions.concl-future",
+        "introduction.block-3",
+        "related-work.rw-gpu-uncertainty"
       ],
       "claims": [
         {
           "block": "conclusions.concl-future",
+          "cite_key": "lepadatu2023",
+          "claim": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "lepadatu2023",
+          "claim": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
           "cite_key": "lepadatu2023",
           "claim": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
           "verdict": "holds"
@@ -2892,7 +3521,7 @@
       "id": "s12",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: conclusions.concl-future]",
+          "detail": "The paper [📚 Cited in: conclusions.concl-future, introduction.block-3, related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "10.1063/5.0172657",
             "quote": "It is shown that micromagnetic and atomistic spin dynamics simulations can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU.",
@@ -3016,7 +3645,9 @@
       "citing_blocks": [
         "conclusions.concl-future",
         "discussion.d-interpretation",
+        "introduction.block-2",
         "related-work.rw-finite-temperature",
+        "related-work.rw-gpu-uncertainty",
         "results.r-reference-states"
       ],
       "claims": [
@@ -3033,9 +3664,33 @@
           "verdict": "holds"
         },
         {
+          "block": "introduction.block-2",
+          "cite_key": "mohylna2023",
+          "claim": "The finiteness of a spin system tends to destabilize its ordering.",
+          "verdict": "holds"
+        },
+        {
           "block": "related-work.rw-finite-temperature",
           "cite_key": "mohylna2023",
           "claim": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "mohylna2023",
+          "claim": "Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "mohylna2023",
+          "claim": "The finiteness of the system tends to destabilize ordering.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "mohylna2023",
+          "claim": "GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer.",
           "verdict": "holds"
         },
         {
@@ -3048,7 +3703,7 @@
       "id": "s13",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, related-work.rw-finite-temperature, results.r-reference-states]",
+          "detail": "The paper [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, introduction.block-2, related-work.rw-finite-temperature, related-work.rw-gpu-uncertainty, results.r-reference-states]",
           "evidence": {
             "origin": "10.3390/magnetochemistry9040101",
             "quote": "By employing GPU-implemented hybrid Monte Carlo simulations, we study the robustness of the skyrmion lattice phase (SkX) in a frustrated Heisenberg antiferromagnetic (AFM) layer",
@@ -3783,10 +4438,29 @@
       "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-3",
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "chen2023kernel",
+          "claim": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "chen2023kernel",
+          "claim": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s19",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "arxiv:2308.07487",
             "quote": "we perform the simulation on the graphics processing unit (GPU)",
@@ -3906,10 +4580,28 @@
       "title": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "lepadatu2021large",
+          "claim": "Parallel atomistic Monte Carlo algorithms on a GPU are typically over 200 times faster than the serial ones.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "lepadatu2021large",
+          "claim": "The parallel algorithms were tested in large-scale systems, where finite-size effects are reduced.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s20",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "arxiv:2103.03517",
             "quote": "Here we show how, not only the unconstrained algorithm, but also the constrained atomistic Monte Carlo algorithm, can be parallelized.",
@@ -4029,10 +4721,22 @@
       "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "muller2019spirit",
+          "claim": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s21",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "arxiv:1901.11350",
             "quote": "framework is designed for atomic scale spin simulations of magnetic systems of arbitrary geometry and magnetic structure",
@@ -4154,20 +4858,33 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-3",
         "related-work.rw-finite-temperature"
       ],
       "claims": [
         {
+          "block": "introduction.block-3",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        },
+        {
           "block": "related-work.rw-finite-temperature",
           "cite_key": "garanin2024",
           "claim": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
           "verdict": "holds"
         }
       ],
       "id": "s22",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
+          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "arxiv:2403.00151",
             "quote": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins.",
@@ -4287,10 +5004,22 @@
       "title": "Solid-Liquid Transition in a Skyrmion Matter"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2022",
+          "claim": "In Monte Carlo of skyrmions treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s23",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "arxiv:2208.06618",
             "quote": "We report Monte Carlo studies of lattices of up to",
@@ -4547,20 +5276,33 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-3",
         "related-work.rw-topological-charge"
       ],
       "claims": [
         {
+          "block": "introduction.block-3",
+          "cite_key": "tang2025",
+          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        },
+        {
           "block": "related-work.rw-topological-charge",
           "cite_key": "tang2025",
           "claim": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
           "verdict": "holds"
         }
       ],
       "id": "s25",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-topological-charge]",
+          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-topological-charge]",
           "evidence": {
             "origin": "arxiv:2501.01051",
             "quote": "Here we investigate whether similar mechanism works in two-dimensional Heisenberg model",
@@ -4682,9 +5424,23 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-3",
+        "related-work.rw-confined",
         "related-work.rw-cubic-anisotropy"
       ],
       "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "crisanti2023",
+          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "crisanti2023",
+          "claim": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.",
+          "verdict": "holds"
+        },
         {
           "block": "related-work.rw-cubic-anisotropy",
           "cite_key": "crisanti2023",
@@ -4695,7 +5451,7 @@
       "id": "s26",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-cubic-anisotropy]",
+          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-confined, related-work.rw-cubic-anisotropy]",
           "evidence": {
             "origin": "10.1103/physrevresearch.5.033033",
             "quote": "Here we present a systematic study of the stability and ordering of these low-temperature magnetic states.",
@@ -4817,9 +5573,16 @@
     {
       "cited": true,
       "citing_blocks": [
+        "related-work.rw-confined",
         "related-work.rw-cubic-anisotropy"
       ],
       "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        },
         {
           "block": "related-work.rw-cubic-anisotropy",
           "cite_key": "leonov2026",
@@ -4830,7 +5593,7 @@
       "id": "s27",
       "planets": [
         {
-          "detail": "The paper [📚 Cited in: related-work.rw-cubic-anisotropy]",
+          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-cubic-anisotropy]",
           "evidence": {
             "origin": "10.1103/645q-nz7t",
             "quote": "We revisit the phenomenological Dzyaloshinskii framework",
@@ -5200,6 +5963,263 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "back2020",
+          "claim": "Systems hosting skyrmions and related topological spin solitons range from bulk compounds to thin films, heterostructures, nanowires and nanodots.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-panorama",
+          "cite_key": "back2020",
+          "claim": "Skyrmions were first identified in non-centrosymmetric bulk materials, and the systems hosting them now include thin films, heterostructures, nanowires and nanodots.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "back2020",
+      "identifier": "10.1088/1361-6463/ab8418",
+      "planets": [
+        {
+          "detail": "The 2020 skyrmionics roadmap [📚 Cited in: introduction.block-1, related-work.rw-panorama]",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "back2020 (2019)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing back2020: introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-1, related-work.rw-panorama",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: back2020 (2019)",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: The 2020 skyrmionics roadmap",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Systems hosting skyrmions and related topological spin solitons range from bulk compounds to thin films, heterostructures, nanowires and nanodots. · Skyrmions were first identified in non-centrosymmetric bulk materials, and the systems hosting them now include thin films, heterostructures, nanowires and nanodots.",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: back2020 (Year: 2019)",
+          "evidence": {
+            "origin": "10.1088/1361-6463/ab8418",
+            "quote": "The 2020 skyrmionics roadmap",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: back2020",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1088/1361-6463/ab8418",
+      "title": "The 2020 skyrmionics roadmap",
+      "year": 2019
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-1"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "batlle2022",
+          "claim": "Surface anisotropy plays a key role in the magnetic properties of nanoparticles.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "batlle2022",
+      "identifier": "10.1016/j.jmmm.2021.168594",
+      "planets": [
+        {
+          "detail": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties [📚 Cited in: introduction.block-1]",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "batlle2022 (2022)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-1",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing batlle2022: introduction.block-1",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-1",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: batlle2022 (2022)",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-1",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Surface anisotropy plays a key role in the magnetic properties of nanoparticles.",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: batlle2022 (Year: 2022)",
+          "evidence": {
+            "origin": "10.1016/j.jmmm.2021.168594",
+            "quote": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: batlle2022",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1016/j.jmmm.2021.168594",
+      "title": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+      "year": 2022
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
         "conclusions.concl-future",
         "discussion.d-interpretation",
         "related-work.rw-confined",
@@ -5346,15 +6366,294 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "bogdanov2020",
+          "claim": "Magnetic skyrmions are spin textures localized in nanoscale cylindrical regions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-panorama",
+          "cite_key": "bogdanov2020",
+          "claim": "Progress in elucidating the basic properties of magnetic skyrmions has been relatively slow compared with advances in materials synthesis.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "bogdanov2020",
+      "identifier": "10.1038/s42254-020-0203-7",
+      "planets": [
+        {
+          "detail": "Physical foundations and basic properties of magnetic skyrmions [📚 Cited in: introduction.block-1, related-work.rw-panorama]",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "bogdanov2020 (2020)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing bogdanov2020: introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-1, related-work.rw-panorama",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: bogdanov2020 (2020)",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Physical foundations and basic properties of magnetic skyrmions",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Magnetic skyrmions are spin textures localized in nanoscale cylindrical regions. · Progress in elucidating the basic properties of magnetic skyrmions has been relatively slow compared with advances in materials synthesis.",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: bogdanov2020 (Year: 2020)",
+          "evidence": {
+            "origin": "10.1038/s42254-020-0203-7",
+            "quote": "Physical foundations and basic properties of magnetic skyrmions",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: bogdanov2020",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1038/s42254-020-0203-7",
+      "title": "Physical foundations and basic properties of magnetic skyrmions",
+      "year": 2020
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-1",
+        "related-work.rw-topological-charge"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "charalampidis2023",
+          "claim": "Thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii-Moriya interaction and the anisotropy that define skyrmion stability.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "charalampidis2023",
+          "claim": "Metadynamics computes the free energy surface of a magnetic thin film in terms of the topological charge and the magnetization.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "charalampidis2023",
+      "identifier": "2310.03169",
+      "planets": [
+        {
+          "detail": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability [📚 Cited in: introduction.block-1, related-work.rw-topological-charge]",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "charalampidis2023 (2023)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-1, related-work.rw-topological-charge",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing charalampidis2023: introduction.block-1, related-work.rw-topological-charge",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-1, related-work.rw-topological-charge",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: charalampidis2023 (2023)",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-1, related-work.rw-topological-charge",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii-Moriya interaction and the anisotropy that define skyrmion stability. · Metadynamics computes the free energy surface of a magnetic thin film in terms of the topological charge and the magnetization.",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: charalampidis2023 (Year: 2023)",
+          "evidence": {
+            "origin": "2310.03169",
+            "quote": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: charalampidis2023",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "",
+      "title": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+      "year": 2023
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
         "discussion.d-interpretation",
+        "introduction.block-1",
+        "introduction.block-3",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-confined"
       ],
       "claims": [
         {
           "block": "discussion.d-interpretation",
           "cite_key": "confinement2023",
           "claim": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-1",
+          "cite_key": "confinement2023",
+          "claim": "Geometric confinement lowers the magnetic field needed to form skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "confinement2023",
+          "claim": "Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
           "verdict": "holds"
         },
         {
@@ -5368,13 +6667,19 @@
           "cite_key": "confinement2023",
           "claim": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
           "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "confinement2023",
+          "claim": "Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+          "verdict": "holds"
         }
       ],
       "id": "confinement2023",
       "identifier": "10.1016/j.jmmm.2023.170819",
       "planets": [
         {
-          "detail": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
+          "detail": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain [📚 Cited in: discussion.d-interpretation, introduction.block-1, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-confined]",
           "evidence": {
             "origin": "10.1016/j.jmmm.2023.170819",
             "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
@@ -5387,7 +6692,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "detail": "Cited in manuscript: discussion.d-interpretation, introduction.block-1, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-confined",
           "evidence": {
             "origin": "10.1016/j.jmmm.2023.170819",
             "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
@@ -5400,14 +6705,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing confinement2023: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "detail": "Sections citing confinement2023: discussion.d-interpretation, introduction.block-1, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-confined",
           "evidence": {
             "origin": "10.1016/j.jmmm.2023.170819",
             "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "label": "Cited in: discussion.d-interpretation, introduction.block-1, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-confined",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -5439,7 +6744,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "detail": "Prior work cited in discussion.d-interpretation, introduction.block-1, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-confined",
           "evidence": {
             "origin": "10.1016/j.jmmm.2023.170819",
             "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
@@ -5452,14 +6757,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field. · Geometric confinement lowers the magnetic field needed to form skyrmions. · Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+          "detail": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field. · Geometric confinement lowers the magnetic field needed to form skyrmions. · Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field. · Geometric confinement lowers the magnetic field needed to form skyrmions. · Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field. · Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
           "evidence": {
             "origin": "10.1016/j.jmmm.2023.170819",
             "quote": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 3",
+          "label": "Claims: 6",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -5485,11 +6790,32 @@
     {
       "cited": true,
       "citing_blocks": [
-        "methods.m-analysis"
+        "introduction.block-2",
+        "introduction.block-3",
+        "methods.m-analysis",
+        "related-work.rw-gpu-uncertainty"
       ],
       "claims": [
         {
+          "block": "introduction.block-2",
+          "cite_key": "efron1979",
+          "claim": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "efron1979",
+          "claim": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+          "verdict": "holds"
+        },
+        {
           "block": "methods.m-analysis",
+          "cite_key": "efron1979",
+          "claim": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
           "cite_key": "efron1979",
           "claim": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
           "verdict": "holds"
@@ -5499,7 +6825,7 @@
       "identifier": "10.1214/aos/1176344552",
       "planets": [
         {
-          "detail": "Bootstrap Methods: Another Look at the Jackknife [📚 Cited in: methods.m-analysis]",
+          "detail": "Bootstrap Methods: Another Look at the Jackknife [📚 Cited in: introduction.block-2, introduction.block-3, methods.m-analysis, related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "10.1214/aos/1176344552",
             "quote": "Bootstrap Methods: Another Look at the Jackknife",
@@ -5512,7 +6838,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: methods.m-analysis",
+          "detail": "Cited in manuscript: introduction.block-2, introduction.block-3, methods.m-analysis, related-work.rw-gpu-uncertainty",
           "evidence": {
             "origin": "10.1214/aos/1176344552",
             "quote": "Bootstrap Methods: Another Look at the Jackknife",
@@ -5525,14 +6851,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing efron1979: methods.m-analysis",
+          "detail": "Sections citing efron1979: introduction.block-2, introduction.block-3, methods.m-analysis, related-work.rw-gpu-uncertainty",
           "evidence": {
             "origin": "10.1214/aos/1176344552",
             "quote": "Bootstrap Methods: Another Look at the Jackknife",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: methods.m-analysis",
+          "label": "Cited in: introduction.block-2, introduction.block-3, methods.m-analysis, related-work.rw-gpu-uncertainty",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -5564,7 +6890,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in methods.m-analysis",
+          "detail": "Prior work cited in introduction.block-2, introduction.block-3, methods.m-analysis, related-work.rw-gpu-uncertainty",
           "evidence": {
             "origin": "10.1214/aos/1176344552",
             "quote": "Bootstrap Methods: Another Look at the Jackknife",
@@ -5577,14 +6903,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+          "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data. · The bootstrap estimates the sampling distribution of a statistic from the observed data. · The bootstrap estimates the sampling distribution of a statistic from the observed data. · The bootstrap estimates the sampling distribution of a statistic from the observed data.",
           "evidence": {
             "origin": "10.1214/aos/1176344552",
             "quote": "Bootstrap Methods: Another Look at the Jackknife",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 1",
+          "label": "Claims: 4",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -5610,9 +6936,272 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-1"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "fert2024",
+          "claim": "Device concepts built on the electrical control of magnetism include skyrmion-based devices and components for neuromorphic computing.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-1",
+          "cite_key": "fert2024",
+          "claim": "Electrical control of magnetization has brought magnetic random-access memories into consumer electronics.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "fert2024",
+      "identifier": "10.1103/revmodphys.96.015005",
+      "planets": [
+        {
+          "detail": "Electrical control of magnetism by electric field and current-induced torques [📚 Cited in: introduction.block-1]",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "fert2024 (2023)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-1",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing fert2024: introduction.block-1",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-1",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: fert2024 (2023)",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Electrical control of magnetism by electric field and current-induced torques",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-1",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Device concepts built on the electrical control of magnetism include skyrmion-based devices and components for neuromorphic computing. · Electrical control of magnetization has brought magnetic random-access memories into consumer electronics.",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: fert2024 (Year: 2023)",
+          "evidence": {
+            "origin": "10.1103/revmodphys.96.015005",
+            "quote": "Electrical control of magnetism by electric field and current-induced torques",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: fert2024",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1103/RevModPhys.96.015005",
+      "title": "Electrical control of magnetism by electric field and current-induced torques",
+      "year": 2023
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-2"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-2",
+          "cite_key": "goerzen2022",
+          "claim": "Atomistic spin models include the exchange interaction, the Dzyaloshinskii-Moriya interaction and the magnetocrystalline anisotropy.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "goerzen2022",
+      "identifier": "10.1103/physrevb.105.214435",
+      "planets": [
+        {
+          "detail": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111) [📚 Cited in: introduction.block-2]",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "goerzen2022 (2022)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-2",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing goerzen2022: introduction.block-2",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-2",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: goerzen2022 (2022)",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-2",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Atomistic spin models include the exchange interaction, the Dzyaloshinskii-Moriya interaction and the magnetocrystalline anisotropy.",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 1",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: goerzen2022 (Year: 2022)",
+          "evidence": {
+            "origin": "10.1103/physrevb.105.214435",
+            "quote": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: goerzen2022",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/https://doi.org/10.1103/physrevb.105.214435",
+      "title": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+      "year": 2022
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-2",
         "introduction.intro-context"
       ],
       "claims": [
+        {
+          "block": "introduction.block-2",
+          "cite_key": "hamiltonian2026",
+          "claim": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, Dzyaloshinskii-Moriya interaction, anisotropy and Zeeman field.",
+          "verdict": "holds"
+        },
         {
           "block": "introduction.intro-context",
           "cite_key": "hamiltonian2026",
@@ -5624,7 +7213,7 @@
       "identifier": "10.1016/j.matdes.2026.116816",
       "planets": [
         {
-          "detail": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images [📚 Cited in: introduction.intro-context]",
+          "detail": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images [📚 Cited in: introduction.block-2, introduction.intro-context]",
           "evidence": {
             "origin": "10.1016/j.matdes.2026.116816",
             "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
@@ -5637,7 +7226,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: introduction.intro-context",
+          "detail": "Cited in manuscript: introduction.block-2, introduction.intro-context",
           "evidence": {
             "origin": "10.1016/j.matdes.2026.116816",
             "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
@@ -5650,14 +7239,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing hamiltonian2026: introduction.intro-context",
+          "detail": "Sections citing hamiltonian2026: introduction.block-2, introduction.intro-context",
           "evidence": {
             "origin": "10.1016/j.matdes.2026.116816",
             "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: introduction.intro-context",
+          "label": "Cited in: introduction.block-2, introduction.intro-context",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -5689,7 +7278,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in introduction.intro-context",
+          "detail": "Prior work cited in introduction.block-2, introduction.intro-context",
           "evidence": {
             "origin": "10.1016/j.matdes.2026.116816",
             "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
@@ -5702,14 +7291,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
+          "detail": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, Dzyaloshinskii-Moriya interaction, anisotropy and Zeeman field. · The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
           "evidence": {
             "origin": "10.1016/j.matdes.2026.116816",
             "quote": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 1",
+          "label": "Claims: 2",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -5735,13 +7324,34 @@
     {
       "cited": true,
       "citing_blocks": [
-        "methods.m-uncertainty"
+        "introduction.block-2",
+        "introduction.block-3",
+        "methods.m-uncertainty",
+        "related-work.rw-gpu-uncertainty"
       ],
       "claims": [
+        {
+          "block": "introduction.block-2",
+          "cite_key": "jcgm2008",
+          "claim": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "jcgm2008",
+          "claim": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
+          "verdict": "holds"
+        },
         {
           "block": "methods.m-uncertainty",
           "cite_key": "jcgm2008",
           "claim": "The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "jcgm2008",
+          "claim": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
           "verdict": "holds"
         }
       ],
@@ -5749,7 +7359,7 @@
       "identifier": "10.59161/jcgm100-2008e",
       "planets": [
         {
-          "detail": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement [📚 Cited in: methods.m-uncertainty]",
+          "detail": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement [📚 Cited in: introduction.block-2, introduction.block-3, methods.m-uncertainty, related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "10.59161/jcgm100-2008e",
             "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
@@ -5762,7 +7372,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: methods.m-uncertainty",
+          "detail": "Cited in manuscript: introduction.block-2, introduction.block-3, methods.m-uncertainty, related-work.rw-gpu-uncertainty",
           "evidence": {
             "origin": "10.59161/jcgm100-2008e",
             "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
@@ -5775,14 +7385,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing jcgm2008: methods.m-uncertainty",
+          "detail": "Sections citing jcgm2008: introduction.block-2, introduction.block-3, methods.m-uncertainty, related-work.rw-gpu-uncertainty",
           "evidence": {
             "origin": "10.59161/jcgm100-2008e",
             "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: methods.m-uncertainty",
+          "label": "Cited in: introduction.block-2, introduction.block-3, methods.m-uncertainty, related-work.rw-gpu-uncertainty",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -5814,7 +7424,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in methods.m-uncertainty",
+          "detail": "Prior work cited in introduction.block-2, introduction.block-3, methods.m-uncertainty, related-work.rw-gpu-uncertainty",
           "evidence": {
             "origin": "10.59161/jcgm100-2008e",
             "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
@@ -5827,14 +7437,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.",
+          "detail": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor. · The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor. · The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k. · The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
           "evidence": {
             "origin": "10.59161/jcgm100-2008e",
             "quote": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 1",
+          "label": "Claims: 4",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -5860,9 +7470,16 @@
     {
       "cited": true,
       "citing_blocks": [
+        "related-work.rw-confined",
         "results.r-reference-states"
       ],
       "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "kathyat2024",
+          "claim": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets.",
+          "verdict": "holds"
+        },
         {
           "block": "results.r-reference-states",
           "cite_key": "kathyat2024",
@@ -5874,7 +7491,7 @@
       "identifier": "10.1103/PhysRevB.110.144409",
       "planets": [
         {
-          "detail": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets [📚 Cited in: results.r-reference-states]",
+          "detail": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets [📚 Cited in: related-work.rw-confined, results.r-reference-states]",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.144409",
             "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
@@ -5887,7 +7504,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: results.r-reference-states",
+          "detail": "Cited in manuscript: related-work.rw-confined, results.r-reference-states",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.144409",
             "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
@@ -5900,14 +7517,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing kathyat2024: results.r-reference-states",
+          "detail": "Sections citing kathyat2024: related-work.rw-confined, results.r-reference-states",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.144409",
             "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: results.r-reference-states",
+          "label": "Cited in: related-work.rw-confined, results.r-reference-states",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -5939,7 +7556,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in results.r-reference-states",
+          "detail": "Prior work cited in related-work.rw-confined, results.r-reference-states",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.144409",
             "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
@@ -5952,14 +7569,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
+          "detail": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets. · Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.144409",
             "quote": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 1",
+          "label": "Claims: 2",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -5981,6 +7598,138 @@
       "source_url": "https://doi.org/10.1103/physrevb.110.144409",
       "title": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
       "year": 2024
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-2",
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-2",
+          "cite_key": "lepadatu2021mc",
+          "claim": "Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "lepadatu2021mc",
+          "claim": "A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "lepadatu2021mc",
+      "identifier": "10.1063/5.0059745",
+      "planets": [
+        {
+          "detail": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states [📚 Cited in: introduction.block-2, related-work.rw-gpu-uncertainty]",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "lepadatu2021mc (2021)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-2, related-work.rw-gpu-uncertainty",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing lepadatu2021mc: introduction.block-2, related-work.rw-gpu-uncertainty",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-2, related-work.rw-gpu-uncertainty",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: lepadatu2021mc (2021)",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-2, related-work.rw-gpu-uncertainty",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale. · A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: lepadatu2021mc (Year: 2021)",
+          "evidence": {
+            "origin": "10.1063/5.0059745",
+            "quote": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for comp",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: lepadatu2021mc",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1063/5.0059745",
+      "title": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states",
+      "year": 2021
     },
     {
       "cited": true,
@@ -6113,8 +7862,10 @@
         "conclusions.concl-future",
         "discussion.d-interpretation",
         "discussion.d-validity-range",
+        "introduction.block-3",
         "introduction.intro-evidence-gap",
-        "limitations.lim-reported"
+        "limitations.lim-reported",
+        "related-work.rw-confined"
       ],
       "claims": [
         {
@@ -6136,6 +7887,18 @@
           "verdict": "holds"
         },
         {
+          "block": "introduction.block-3",
+          "cite_key": "nanodots2024",
+          "claim": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "nanodots2024",
+          "claim": "The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+          "verdict": "holds"
+        },
+        {
           "block": "introduction.intro-evidence-gap",
           "cite_key": "nanodots2024",
           "claim": "Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
@@ -6146,13 +7909,25 @@
           "cite_key": "nanodots2024",
           "claim": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
           "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "nanodots2024",
+          "claim": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "nanodots2024",
+          "claim": "The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+          "verdict": "holds"
         }
       ],
       "id": "nanodots2024",
       "identifier": "10.1016/j.commatsci.2024.113137",
       "planets": [
         {
-          "detail": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported]",
+          "detail": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses [📚 Cited in: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.block-3, introduction.intro-evidence-gap, limitations.lim-reported, related-work.rw-confined]",
           "evidence": {
             "origin": "10.1016/j.commatsci.2024.113137",
             "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
@@ -6165,7 +7940,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "detail": "Cited in manuscript: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.block-3, introduction.intro-evidence-gap, limitations.lim-reported, related-work.rw-confined",
           "evidence": {
             "origin": "10.1016/j.commatsci.2024.113137",
             "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
@@ -6178,14 +7953,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing nanodots2024: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "detail": "Sections citing nanodots2024: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.block-3, introduction.intro-evidence-gap, limitations.lim-reported, related-work.rw-confined",
           "evidence": {
             "origin": "10.1016/j.commatsci.2024.113137",
             "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "label": "Cited in: conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.block-3, introduction.intro-evidence-gap, limitations.lim-reported, related-work.rw-confined",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -6217,7 +7992,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.intro-evidence-gap, limitations.lim-reported",
+          "detail": "Prior work cited in conclusions.concl-future, discussion.d-interpretation, discussion.d-validity-range, introduction.block-3, introduction.intro-evidence-gap, limitations.lim-reported, related-work.rw-confined",
           "evidence": {
             "origin": "10.1016/j.commatsci.2024.113137",
             "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
@@ -6230,14 +8005,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+          "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear. · The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
           "evidence": {
             "origin": "10.1016/j.commatsci.2024.113137",
             "quote": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 5",
+          "label": "Claims: 9",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -6262,16 +8037,146 @@
     },
     {
       "cited": true,
+      "citing_blocks": [],
+      "claims": [],
+      "id": "perezrosero2026papersmith",
+      "identifier": "10.48550/arXiv.2612.04686",
+      "planets": [
+        {
+          "detail": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production [📚 Cited in: manuscript]",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "perezrosero2026papersmith (2026)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: manuscript",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing perezrosero2026papersmith: manuscript",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: manuscript",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: perezrosero2026papersmith (2026)",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in manuscript",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Cited in manuscript",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: perezrosero2026papersmith (Year: 2026)",
+          "evidence": {
+            "origin": "10.48550/arXiv.2612.04686",
+            "quote": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: perezrosero2026papersmith",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.48550/arXiv.2612.04686",
+      "title": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+      "year": 2026
+    },
+    {
+      "cited": true,
       "citing_blocks": [
         "discussion.d-interpretation",
+        "introduction.block-3",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-topological-charge"
       ],
       "claims": [
         {
           "block": "discussion.d-interpretation",
           "cite_key": "saavedra2026",
           "claim": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "saavedra2026",
+          "claim": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.",
+          "verdict": "holds"
+        },
+        {
+          "block": "introduction.block-3",
+          "cite_key": "saavedra2026",
+          "claim": "The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.",
           "verdict": "holds"
         },
         {
@@ -6285,13 +8190,25 @@
           "cite_key": "saavedra2026",
           "claim": "The FeGe nanocylinders were simulated micromagnetically across field angles.",
           "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "saavedra2026",
+          "claim": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "saavedra2026",
+          "claim": "The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.",
+          "verdict": "holds"
         }
       ],
       "id": "saavedra2026",
       "identifier": "10.1016/j.jmmm.2026.173916",
       "planets": [
         {
-          "detail": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control [📚 Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap]",
+          "detail": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control [📚 Cited in: discussion.d-interpretation, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-topological-charge]",
           "evidence": {
             "origin": "10.1016/j.jmmm.2026.173916",
             "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
@@ -6304,7 +8221,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "detail": "Cited in manuscript: discussion.d-interpretation, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-topological-charge",
           "evidence": {
             "origin": "10.1016/j.jmmm.2026.173916",
             "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
@@ -6317,14 +8234,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing saavedra2026: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "detail": "Sections citing saavedra2026: discussion.d-interpretation, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-topological-charge",
           "evidence": {
             "origin": "10.1016/j.jmmm.2026.173916",
             "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "label": "Cited in: discussion.d-interpretation, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-topological-charge",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -6356,7 +8273,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in discussion.d-interpretation, introduction.intro-context, introduction.intro-evidence-gap",
+          "detail": "Prior work cited in discussion.d-interpretation, introduction.block-3, introduction.intro-context, introduction.intro-evidence-gap, related-work.rw-topological-charge",
           "evidence": {
             "origin": "10.1016/j.jmmm.2026.173916",
             "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
@@ -6369,14 +8286,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it. · In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes. · The FeGe nanocylinders were simulated micromagnetically across field angles.",
+          "detail": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it. · In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it. · The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis. · In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes. · The FeGe nanocylinders were simulated micromagnetically across field angles. · In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it. · The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.",
           "evidence": {
             "origin": "10.1016/j.jmmm.2026.173916",
             "quote": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 3",
+          "label": "Claims: 7",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -6398,6 +8315,138 @@
       "source_url": "https://doi.org/10.1016/j.jmmm.2026.173916",
       "title": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
       "year": 2026
+    },
+    {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-1",
+          "cite_key": "tokura2021",
+          "claim": "The topology of a magnetic skyrmion can give it metastability by topological protection and motion driven by low electric currents.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-panorama",
+          "cite_key": "tokura2021",
+          "claim": "Skyrmion host materials were first found among acentric magnets with antisymmetric exchange and have since been explored in a broader family including centrosymmetric magnets.",
+          "verdict": "holds"
+        }
+      ],
+      "id": "tokura2021",
+      "identifier": "10.1021/acs.chemrev.0c00297",
+      "planets": [
+        {
+          "detail": "Magnetic Skyrmion Materials. [📚 Cited in: introduction.block-1, related-work.rw-panorama]",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "sun",
+          "label": "tokura2021 (2020)",
+          "orbit": 0,
+          "provenance": "stated",
+          "slot": "sun"
+        },
+        {
+          "detail": "Cited in manuscript: introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "fam",
+          "label": "Manuscript Citations",
+          "orbit": 2,
+          "provenance": "grouped",
+          "slot": "family"
+        },
+        {
+          "detail": "Sections citing tokura2021: introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "app",
+          "label": "Cited in: introduction.block-1, related-work.rw-panorama",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_app"
+        },
+        {
+          "detail": "Cited literature: tokura2021 (2020)",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "ai",
+          "label": "Referenced Literature",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "topic_ai"
+        },
+        {
+          "detail": "Contextual foundation for manuscript: Magnetic Skyrmion Materials.",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "prob",
+          "label": "Theoretical Context",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "problem"
+        },
+        {
+          "detail": "Prior work cited in introduction.block-1, related-work.rw-panorama",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "nov",
+          "label": "Literature Foundation",
+          "orbit": 1,
+          "provenance": "stated",
+          "slot": "novelty"
+        },
+        {
+          "detail": "The topology of a magnetic skyrmion can give it metastability by topological protection and motion driven by low electric currents. · Skyrmion host materials were first found among acentric magnets with antisymmetric exchange and have since been explored in a broader family including centrosymmetric magnets.",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "res",
+          "label": "Claims: 2",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "result"
+        },
+        {
+          "detail": "BibTeX key: tokura2021 (Year: 2020)",
+          "evidence": {
+            "origin": "10.1021/acs.chemrev.0c00297",
+            "quote": "Magnetic Skyrmion Materials.",
+            "retrieved": "2026-11-02"
+          },
+          "id": "concl",
+          "label": "Key: tokura2021",
+          "orbit": 3,
+          "provenance": "stated",
+          "slot": "conclusion"
+        }
+      ],
+      "source_url": "https://doi.org/10.1021/acs.chemrev.0c00297",
+      "title": "Magnetic Skyrmion Materials.",
+      "year": 2020
     },
     {
       "cited": true,
@@ -6431,6 +8480,12 @@
           "block": "related-work.rw-confined",
           "cite_key": "wan2025",
           "claim": "Confined geometries can host clusters containing multiple skyrmions.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "wan2025",
+          "claim": "Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
           "verdict": "holds"
         },
         {
@@ -6534,14 +8589,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Confined geometries can host clusters containing multiple skyrmions. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+          "detail": "Confined geometries can host clusters containing multiple skyrmions. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies. · Confined geometries can host clusters containing multiple skyrmions. · Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
           "evidence": {
             "origin": "10.1038/s42005-025-02173-3",
             "quote": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 7",
+          "label": "Claims: 8",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"
@@ -6567,10 +8622,17 @@
     {
       "cited": true,
       "citing_blocks": [
+        "introduction.block-3",
         "related-work.rw-topological-charge",
         "results.r-reference-states"
       ],
       "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "zhang2020",
+          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "verdict": "holds"
+        },
         {
           "block": "related-work.rw-topological-charge",
           "cite_key": "zhang2020",
@@ -6588,7 +8650,7 @@
       "identifier": "10.1088/1361-648X/ab5488",
       "planets": [
         {
-          "detail": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications [📚 Cited in: related-work.rw-topological-charge, results.r-reference-states]",
+          "detail": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications [📚 Cited in: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states]",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
@@ -6601,7 +8663,7 @@
           "slot": "sun"
         },
         {
-          "detail": "Cited in manuscript: related-work.rw-topological-charge, results.r-reference-states",
+          "detail": "Cited in manuscript: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
@@ -6614,14 +8676,14 @@
           "slot": "family"
         },
         {
-          "detail": "Sections citing zhang2020: related-work.rw-topological-charge, results.r-reference-states",
+          "detail": "Sections citing zhang2020: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
             "retrieved": "2026-11-02"
           },
           "id": "app",
-          "label": "Cited in: related-work.rw-topological-charge, results.r-reference-states",
+          "label": "Cited in: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
           "orbit": 1,
           "provenance": "stated",
           "slot": "topic_app"
@@ -6653,7 +8715,7 @@
           "slot": "problem"
         },
         {
-          "detail": "Prior work cited in related-work.rw-topological-charge, results.r-reference-states",
+          "detail": "Prior work cited in introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
@@ -6666,14 +8728,14 @@
           "slot": "novelty"
         },
         {
-          "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture. · Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+          "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture. · Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture. · Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
           "evidence": {
             "origin": "10.1088/1361-648X/ab5488",
             "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
             "retrieved": "2026-11-02"
           },
           "id": "res",
-          "label": "Claims: 2",
+          "label": "Claims: 3",
           "orbit": 3,
           "provenance": "stated",
           "slot": "result"

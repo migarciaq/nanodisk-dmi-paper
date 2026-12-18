@@ -1,9 +1,9 @@
 {
-  "title": "Finite-temperature stability of chiral textures in confined five-layer nanodisks with Dzyaloshinskii-Moriya interaction",
-  "target_journal": "unspecified",
+  "title": "Topological charge across susceptibility maxima of a confined Dzyaloshinskii-Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model",
+  "target_journal": "Scientific Reports",
   "authors": "No author assigned",
-  "trl": "Phase 5 in progress (proposal r14; study protocol v01 approved)",
-  "executive_summary": "A classical extended Heisenberg model on a confined cylindrical disk of radius $R = 20$ made of $N = 5$ ferromagnetic layers, with fixed exchange $J = 1$ meV, bulk-type DMI $K_{DM}$, interior-only cubic anisotropy $K_{An}$ and a Zeeman field $H_{ex}$, is sampled with sequential-cooling Metropolis Monte Carlo from 20 K to 0.1 K. Magnetization, susceptibility and interior topological observables test whether the double susceptibility peak marks a texture rearrangement rather than a phase transition, and how edge vortices and confinement select six texture classes.",
+  "trl": "Phase 11 in progress (manuscript written and verified; study protocol v02 locked; first final-review round recorded: major revision)",
+  "executive_summary": "A classical Heisenberg disk of five layers with Dzyaloshinskii-Moriya interaction $K_{\\mathrm{DM}}$, cubic anisotropy $K_{\\mathrm{An1}}$ and an axial field $H_{\\mathrm{ex}}$ is cooled from 20 K to 0.1 K by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, 100 independent runs at each of 112 grid points of the locked protocol. The primary outcome is the change of the interior topological charge $Q$ across each susceptibility maximum: of 136 maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, none of them at the eight resolved maxima. Within one disk size and one cooling schedule, a susceptibility maximum alone does not mark a topological transition.",
   "novelty": {
     "problem_statement": "Uncharacterized finite-temperature stability of chiral textures (isolated skyrmions, skyrmion clusters, helical, labyrinth and mixed edge states) in confined five-layer cylindrical nanodisks under joint variation of $K_{DM}$, $K_{An}$, $H_{ex}$ and $T$ at fixed exchange $J$",
     "pillars": [
@@ -12,8 +12,8 @@
         "name": "Thermal observables",
         "badge": "C1",
         "color": "#38bdf8",
-        "summary": "$M(T)$ and $\\chi(T)$ along a 20 K to 0.1 K cooling, averaged over 100 runs.",
-        "details": "Magnetization and susceptibility per parameter set locate where the ordering crossover changes shape as $K_{DM}$, $K_{An}$ and $H_{ex}$ vary at fixed $J$ = 1 meV.",
+        "summary": "$\\chi(T)$ maxima, their temperatures $T_k$ and $M_0$ along a 20 K to 0.1 K cooling, 100 runs per grid point.",
+        "details": "136 maxima at 101 of the 112 grid points, eight resolved; $T_k$ and $M_0$ carry GUM budgets (O2, O3). Their uncertainty is repeatability only; the engine-Fortran difference is not in the budget (review round 1, revision 1).",
         "contribution": "c_obs"
       },
       {
@@ -21,8 +21,8 @@
         "name": "Topological diagnostics",
         "badge": "C2",
         "color": "#a78bfa",
-        "summary": "Interior Berg-Luscher charge $Q$, scalar chirality $\\kappa$ and layer-resolved $Q(z)$.",
-        "details": "Topological observables computed away from the edge separate a texture rearrangement from a thermodynamic phase transition and replace visual classification.",
+        "summary": "Interior Berg-Luscher charge $Q$ and its change $\\Delta Q_k$ across each maximum, with a bootstrap interval.",
+        "details": "The primary outcome O1: 123 of 136 maxima kept the interior charge (texture rearrangements) and 13 changed it, from $-1.34$ to $+0.56$; none at a resolved maximum.",
         "contribution": "c_topo"
       },
       {
@@ -31,7 +31,7 @@
         "badge": "C3",
         "color": "#34d399",
         "summary": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$.",
-        "details": "The disk radius against the helical period, the bare edge sites and the field angle set which texture class fits inside the nanodisk.",
+        "details": "The protocol campaign used one disk radius and an axial field; confinement and field geometry were not varied and remain a stated limitation and a next step.",
         "contribution": "c_conf"
       }
     ],
@@ -40,8 +40,8 @@
         "id": "H1",
         "title": "The disk boundary sets the interior texture",
         "statement": "The disk boundary, where broken circular symmetry lets the DMI twist the edge spins, determines the texture adopted in the disk interior.",
-        "status": "Proposed (pillar C3)",
-        "evidence": "Draft v01, Conclusions; reworded in r12 to what the literature supports (no edge vortices).",
+        "status": "Not tested (pillar C3): the protocol outcomes do not vary the boundary or the radius",
+        "evidence": "Paper, Limitations: every run used one disk size; Conclusions, future work: repeat on disks of other radii and layer numbers.",
         "pillars": [
           "C3"
         ],
@@ -51,8 +51,8 @@
         "id": "H2",
         "title": "DMI threshold for modulated textures",
         "statement": "Above a DMI threshold $D^*(K_{An}, H_{ex})$ the second-order ferromagnetic ordering gives way to modulated chiral textures on cooling.",
-        "status": "Proposed (pillar C1); stated in draft v01",
-        "evidence": "Draft v01, Results.",
+        "status": "Not tested as stated (pillar C1): no threshold $D^*$ was estimated",
+        "evidence": "Paper, Conclusions: the low-temperature magnetization fell as the DMI grew (O3); the reference database suggests stripes from $K_{\\mathrm{DM}} \\approx 0.15$, exploratory only.",
         "pillars": [
           "C1"
         ],
@@ -62,8 +62,8 @@
         "id": "H3",
         "title": "Double chi peak is a texture rearrangement",
         "statement": "The apparent double peak of $\\chi(T)$ reflects a rearrangement of chiral textures, not a thermodynamic phase transition.",
-        "status": "Proposed (pillars C1, C2); pilot shows $Q \\approx 0$ while $\\kappa$ grows smoothly",
-        "evidence": "Draft v01, Results; operator decision 2026-12-05.",
+        "status": "Supported for most maxima (pillars C1, C2): 123 of 136 maxima are texture rearrangements",
+        "evidence": "Paper, Abstract and Conclusions: 13 topological changes, none at the eight resolved maxima; incomplete equilibration is not excluded (review round 1, revisions 2 and 3).",
         "pillars": [
           "C2"
         ],
@@ -73,8 +73,8 @@
         "id": "H4",
         "title": "Cubic anisotropy attenuates edge effects",
         "statement": "Cubic magnetocrystalline anisotropy, acting only on interior sites, attenuates edge effects without changing the texture class.",
-        "status": "Proposed (pillar C3); stated in draft v01",
-        "evidence": "Draft v01, Results; code Nanodisk14DM.f95 applies $K_{An}$ to interior sites only.",
+        "status": "Not tested (pillar C3): edge effects were not measured by the protocol outcomes",
+        "evidence": "Paper, Methods: series B varies $K_{\\mathrm{An1}}$ at zero field, but no edge observable is reported.",
         "pillars": [
           "C3"
         ],
@@ -189,19 +189,19 @@
         "name": "Layer 2: Protocol",
         "color": "#a78bfa",
         "tag": "Monte Carlo",
-        "description": "Sequential-cooling Metropolis sampling; low-temperature textures are selected by the protocol, not equilibrium ground states.",
+        "description": "Sequential-cooling Metropolis sampling on a GPU engine checked against the earlier Fortran code; low-temperature textures are selected by the protocol, not equilibrium ground states.",
         "nodes": [
           {
             "name": "Cooling schedule",
-            "desc": "20 K to 0.1 K in steps of 0.1 K."
+            "desc": "20 K to 0.1 K in steps of 0.1 K, 200 temperatures."
           },
           {
             "name": "Sweeps",
-            "desc": "10,000 sweeps per temperature averaged from sweep 5,001 (12,000 at some points); one sweep is 2,205 single-site attempts."
+            "desc": "1,690 thermalization sweeps and 1,690 averaging sweeps per temperature, two-colour checkerboard update order."
           },
           {
-            "name": "Runs",
-            "desc": "Averages over 100 runs from independent random initial states."
+            "name": "Runs and grid",
+            "desc": "100 independent runs with their own seeds at each of 112 grid points: series A (field x DMI at $K_{\\mathrm{An1}} = 0.05$ meV, 49 points) and series B (anisotropy x DMI at zero field)."
           }
         ]
       },
@@ -209,15 +209,19 @@
         "name": "Layer 3: Observables",
         "color": "#f59e0b",
         "tag": "Measurements",
-        "description": "Thermal and topological observables at a single radius $R = 20$.",
+        "description": "Protocol outcomes: O1 the interior charge change across each maximum (primary), O2 the maxima temperatures, O3 the low-temperature magnetization, each with a GUM budget or a bootstrap interval.",
         "nodes": [
           {
-            "name": "$M(T)$ and $\\chi(T)$",
-            "desc": "Ordering crossover and double peak; test H2 and H3."
+            "name": "$\\chi(T)$ maxima and $T_k$",
+            "desc": "Up to four maxima per grid point, 136 in all, eight resolved within $\\pm 0.2$ K; $T_k$ with a GUM budget (O2)."
           },
           {
-            "name": "Interior $Q$, $\\kappa$, $Q(z)$",
-            "desc": "Separate texture rearrangements from phase transitions (H3) and classify six texture classes."
+            "name": "Interior $\\Delta Q_k$",
+            "desc": "Berg-Luscher charge in one interior zone; 123 texture rearrangements and 13 topological changes (O1, tests H3)."
+          },
+          {
+            "name": "$M_0$",
+            "desc": "Magnetization at 0.1 K, falling as $K_{\\mathrm{DM}}$ grows; 112 GUM budgets (O3)."
           }
         ]
       },
@@ -225,15 +229,15 @@
         "name": "Layer 4: Confinement",
         "color": "#34d399",
         "tag": "Geometry",
-        "description": "Confinement and field geometry that select the texture class.",
+        "description": "Confinement and field geometry of the proposal; the protocol campaign used one disk radius and an axial field, so these terms were not varied.",
         "nodes": [
           {
             "name": "$L_{DMI}/R$",
-            "desc": "Helical period $2\\pi J/D$ against the disk radius."
+            "desc": "Helical period $2\\pi J/D$ against the disk radius; one radius only, a stated limitation."
           },
           {
-            "name": "Edge vortices",
-            "desc": "Bare edge sites and broken symmetry set the interior texture (H1, H4)."
+            "name": "Edge effects",
+            "desc": "Bare edge sites and broken symmetry (H1, H4); not tested by the protocol outcomes."
           }
         ]
       }

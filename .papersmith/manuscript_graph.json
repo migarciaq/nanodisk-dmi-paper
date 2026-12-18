@@ -117,12 +117,13 @@
     }
   ],
   "generated_from": {
-    ".papersmith/model_spec.json": "efdf4cb289f3d565d516393e170537bfba72e6fdf7d8423f4dfdee58d2afbbb2",
+    ".papersmith/model_spec.json": "c56dcd11896ff667533a3a473e112d03b09cfb3bc807dfe28b9d17138b793db4",
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json": "f31732ea2ddd7f6b3d2a4fada8ce65fed07f6d98afc9832b562a959a0b0025b9",
-    "paper/.paper-writing/evidence": "cda1a24cf8cced6117d771eddd1b35d9be8cc29707f503373d1210496016da21",
-    "paper/main.tex": "8e55eaed5ffc33ea0821061225556c1380797ed80aae1c0e821240335f31f93b",
-    "paper/refs.bib": "df7de7b771f3673fae90467e427b3424a5637169c429cb938efd378da7251a44",
+    "paper/.paper-writing/evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
+    "paper/couplings.json": "67c3d40fe8a2fab5e5a51e71d01898bd97fdd4c28d4e318a69bf4d7fbe75b29c",
+    "paper/main.tex": "4f8e218026cce680c9153af159c8d4430b9874d3f75883cc3a49913c4e0fb792",
+    "paper/refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json": "32958422fc37bf1502240b3266d6c4925a6608de243416a30bcd0ef0314acfcc",
@@ -160,7 +161,7 @@
     },
     {
       "contribution": "c_obs",
-      "detail": "$M(T)$ and $\\chi(T)$ along a 20 K to 0.1 K cooling, averaged over 100 runs. Magnetization and susceptibility per parameter set locate where the ordering crossover changes shape as $K_{DM}$, $K_{An}$ and $H_{ex}$ vary at fixed $J$ = 1 meV.",
+      "detail": "$\\chi(T)$ maxima, their temperatures $T_k$ and $M_0$ along a 20 K to 0.1 K cooling, 100 runs per grid point. 136 maxima at 101 of the 112 grid points, eight resolved; $T_k$ and $M_0$ carry GUM budgets (O2, O3). Their uncertainty is repeatability only; the engine-Fortran difference is not in the budget (review round 1, revision 1).",
       "id": "pillar:C1",
       "label": "Thermal observables",
       "paper_blocks": [],
@@ -175,7 +176,7 @@
     },
     {
       "contribution": "c_topo",
-      "detail": "Interior Berg-Luscher charge $Q$, scalar chirality $\\kappa$ and layer-resolved $Q(z)$. Topological observables computed away from the edge separate a texture rearrangement from a thermodynamic phase transition and replace visual classification.",
+      "detail": "Interior Berg-Luscher charge $Q$ and its change $\\Delta Q_k$ across each maximum, with a bootstrap interval. The primary outcome O1: 123 of 136 maxima kept the interior charge (texture rearrangements) and 13 changed it, from $-1.34$ to $+0.56$; none at a resolved maximum.",
       "id": "pillar:C2",
       "label": "Topological diagnostics",
       "paper_blocks": [],
@@ -190,7 +191,7 @@
     },
     {
       "contribution": "c_conf",
-      "detail": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$. The disk radius against the helical period, the bare edge sites and the field angle set which texture class fits inside the nanodisk.",
+      "detail": "Ratio $L_{DMI}/R$ with $L_{DMI} = 2\\pi J/D$, interior-only cubic anisotropy and field tilt $\\gamma$. The protocol campaign used one disk radius and an axial field; confinement and field geometry were not varied and remain a stated limitation and a next step.",
       "id": "pillar:C3",
       "label": "Confinement and field geometry",
       "paper_blocks": [],
@@ -341,14 +342,17 @@
       "cite_keys": [
         "albuquerque2024"
       ],
-      "detail": "Single histogram reweighting with finite-size scaling was used with Metropolis Monte Carlo to obtain the thermodynamic behaviour of the Heisenberg model with DMI.; Monte Carlo of the three-dimensional Heisenberg model with DMI obtains the thermodynamic behaviour in the thermodynamic limit.; Metropolis Monte Carlo with histogram reweighting and finite-size scaling gives the thermodynamic behaviour of the three-dimensional Heisenberg model with DMI.; Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
+      "detail": "Single histogram reweighting with finite-size scaling was used with Metropolis Monte Carlo to obtain the thermodynamic behaviour of the Heisenberg model with DMI.; Monte Carlo of the three-dimensional Heisenberg model with DMI obtains the thermodynamic behaviour in the thermodynamic limit.; Metropolis Monte Carlo with histogram reweighting and finite-size scaling is used to obtain the thermodynamic behaviour in the thermodynamic limit.; Metropolis Monte Carlo combined with single histogram reweighting and finite-size scaling was used for the three-dimensional Heisenberg model with DMI.; Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.; Metropolis Monte Carlo with histogram reweighting and finite-size scaling gives the thermodynamic behaviour of the three-dimensional Heisenberg model with DMI.; Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.; Metropolis Monte Carlo combined with single histogram reweighting and finite-size scaling was used for the three-dimensional Heisenberg model with DMI.; Monte Carlo simulations of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtain the thermodynamic behaviour in the thermodynamic limit.",
       "id": "sota:s01",
       "label": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study",
       "paper_blocks": [
         "conclusions.concl-future",
         "discussion.d-interpretation",
+        "introduction.block-2",
+        "introduction.block-3",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-finite-temperature"
       ],
       "source": {
         "locator": "systems[s01]",
@@ -380,15 +384,35 @@
     },
     {
       "cite_keys": [
+        "velawac2026"
+      ],
+      "detail": "Classical Monte Carlo of a ferromagnetic Heisenberg model on the square lattice with DMI studies the combined effect of magnetic and electric fields on skyrmion phases.",
+      "id": "sota:s03",
+      "label": "Interplay of electric and magnetic fields in skyrmion phases of the classical Heisenberg model on a square lattice",
+      "paper_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "source": {
+        "locator": "systems[s03]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "banerjee2026"
       ],
-      "detail": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
+      "detail": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
       "id": "sota:s04",
       "label": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet",
       "paper_blocks": [
         "discussion.d-interpretation",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-finite-temperature"
       ],
       "source": {
         "locator": "systems[s04]",
@@ -403,10 +427,12 @@
       "cite_keys": [
         "bottcher2018"
       ],
-      "detail": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.; Critical temperatures were evaluated from the topological susceptibility.",
+      "detail": "Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility.; Critical temperatures were evaluated from the topological susceptibility.; Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.; Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.; Critical temperatures were evaluated from the topological susceptibility.",
       "id": "sota:s05",
       "label": "B–T phase diagram of Pd/Fe/Ir(111) computed with parallel tempering Monte Carlo",
       "paper_blocks": [
+        "introduction.block-2",
+        "introduction.block-3",
         "related-work.rw-finite-temperature",
         "related-work.rw-topological-charge"
       ],
@@ -423,12 +449,13 @@
       "cite_keys": [
         "reichhardt2022"
       ],
-      "detail": "Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.; The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.",
+      "detail": "Skyrmions interacting with disordered or ordered substrates show pinning and dynamic effects of technological importance.; The interplay of skyrmion-skyrmion interactions, disorder, temperature and drive governs skyrmion assemblies.; In skyrmion assemblies the energy scales of skyrmion interactions, disorder, temperature and drive compete.",
       "id": "sota:s07",
       "label": "Statics and dynamics of skyrmions interacting with disorder and nanostructures",
       "paper_blocks": [
         "related-work.rw-confined",
-        "related-work.rw-context"
+        "related-work.rw-context",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[s07]",
@@ -443,7 +470,7 @@
       "cite_keys": [
         "niu2025"
       ],
-      "detail": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.; The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
+      "detail": "A DMI landscape with alternating signs confines skyrmionic structures and controls their dynamics.; The topological charge of skyrmionic structures has been controlled experimentally at room temperature with a DMI of alternating sign.; The topological charge of skyrmionic structures is generally believed to be conserved and hard to alter.",
       "id": "sota:s08",
       "label": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems",
       "paper_blocks": [
@@ -461,13 +488,34 @@
     },
     {
       "cite_keys": [
+        "gruszecki2023"
+      ],
+      "detail": "Micromagnetic simulations of an ultrathin film show spin spirals at large DMI and stripe domains at small DMI and large perpendicular anisotropy.",
+      "id": "sota:s09",
+      "label": "Influence of Dzyaloshinskii–Moriya interaction and perpendicular anisotropy on spin waves propagation in stripe domain patterns and spin spirals",
+      "paper_blocks": [
+        "related-work.rw-confined"
+      ],
+      "source": {
+        "locator": "systems[s09]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "toh2024"
       ],
-      "detail": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.",
+      "detail": "Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.; Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing.; Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices.",
       "id": "sota:s10",
       "label": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots",
       "paper_blocks": [
-        "introduction.intro-context"
+        "introduction.block-1",
+        "introduction.intro-context",
+        "related-work.rw-confined"
       ],
       "source": {
         "locator": "systems[s10]",
@@ -482,11 +530,13 @@
       "cite_keys": [
         "lepadatu2023"
       ],
-      "detail": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
+      "detail": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.; Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.; Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
       "id": "sota:s12",
       "label": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
       "paper_blocks": [
-        "conclusions.concl-future"
+        "conclusions.concl-future",
+        "introduction.block-3",
+        "related-work.rw-gpu-uncertainty"
       ],
       "source": {
         "locator": "systems[s12]",
@@ -501,13 +551,15 @@
       "cite_keys": [
         "mohylna2023"
       ],
-      "detail": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+      "detail": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; The finiteness of a spin system tends to destabilize its ordering.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins.; The finiteness of the system tends to destabilize ordering.; GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
       "id": "sota:s13",
       "label": "Robustness of the Skyrmion Phase in a Frustrated Heisenberg Antiferromagnetic Layer against Lattice Imperfections and Nanometric Domain Sizes",
       "paper_blocks": [
         "conclusions.concl-future",
         "discussion.d-interpretation",
+        "introduction.block-2",
         "related-work.rw-finite-temperature",
+        "related-work.rw-gpu-uncertainty",
         "results.r-reference-states"
       ],
       "source": {
@@ -521,16 +573,94 @@
     },
     {
       "cite_keys": [
+        "chen2023kernel"
+      ],
+      "detail": "GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.; GPUs accelerate atomistic spin dynamics up to 25-fold compared with multi-core CPUs.",
+      "id": "sota:s19",
+      "label": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core",
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "source": {
+        "locator": "systems[s19]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "lepadatu2021large"
+      ],
+      "detail": "Parallel atomistic Monte Carlo algorithms on a GPU are typically over 200 times faster than the serial ones.; The parallel algorithms were tested in large-scale systems, where finite-size effects are reduced.",
+      "id": "sota:s20",
+      "label": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms",
+      "paper_blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "source": {
+        "locator": "systems[s20]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "muller2019spirit"
+      ],
+      "detail": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+      "id": "sota:s21",
+      "label": "Spirit: Multifunctional Framework for Atomistic Spin Simulations",
+      "paper_blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "source": {
+        "locator": "systems[s21]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "garanin2024"
       ],
-      "detail": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+      "detail": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
       "id": "sota:s22",
       "label": "Solid-Liquid Transition in a Skyrmion Matter",
       "paper_blocks": [
+        "introduction.block-3",
         "related-work.rw-finite-temperature"
       ],
       "source": {
         "locator": "systems[s22]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "garanin2022"
+      ],
+      "detail": "In Monte Carlo of skyrmions treated as particles, a perfect skyrmion lattice melts on heating through a first-order transition into a polyhexatic state.",
+      "id": "sota:s23",
+      "label": "Polyhexatic and Polycrystalline States of Skyrmion Lattices",
+      "paper_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "source": {
+        "locator": "systems[s23]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -561,10 +691,11 @@
       "cite_keys": [
         "tang2025"
       ],
-      "detail": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+      "detail": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.; In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.; In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
       "id": "sota:s25",
       "label": "Fluctuations of topological charges in two-dimensional classical Heisenberg model",
       "paper_blocks": [
+        "introduction.block-3",
         "related-work.rw-topological-charge"
       ],
       "source": {
@@ -580,10 +711,12 @@
       "cite_keys": [
         "crisanti2023"
       ],
-      "detail": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and stabilizes skyrmions.",
+      "detail": "In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.; In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and enhances the stability of skyrmions.; In Cu2OSeO3 a strong cubic anisotropy at low temperature induces tilted spirals out of the conical state and stabilizes skyrmions.",
       "id": "sota:s26",
       "label": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3",
       "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-confined",
         "related-work.rw-cubic-anisotropy"
       ],
       "source": {
@@ -599,10 +732,11 @@
       "cite_keys": [
         "leonov2026"
       ],
-      "detail": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+      "detail": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.; Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
       "id": "sota:s27",
       "label": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment",
       "paper_blocks": [
+        "related-work.rw-confined",
         "related-work.rw-cubic-anisotropy"
       ],
       "source": {
@@ -636,6 +770,47 @@
     },
     {
       "cite_keys": [
+        "back2020"
+      ],
+      "detail": "Systems hosting skyrmions and related topological spin solitons range from bulk compounds to thin films, heterostructures, nanowires and nanodots.; Skyrmions were first identified in non-centrosymmetric bulk materials, and the systems hosting them now include thin films, heterostructures, nanowires and nanodots.",
+      "id": "sota:cite:back2020",
+      "label": "The 2020 skyrmionics roadmap",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "back2020",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "batlle2022"
+      ],
+      "detail": "Surface anisotropy plays a key role in the magnetic properties of nanoparticles.",
+      "id": "sota:cite:batlle2022",
+      "label": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1"
+      ],
+      "source": {
+        "locator": "batlle2022",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "birch2020"
       ],
       "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
@@ -659,16 +834,61 @@
     },
     {
       "cite_keys": [
+        "bogdanov2020"
+      ],
+      "detail": "Magnetic skyrmions are spin textures localized in nanoscale cylindrical regions.; Progress in elucidating the basic properties of magnetic skyrmions has been relatively slow compared with advances in materials synthesis.",
+      "id": "sota:cite:bogdanov2020",
+      "label": "Physical foundations and basic properties of magnetic skyrmions",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "bogdanov2020",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "charalampidis2023"
+      ],
+      "detail": "Thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii-Moriya interaction and the anisotropy that define skyrmion stability.; Metadynamics computes the free energy surface of a magnetic thin film in terms of the topological charge and the magnetization.",
+      "id": "sota:cite:charalampidis2023",
+      "label": "Metadynamics calculations of the effect of thermal spin fluctuations on skyrmion stability",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1",
+        "related-work.rw-topological-charge"
+      ],
+      "source": {
+        "locator": "charalampidis2023",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "confinement2023"
       ],
-      "detail": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.; Geometric confinement lowers the magnetic field needed to form skyrmions.; Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+      "detail": "Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.; Geometric confinement lowers the magnetic field needed to form skyrmions.; Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.; Geometric confinement lowers the magnetic field needed to form skyrmions.; Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.; Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
       "id": "sota:cite:confinement2023",
       "label": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
       "outside_pool": true,
       "paper_blocks": [
         "discussion.d-interpretation",
+        "introduction.block-1",
+        "introduction.block-3",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-confined"
       ],
       "source": {
         "locator": "confinement2023",
@@ -683,12 +903,15 @@
       "cite_keys": [
         "efron1979"
       ],
-      "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data.",
+      "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data.; The bootstrap estimates the sampling distribution of a statistic from the observed data.; The bootstrap estimates the sampling distribution of a statistic from the observed data.; The bootstrap estimates the sampling distribution of a statistic from the observed data.",
       "id": "sota:cite:efron1979",
       "label": "Bootstrap Methods: Another Look at the Jackknife",
       "outside_pool": true,
       "paper_blocks": [
-        "methods.m-analysis"
+        "introduction.block-2",
+        "introduction.block-3",
+        "methods.m-analysis",
+        "related-work.rw-gpu-uncertainty"
       ],
       "source": {
         "locator": "efron1979",
@@ -701,13 +924,54 @@
     },
     {
       "cite_keys": [
+        "fert2024"
+      ],
+      "detail": "Device concepts built on the electrical control of magnetism include skyrmion-based devices and components for neuromorphic computing.; Electrical control of magnetization has brought magnetic random-access memories into consumer electronics.",
+      "id": "sota:cite:fert2024",
+      "label": "Electrical control of magnetism by electric field and current-induced torques",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1"
+      ],
+      "source": {
+        "locator": "fert2024",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "goerzen2022"
+      ],
+      "detail": "Atomistic spin models include the exchange interaction, the Dzyaloshinskii-Moriya interaction and the magnetocrystalline anisotropy.",
+      "id": "sota:cite:goerzen2022",
+      "label": "Atomistic spin simulations of electric-field-assisted nucleation and annihilation of magnetic skyrmions in Pd/Fe/Ir(111)",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-2"
+      ],
+      "source": {
+        "locator": "goerzen2022",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "hamiltonian2026"
       ],
-      "detail": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
+      "detail": "The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, Dzyaloshinskii-Moriya interaction, anisotropy and Zeeman field.; The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, DMI, magnetocrystalline anisotropy and the Zeeman field.",
       "id": "sota:cite:hamiltonian2026",
       "label": "Regression-based explainable deep learning for estimating Hamiltonian parameters from magnetic nanodot images",
       "outside_pool": true,
       "paper_blocks": [
+        "introduction.block-2",
         "introduction.intro-context"
       ],
       "source": {
@@ -723,12 +987,15 @@
       "cite_keys": [
         "jcgm2008"
       ],
-      "detail": "The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.",
+      "detail": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.; The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.; The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.; The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
       "id": "sota:cite:jcgm2008",
       "label": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
       "outside_pool": true,
       "paper_blocks": [
-        "methods.m-uncertainty"
+        "introduction.block-2",
+        "introduction.block-3",
+        "methods.m-uncertainty",
+        "related-work.rw-gpu-uncertainty"
       ],
       "source": {
         "locator": "jcgm2008",
@@ -743,15 +1010,37 @@
       "cite_keys": [
         "kathyat2024"
       ],
-      "detail": "Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
+      "detail": "Competing exchange and scalar chiral interactions give rise to biskyrmions in centrosymmetric magnets.; Biskyrmions can be stabilized by chiral interactions in centrosymmetric magnets.",
       "id": "sota:cite:kathyat2024",
       "label": "Stabilization of biskyrmions by chiral interaction in centrosymmetric magnets",
       "outside_pool": true,
       "paper_blocks": [
+        "related-work.rw-confined",
         "results.r-reference-states"
       ],
       "source": {
         "locator": "kathyat2024",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "lepadatu2021mc"
+      ],
+      "detail": "Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale.; A micromagnetic Monte Carlo algorithm is fully parallel and can run on graphical processing units.",
+      "id": "sota:cite:lepadatu2021mc",
+      "label": "Micromagnetic Monte Carlo method with variable magnetization length based on the Landau–Lifshitz–Bloch equation for computation of large-scale thermodynamic equilibrium states",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-2",
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "source": {
+        "locator": "lepadatu2021mc",
         "path": "paper/refs.bib"
       },
       "status": {
@@ -783,7 +1072,7 @@
       "cite_keys": [
         "nanodots2024"
       ],
-      "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+      "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
       "id": "sota:cite:nanodots2024",
       "label": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
       "outside_pool": true,
@@ -791,8 +1080,10 @@
         "conclusions.concl-future",
         "discussion.d-interpretation",
         "discussion.d-validity-range",
+        "introduction.block-3",
         "introduction.intro-evidence-gap",
-        "limitations.lim-reported"
+        "limitations.lim-reported",
+        "related-work.rw-confined"
       ],
       "source": {
         "locator": "nanodots2024",
@@ -805,16 +1096,36 @@
     },
     {
       "cite_keys": [
+        "perezrosero2026papersmith"
+      ],
+      "detail": "",
+      "id": "sota:cite:perezrosero2026papersmith",
+      "label": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+      "outside_pool": true,
+      "paper_blocks": [],
+      "source": {
+        "locator": "perezrosero2026papersmith",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "saavedra2026"
       ],
-      "detail": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.; In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes.; The FeGe nanocylinders were simulated micromagnetically across field angles.",
+      "detail": "In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.; In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.; The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.; In FeGe nanocylinders the topological charge tracks the transition from skyrmion-mediated reversal to helical modes.; The FeGe nanocylinders were simulated micromagnetically across field angles.; In FeGe nanocylinders the topological charge is near unity below a critical field angle and vanishes above it.; The FeGe nanocylinders were simulated micromagnetically for fields applied at angles from 1 to 91 degrees to the cylinder axis.",
       "id": "sota:cite:saavedra2026",
       "label": "Engineering skyrmion and helical states in FeGe nanocylinders through angular field control",
       "outside_pool": true,
       "paper_blocks": [
         "discussion.d-interpretation",
+        "introduction.block-3",
         "introduction.intro-context",
-        "introduction.intro-evidence-gap"
+        "introduction.intro-evidence-gap",
+        "related-work.rw-topological-charge"
       ],
       "source": {
         "locator": "saavedra2026",
@@ -827,9 +1138,30 @@
     },
     {
       "cite_keys": [
+        "tokura2021"
+      ],
+      "detail": "The topology of a magnetic skyrmion can give it metastability by topological protection and motion driven by low electric currents.; Skyrmion host materials were first found among acentric magnets with antisymmetric exchange and have since been explored in a broader family including centrosymmetric magnets.",
+      "id": "sota:cite:tokura2021",
+      "label": "Magnetic Skyrmion Materials.",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "tokura2021",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "wan2025"
       ],
-      "detail": "Confined geometries can host clusters containing multiple skyrmions.; Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.; Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.; Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+      "detail": "Confined geometries can host clusters containing multiple skyrmions.; Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.; Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.; Confined geometries can host clusters containing multiple skyrmions.; Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
       "id": "sota:cite:wan2025",
       "label": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
       "outside_pool": true,
@@ -853,11 +1185,12 @@
       "cite_keys": [
         "zhang2020"
       ],
-      "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+      "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
       "id": "sota:cite:zhang2020",
       "label": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
       "outside_pool": true,
       "paper_blocks": [
+        "introduction.block-3",
         "related-work.rw-topological-charge",
         "results.r-reference-states"
       ],
@@ -910,6 +1243,66 @@
       "source": {
         "locator": "\\tag{2}",
         "path": "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:GPU-accelerated Monte Carlo engine",
+      "label": "GPU-accelerated Monte Carlo engine",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:interior topological charge",
+      "label": "interior topological charge",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:prespecified classification of the susceptibility maxima",
+      "label": "prespecified classification of the susceptibility maxima",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:GUM uncertainty budget with bootstrap resampling",
+      "label": "GUM uncertainty budget with bootstrap resampling",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
       },
       "status": {
         "state": "present"
@@ -1161,10 +1554,10 @@
       "experiment": 5,
       "finding": 6,
       "hypothesis": 9,
-      "novelty_concept": 2,
+      "novelty_concept": 6,
       "pillar": 3,
       "problem": 1,
-      "sota": 26,
+      "sota": 41,
       "topic": 1
     },
     "edges": 22,
