@@ -8,6 +8,10 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage[numbers,sort&compress,square]{natbib}
 \usepackage[hidelinks]{hyperref}
 \onehalfspacing
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -24,6 +28,27 @@
 \includegraphics[width=\textwidth]{Figures/ref_evolution.pdf}
 \caption{Out-of-plane spin component $s_z$ of the first layer of the reference database at the temperatures on the left, for (a) $H_{\mathrm{ex}} = 0$ and three values of $K_{\mathrm{An1}}$, and (b) $K_{\mathrm{An1}} = 0.05$ and several values of $H_{\mathrm{ex}}$, at the values of $K_{\mathrm{DM}}$ below each column. The stored snapshots carry no cooling-path label: each column starts from a randomly drawn snapshot at 0.1~K (fixed seed) and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below, so a column is a chain of similar snapshots, not a recorded cooling path.}
 \label{fig:s-evolution}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{Figures/ref_states.pdf}
+\caption{Final states at 0.1 K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1). Panels (a) to (f) are at zero field, and panels (g) to (l) are at $K_{\mathrm{An1}}=0.05$ with the field along $+z$.}
+\label{fig:ref-states}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{Figures/ref_curves_kan.pdf}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point, smoothed.}
+\label{fig:ref-curves-kan}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{Figures/ref_curves_hex.pdf}
+\caption{Field series at $K_{\mathrm{An1}}=0.05$: $M$ and $\chi$ against $T$, with one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed.}
+\label{fig:ref-curves-hex}
 \end{figure}
 
 \clearpage
@@ -83,7 +108,7 @@ $K_{\mathrm{An1}}$ & $H_{\mathrm{ex}}$ & $K_{\mathrm{DM}}$ values & MC steps per
 
 \begin{table}[h]
 \centering
-\caption{Convergence in the number of runs: 20 random subsets per size of the 100 runs at each of the 112 grid points, compared with the 100-run result; descriptive.}
+\caption{Convergence in the number of runs: 20 random subsets per size of the 100 runs at each of the 112 grid points, compared with the 100-run result; descriptive. The largest distance of a subset maximum from a resolved maximum was 0.8~K with 25 runs and 0.3~K with 50.}
 \label{tab:s-convergence}
 \footnotesize
 \begin{tabular}{lcc}
@@ -99,5 +124,88 @@ Texture rearrangements turned topological & 324 of 2460 & 133 of 2460 \\
 \hline
 \end{tabular}
 \end{table}
+
+Table~\ref{tab:rw-synthesis} compares representative works of each family with this study, whose contributions are the GPU-accelerated Monte Carlo engine, the interior topological charge, the prespecified classification of the susceptibility maxima and the GUM uncertainty budget with bootstrap resampling, on the system, confinement or layering, the temperature sweep, the topological charge, the interior charge and the uncertainty budget.
+
+\begin{table}[!ht]
+\centering
+\caption{Representative works of each family compared with this study on confinement, temperature sweep, topological charge, interior charge and uncertainty budget}\label{tab:rw-synthesis}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}p{1.7cm}}@{}}
+\toprule
+Work & System & Confined/\allowbreak layered & Temperature sweep & Topological charge & Interior charge & Uncertainty budget \\
+\midrule
+\cite{bottcher2018} & Pd/Fe/Ir(111) & $\cdot$ & \checkmark & \checkmark & $\cdot$ & $\cdot$ \\
+\cite{albuquerque2024} & Cubic Heisenberg & -- & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{nanodots2024} & Nanodot Monte Carlo & \checkmark & -- & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{confinement2023} & Thin-plate Monte Carlo & \checkmark & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{saavedra2026} & FeGe nanocylinders & $\cdot$ & $\cdot$ & \checkmark & $\cdot$ & $\cdot$ \\
+\cite{tang2025} & Planar Heisenberg & $\cdot$ & \checkmark & \checkmark & $\cdot$ & $\cdot$ \\
+\cite{lepadatu2021large} & GPU atomistic Monte Carlo & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\cite{jcgm2008} & Measurement guide & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & \checkmark \\
+\cite{efron1979} & Bootstrap resampling & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\circ$ \\
+\midrule
+This study & Layered nanodisk & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize \checkmark, reported; $\circ$, partial; --, absent from the system or setting the claim describes; $\cdot$, not reported in the source claim; the marks for this study follow its methods components}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Texture rearrangements near the decision rule of the primary model ($|\Delta Q_k| \geq 0.3$ or Holm-adjusted $p < 0.1$); $U$ is the GUM expanded uncertainty at the 95\,\% level ($k$ from 1.975 to 1.982 over the rows), a lower bound for unresolved maxima; descriptive, classification unchanged.}
+\label{tab:borderline}
+\footnotesize
+\begin{tabular}{lcccc}
+\hline
+Grid point & $T_k \pm U$ (K) & $\Delta Q_k$ & 95\,\% interval & Holm $p$ \\
+\hline
+A: $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.20$ & $16.10 \pm 0.23$ & $-0.45$ & $-0.90$ to 0.00 & 0.052 \\
+A: $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.20$ & $18.20 \pm 0.25$ & $-0.35$ & $-0.87$ to 0.16 & 0.187 \\
+A: $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.45$ & $15.40 \pm 0.16$ & 0.39 & $-0.02$ to 0.80 & 0.058 \\
+A: $H_{\mathrm{ex}} = 0.20$, $K_{\mathrm{DM}} = 0.45$ & $17.30 \pm 0.25$ & $-0.33$ & $-0.78$ to 0.11 & 0.144 \\
+A: $H_{\mathrm{ex}} = 0.20$, $K_{\mathrm{DM}} = 0.60$ & $13.40 \pm 0.18$ & $-0.27$ & $-0.55$ to 0.01 & 0.057 \\
+A: $H_{\mathrm{ex}} = 0.30$, $K_{\mathrm{DM}} = 0.15$ & $19.70 \pm 0.13$ & 0.35 & $-0.17$ to 0.87 & 0.189 \\
+A: $H_{\mathrm{ex}} = 0.30$, $K_{\mathrm{DM}} = 0.20$ & $19.80 \pm 0.16$ & 0.46 & $-0.02$ to 0.94 & 0.060 \\
+B: $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0.30$ & $11.00 \pm 0.17$ & $-0.19$ & $-0.39$ to 0.00 & 0.051 \\
+B: $K_{\mathrm{DM}} = 0.80$, $K_{\mathrm{An1}} = 0$ & $4.90 \pm 0.20$ & $-0.03$ & $-0.07$ to 0.00 & 0.068 \\
+B: $K_{\mathrm{DM}} = 0.80$, $K_{\mathrm{An1}} = 0.25$ & $4.60 \pm 0.12$ & 0.04 & 0.00 to 0.07 & 0.053 \\
+\hline
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Supplementary Note: the reference database, panel by panel}
+
+This note moves out of the main text the panel-by-panel reading of the exploratory reference database: the final states of Supplementary Fig.~\ref{fig:ref-states}, the maps of the main text and the curves of Supplementary Figs.~\ref{fig:ref-curves-kan} and~\ref{fig:ref-curves-hex}. The status of these results is as in the main text: exploratory, from single runs or run means, with no uncertainty budget.
+
+The final states, maps and curves come from the reference database, the model's earlier set of simulated cooling runs. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. A value read from a curve is therefore written as approximate ($\approx$) and names its figure. Fig.~\ref{fig:ref-states} gathers twelve of these end-of-cooling states at 0.1 K. Panels (a) to (f) are at $H_{\mathrm{ex}}=0$ with $(K_{\mathrm{An1}},K_{\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. The six field panels, (g) to (l), share $K_{\mathrm{An1}}=0.05$ and a field along $+z$, with $(H_{\mathrm{ex}},K_{\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers.
+
+Panel (a) is a predominantly ferromagnetic state in which the anisotropy selected the $z$ axis among three equally probable axes. At the contour, however, the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk. Panel (b) is a skyrmion state: the spins point up along $z$ at the centre and rotate with increasing distance from it through Bloch-type domain walls. Near the rim the DMI favours a loss of symmetry, and the spins there tend to point away from the direction at the centre. This state is obtained at low anisotropies. Panel (c) is transitional between a helical texture and a skyrmion at the contour, with Bloch-type domain walls. In its central band the exchange dominates and favours a helical texture, while the DMI produces a visible loss of symmetry at the edge.
+
+Panels (d) and (e) are transitional configurations in which a helical or stripe modulation in the interior coexists with skyrmion-like or vortex-like structures displaced towards the edges. The stripe width depends on the competition between the collinear order favoured by the exchange and the twist favoured by the DMI, and this explains the different number of stripes in the two panels. The competition between exchange and anisotropy leaves partially ordered stripes at the centre, while the DMI and the loss of circular symmetry at the contour favour the curvature of the spins and the formation of localized cores near the edge that deform the contour. Panel (f) shows a more clearly defined helical texture than panels (d) and (e), since the larger anisotropy prevents the formation of vortices at the edge of the disc.
+
+Panels (g) to (l) add an external field that competes directly with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field. In panel (g) the field overcomes the DMI and the low anisotropy in most of the disc and leaves a predominantly ferromagnetic state. The competition with the DMI persists along the edge, where a chiral rotation of the spins appears, as in panel (a). Panel (h) shows a single core at the centre of the disc whose spins point against the field, surrounded by spins that rotate through the plane to the field-aligned state, with a chiral rotation of the spins at the edge. Vorticity and helicity numbers characterize a skyrmion besides its topological charge $Q$~\cite{zhang2020}. For the centred core of panel (h) the topological numbers are $(Q,\text{vorticity},\text{helicity})=(-1,+1,\pm\pi/2)$. Two round cores sit off the centre of panel (i) in a field-aligned background, and five round cores of similar size are arranged around the centre of panel (j). In panel (k) elongated reversed domains coexist with round cores spread over the whole disc, while in panel (l) round cores of nearly equal size fill the disc in a close-packed arrangement. In panels (h) to (l) the spins at the rim keep a chiral rotation.
+
+We counted the reversed regions, defined by $s_z<-0.5$, in the first layer. They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). The final states fall into six texture classes: ferromagnetic with an edge twist (a, g), isolated skyrmion (b, h), multi-core skyrmion clusters (i, j, l), helical or stripe (f), labyrinth in the transitional regions of the maps, and mixed stripe states with edge cores (d, e). Panel (k) mixes cores with elongated domains, and panel (c) is transitional between the isolated-skyrmion and the helical classes. These are texture classes, not thermodynamic phases.
+
+\subsection*{Maps}
+
+In the zero-field map (the zero-field map of the main text), stripes appear and multiply as $K_{\mathrm{DM}}$ grows, branch into labyrinths, and finally straighten into narrow parallel bands. The weakest DMI, $K_{\mathrm{DM}}=0.05$, leaves every disc uniform: out of plane, with both signs, at $K_{\mathrm{An1}}=0.05$, 0.15 and 0.20, in plane at $K_{\mathrm{An1}}=0.10$, 0.25, 0.30, 0.35 and 0.40, and out of plane with a colour intensity that fades towards the rim at $K_{\mathrm{An1}}=0$. With $K_{\mathrm{DM}}=0.10$ the discs are uniform out of plane, uniform in plane, or split by one domain wall into two halves of opposite $s_z$. One or two straight stripes cross the disc for $K_{\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear for $K_{\mathrm{DM}}=0.33$. The stripes bend and branch into labyrinths for $K_{\mathrm{DM}}=0.45$ and 0.60. For $K_{\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes, the same at every $K_{\mathrm{An1}}$, and the stripes narrow further as $K_{\mathrm{DM}}$ grows.
+
+In the field map (the field map of the main text), the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. Every disc up to $K_{\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\mathrm{ex}}$. A single central skyrmion appears for $K_{\mathrm{DM}}=0.33$ at $H_{\mathrm{ex}}=0.05$, and that disc is uniform from $H_{\mathrm{ex}}=0.10$. For $K_{\mathrm{DM}}=0.45$ the map passes from two elongated cores at $H_{\mathrm{ex}}=0.05$ to two round cores at 0.10 and a uniform disc from 0.15. For $K_{\mathrm{DM}}=0.60$ it runs from labyrinth-like stripes at $H_{\mathrm{ex}}=0.05$ through five round cores at 0.10 and four or five cores at 0.15 and 0.20 to a uniform disc from 0.30. With $K_{\mathrm{DM}}=0.80$, parallel stripes at $H_{\mathrm{ex}}=0.05$ and stripes mixed with cores at 0.10 give way to clusters of cores at 0.15, 0.20, 0.30 and 0.40, with 12, 10, 8 and 7 regions of $s_z<-0.5$ in the first layer, and to a uniform disc at 0.50. The largest DMI, $K_{\mathrm{DM}}=1.00$, gives parallel stripes at $H_{\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30, 0.40 and 0.50. Biskyrmions can emerge from competing exchange and scalar chiral magnetic interactions~\cite{kathyat2024}. No biskyrmion appears in either map.
+
+\subsection*{Curves}
+
+Supplementary Figure S1 shows $s_z$ of the first layer from 15~K down to 0.1~K. The stored snapshots carry no cooling-path label, so each column is built upward from a randomly drawn snapshot at 0.1~K, taking at each higher temperature the snapshot most correlated in $s_z$ with the one below; a column is therefore a chain of similar snapshots, not a recorded cooling path. Fig.~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ from 0.1 to 20 K at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
+
+All values in this paragraph are read from Fig.~\ref{fig:ref-curves-kan}, in which the susceptibility maximum weakens as $K_{\mathrm{DM}}$ grows and, for large DMI, moves to low temperature. Without DMI the susceptibility peaks at $\approx 14.5$ K for every $K_{\mathrm{An1}}$, with $\chi_{\max}\approx 11$ to $\approx 12$ and $M\approx 1.00$ at 0.1 K, and no maximum appears below 8 K for any $K_{\mathrm{An1}}$. A DMI of $K_{\mathrm{DM}}=0.10$ places the peak at $\approx 12.5$ to $\approx 13.5$ K, and $M$ at 0.1 K then rises with $K_{\mathrm{An1}}$ from $\approx 0.64$ at 0.05 to $\approx 0.97$ at 0.45. The maximum susceptibility is $\chi_{\max}\approx 3.5$ to $\approx 3.6$ at $K_{\mathrm{DM}}=0.33$ and $\approx 2.0$ to $\approx 2.2$ at 0.45. For $K_{\mathrm{DM}}\geq 0.60$ the largest susceptibility moves to low temperature, at $\approx 2.5$ to $\approx 5.5$ K, except at $K_{\mathrm{DM}}=0.60$ with $K_{\mathrm{An1}}\geq 0.25$, where it stays at $\approx 11.5$ to $\approx 13$ K. Over $K_{\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\chi_{\max}\approx 1.2$, $\approx 0.73$ to $\approx 0.78$ and $\approx 0.54$ to $\approx 0.55$, with $M\approx 0.01$ to $\approx 0.02$ at 0.1 K.
+
+Fig.~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row per $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
+
+All values in this paragraph are read from Fig.~\ref{fig:ref-curves-hex}. For $K_{\mathrm{DM}}=0.05$ the field shifts the susceptibility peak upward, from $\approx 16.5$ K at $H_{\mathrm{ex}}=0.05$ to $\approx 18$ K at 0.10 and $\approx 18.5$ to $\approx 19$ K at 0.15 and 0.20; for $H_{\mathrm{ex}}\geq 0.30$ the peak lies at or beyond the upper edge of the simulated range. In the same series $\chi_{\max}$ falls from $\approx 2.6$ to $\approx 1.5$, $\approx 1.1$ and $\approx 0.90$ for $H_{\mathrm{ex}}=0.05$ to 0.20, and $M$ at 20 K rises from $\approx 0.07$ at 0.05 to $\approx 0.42$ at 0.50. The DMI lowers the final magnetization: at $H_{\mathrm{ex}}=0.05$, $M$ at 0.1 K falls with $K_{\mathrm{DM}}$ from $\approx 1.00$ at 0.05 to $\approx 0.66$, $\approx 0.43$, $\approx 0.21$ and $\approx 0.05$ at 0.33, 0.45, 0.60 and 1.00. Even for $K_{\mathrm{DM}}=1.00$ the field raises $M$ at 0.1 K from $\approx 0.05$ at $H_{\mathrm{ex}}=0.05$ to $\approx 0.62$ at 0.50, while the susceptibility peak stays within the range at $\approx 12$ to $\approx 15.5$ K.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
 
 \end{document}
