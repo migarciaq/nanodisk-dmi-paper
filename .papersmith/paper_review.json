@@ -1,0 +1,146 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-18",
+      "rubric": "measurement-science",
+      "recommendation": "Major revision",
+      "design_validity": {
+        "rating": "limited",
+        "justification": "The 112-point grid x 100 independent runs with a prespecified rule (protocol v02, hash-locked; O1/O2/O3 labelled confirmatory in analysis/log.jsonl) can answer the stated question for this one disk. But the paper's own scope bounds are large: 'every run used one disk size', 'No study of the number of sweeps per temperature or of the temperature step was run', and 'incomplete equilibration is not excluded' (Abstract). Whether a chi maximum marks a topology change cannot be separated from a frozen charge when equilibration is untested. chi is a non-standard fluctuation of |M| scaled by one constant so that 'its run mean equals the susceptibility the engine reports', in arbitrary units, so the measurand 'maximum of chi' depends on a convention. Series A (field only, K_An1 = 0.05) and B (anisotropy only, H_ex = 0) never cross the three terms."
+      },
+      "calibration_traceability": {
+        "rating": "limited",
+        "justification": "study/instruments.json records sck151 and sck151-T (serial 2b841b5, calibrated 2026-12-10, due 2027-12-10, current), and the budgets cite the entry hash. The 'calibration certificate' is 'analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)', a comparison with another simulation code, not a standard or analytical solution. The paper says so: 'No analytical solution or benchmark case was reproduced.' The reference carries known problems: 'The Fortran code counts each pair term of the specific heat twice, so its Cv is about four times that of the engine', and its noise is estimated from its own curve residuals. The 'temperature resolution 0.1 K' of sck151-T is the cooling step of the protocol, not an instrument resolution. The engine's identity (release 1.5.1, serial/commit 2b841b5) is not tied to a published source in the paper."
+      },
+      "uncertainty": {
+        "rating": "limited",
+        "justification": "Budgets are well formed and match the records. study/uncertainty/M0.json holds 112 budgets with type A over 100 runs (99 dof), type B resolution 1.2e-7/(2 sqrt 3), student-t k=1.984 and 95 %. Table 4 (0.997595 +/- 0.000010) and the quoted range 7.4e-6 to 0.021 (median 7.5e-4) reproduce. The 136 Tk budgets (analysis/o2-tk/tk_budget.csv, Table 5: u_A 0.051, u_B 0.029, u_c 0.058, nu_eff 174, U 0.12) also match, though they sit outside the GUM store study/uncertainty. Gaps: (1) The type B term (3.5e-8) is about 1e-3 of the type A term and is decorative; no component represents the known engine-vs-Fortran difference (RMS M difference up to 0.01 and chi-peak differences up to 6.2 K in Table 3) or the untested equilibration and schedule. The stated U of M0 (median 7.5e-4) and of Tk (median 0.13 K) are therefore repeatability only, while Table 3 shows discrepancies 10 to 50 times larger. (2) For 128 of 136 maxima the type A term is 'conditional on detection' and 'a lower bound'. (3) The primary outcome, Delta Q, has only a bootstrap interval and no GUM budget. (4) Consecutive temperatures of one sequential cooling are correlated, yet 'Both evaluations treat the temperatures of a curve as independent'. (5) 99 dof for a bootstrap SD of 10,000 resamples is asserted, not derived."
+      },
+      "reproducibility": {
+        "rating": "limited",
+        "justification": "Strengths: every analysis run is logged with checksums of code, inputs and outputs (106 entries, labels computed), the bootstrap seed 20261210, B = 10,000 and the software versions (Python 3.12.16, NumPy 2.5.4) are given, and the registered M0 files carry sha256. Gaps: the availability statements give a Zenodo DOI and a commit (b1c6e3d) but no licence for data or code, and no statement that the engine source spin-colour-kernel 1.5.1 (run on Kaggle T4 GPUs) is in the deposit or how its random-number streams are seeded. Peak-detection and the smoothing of Figs. 3-4 are not specified in the text. Several thresholds have no stated source or derivation: R-3 interior zone and 17 lattice units, the |Delta Q| < 0.5 cut, the +/-0.5 K window, the Ashman > 4 and 5 % rule 'calibrated by simulation'. The deposit is still the version-1 record (noted only). The code was largely AI-written, which is disclosed, but equivalence tests of the engine against the Hamiltonian other than the Fortran comparison are not described."
+      },
+      "agreement": {
+        "rating": "limited",
+        "justification": "Table 3 reports the engine-vs-Fortran check at 108 points: 0.06 of temperature points beyond k = 2, chi-squared per point 1.09 (IQR 0.94-1.32), M RMS difference median 0.001 and max 0.01, Cv-peak |dT| median 0.3 K and max 1.3 K, with the 95 % interval containing zero at 108 of 108. That is credible for M. Weaknesses: no bias and limits of agreement are reported, only medians and maxima 'not as estimates with an uncertainty budget'. The Cv-peak test has low power, since compare_fortran.txt shows the peak at about 14.3 K at nearly every point whatever K_DM, H_ex or K_An1, and the reference sigma is about 0.36 K. For chi, the observable the paper's primary outcome depends on, the paper states 'not assessable (no reference uncertainty)', with differences up to 6.2 K (eight points above 2 K, all series B with K_DM >= 0.33). The conclusion 'this supports the use of the GPU engine for these two observables' is correctly limited, but no agreement exists for the chi maxima that define Delta Q."
+      },
+      "overall_rating": "minor concerns",
+      "checklist": "gum-reporting",
+      "checklist_gaps": [
+        {
+          "item": "1",
+          "gap": "Procedure references are incomplete. GUM [22] has no JCGM number or authors, and JCGM 101/102 (Monte Carlo and bootstrap propagation, correlated inputs) are not cited. Holm's procedure is cited through a secondary source [40] (Aickin and Gensler 1996), not Holm (1979). Add to the reference list and Section 3.5."
+        },
+        {
+          "item": "2",
+          "gap": "How the result and its uncertainty were computed is clear for M0 and Tk, but absent for the primary outcome Delta Q (bootstrap interval only, 'no GUM budget was computed') and for the chi curve (scaling constant, smoothing, peak finding). Add a short statement of the computation chain in Section 3.3-3.5."
+        },
+        {
+          "item": "3",
+          "gap": "Uncertainty components are listed only as repeatability and resolution. No component for engine-vs-Fortran bias, equilibration or schedule, the finite 0.1 K grid beyond a rectangular term, the checkerboard update order or the chi scale factor. Either add them or state in Section 3.5 that they are excluded and bound their size from Table 3."
+        },
+        {
+          "item": "4",
+          "gap": "Analysis steps cannot be fully repeated from the text. Smoothing of Figs. 3-4, peak detection rule for chi maxima, the construction of the 'run-mean chi' and the interior-zone selection need an explicit algorithm or a pointer to the deposited script and its version."
+        },
+        {
+          "item": "5",
+          "gap": "Constants and thresholds without sources: kB = 0.086173404 meV/K (source not named), the chi scale factor, the Fortran Cv factor of about 4, the |Delta Q| < 0.5 and +/-0.5 K choices, the Ashman > 4 and 5 % criterion and R-3 / 17 lattice units. Give the reason and source for each."
+        },
+        {
+          "item": "6",
+          "gap": "The measurand of Tk is the peak of a run-mean chi in arbitrary units, with the definition of a 'maximum' (prominence, window) not given. M0 should state that it depends on the cooling schedule (3,380 sweeps, last 1,690, 0.1 K step). Define both with their conditions."
+        },
+        {
+          "item": "7",
+          "gap": "Several reported values carry no uncertainty: all reference-database values (declared as approximate), Table 3 medians and maxima, 'M0 ... at most 0.071 at every point with K_DM >= 0.33', the branch statistics of Fig. 8, and Delta Q (interval, not U). Either add uncertainties or label each value in text and captions as descriptive."
+        },
+        {
+          "item": "8",
+          "gap": "No relative uncertainty is given, although it is informative where M0 is small (about 0.01-0.07 at large K_DM). Add a relative U column to the M0 summary or supplement."
+        },
+        {
+          "item": "9",
+          "gap": "Effective degrees of freedom are given (99.00-99.02 for M0, 174 for the Table 5 point, t from 1.964 to 1.983), but the dof of the bootstrap type A term is set to n-1 = 99 without derivation. Justify or replace by a bootstrap-appropriate coverage."
+        },
+        {
+          "item": "12",
+          "gap": "A 95 % level based on a student-t factor is stated, but for the 128 unresolved maxima the type A term is conditional on detection, so the stated coverage is a lower bound with no demonstrated level. Say so where U is quoted (Table 6, abstract-level statements) and give a coverage check, for example by the 25- and 50-run subsets."
+        },
+        {
+          "item": "13",
+          "gap": "Correlations between output quantities are not reported. M0, chi(T), Tk and Q are computed from the same 100 runs per point, and neighbouring grid points share no runs but the three outcomes share them. State the covariance or argue it is immaterial for the claims."
+        },
+        {
+          "item": "14",
+          "gap": "Digits are mostly consistent (U to two significant digits), with exceptions such as 0.666 +/- 0.006 and 'median 0.001' for RMS differences. Normalise to two significant digits of U and round estimates accordingly."
+        },
+        {
+          "item": "15",
+          "gap": "Only one budget table per quantity is shown (Tables 4 and 5, one grid point). The 112 M0 budgets and 136 Tk budgets should appear in the supplement or deposit with their components. The Tk budgets are not in the GUM store study/uncertainty/ (only M0.json is), so the record the checklist expects is split."
+        },
+        {
+          "item": "16",
+          "gap": "Input correlations are declared absent for M0 ('independent random states with their own seeds') but not examined for Tk. Successive temperatures of one sequential cooling and bootstrap resamples of whole runs are correlated, and this is acknowledged only for the calibration curves. Report how it enters the Tk budget."
+        },
+        {
+          "item": "18",
+          "gap": "The model is given for M0 (mean of 100 values) and Tk (Tpeak + delta_res), with unit sensitivities. The model for Delta Q is not written as a measurement model, and the engine itself, the program that computes the observables, is cited only by release number and Kaggle platform. Cite the deposited source and version of spin-colour-kernel 1.5.1."
+        }
+      ],
+      "items": [],
+      "revisions": [
+        {
+          "rank": 1,
+          "text": "Add an engine-bias component to the uncertainty of M0 and Tk, or state its exclusion and bound it from Table 3. Quote to correct: 'No uncertainty is stated for the engine itself, so no further component enters the budget.' Table 3 shows RMS M differences up to 0.01 against a median U of 7.5e-4, and chi-peak differences up to 6.2 K against a median U of 0.13 K.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 2,
+          "text": "Run a convergence study in sweeps per temperature and in the cooling step (at least on the resolved and the 13 topological points), or downgrade the headline. The Abstract's 'a susceptibility maximum alone does not mark a topological transition in this disk' sits beside 'incomplete equilibration is not excluded'. Without it the 123 'texture rearrangements' may be frozen charge.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 3,
+          "text": "Close the chi agreement gap that the primary outcome depends on. Quote: 'for the peak temperatures of chi(T) no such agreement was shown.' Give the chi-peak differences with a reference uncertainty (for example from a second engine-vs-engine replicate set or an analytical or benchmark case), and add a benchmark whose answer is known, since 'No analytical solution or benchmark case was reproduced.'",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 4,
+          "text": "Make the calibration record honest in instruments.json and the paper. 'Calibration certificate: analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)' is a code-to-code comparison. Rename it a comparison with a reference code, drop 'calibration' wording that implies traceability, and treat the 0.1 K 'resolution' of sck151-T as a grid step, with its rectangular term justified as discretisation.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 5,
+          "text": "Specify the computation of chi and its maxima: the smoothing in Figs. 3-4, the peak-detection rule, the scale factor, and the source of the thresholds (R-3, 17 lattice units, |Delta Q| < 0.5, +/-0.5 K, Ashman > 4 and 5 %). Give a coverage check of the 95 % interval for Tk, since 128 of 136 U values are 'a lower bound'.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 6,
+          "text": "Restructure Results so the confirmatory outcomes (Delta Q, maxima, M0 with budgets) come first and the exploratory reference-database textures follow. Currently 'The results of this block come from the reference database ... and are exploratory' opens the section, and the primary result starts at about the 25th paragraph. Replace the table-style Table 3 and the two budget tables by a figure of agreement (difference with band against T or K_DM) and put the full budgets in the supplement.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 7,
+          "text": "Complete reproducibility: state licences for data and code in the availability statements, confirm that the spin-colour-kernel source and its RNG seeding are in the deposit, move the Tk budgets into the GUM store or cite their file, and (after the pending v2 deposit) update the DOI. Fix reference metadata that does not match, for example [2] year 2019 with a 2020 roadmap title, [5] volume 96 DOI with year 2023, [6] year 2022 with a 2023 DOI, [7] a 2023 IEEE venue with a JMMM DOI, and cite Holm (1979) directly.",
+          "status": "pending",
+          "note": ""
+        }
+      ],
+      "excluded": [
+        "The supplementary PDF (Tables S1-S2, Figure S1) was not judged line by line.",
+        "The numerical truth of the 100-run CSV files and of the 136 bootstrap rows was not recomputed; only the M0 and Tk summary numbers were matched against study/uncertainty/M0.json and analysis/o2-tk/tk_budget.csv.",
+        "Citation content was checked against sota-pool/candidates.json only for [6], [15], [20], [24], [26] (present) and not for [5], [7], [17], [40] (absent from the pool; [40] is in guidance/methods/aickin-1996).",
+        "The pending Zenodo version-2 DOI is not rated."
+      ],
+      "report": "SUMMARY. The paper uses a GPU Metropolis Monte Carlo engine to cool 100 independent runs at each of 112 grid points of a five-layer DMI nanodisk (series A: field x DMI, series B: anisotropy x DMI) and classifies each of 136 chi maxima by the change of an interior Berg-Luscher charge: 123 texture rearrangements, 13 topological changes, none at the 8 resolved maxima. Secondary outcomes are the maxima temperatures Tk and the final magnetisation M0, each with a GUM budget; a reference database of earlier Fortran runs is reported as exploratory. RUBRIC measurement-science, modelling-simulation variant, gum-reporting checklist. DERIVED OVERALL: minor concerns (five criteria limited, none inadequate). RECOMMENDATION: Major revision, because the limiting items bear directly on the headline claim.\n\nRECORDS vs PAPER (matched). study/uncertainty/M0.json: 112 budgets, eff dof 99.00000-99.017, k = 1.984, U range 7.43e-6 to 0.0214, median 7.5e-4; Table 4 point B_H0.00_D0.00_K0.30: 0.99759510 +/- 1.0078e-5, u_A 5.08e-6; Series A K_DM = 1: 0.05237 +/- 0.00077 and 0.6189 +/- 0.0012 as printed. analysis/o2-tk/tk_budget.csv: 136 rows; the Table 5 row (u_A 0.0506, u_B 0.0289, u_c 0.0583, nu_eff 173.8, k 1.974, U 0.115) matches. analysis/log.jsonl: 106 entries, G-CALIBRATION (A0001-A0004, 2026-12-10 15:35) exploratory and earlier than the first O3 entry (15:47:56); O1/O2/O3 confirmatory; reference-database and model-verification exploratory, matching Section 3.4. Protocol v02 amended 2026-12-09 for the GPU engine, and the paper declares it. No number checked was found without a record. Only M0.json sits in study/uncertainty; the Tk budgets are in analysis/.\n\nMEASUREMENT-SCIENCE FINDINGS. (1) Uncertainty is repeatability only. Quote: 'No uncertainty is stated for the engine itself, so no further component enters the budget.' Table 3 shows engine-vs-Fortran differences of up to 0.01 in |M| RMS and 6.2 K in chi-peak temperature, several times the quoted U (median 7.5e-4 and 0.13 K). A GUM budget omitting a bias already measured by the authors understates U; add a component or declare the exclusion. (2) The 'calibration' is a comparison with another code with a known factor-4 error in Cv and reference noise estimated from curve residuals; the Cv-peak agreement test ('contained zero at all 108 points') has low power given the peak sits near 14.3 K at almost every point and sigma about 0.3 K. (3) chi maxima, which drive the primary outcome, have no demonstrated agreement. (4) Equilibration and schedule are untested (Limitations, second), yet the Abstract and Conclusions give a negative answer to the research question. The Abstract hedges it ('Within these bounds'), so the framing is calibrated, not over-hedged, but the evidential gap is large. (5) 128 of 136 U values are lower bounds; the only resolved maxima are 8, all at K_DM = 0 or two special points.\n\nCOHERENCE. Contributions in the Introduction match Methods and Results, and all numbers traced are in records. Three weaknesses: Results opens with exploratory reference-database textures and Table 3 before the confirmatory outcome; the first contribution claim 'within days where the earlier CPU Fortran code needed months' has no timing record cited except '50.7 h' of computation (Methods) and no Fortran timing in any record I opened; and Related Work repeats the sentence 'none of these studies resolved ...' at the end of every subsection (serves no stated contribution beyond the table).\n\nADVERSARIAL CITATION CHECKS. Not verified as hallucinated: [6], [15], [20], [24], [26] resolve to sota-pool/candidates.json DOIs; [40] resolves to guidance/methods/aickin-1996. Metadata mismatches to fix: [2] (2020 roadmap, year 2019), [5] (RMP volume 96 is 2024, year 2023), [6] (year 2022, DOI 2023), [7] (IEEE INTERMAG venue with a JMMM DOI, year 2022), [20] (year 2023, DOI 2024), [22] (GUM without JCGM number), [8] and [37] (no venue). 'Holm's step-down procedure [40]' cites a secondary source. No hidden instructions to a reviewer were found in the text. AI use is disclosed in the back matter.\n\nPAPER FORMAT (noted, not rated). The compiled PDF is the version read; author names and funding appear in the back matter although the target venue is Scientific Reports; word and page limits set aside by the operator.\n\nQUESTIONS FOR THE OPERATOR. (a) Can a run with 2x and 4x sweeps per temperature be done on the 13 topological points and the 8 resolved maxima, to test whether Delta Q is stable to equilibration? (b) Is there a second reference (analytical limit, small-lattice exact result, or independent code) for chi-peak positions, so that the 6.2 K differences can be assigned either to the reference or to the engine? (c) Will engine-vs-Fortran bias enter the M0 and Tk budgets, and if not, which sentence of the Methods states the exclusion? (d) Where are the Fortran and GPU wall-clock records behind 'months' and 'days'? (e) Which licence covers data, code and the engine source in the v2 deposit?"
+    }
+  ]
+}
