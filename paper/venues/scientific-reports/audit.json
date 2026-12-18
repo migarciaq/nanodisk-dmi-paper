@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "335dc9b5b6420a7ecf28127cafaeba3449420c5e34e25c9d614e699407409f9d",
+  "canonical_sha256": "d6db3a21ed121276529c9dd425957ce66c2fb37078ba16e6f4171099984dd05b",
   "findings": [
     {
       "basis": "structure",
@@ -862,7 +862,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-18T23:15:03.126176+00:00",
+  "generated_at": "2026-12-18T23:19:54.201163+00:00",
   "measurements": {
     "abstract_words": 194,
     "figures": 5,
