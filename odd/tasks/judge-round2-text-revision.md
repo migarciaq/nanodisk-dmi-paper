@@ -26,8 +26,8 @@ Branch: revise/judge-round2-text. Delivery: ask-on-risk. Checks: paper_cli.py (r
 
 - [x] T1 S2,S3,S4. Draft and apply the block revisions and the bibliography fixes. Route: delegated (one bounded writer, by the context backstop; sequential, because every write goes through `main.tex`).
 - [~] T2 S3. `recheck` every changed block with the contract-auditor, then run `verify` and compile the PDF. Route: inline, with the auditor agents.
-- [ ] T3 S1,S2. Judge round 3, the style audit, and the before/after report. Route: delegated (the paper-reviewer and ai-auditor agents).
-- [ ] T4 S5. Commit; list the owed items. Route: inline.
+- [x] T3 S1,S2. Judge round 3, the style audit, and the before/after report. Route: delegated (the paper-reviewer and ai-auditor agents).
+- [x] T4 S5. Commit; list the owed items. Route: inline.
 
 ## Log
 
@@ -38,4 +38,14 @@ Branch: revise/judge-round2-text. Delivery: ask-on-risk. Checks: paper_cli.py (r
   - The Results reorder is owed: the order is fixed by the `sections/` contracts.
 - L4: T2 is partial. The contract-auditor recheck judged 48 blocks; 3 are `fired` (`rw-finite-temperature`, `rw-gpu-uncertainty`, `r-observables`).
   - The fires are new findings in sentences the revision did not touch: an uncited closing limitation in paragraph 2, and the T_k range without U. They were left open under the one-correction bound.
-  - `verify` exits 0. `ai_audit --all` gives style 0.151 (`clear`) and flow 0.325 (`uneven`), against 0.553/0.554 (`needs_revision`) before. The PDF compiled to 30 pages, with no errors and no undefined references.
+  - `verify` exits 0. `ai_audit --all` gives style 0.151 (`clear`) and flow 0.325 (`uneven`), against style 0.153 (`clear`) and flow 0.554 (`needs_revision`) before. The PDF compiled to 30 pages, with no errors and no undefined references.
+- L5: T3 done. Judge round 3 was recorded: Major revision, overall minor concerns, all five criteria still limited.
+  - Round-2 items: resolved 1 and 4; partly resolved 3, 6, 7, 8 and 9; not resolved 2 and 5.
+  - The judge says the ratings now depend on work with the data: ⟨Q⟩(T) against dQ/dT, the schedule-matched comparison of the χ peaks, the convergence study and the coverage check.
+  - Text-only items still open:
+    - the coherence items "expanded uncertainty of every value", "treated with the uncertainty budgets below", two against three choices, the seed per point against per run, and "met";
+    - the schedule caveat said twice in the Abstract;
+    - paragraph breaks between blocks;
+    - the k in the Table 6 caption, and 0.6665 ± 0.0058;
+    - the "50.7 h" figure, which has no record.
+- L6: T4. Owed to María Isabel (S5): ⟨Q⟩(T) and dQ/dT; the eight χ outliers compared one by one or rerun at 12,000 steps; a benchmark; a convergence run at 2× sweeps on 13 + 8 points (about 19 GPU-hours); the peak rule and the smoothing script; licences; the `instruments.json` wording; the T_k budgets moved to study/; ingesting the cited PDFs so `bib refresh` and the Holm, Berg–Lüscher and JCGM 101 citations can run; the record that holds the 50.7 h.
