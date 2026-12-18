@@ -69,6 +69,11 @@
       "from": "sota:s01",
       "rel": "extends",
       "to": "pillar:C1"
+    },
+    {
+      "from": "sota:s25",
+      "rel": "extends",
+      "to": "pillar:C2"
     }
   ],
   "generated_from": {
@@ -76,7 +81,7 @@
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "paper/.paper-writing/evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
     "paper/couplings.json": "67c3d40fe8a2fab5e5a51e71d01898bd97fdd4c28d4e318a69bf4d7fbe75b29c",
-    "paper/main.tex": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
+    "paper/main.tex": "d6db3a21ed121276529c9dd425957ce66c2fb37078ba16e6f4171099984dd05b",
     "paper/refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
@@ -439,6 +444,46 @@
       ],
       "source": {
         "locator": "systems[s20]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "tang2025"
+      ],
+      "detail": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.; In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.; In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+      "id": "sota:s25",
+      "label": "Fluctuations of topological charges in two-dimensional classical Heisenberg model",
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-topological-charge"
+      ],
+      "source": {
+        "locator": "systems[s25]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "leonov2026"
+      ],
+      "detail": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.; Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+      "id": "sota:s27",
+      "label": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment",
+      "paper_blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "source": {
+        "locator": "systems[s27]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -1080,10 +1125,10 @@
       "novelty_concept": 6,
       "pillar": 3,
       "problem": 1,
-      "sota": 26,
+      "sota": 28,
       "topic": 1
     },
-    "edges": 14,
+    "edges": 15,
     "missing": [
       "base_concept",
       "finding",

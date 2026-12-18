@@ -4995,10 +4995,35 @@
       "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-3",
+        "related-work.rw-topological-charge"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "tang2025",
+          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the 2D Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-topological-charge",
+          "cite_key": "tang2025",
+          "claim": "In the two-dimensional Heisenberg model the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s25",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-topological-charge]",
           "evidence": {
             "origin": "arxiv:2501.01051",
             "quote": "Here we investigate whether similar mechanism works in two-dimensional Heisenberg model",
@@ -5241,10 +5266,29 @@
       "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-confined",
+        "related-work.rw-cubic-anisotropy"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-confined",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-cubic-anisotropy",
+          "cite_key": "leonov2026",
+          "claim": "Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s27",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-confined, related-work.rw-cubic-anisotropy]",
           "evidence": {
             "origin": "10.1103/645q-nz7t",
             "quote": "We revisit the phenomenological Dzyaloshinskii framework",

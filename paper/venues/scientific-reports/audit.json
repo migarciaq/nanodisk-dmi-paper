@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "956b1486cbdfa356a971db8527157959736ba04541101638c499a48d0a72f145",
+  "canonical_sha256": "d6db3a21ed121276529c9dd425957ce66c2fb37078ba16e6f4171099984dd05b",
   "findings": [
     {
       "basis": "structure",
@@ -644,12 +644,12 @@
       ],
       "id": "over-limit:main_text_words",
       "kind": "over-limit",
-      "message": "the manuscript measures 6983 for main_text_words; the venue's maximum is 4500",
+      "message": "the manuscript measures 7127 for main_text_words; the venue's maximum is 4500",
       "resolved_by": "text-change",
       "severity": "major",
       "smith": {
         "unit": "count",
-        "value": 6983
+        "value": 7127
       },
       "subject": "main_text_words",
       "venue": {
@@ -862,14 +862,14 @@
       }
     }
   ],
-  "generated_at": "2026-12-18T21:28:35.162964+00:00",
+  "generated_at": "2026-12-18T23:19:54.201163+00:00",
   "measurements": {
-    "abstract_words": 200,
+    "abstract_words": 194,
     "figures": 5,
     "keywords": 6,
-    "main_text_words": 6983,
+    "main_text_words": 7127,
     "pages": null,
-    "references": 26,
+    "references": 28,
     "tables": 3,
     "title_words": 20
   },
