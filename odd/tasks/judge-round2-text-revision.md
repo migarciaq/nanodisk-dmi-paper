@@ -41,7 +41,7 @@ Branch: revise/judge-round2-text. Delivery: ask-on-risk. Checks: paper_cli.py (r
 - [x] T4 S5. Commit; list the owed items. Route: inline.
 - [x] T5 S6,S4. Second-pass block revisions. Route: delegated (one bounded writer; context backstop).
 - [x] T6 S6. Contract-auditor recheck of the changed blocks (record before any fix; one correction), then verify and compile. Route: inline + auditors.
-- [ ] T7 S6. Judge round 4 and style audit; commit. Route: delegated (paper-reviewer).
+- [x] T7 S6. Judge round 4 and style audit; commit. Route: delegated (paper-reviewer).
 
 ## Log
 
@@ -68,3 +68,8 @@ Branch: revise/judge-round2-text. Delivery: ask-on-risk. Checks: paper_cli.py (r
 - L9: T5 and T6 done. 25 blocks changed. Unrecorded claims removed: the "50.7 h" and the "T4" GPUs. The writer's derived count "17 of the 108" was removed by the parent, because no analysis-log entry holds it.
   - Recheck: all 51 blocks `judged`, 0 fired. `verify` exits 0. Flow 0.325 (`uneven`), style 0.151 (`clear`). PDF: 31 pages, no errors.
   - Seeds: protocol v02 says "own seed" per run, while model_verification_tables.json records 112 distinct seeds over 112 points. The wording now says only what both support; the judge's Q5 is still for the operator.
+- L10: T7 done. Judge round 4: Major revision, minor concerns, all five criteria still limited.
+  - Round-3 items: resolved 4; partly resolved 2, 7 and 8; not resolved 1, 3, 5 and 6.
+  - The judge verified every number the pass edited against its record.
+  - What remains needs new data or analysis (⟨Q⟩(T), the χ peaks compared one by one, the coverage check, a convergence run) or operator records and citations.
+  - Text-only items left: the Abstract should say "detectable under the decision rule"; Table 3 needs an M0 row, whose exceedance count requires an analysis-log entry first; the M0 measurand should be tied to the cooling schedule; the papersmith version in the AI-use statement.
