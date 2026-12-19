@@ -18,8 +18,8 @@
 \author{}
 \date{}
 \begin{document}
-%% paper-writing block title-and-keywords.title begin sha256=c41a10da12de1bc74c321c0f428b6ccfb1d925d21400aec8bc6ff9c80a2d33ba
-\title{Topological charge across susceptibility maxima of a confined Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model}
+%% paper-writing block title-and-keywords.title begin sha256=43afa228a8c5fb640c8cd484ad49a485f6620eb3cbd5b86858d169c0138c5196
+\title{Topological charge across susceptibility maxima of a Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation}
 \author{%
 \begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
 \centering
@@ -86,9 +86,9 @@ To address these limitations, this work presents a Monte Carlo study of a confin
 
 A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated cooling runs at every grid point, and the GPU-accelerated Monte Carlo engine is compared with the earlier CPU reference code. The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and a bootstrap confidence interval or an expanded uncertainty for each confirmatory outcome; an exploratory reference database of earlier runs complements them through its textures. Most maxima turn out to be texture rearrangements, so a susceptibility maximum alone is not a reliable sign of a topological change in such a disk. The protocol, charge definition and uncertainty budget can be reused for other confined, layered elements.
 %% paper-writing block introduction.block-5 end
-%% paper-writing block introduction.block-6 begin sha256=a0a4d23a3480faa8d8bdeef9ecc917673f56ce940db09a9b8c86e7b449ba9a9b
+%% paper-writing block introduction.block-6 begin sha256=82dca76ae678993b8b1cb220fd7fc9bb73e3a6b4033e34b66f5a47c386be1e8d
 
-The remainder of this paper is organized as follows: Section~\ref{sec:results} presents the outcomes of the protocol and their uncertainties. Section~\ref{sec:discussion} discusses them, with their limitations and concluding remarks. Finally, Section~\ref{sec:methods} details the model, the simulation campaign and the analysis.
+The remainder of this paper is organized as follows: Section~\ref{sec:methods} details the model, the simulation campaign and the analysis. Section~\ref{sec:results} presents the outcomes with their uncertainties, and Section~\ref{sec:discussion} discusses them and their limitations. Finally, Section~\ref{sec:conclusions} gives the concluding remarks.
 %% paper-writing block introduction.block-6 end
 
 %% paper-writing block related-work.rw-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -327,8 +327,8 @@ The second analysis splits the 100 run values of $M_0$ at each grid point into a
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
-%% paper-writing block discussion.d-key-results begin sha256=250c75fd272988585e03164ad29e4df78caa3303a2312049c7c06a780e5ddd22
-The question was whether a maximum of the susceptibility marks a change of the interior topological charge. For the disk and the grid of the protocol the answer is mostly negative: most maxima of $\chi(T)$ came with no change of the interior charge beyond the decision rule, and the topological changes all fell at unresolved maxima. The GPU engine supplied the replicated runs, and its comparison with the Fortran reference code is exploratory, like the convergence study. The low-temperature magnetization fell as the DMI grew and, at $K_{\mathrm{DM}} = 1$ in series~A, rose with the field. The answer closes the gap only in part, since it holds for one disk size and for two lines of the parameter space.
+%% paper-writing block discussion.d-key-results begin sha256=a66d4c73298fe3425b4281209a8e625b592d9440935b5559276532dabc560828
+The question was whether a maximum of the susceptibility marks a change of the interior topological charge. For the disk and the grid of the protocol the answer is mostly negative: most maxima of $\chi(T)$ came with no change of the interior charge beyond the decision rule, and the topological changes all fell at unresolved maxima. The answer closes the gap only in part, since it holds for one disk size and for two lines of the parameter space.
 %% paper-writing block discussion.d-key-results end
 %% paper-writing block discussion.d-interpretation begin sha256=c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc
 
@@ -338,19 +338,17 @@ The textures of the exploratory reference database come from single runs, so the
 
 Alternatives to a genuinely constant charge remain. The window of $\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K it was cut at 20~K. Sampling noise could hide topological changes, since 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.
 %% paper-writing block discussion.d-interpretation end
-%% paper-writing block discussion.d-validity-range begin sha256=12f227843d7c5074e0e7ca66ffc5539f5e04030f3d289cb2836fccc5defe5367
+%% paper-writing block discussion.d-validity-range begin sha256=e81318aae3e2bfcf71f81d1ab03fcb38b50a31fba8ab50bc2578943036a0f13f
 
-The results hold for the model and the grid of the protocol: one classical Heisenberg disk of five layers with open boundaries, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$ and $K_{\mathrm{An1}}$ from 0 to 0.45~meV, cooled from 20~K to 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, so another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is an extrapolation. In small nanodots, a surface effect of the confinement already stabilizes skyrmions under a low external field~\cite{nanodots2024}.
+The results hold for the model and the grid of the protocol: one classical Heisenberg disk of five layers with open boundaries, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$ and $K_{\mathrm{An1}}$ from 0 to 0.45~meV, cooled from 20~K to 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, so another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is an extrapolation.
 
-Several limitations bound what we report. No study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration, which would freeze textures formed earlier, is not excluded and its effect on $M_0$ is not measured. Of the 136 maxima of $\chi(T)$, 128 are unresolved, and for them the type A component, dominant in the $T_k$ budget in 134 cases, underestimates the scatter; with 50 of the 100 runs only 2062 of 2560 unresolved maxima stayed within 1~K and 193 of 260 topological changes stayed topological, so the topological changes are the classifications most exposed to the run count. The engine was compared only with the Fortran reference code, whose $\chi(T)$ peak temperatures it departs from by up to 6.2~K, a difference the reference, which stores run means only, cannot judge, and for $M_0$, whose reference value carries no uncertainty, the difference could be set only against the engine's $U$, which it exceeded at the points reported in Section~\ref{sec:results}. The texture shown for a reference-database point is one run and may differ from its most frequent one, and the columns of Supplementary Fig.~S1 are chains of similar snapshots, not an ensemble.
+Several limitations bound what we report. No study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration, which would freeze textures formed earlier, is not excluded and its effect on $M_0$ is not measured. Of the 136 maxima of $\chi(T)$, 128 are unresolved, and for them the type A component, dominant in the $T_k$ budget in 134 cases, underestimates the scatter; with 50 of the 100 runs only 2062 of 2560 unresolved maxima stayed within 1~K and 193 of 260 topological changes stayed topological, so the topological changes are the classifications most exposed to the run count. The engine was compared only with the Fortran reference code, whose $\chi(T)$ peak temperatures it departs from by up to 6.2~K, a difference the reference, which stores run means only, cannot judge, and for $M_0$, whose reference value carries no uncertainty, the difference could be set only against the engine's $U$, which it exceeded at the points reported in Section~\ref{sec:results}.
 
 The runs also departed from the Fortran code in the engine, in a schedule not equal to the 12,000 steps of most series-B points with nonzero $K_{\mathrm{DM}}$ (Supplementary Table~S1), in the checkerboard update order and in an independent random state per run. The analysis script fixed three choices that the protocol leaves open. It tests every peak of $\chi(T)$, which brings the unresolved maxima into the classification. It cuts at 20~K a window that would pass it. And it applies the interval rule to the Holm-adjusted P value, which can only make a texture rearrangement more likely at grid points with more than one maximum.
 %% paper-writing block discussion.d-validity-range end
-%% paper-writing block discussion.d-implications begin sha256=c9844d6eb3472b7c6bb244930e1a156e3b1e1aeaf7819f16edaec280741e5253
+%% paper-writing block discussion.d-implications begin sha256=d4378d81e0ac64fe83de389f63e2d5f74fcb522477e343f693cc07b848fe6adb
 
 A susceptibility maximum of this disk, cooled as the protocol prescribes, was not by itself a reliable sign of a topological change, so a study that uses the maxima of $\chi(T)$ as phase boundaries in a confined nanodisk should test the charge across them. At six points of series~B with $K_{\mathrm{DM}} = 0.10$ the run values of $M_0$ split into two branches, which suggests reporting branch statistics next to run means at such grid points. The exploratory comparison with the reference code supports the use of the GPU engine for the magnetization curves and the specific-heat peak of this model, while for $M_0$ at 0.1~K and for the peak temperatures of $\chi(T)$ no such agreement was shown.
-
-Three next steps follow. Repeating the analysis on disks of other radii and layer numbers would show whether the classification holds beyond the one disk size. A convergence study in the number of sweeps per temperature and in the cooling step would test whether textures frozen by incomplete equilibration keep the charge constant, and several GPUs, which shorten atomistic spin simulations~\cite{lepadatu2023}, would keep it affordable. Histogram reweighting, combined with Metropolis sampling of the Heisenberg model with this interaction~\cite{albuquerque2024}, could locate the unresolved maxima between the simulated temperatures and reduce the bootstrap component that dominates the budget of their temperatures. Repeating the survey of the reference database with the engine of the protocol, many runs per point and the interior charge would turn its texture classes into a tested result.
 %% paper-writing block discussion.d-implications end
 
 %% paper-writing block limitations.lim-reported begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -358,9 +356,13 @@ Three next steps follow. Repeating the analysis on disks of other radii and laye
 %% paper-writing block limitations.lim-protocol-deviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block limitations.lim-protocol-deviations end
 
-%% paper-writing block conclusions.concl-answers begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+\section{Conclusions}\label{sec:conclusions}
+%% paper-writing block conclusions.concl-answers begin sha256=7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6
+We asked whether a maximum of the susceptibility of a confined, layered Dzyaloshinskii--Moriya nanodisk marks a change of its interior topological charge. The GPU-accelerated Monte Carlo engine supplied 100 independent runs at each of the 112 grid points of the protocol. The prespecified classification of the interior charge labelled 123 of the 136 maxima of $\chi(T)$ as texture rearrangements and 13 as topological changes, with charge changes from $\Delta Q_k = -1.34$ (95\,\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), and none of the 13 fell at the eight resolved maxima. The GUM budgets gave each maximum temperature its expanded uncertainty, and the bootstrap component dominated at 134 of the 136 maxima. Within the disk size, the grid and the cooling schedule of the protocol, a susceptibility maximum alone was therefore not a reliable sign of a topological change.
 %% paper-writing block conclusions.concl-answers end
-%% paper-writing block conclusions.concl-future begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block conclusions.concl-future begin sha256=312869a86a8bf5ba7bd4807529c565d72760e4a510f76509da3cf35fafa30533
+
+Three limitations bound these conclusions. Repeating the classification on disks of other radii and layer numbers would test whether it holds beyond one disk size, since in small nanodots a surface effect of the confinement already stabilizes skyrmions under a low field~\cite{nanodots2024}. A convergence study in the sweeps per temperature and in the cooling step would test whether incomplete equilibration keeps the charge constant across later maxima, and several GPUs, which shorten atomistic spin simulations~\cite{lepadatu2023}, would keep it affordable. Histogram reweighting, combined with Metropolis sampling of the Heisenberg model with this interaction~\cite{albuquerque2024}, could locate the unresolved maxima and reduce the bootstrap component that dominates their budgets.
 %% paper-writing block conclusions.concl-future end
 
 \section*{Back matter}

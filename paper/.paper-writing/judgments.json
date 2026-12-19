@@ -28,11 +28,11 @@
   "judged_at": "2026-12-19T00:10:44.741952+00:00"
  },
  "introduction.block-6": {
-  "digest": "a0a4d23a3480faa8d8bdeef9ecc917673f56ce940db09a9b8c86e7b449ba9a9b",
+  "digest": "82dca76ae678993b8b1cb220fd7fc9bb73e3a6b4033e34b66f5a47c386be1e8d",
   "contract": "78857b8b86f4b7e843542af9d916961b7f56a2c9a222bf6f974e9edf1400dc58",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-19T00:10:45.018927+00:00"
+  "judged_at": "2026-12-19T00:50:33.897264+00:00"
  },
  "related-work.rw-preamble": {
   "digest": "0bf0a62527e9ee1ddaec8857d6c62a4e3eaebb5993b67f89081627ed01f336c9",
@@ -245,11 +245,11 @@
   "judged_at": "2026-12-17T16:59:45.092380+00:00"
  },
  "discussion.d-key-results": {
-  "digest": "250c75fd272988585e03164ad29e4df78caa3303a2312049c7c06a780e5ddd22",
+  "digest": "a66d4c73298fe3425b4281209a8e625b592d9440935b5559276532dabc560828",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:45.695535+00:00"
+  "judged_at": "2026-12-19T00:50:34.115964+00:00"
  },
  "discussion.d-interpretation": {
   "digest": "c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc",
@@ -259,32 +259,32 @@
   "judged_at": "2026-12-18T21:08:45.851971+00:00"
  },
  "discussion.d-validity-range": {
-  "digest": "12f227843d7c5074e0e7ca66ffc5539f5e04030f3d289cb2836fccc5defe5367",
+  "digest": "e81318aae3e2bfcf71f81d1ab03fcb38b50a31fba8ab50bc2578943036a0f13f",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T22:28:30.636272+00:00"
+  "judged_at": "2026-12-19T00:50:34.333770+00:00"
  },
  "discussion.d-implications": {
-  "digest": "c9844d6eb3472b7c6bb244930e1a156e3b1e1aeaf7819f16edaec280741e5253",
+  "digest": "a47bb702d4a31abfa3ef6fbb761d51cee5a9e894f7c8f3a23f8074e161d985f9",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:44:38.646625+00:00"
+  "judged_at": "2026-12-19T00:50:34.557490+00:00"
  },
  "conclusions.concl-future": {
-  "digest": "4c5ad6d0949b87e762c010658904937ddd84e0ed0e823d6f0f4ca95352b8ec2e",
+  "digest": "312869a86a8bf5ba7bd4807529c565d72760e4a510f76509da3cf35fafa30533",
   "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T20:04:31.547016+00:00"
+  "judged_at": "2026-12-19T00:50:34.929582+00:00"
  },
  "conclusions.concl-answers": {
-  "digest": "90ae31820aaf54ae775d8f474930f0197ca41f0e1a9eb955b58dadb9245e5d77",
+  "digest": "7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6",
   "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T20:04:31.404232+00:00"
+  "judged_at": "2026-12-19T00:50:34.709804+00:00"
  },
  "back-matter.bm-conflicts-of-interest": {
   "digest": "0303a5cb9d6a2b81afbd41b6f78d0736128a269573354d935ea44dd437f00bed",
