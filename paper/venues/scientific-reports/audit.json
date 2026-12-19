@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "99a0fb503156b98b7c9e78cd34036443bb969d318edbe9927c9d74fa361537c1",
+  "canonical_sha256": "4e03a10f4713db8e350d34ca6863128d6fef21855a0d22c0820138d1de70bada",
   "findings": [
     {
       "basis": "structure",
@@ -641,16 +641,18 @@
         "discussion.d-key-results",
         "discussion.d-interpretation",
         "discussion.d-validity-range",
-        "discussion.d-implications"
+        "discussion.d-implications",
+        "conclusions.concl-answers",
+        "conclusions.concl-future"
       ],
       "id": "over-limit:main_text_words",
       "kind": "over-limit",
-      "message": "the manuscript measures 7417 for main_text_words; the venue's maximum is 4500",
+      "message": "the manuscript measures 7438 for main_text_words; the venue's maximum is 4500",
       "resolved_by": "text-change",
       "severity": "major",
       "smith": {
         "unit": "count",
-        "value": 7417
+        "value": 7438
       },
       "subject": "main_text_words",
       "venue": {
@@ -685,47 +687,6 @@
         ],
         "quote": "For LaTeX submissions we encourage authors to use the Springer Nature LaTeX template when preparing a submission.",
         "source": "publisher-template",
-        "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-      }
-    },
-    {
-      "basis": "structure",
-      "blocks": [
-        "methods.m-design",
-        "methods.m-model-definition",
-        "methods.m-replicates-grid",
-        "methods.m-protocol",
-        "methods.m-calibration",
-        "methods.m-observables",
-        "methods.m-analysis",
-        "methods.m-uncertainty",
-        "methods.m-reference-database"
-      ],
-      "id": "out-of-order:section-order",
-      "kind": "out-of-order",
-      "message": "the venue orders its sections differently from smith's base template; the venue build transposes them, the canonical order is untouched",
-      "resolved_by": "build",
-      "severity": "minor",
-      "smith": {
-        "displaced": [
-          "methods"
-        ],
-        "order": [
-          "introduction",
-          "methods",
-          "results",
-          "discussion"
-        ]
-      },
-      "subject": "section-order",
-      "venue": {
-        "order": [
-          "introduction",
-          "results",
-          "discussion",
-          "methods"
-        ],
-        "quote": "We don't impose word limits on the description of methods.",
         "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
       }
     },
@@ -783,17 +744,19 @@
         "discussion.d-key-results",
         "discussion.d-interpretation",
         "discussion.d-validity-range",
-        "discussion.d-implications"
+        "discussion.d-implications",
+        "conclusions.concl-answers",
+        "conclusions.concl-future"
       ],
       "id": "over-limit:main_text_words:contract",
       "kind": "over-limit",
-      "message": "smith's contract lets main_text_words reach 6880; the venue's maximum is 4500",
+      "message": "smith's contract lets main_text_words reach 7280; the venue's maximum is 4500",
       "resolved_by": "operator-decision",
       "severity": "minor",
       "smith": {
         "conflict": false,
-        "max": 6880,
-        "min": 3150
+        "max": 7280,
+        "min": 3300
       },
       "subject": "main_text_words",
       "venue": {
@@ -864,19 +827,19 @@
       }
     }
   ],
-  "generated_at": "2026-12-19T00:37:12.586153+00:00",
+  "generated_at": "2026-12-19T01:32:23.334635+00:00",
   "measurements": {
     "abstract_words": 194,
     "figures": 5,
     "keywords": 6,
-    "main_text_words": 7417,
+    "main_text_words": 7438,
     "pages": null,
     "references": 30,
     "tables": 3,
     "title_words": 14
   },
   "needs_plan": true,
-  "requirements_sha256": "db6e2f7f99e76b9d2f86bba7f0e2e9c811dd2107fd6851a70b7dc6cfe7501dc1",
+  "requirements_sha256": "6e00de600612f6b9fc0e994d2aa55aee4777a4c0a28b347bdda07577cc37b1b3",
   "schema": 1,
   "sections_sha256": "4222ae1083e7a7dde132bbc72be7ae6f2a3085f75621f825799f82432f01dc2f",
   "slug": "scientific-reports",
@@ -886,7 +849,8 @@
       "introduction",
       "methods",
       "results",
-      "discussion"
+      "discussion",
+      "conclusions"
     ],
     "contract_sections": [
       "title-and-keywords",
@@ -921,7 +885,7 @@
   "summary": {
     "blocker": 0,
     "major": 35,
-    "minor": 7,
-    "total": 42
+    "minor": 6,
+    "total": 41
   }
 }

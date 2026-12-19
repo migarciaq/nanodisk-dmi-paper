@@ -1,4 +1,4 @@
-# Adjustment plan: scientific-reports (revision 2; replaces the plan approved 2026-12-11)
+# Adjustment plan: scientific-reports (revision 3; revision 2 replaced the plan approved 2026-12-11)
 
 Audit basis: audit.json from the `venue diff` run on 2026-12-18 after the revised requirements (Methods after Discussion, no Conclusions entry) were stored. It holds 46 findings: 1 blocker, 35 major, 10 minor.
 Measured: abstract_words 217, title_words 20, keywords 6, figures 8, tables 6, references 41.
@@ -6,6 +6,15 @@ main_text_words 10679 includes Methods. By the venue rule ("not including Abstra
 The plan approved on 2026-12-11 was judged against a manuscript of 2,466 words with no abstract. It no longer applies.
 
 Operator choice, 2026-12-18: adapt the current text now, before the round-4 data items. The numbers stay as the records give them today, so a second pass follows when the new analyses arrive.
+
+## Revision 3 (2026-12-18): structure
+
+Operator request, 2026-12-18: "agrega la seccion de conclusiones con tu recomendacion, pon metodos antes de resultados y junta resultados y discusion".
+Basis: "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research." (https://www.nature.com/srep/author-instructions/submission-guidelines); 17 of 19 Scientific Reports articles of 2026 checked carry a Conclusion(s) section.
+
+- BUILD order: Introduction, Methods, Results and discussion (Discussion nested as a subsection, `level: subsection`, papersmith 0.92.9), Conclusions, declarations, References. This replaces item B.1.
+- WRITE: conclusions.concl-answers and conclusions.concl-future written; the next steps of discussion.d-implications moved into concl-future; the Discussion trimmed so the main text stays at most 4,500 words. This replaces the folding of the conclusions blocks in item B.4.
+- PRODUCTION: `\section{Conclusions}\label{sec:conclusions}` restored in paper/main.tex. This reverses that heading's removal in item B.6.
 
 Labels:
 - WRITE: a text change applied one block at a time through `substitute`, then the contract recheck (`recheck --audit`) of every changed block.

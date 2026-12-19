@@ -272,32 +272,41 @@
       "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
     },
     {
-      "id": "results",
-      "order": 2,
-      "quote": "Results (with subheadings)",
-      "required": false,
-      "title": "Results",
-      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-    },
-    {
-      "id": "discussion",
-      "order": 3,
-      "quote": "Discussion (without subheadings)",
-      "required": false,
-      "title": "Discussion",
-      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
-    },
-    {
       "id": "methods",
-      "order": 4,
-      "quote": "We don't impose word limits on the description of methods.",
+      "order": 2,
+      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research. We don't impose word limits on the description of methods.",
       "required": false,
       "title": "Methods",
       "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
     },
     {
-      "id": "back-matter",
+      "id": "results",
+      "order": 3,
+      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research.",
+      "required": false,
+      "title": "Results and discussion",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "discussion",
+      "level": "subsection",
+      "order": 4,
+      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research.",
+      "required": false,
+      "title": "Discussion",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "conclusions",
       "order": 5,
+      "quote": "For the main body of the text, there are no specific requirements. You can organise it in a way that best suits your research.",
+      "required": false,
+      "title": "Conclusions",
+      "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"
+    },
+    {
+      "id": "back-matter",
+      "order": 6,
       "quote": "Acknowledgements (optional) Author contributions Data availability statement (mandatory) Additional Information (including a Competing Interests Statement)",
       "required": true,
       "title": "Declarations",
@@ -305,7 +314,7 @@
     },
     {
       "id": "references",
-      "order": 6,
+      "order": 7,
       "quote": "You should then follow the main body of text with: References (limited to 60 references, though not strictly enforced)",
       "required": true,
       "title": "References",

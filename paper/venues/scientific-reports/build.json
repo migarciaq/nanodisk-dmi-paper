@@ -50,7 +50,7 @@
       "id": "introduction.block-5"
     },
     {
-      "digest": "a0a4d23a3480faa8d8bdeef9ecc917673f56ce940db09a9b8c86e7b449ba9a9b",
+      "digest": "82dca76ae678993b8b1cb220fd7fc9bb73e3a6b4033e34b66f5a47c386be1e8d",
       "id": "introduction.block-6"
     },
     {
@@ -146,7 +146,7 @@
       "id": "results.r-parameter-sweeps"
     },
     {
-      "digest": "250c75fd272988585e03164ad29e4df78caa3303a2312049c7c06a780e5ddd22",
+      "digest": "a66d4c73298fe3425b4281209a8e625b592d9440935b5559276532dabc560828",
       "id": "discussion.d-key-results"
     },
     {
@@ -154,11 +154,11 @@
       "id": "discussion.d-interpretation"
     },
     {
-      "digest": "12f227843d7c5074e0e7ca66ffc5539f5e04030f3d289cb2836fccc5defe5367",
+      "digest": "e81318aae3e2bfcf71f81d1ab03fcb38b50a31fba8ab50bc2578943036a0f13f",
       "id": "discussion.d-validity-range"
     },
     {
-      "digest": "c9844d6eb3472b7c6bb244930e1a156e3b1e1aeaf7819f16edaec280741e5253",
+      "digest": "a47bb702d4a31abfa3ef6fbb761d51cee5a9e894f7c8f3a23f8074e161d985f9",
       "id": "discussion.d-implications"
     },
     {
@@ -170,11 +170,11 @@
       "id": "limitations.lim-protocol-deviations"
     },
     {
-      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "digest": "7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6",
       "id": "conclusions.concl-answers"
     },
     {
-      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "digest": "312869a86a8bf5ba7bd4807529c565d72760e4a510f76509da3cf35fafa30533",
       "id": "conclusions.concl-future"
     },
     {
@@ -206,8 +206,8 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-19T00:37:12.843930+00:00",
-  "canonical_sha256": "99a0fb503156b98b7c9e78cd34036443bb969d318edbe9927c9d74fa361537c1",
+  "built_at": "2026-12-19T01:32:28.325424+00:00",
+  "canonical_sha256": "4e03a10f4713db8e350d34ca6863128d6fef21855a0d22c0820138d1de70bada",
   "document_class": "sn-jnl",
   "family": "springer",
   "figure_print": {
@@ -290,7 +290,7 @@
   "notes": [
     "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "afab0b5ac6a017731e439177c3790728a870ff2ed0e025f8f6bc129e119136c0",
+  "output_sha256": "bfa1fc331422690d13e1a012581d1774b7b470559dc999a075e6778d13e9bbef",
   "preamble": {
     "deferred": [
       "babel",
@@ -308,7 +308,7 @@
     ],
     "skipped": []
   },
-  "requirements_sha256": "db6e2f7f99e76b9d2f86bba7f0e2e9c811dd2107fd6851a70b7dc6cfe7501dc1",
+  "requirements_sha256": "6e00de600612f6b9fc0e994d2aa55aee4777a4c0a28b347bdda07577cc37b1b3",
   "schema": 1,
   "sections": {
     "appendices_after_references": false,
@@ -316,12 +316,12 @@
     "missing": [],
     "order": [
       "introduction",
+      "methods",
       "results",
       "discussion",
-      "methods",
+      "conclusions",
       "related-work",
       "limitations",
-      "conclusions",
       "back-matter"
     ]
   },
