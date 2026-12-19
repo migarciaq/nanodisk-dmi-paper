@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "a4681e1b4efa705317c5152b6b751b091ac2deb2d24f808d5c0219c7df4f1766",
+  "canonical_sha256": "0dfa5dbb7c07ee7902cfa4b5c87372c147108e09b3620e0c69abd586328033ae",
   "findings": [
     {
       "basis": "structure",
@@ -622,6 +622,7 @@
         "introduction.block-4a",
         "introduction.block-4b",
         "introduction.block-5",
+        "introduction.block-6",
         "methods.m-design",
         "methods.m-model-definition",
         "methods.m-replicates-grid",
@@ -644,12 +645,12 @@
       ],
       "id": "over-limit:main_text_words",
       "kind": "over-limit",
-      "message": "the manuscript measures 7127 for main_text_words; the venue's maximum is 4500",
+      "message": "the manuscript measures 7417 for main_text_words; the venue's maximum is 4500",
       "resolved_by": "text-change",
       "severity": "major",
       "smith": {
         "unit": "count",
-        "value": 7127
+        "value": 7417
       },
       "subject": "main_text_words",
       "venue": {
@@ -763,6 +764,7 @@
         "introduction.block-4a",
         "introduction.block-4b",
         "introduction.block-5",
+        "introduction.block-6",
         "methods.m-design",
         "methods.m-model-definition",
         "methods.m-replicates-grid",
@@ -862,21 +864,21 @@
       }
     }
   ],
-  "generated_at": "2026-12-18T23:59:34.371460+00:00",
+  "generated_at": "2026-12-19T00:09:44.530900+00:00",
   "measurements": {
     "abstract_words": 194,
     "figures": 5,
     "keywords": 6,
-    "main_text_words": 7127,
+    "main_text_words": 7417,
     "pages": null,
-    "references": 28,
+    "references": 30,
     "tables": 3,
     "title_words": 20
   },
   "needs_plan": true,
   "requirements_sha256": "db6e2f7f99e76b9d2f86bba7f0e2e9c811dd2107fd6851a70b7dc6cfe7501dc1",
   "schema": 1,
-  "sections_sha256": "8ec991e381ec452dda828a0bd0110d34cc7a03d0be18dc23c5964a6d22c960ca",
+  "sections_sha256": "4222ae1083e7a7dde132bbc72be7ae6f2a3085f75621f825799f82432f01dc2f",
   "slug": "scientific-reports",
   "smith": {
     "bibliography_style": "unsrtnat",

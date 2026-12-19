@@ -63,7 +63,7 @@
           "value": "problem-statement",
           "source": {
             "file": "sections/03-introduction.md",
-            "quote": "Block 3 summarizes the Related Work section, which is written first"
+            "quote": "Block 3 carries the whole state of the art, because this paper has no Related Work section"
           }
         }
       ],
@@ -83,14 +83,7 @@
           "target": "introduction.block-2",
           "source": {
             "file": "sections/03-introduction.md",
-            "quote": "Block 3 summarizes the Related Work section, which is written first"
-          }
-        },
-        {
-          "target": "related-work.rw-closing",
-          "source": {
-            "file": "sections/03-introduction.md",
-            "quote": "Block 3 summarizes the Related Work section, which is written first"
+            "quote": "Block 3 carries the whole state of the art, because this paper has no Related Work section"
           }
         }
       ]
@@ -211,7 +204,7 @@
 ---
 # Introduction (lab and simulation line)
 
-**Extent** 750–1380 words · 7 paragraphs
+**Extent** 750–1380 words · 7 or 8 paragraphs
 **Does not carry** equations, figures, or tables
 **Carries** 18–41 distinct references, concentrated in blocks 1 to 3
 
@@ -224,7 +217,7 @@ components are the components the methods section defines and names.
 
 Six argumentative functions, in fixed order, distributed across seven canonical paragraphs.
 Function and paragraph are not the same unit: the state-of-the-art function takes two
-paragraphs (3 and 4), every other function takes one.
+or three paragraphs, every other function takes one.
 
 1. why the topic matters
 2. which concrete problems must be solved
@@ -235,13 +228,13 @@ paragraphs (3 and 4), every other function takes one.
 
 ### Canonical seven-paragraph structure
 
-The introduction has exactly seven paragraphs. The block extents below are written to
-fit it, and no block adds a paragraph of its own.
+The introduction has seven paragraphs, or eight when the state of the art takes three.
+The block extents below are written to fit it, and no block adds a paragraph of its own.
 
 1. **Paragraph 1 (General context)** — `block-1`, 145–200 words: the physical domain and the motivating phenomenon.
 2. **Paragraph 2 (Simulation context and problem statement)** — `block-2`, 130–220 words: how atomistic spin models and Monte Carlo simulation are used for this phenomenon, ending with two or three sentences that declare the technical problem and its causes, in continuous running text (no bullet items, no bold highlights, no numbered questions).
 3. **Paragraph 3 (State of the art, first families)** — `block-3`, 130–300 words.
-4. **Paragraph 4 (State of the art, remaining families and joint gap)** — `block-3`, 130–300 words. Paragraphs 3 and 4 together present the four families of the settled chain.
+4. **Paragraph 4, and optionally 5 (State of the art, remaining families and joint gap)** — `block-3`, 130–300 words each. The two or three state-of-the-art paragraphs together present the four families of the settled chain; the last one closes on the joint gap.
 5. **Paragraph 5 (Study and contributions)** — `block-4a` + `block-4b`, 120–180 words: the presentation of the study ending in a colon, followed by its contributions in 3 to 4 short items. The list continues the paragraph.
 6. **Paragraph 6 (Evaluation, results and impact)** — `block-5`, 65–135 words.
 7. **Paragraph 7 (Roadmap)** — `block-6`, 32–42 words, in the fixed roadmap formula.
@@ -249,7 +242,7 @@ fit it, and no block adds a paragraph of its own.
 ## Settled chain for this paper
 
 Approved by the operator. The property carries the same name through every link: the
-problem in block 2, the family limitation in block 3 and Related Work, the contribution
+problem in block 2, the family limitation in block 3, the contribution
 in block 4b, the component of the methods section, and the instrument in block 5.
 
 | Specific problem | State-of-the-art family | Contribution | Evaluation instrument |
@@ -280,7 +273,6 @@ defined away from the open boundary, and a quantified uncertainty from enough re
 |---|---|
 | `introduction.block-2` — the general problem and the specific ones | `introduction.block-4b` — each contribution is read backwards as the deficiency it resolves |
 | `introduction.block-3` — state of the art and gap | `introduction.block-2` — the problem statement, decomposed there |
-| `introduction.block-3` — state of the art and gap | `related-work.rw-closing` — the written Related Work section that block 3 summarizes |
 | `introduction.block-4a` — the presenting prose | `introduction.block-2` — the purpose clause mirrors its specific problems |
 | `introduction.block-4a` — the presenting prose | `introduction.block-4b` — the announced count |
 | `introduction.block-4a` — the presenting prose | `methods.m-design` — the methods section that defines and names each component |
@@ -288,8 +280,8 @@ defined away from the open boundary, and a quantified uncertainty from enough re
 
 ### Structural decisions
 
-- Block 3 summarizes the Related Work section, which is written first. Its families
-  are the Related Work subsections, in the same order.
+- Block 3 carries the whole state of the art, because this paper has no Related Work section. Its families
+  are the four of the settled chain, F1 to F4, in that order.
 - `block-4a` and `block-4b` share paragraph 5 and are separate ids because they are
   drafted from different inputs: the presentation and the purpose clause come from block 2, mirroring its specific problems in the same order; the core idea comes from the methods section, where each component is defined and named; the announcement of the count comes from `introduction.block-4b`.
 - The contributions are read from the locked protocol and the methods section that implements it.
@@ -319,11 +311,13 @@ problem corresponds to a contribution of the study, which is why this block is d
 
 ## Block 3 — State of the art and gap
 
-Always two paragraphs, 130–300 words each, 260–600 in total. Per family: which problem
-it addresses → its primary methods → its main strength → the limitation that motivates
-the contribution. Because a Related Work section exists, the two paragraphs summarize
-it: variants and alternative strategies are not named here. Each family opens from the
-limitation of the previous one. The closing is the joint gap, and the conjunction is what makes it a gap: existing studies resolve the problems separately and not simultaneously, and so do not jointly satisfy the requirements of block 2. This gap and the Related Work closing state one claim at two depths and must agree.
+Two or three paragraphs, 130–300 words each, 260–600 in total. Per family: which problem
+it addresses → its representative methods walked in progression → its main strength →
+what it left unresolved, the limitation that motivates the contribution. This paper has
+no Related Work section (it was folded into this block for the Scientific Reports
+adaptation), so these paragraphs carry the whole state of the art. Each paragraph, and
+each family within a paragraph, opens from the limitation of the previous one, and that
+chaining is explicit in the opening sentence. The closing is the joint gap, and the conjunction is what makes it a gap: existing studies resolve the problems separately and not simultaneously, and so do not jointly satisfy the requirements of block 2.
 
 ## Block 4 — Study and contributions (`block-4a`, `block-4b`)
 
@@ -379,10 +373,8 @@ subject.
 - [block: block-2] Bullet items, lists, bold text highlighting, or numbered questions in block 2.
 - [block: block-3] A paragraph of block 3 that does not end in a limitation.
 - [block: block-3] Block 3 without a joint-gap closing, or with a gap stated as a sum of separate limitations.
-- [block: block-3] Block 3 in other than two paragraphs, or outside 260–600 words.
-- [block: block-3] A variant or alternative strategy named in block 3: those belong to the Related Work section.
-- [block: block-3] Block 3 families differing in number or order from the Related Work subsections.
-- This section's gap and the Related Work section's closing gap disagreeing.
+- [block: block-3] Block 3 in other than two or three paragraphs, or outside 260–600 words.
+- [block: block-3] Block 3 families differing in number or order from the four families of the settled chain.
 - A panorama paragraph added to the introduction.
 - [block: block-4a, block-4b] The count announced in 4a not matching the number of items in 4b.
 - [block: block-4a, block-4b] Block 4 presenting fewer than 3 or more than 4 contribution items.
@@ -398,5 +390,5 @@ subject.
 - A citation placed anywhere but at the end of the sentence it supports.
 - A citation used as a noun phrase.
 - Block 6 missing, or naming sections that do not exist, or repeating one.
-- An introduction deviating from the canonical seven-paragraph sequence.
+- An introduction deviating from the canonical sequence of seven paragraphs, or eight when the state of the art takes three.
 - [block: block-1, block-2, block-3] A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.

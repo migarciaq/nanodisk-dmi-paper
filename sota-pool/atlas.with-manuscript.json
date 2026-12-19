@@ -1714,62 +1714,6 @@
       "rel": "shares-family-with",
       "to": "fam",
       "to_system": "wan2025"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "fam",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "app",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "ai",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "prob",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "nov",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "res",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "sun",
-      "from_system": "zhang2020",
-      "rel": "supports",
-      "to": "concl",
-      "to_system": "zhang2020"
-    },
-    {
-      "from": "fam",
-      "from_system": "wan2025",
-      "rel": "shares-family-with",
-      "to": "fam",
-      "to_system": "zhang2020"
     }
   ],
   "pool": "sota-pool/candidates.json",
@@ -1965,10 +1909,22 @@
       "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "saikia2024",
+          "claim": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s02",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "10.1103/PhysRevB.110.134430",
             "quote": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds",
@@ -4503,10 +4459,22 @@
       "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "claims": [
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "muller2019spirit",
+          "claim": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s21",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: related-work.rw-gpu-uncertainty]",
           "evidence": {
             "origin": "arxiv:1901.11350",
             "quote": "framework is designed for atomic scale spin simulations of magnetic systems of arbitrary geometry and magnetic structure",
@@ -4626,10 +4594,35 @@
       "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations"
     },
     {
+      "cited": true,
+      "citing_blocks": [
+        "introduction.block-3",
+        "related-work.rw-finite-temperature"
+      ],
+      "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s22",
       "planets": [
         {
-          "detail": "The paper",
+          "detail": "The paper [📚 Cited in: introduction.block-3, related-work.rw-finite-temperature]",
           "evidence": {
             "origin": "arxiv:2403.00151",
             "quote": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins.",
@@ -8049,145 +8042,6 @@
       "source_url": "https://doi.org/10.1038/s42005-025-02173-3",
       "title": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature",
       "year": 2025
-    },
-    {
-      "cited": true,
-      "citing_blocks": [
-        "introduction.block-3",
-        "related-work.rw-topological-charge",
-        "results.r-reference-states"
-      ],
-      "claims": [
-        {
-          "block": "introduction.block-3",
-          "cite_key": "zhang2020",
-          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-topological-charge",
-          "cite_key": "zhang2020",
-          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "verdict": "holds"
-        },
-        {
-          "block": "results.r-reference-states",
-          "cite_key": "zhang2020",
-          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "verdict": "holds"
-        }
-      ],
-      "id": "zhang2020",
-      "identifier": "10.1088/1361-648X/ab5488",
-      "planets": [
-        {
-          "detail": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications [📚 Cited in: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states]",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "sun",
-          "label": "zhang2020 (2020)",
-          "orbit": 0,
-          "provenance": "stated",
-          "slot": "sun"
-        },
-        {
-          "detail": "Cited in manuscript: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "fam",
-          "label": "Manuscript Citations",
-          "orbit": 2,
-          "provenance": "grouped",
-          "slot": "family"
-        },
-        {
-          "detail": "Sections citing zhang2020: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "app",
-          "label": "Cited in: introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "topic_app"
-        },
-        {
-          "detail": "Cited literature: zhang2020 (2020)",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "ai",
-          "label": "Referenced Literature",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "topic_ai"
-        },
-        {
-          "detail": "Contextual foundation for manuscript: Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "prob",
-          "label": "Theoretical Context",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "problem"
-        },
-        {
-          "detail": "Prior work cited in introduction.block-3, related-work.rw-topological-charge, results.r-reference-states",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "nov",
-          "label": "Literature Foundation",
-          "orbit": 1,
-          "provenance": "stated",
-          "slot": "novelty"
-        },
-        {
-          "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture. · Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture. · Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "res",
-          "label": "Claims: 3",
-          "orbit": 3,
-          "provenance": "stated",
-          "slot": "result"
-        },
-        {
-          "detail": "BibTeX key: zhang2020 (Year: 2020)",
-          "evidence": {
-            "origin": "10.1088/1361-648X/ab5488",
-            "quote": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-            "retrieved": "2026-11-02"
-          },
-          "id": "concl",
-          "label": "Key: zhang2020",
-          "orbit": 3,
-          "provenance": "stated",
-          "slot": "conclusion"
-        }
-      ],
-      "source_url": "https://doi.org/https://doi.org/10.1088/1361-648x/ab5488",
-      "title": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-      "year": 2020
     }
   ]
 }

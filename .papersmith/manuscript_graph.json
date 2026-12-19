@@ -81,7 +81,7 @@
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "paper/.paper-writing/evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
     "paper/couplings.json": "67c3d40fe8a2fab5e5a51e71d01898bd97fdd4c28d4e318a69bf4d7fbe75b29c",
-    "paper/main.tex": "a4681e1b4efa705317c5152b6b751b091ac2deb2d24f808d5c0219c7df4f1766",
+    "paper/main.tex": "0dfa5dbb7c07ee7902cfa4b5c87372c147108e09b3620e0c69abd586328033ae",
     "paper/refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
@@ -324,6 +324,25 @@
     },
     {
       "cite_keys": [
+        "saikia2024"
+      ],
+      "detail": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+      "id": "sota:s02",
+      "label": "Anomalous magnetoentropic response of skrymion crystals",
+      "paper_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "source": {
+        "locator": "systems[s02]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "banerjee2026"
       ],
       "detail": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
@@ -444,6 +463,45 @@
       ],
       "source": {
         "locator": "systems[s20]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "muller2019spirit"
+      ],
+      "detail": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+      "id": "sota:s21",
+      "label": "Spirit: Multifunctional Framework for Atomistic Spin Simulations",
+      "paper_blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "source": {
+        "locator": "systems[s21]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "garanin2024"
+      ],
+      "detail": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+      "id": "sota:s22",
+      "label": "Solid-Liquid Transition in a Skyrmion Matter",
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-finite-temperature"
+      ],
+      "source": {
+        "locator": "systems[s22]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -883,28 +941,6 @@
       "type": "sota"
     },
     {
-      "cite_keys": [
-        "zhang2020"
-      ],
-      "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-      "id": "sota:cite:zhang2020",
-      "label": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-      "outside_pool": true,
-      "paper_blocks": [
-        "introduction.block-3",
-        "related-work.rw-topological-charge",
-        "results.r-reference-states"
-      ],
-      "source": {
-        "locator": "zhang2020",
-        "path": "paper/refs.bib"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
       "detail": "",
       "id": "base_concept:missing",
       "label": "",
@@ -1125,7 +1161,7 @@
       "novelty_concept": 6,
       "pillar": 3,
       "problem": 1,
-      "sota": 28,
+      "sota": 30,
       "topic": 1
     },
     "edges": 15,

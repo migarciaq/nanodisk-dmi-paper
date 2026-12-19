@@ -165,6 +165,21 @@
       "volume": "96",
       "year": 2023
     },
+    "garanin2024": {
+      "abstract": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins. Two models have been investigated, a microscopic model of lattice spins with Dzyaloshinskii-Moryia interaction that possesses skyrmions, and the model in which skyrmions are treated as point particles with repulsive interaction derived from a spin model. They produce similar results. The skyrmion lattice exhibits a sharp one-step transition between solid and liquid phases on temperature and the magnetic field. This solid-liquid transition is characterized by the kink in the magnetization. The field-temperature phase diagram is computed. We show that the application of the field gradient to a 2D system of skyrmions produces a solid-liquid interface that must be possible to observe in experiments.",
+      "digest": "c9fbc6ae249f26acb0d6bebe35da034fa9ddfcf965cc030888eec52c08f43f78",
+      "identifier": "10.1016/j.jmmm.2024.172395",
+      "link": "https://doi.org/10.1016/j.jmmm.2024.172395",
+      "locators_resolver": "crossref",
+      "pages": "172395",
+      "resolver": "asta",
+      "retrieved": "2026-12-19T00:03:39Z",
+      "status": "resolved",
+      "title": "Solid-liquid transition in a skyrmion matter",
+      "venue": "Journal of Magnetism and Magnetic Materials",
+      "volume": "606",
+      "year": 2024
+    },
     "goerzen2022": {
       "abstract": "We provide a theoretical background for electric-field-assisted thermally activated writing and deleting of magnetic skyrmions in ultrathin transition-metal films. We apply an atomistic spin model, which includes the exchange interaction, the Dzyaloshinskii-Moriya interaction, and the magnetocrystalline anisotropy energy. The strengths of the magnetic interactions are taken from density functional theory (DFT) calculations for a Pd/Fe bilayer on the Ir(111) surface. We systematically vary all magnetic interactions up to $\\ifmmode\\pm\\else\\textpm\\fi{}10%$ treating the magnetoelectric effect in linear response. The critical magnetic fields marking the onset of the skyrmion phase and the field-polarized phase shift considerably upon varying the interaction constants due to the electric field. Based on harmonic transition state theory, we calculate the transition rates for skyrmion nucleation and annihilation, which are in good agreement with experimental values for Pd/Fe/Ir(111). The field-dependent variation of energy barriers and preexponential factors leads to large changes of the transition rates, which are accompanied by changes in skyrmion radii. Finally, we simulate the electric-field-dependent writing and deleting of magnetic skyrmions in Pd/Fe/Ir(111) based on the master equation and transition rates obtained using the magnetic interactions calculated via DFT for electric fields of $\\mathcal{E}=\\ifmmode\\pm\\else\\textpm\\fi{}0.5$ V/\\AA{}. The magnetic-field-dependent skyrmion probability follows a Fermi-Dirac distribution function of the free energy difference of the skyrmion state and the ferromagnetic (FM) state. The probability function for the opposite electric field directions is in striking agreement with experimental results [Romming et al., Science 341, 636 (2013)].",
       "digest": "d626a13631f99790a04e1edf64538e3437abf148e9029294e0f67239b8fd003c",
@@ -282,6 +297,21 @@
       "volume": "9",
       "year": 2023
     },
+    "muller2019spirit": {
+      "abstract": "The \\textit{Spirit} framework is designed for atomic scale spin simulations of magnetic systems of arbitrary geometry and magnetic structure, providing a graphical user interface with powerful visualizations and an easy to use scripting interface. An extended Heisenberg type spin-lattice Hamiltonian including competing exchange interactions between neighbors at arbitrary distance, higher-order exchange, Dzyaloshinskii-Moriya and dipole-dipole interactions is used to describe the energetics of a system of classical spins localised at atom positions. A variety of common simulations methods are implemented including Monte Carlo and various time evolution algorithms based on the Landau-Lifshitz-Gilbert equation of motion, which can be used to determine static ground state and metastable spin configurations, sample equilibrium and finite temperature thermodynamical properties of magnetic materials and nanostructures or calculate dynamical trajectories including spin torques induced by stochastic temperature or electric current. Methods for finding the mechanism and rate of thermally assisted transitions include the geodesic nudged elastic band method, which can be applied when both initial and final states are specified, and the minimum mode following method when only the initial state is given. The lifetime of magnetic states and rate of transitions can be evaluated within the harmonic approximation of transition-state theory. The framework offers performant CPU and GPU parallelizations. All methods are verified and applications to several systems, such as vortices, domain walls, skyrmions and bobbers are described.",
+      "digest": "028ec266dc32cc8a5e41a7c78c994b42df6239d6c94d9c1d9f709042dcddf5c5",
+      "identifier": "10.1103/physrevb.99.224414",
+      "issue": "22",
+      "link": "https://doi.org/10.1103/physrevb.99.224414",
+      "locators_resolver": "crossref",
+      "resolver": "asta",
+      "retrieved": "2026-12-19T00:03:39Z",
+      "status": "resolved",
+      "title": "Spirit\n: Multifunctional framework for atomistic spin simulations",
+      "venue": "Physical Review B",
+      "volume": "99",
+      "year": 2019
+    },
     "nanodots2024": {
       "abstract": "We numerically study the stability and morphology of geometrically confined skyrmions in nanodots using Finsler geometry (FG) modeling technique. The FG model dynamically implements anisotropies in ferromagnetic interaction, Dzyaloshinskii-Moriya interaction, and magneto-elastic coupling in response to mechanical stresses. Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field. This surface effect is enhanced by radial stresses, which significantly reduce the surface DMI compared to the bulk DMI. The radial stresses also alter the interactions to be anisotropic. Owing to these position- and direction-dependent interactions, incomplete skyrmions emerge at the center of the nanodots under the tensile stress. In addition to the incomplete skyrmions, target skyrmions are observed under the compressive stress. Our numerical results indicate that the strain-enhanced surface effect and the strain-induced interaction anisotropies suitably explain the skyrmion stability in nanodots with zero magnetic field.",
       "digest": "e4a683091fdfaf919db9662718c02b7b1c36b6d90162ed2665934edef52427d1",
@@ -323,6 +353,21 @@
       "venue": "Journal of Magnetism and Magnetic Materials",
       "volume": "642",
       "year": 2026
+    },
+    "saikia2024": {
+      "abstract": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds, commonly appearing in two dimensions, \\textit{viz.}, N\\'eel, Bloch and anti skyrmions. Using Monte Carlo calculations based on spin Hamiltonians, we obtain magnetic entropy change $\\Delta S_m$ in the presence of three different types of Dzyaloshinskii-Moriya interactions responsible for these skyrmions. The phase mapping of $\\Delta S_m$ using skyrmion counting number $N_{sk}$ in temperature-magnetic field plane reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $\\Delta S_m$ when the system enters into the skyrmion crystal phase -- in agreement with recent experimental findings. We also find that the fractional entropy change in going from a ferromagnetic phase to the skyrmion crystal phase is much larger compared to the conventional route of paramagnetic phase to ferromagnetic phase, used for the purpose of magnetic cooling. The magnetoentropic signatures of the different types of skyrmion crystals are found to be similar. Our results indicate that the skyrmion crystals exhibit enhanced cooling efficiency and have the potential to upgrade the existing magnetic cooling methods.",
+      "digest": "7d002ffc9e6fa25f6fb73053fda89a3a4e88e225021dbbfb5abc2deea1706cc3",
+      "identifier": "10.1103/physrevb.110.134430",
+      "issue": "13",
+      "link": "https://doi.org/10.1103/physrevb.110.134430",
+      "locators_resolver": "crossref",
+      "resolver": "asta",
+      "retrieved": "2026-12-19T00:03:39Z",
+      "status": "resolved",
+      "title": "Anomalous magnetoentropic response of skrymion crystals",
+      "venue": "Physical Review B",
+      "volume": "110",
+      "year": 2024
     },
     "tang2025": {
       "abstract": "Binding and unbinding of vortices drives Kosterlitz-Thouless phase transition in two-dimensional XY model. Here we investigate whether similar mechanism works in two-dimensional Heisenberg model, by using the fluctuation of skyrmion number inside a loop to characterize the nature of binding vs. unbinding of defects. Through Monte Carlo simulations, we find that the fluctuation is proportional to the perimeter of the loop at low temperatures while it is proportional to the area of the loop at high temperatures, implying binding of the defects at low temperatures and unbinding at high temperatures.",
@@ -380,19 +425,6 @@
       "venue": "Communications Physics",
       "volume": "8",
       "year": 2025
-    },
-    "zhang2020": {
-      "abstract": "The field of magnetic skyrmions has been actively investigated across a wide range of topics during the last decades. In this topical review, we mainly review and discuss key results and findings in skyrmion research since the first experimental observation of magnetic skyrmions in 2009. We particularly focus on the theoretical, computational and experimental findings and advances that are directly relevant to the spintronic applications based on magnetic skyrmions, i.e. their writing, deleting, reading and processing driven by magnetic field, electric current and thermal energy. We then review several potential applications including information storage, logic computing gates and non-conventional devices such as neuromorphic computing devices. Finally, we discuss possible future research directions on magnetic skyrmions, which also cover rich topics on other topological textures such as antiskyrmions and bimerons in antiferromagnets and frustrated magnets.",
-      "digest": "6f00c9cc05af53d60dfeffbcb92d846c8a7479409b11be16862bce5f70370953",
-      "identifier": "10.1088/1361-648x/ab5488",
-      "link": "https://doi.org/10.1088/1361-648x/ab5488",
-      "resolver": "asta",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
-      "venue": "Journal of Physics: Condensed Matter",
-      "volume": "32",
-      "year": 2019
     }
   },
   "schema": "papersmith.references/v1"

@@ -576,54 +576,22 @@
       "identifier": "10.1038/s42005-025-02173-3",
       "resolver": "openalex",
       "title": "Multistability and skyrmion annihilation mechanisms in nanodots near ordering temperature"
-    },
-    {
-      "blocks": [
-        "introduction.block-3",
-        "related-work.rw-topological-charge",
-        "results.r-reference-states"
-      ],
-      "cite_key": "zhang2020",
-      "claims": [
-        {
-          "block": "introduction.block-3",
-          "cite_key": "zhang2020",
-          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "verdict": "holds"
-        },
-        {
-          "block": "related-work.rw-topological-charge",
-          "cite_key": "zhang2020",
-          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "verdict": "holds"
-        },
-        {
-          "block": "results.r-reference-states",
-          "cite_key": "zhang2020",
-          "claim": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
-          "verdict": "holds"
-        }
-      ],
-      "identifier": "10.1088/1361-648X/ab5488",
-      "resolver": "openalex",
-      "title": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications"
     }
   ],
   "generated_from": {
     "atlas.json": "009085e8d0b525fb63b100f0274ac2488eff232b7edf8d343fe2aae2a77e9e8e",
     "candidates.json": "0859810b4c1e95db1596fb2c969216f426b711de94457a92cd12edd4b9a5af07",
     "evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
-    "main.tex": "a4681e1b4efa705317c5152b6b751b091ac2deb2d24f808d5c0219c7df4f1766",
+    "main.tex": "0dfa5dbb7c07ee7902cfa4b5c87372c147108e09b3620e0c69abd586328033ae",
     "refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26"
   },
   "schema": "papersmith.atlas-manuscript/v1",
   "summary": {
-    "cited_keys": 28,
-    "cited_systems": 9,
-    "extra_cited": 19,
+    "cited_keys": 30,
+    "cited_systems": 12,
+    "extra_cited": 18,
     "systems_total": 28,
     "uncited_systems": [
-      "s02",
       "s03",
       "s06",
       "s07",
@@ -636,8 +604,6 @@
       "s17",
       "s18",
       "s19",
-      "s21",
-      "s22",
       "s23",
       "s24",
       "s26",
@@ -725,12 +691,28 @@
       "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "cite_keys": [
+        "saikia2024"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "saikia2024",
+          "claim": "Monte Carlo calculations of the magnetic entropy change reveal a fluctuation-dominated weak first-order transition in the precursor phase of skyrmions.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s02",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "saikia2024",
+          "via": "evidence"
+        }
+      ],
       "title": "Anomalous magnetoentropic response of skrymion crystals"
     },
     {
@@ -1121,21 +1103,66 @@
       "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "related-work.rw-gpu-uncertainty"
+      ],
+      "cite_keys": [
+        "muller2019spirit"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "related-work.rw-gpu-uncertainty",
+          "cite_key": "muller2019spirit",
+          "claim": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s21",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "muller2019spirit",
+          "via": "evidence"
+        }
+      ],
       "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations"
     },
     {
-      "blocks": [],
-      "cite_keys": [],
-      "cited": false,
-      "claims": [],
+      "blocks": [
+        "introduction.block-3",
+        "related-work.rw-finite-temperature"
+      ],
+      "cite_keys": [
+        "garanin2024"
+      ],
+      "cited": true,
+      "claims": [
+        {
+          "block": "introduction.block-3",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        },
+        {
+          "block": "related-work.rw-finite-temperature",
+          "cite_key": "garanin2024",
+          "claim": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
+          "verdict": "holds"
+        }
+      ],
       "id": "s22",
-      "matches": [],
+      "matches": [
+        {
+          "cite_key": "garanin2024",
+          "via": "evidence"
+        }
+      ],
       "title": "Solid-Liquid Transition in a Skyrmion Matter"
     },
     {
