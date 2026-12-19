@@ -206,7 +206,7 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-19T00:09:44.719792+00:00",
+  "built_at": "2026-12-19T00:19:28.791250+00:00",
   "canonical_sha256": "0dfa5dbb7c07ee7902cfa4b5c87372c147108e09b3620e0c69abd586328033ae",
   "document_class": "sn-jnl",
   "family": "springer",
@@ -290,7 +290,7 @@
   "notes": [
     "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "682b6cda5cffcc2ef5d754dadc04d35199c89ff6a0d55c5a5db1ca1747ef382b",
+  "output_sha256": "e74dd8fb816262ac83e400eaaa47264c63b33d71f369f0f007ab47ed07d6286d",
   "preamble": {
     "deferred": [
       "babel",
