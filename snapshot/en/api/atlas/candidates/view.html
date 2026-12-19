@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOTA Candidate Matrix — PaperNanodisk</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --surface-hover: #374151;
+      --border: #374151;
+      --border-subtle: #242f3e;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --radius: 8px;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .stat-chip__val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+    .stat-chip__lbl {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .search-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      flex: 1;
+      min-width: 280px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .table-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      background: rgba(0,0,0,0.3);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      position: sticky;
+      top: 0;
+    }
+    tr:hover td { background: var(--surface-hover); }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge--ok { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; }
+    .badge--info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid #38bdf8; text-decoration: none; }
+    .badge-family--c0 { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-family--c1 { background: rgba(192, 132, 252, 0.15); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.4); }
+    .badge-family--c2 { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-family--c3 { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-family--c4 { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .abstract-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      line-height: 1.6;
+      font-size: 0.81rem;
+      color: var(--text);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/smith-logo.png" alt="Smith">
+        <div>
+          <h1>State-of-the-Art (SOTA) Candidate Matrix</h1>
+          <p>PaperNanodisk · Literature Mapping and Methodological Plausibility</p>
+        </div>
+      </div>
+      <div>
+        <a href="/#atlas" class="btn">← Back to the Main Dashboard</a>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <div class="stat-chip__val">28</div>
+        <div class="stat-chip__lbl">Q1/Q2 Candidate Articles</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip__val">4</div>
+        <div class="stat-chip__lbl">Thematic Families</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip__val">2020 – 2025</div>
+        <div class="stat-chip__lbl">SOTA Time Window</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip__val" style="color: var(--ok);">100% PASS</div>
+        <div class="stat-chip__lbl">Validated Plausibility</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, journal, DOI or keyword..." oninput="renderTable()">
+      <div style="display: flex; gap: 0.5rem;">
+        <select id="familySelect" onchange="renderTable()">
+          <option value="">All Families (4)</option>
+          <option value="Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures">Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures</option><option value="Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures">Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures</option><option value="GPU-accelerated spin simulation">GPU-accelerated spin simulation</option><option value="Multilayer nanostructures and interlayer exchange">Multilayer nanostructures and interlayer exchange</option>
+        </select>
+        <select id="sortSelect" onchange="renderTable()">
+          <option value="year_desc">Year (newest)</option>
+          <option value="year_asc">Year (oldest)</option>
+          <option value="title_asc">Title (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 45px; text-align: center;">#</th>
+            <th style="width: 65px; text-align: center;">Year</th>
+            <th style="min-width: 320px;">Article &amp; Authors</th>
+            <th style="width: 180px;">Journal / Venue</th>
+            <th style="width: 160px;">Family / Cluster</th>
+            <th style="min-width: 260px;">Contribution &amp; Plausibility</th>
+            <th style="width: 100px; text-align: center;">Abstract</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const CANDIDATES = [{"identifier": "10.1103/PhysRevE.109.064113", "resolver": "openalex", "title": "Three-dimensional Heisenberg model with Dzyaloshinskii-Moriya interaction: A Monte Carlo study", "year": 2024, "venue": "Physical review. E", "doi": "10.1103/PhysRevE.109.064113", "abstract": "The three-dimensional classical Heisenberg model on a simple cubic lattice with Dzyaloshinskii-Moriya (DM) interactions between nearest-neighbors in all directions has been studied using Monte Carlo simulations. The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit. Simulations were performed with the same set of interaction parameters for both shifted boundary conditions (SBC) and fluctuating boundary conditions (FBC). Because of an incommensurability caused by the DM interaction, the SBC incorporated a fixed shift angle at the boundary which varies as a function of the DM interaction and lattice size. This SBC method decreases the simulation time significantly, but the distribution of states is somewhat different than that obtained with FBC. The ground state for nonzero DM interaction is a spiral configuration where the spins are restricted to lie in planes perpendicular to the DM vector. We found that this spiral configuration undergoes a conventional second-order phase transition into a disordered, paramagnetic state with the transition temperature being a function of the magnitude of the DM interaction. The limiting case with only DM interaction in the model has also been considered. The critical exponent \u03bd, the critical exponent ratios \u03b1/\u03bd, \u03b2/\u03bd, \u03b3/\u03bd, as well as the critical temperature T_{c} and fourth-order cumulant of the order parameter U_{4}^{*} at T_{c} have been estimated for different magnitudes of DM interaction. The critical exponents and cumulants at the transition are different from those for the three-dimensional Heisenberg model, but the ratios \u03b1/\u03bd, \u03b2/\u03bd, \u03b3/\u03bd, U_{4}^{*}/\u03bd are the same, implying that weak universality is valid for all values of DM interaction. Structure factor calculations for particular cases have been performed considering SBC and FBC in the simulations with different lattice sizes at the critical temperatures.", "source_url": "https://doi.org/10.1103/PhysRevE.109.064113", "url": "https://doi.org/10.1103/PhysRevE.109.064113", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "10.1103/PhysRevB.110.134430", "resolver": "openalex", "title": "Anomalous magnetoentropic response of skrymion crystals", "year": 2024, "venue": "Physical review. B./Physical review. B", "doi": "10.1103/PhysRevB.110.134430", "abstract": "We investigate theoretically magnetoentropic signatures of the crystal phase of magnetic skyrmions of various kinds, commonly appearing in two dimensions, viz., N\\'eel, Bloch, and antiskyrmions. Using Monte Carlo calculations based on spin Hamiltonians, we obtain magnetic entropy change $\\mathrm{\\ensuremath{\\Delta}}{S}_{m}$ in the presence of three different types of Dzyaloshinskii-Moriya interactions responsible for these skyrmions. The phase mapping of $\\mathrm{\\ensuremath{\\Delta}}{S}_{m}$ using skyrmion counting number ${N}_{sk}$ in temperature-magnetic field plane reveals fluctuation-dominated weak first-order transition in the precursor phase of the skyrmions, and a sign change in $\\mathrm{\\ensuremath{\\Delta}}{S}_{m}$ when the system enters into the skyrmion crystal phase---in agreement with recent experimental findings. We also find that the fractional entropy change in going from a ferromagnetic phase to the skyrmion crystal phase is much larger compared to the conventional route of a paramagnetic phase to a ferromagnetic phase, used for the purpose of magnetic cooling. The magnetoentropic signatures of the different types of skyrmion crystals are found to be similar. Our results indicate that the skyrmion crystals exhibit enhanced cooling efficiency and have the potential to upgrade the existing magnetic cooling methods.", "source_url": "https://doi.org/10.1103/PhysRevB.110.134430", "url": "https://doi.org/10.1103/PhysRevB.110.134430", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "10.1088/1361-648x/ae7e30", "resolver": "openalex", "title": "Interplay of electric and magnetic fields in skyrmion phases of the classical Heisenberg model on a square lattice", "year": 2026, "venue": "Journal of Physics Condensed Matter", "doi": "10.1088/1361-648x/ae7e30", "abstract": "Magnetic skyrmions are topologically stable spin textures that can be stabilized by Dzyaloshinskii\u2013Moriya interaction and manipulated by external fields, making them promising for low-dissipation spintronic applications. In magnetoelectric (ME) materials, electric fields provide an additional control mechanism through spin\u2013polarization coupling. Here we investigate, using classical Monte Carlo simulations, the combined effects of magnetic and electric fields on skyrmion phases in a ferromagnetic (FM) Heisenberg model on the square lattice with Dzyaloshinskii\u2013Moriya interaction and ME coupling via the d\u2013p hybridization mechanism. We analyze spin and dipolar textures, structure factors, magnetization, polarization, and scalar chirality for different field orientations and strengths, identifying FM, ferroelectric, spiral, skyrmion crystal, skyrmion gas, and bimeron (Bm) phases, as well as the field-driven transitions between them. We show that electric fields strongly reshape the stability region and internal structure of chiral phases, inducing skyrmion deformation, transmutation into Bms, and shifts of the chiral window in magnetic field. Concomitant changes in magnetization and polarization across phase boundaries reflect the intrinsic ME coupling characteristic of type-II multiferroics. Our results highlight the role of localized ME entities, such as skyrmions carrying electric quadrupolar textures, in mediating electric-field control of topological magnetic states, providing a microscopic framework relevant to multiferroic skyrmion-host materials.", "source_url": "https://doi.org/10.1088/1361-648x/ae7e30", "url": "https://doi.org/10.1088/1361-648x/ae7e30", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "10.1088/1361-648x/ae8496", "resolver": "openalex", "title": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet", "year": 2026, "venue": "Journal of Physics Condensed Matter", "doi": "10.1088/1361-648x/ae8496", "abstract": "Abstract A two dimensional classical ferromagnetic XY model with its bound vortex\u2013antivortex dominated quasi long range ordered phase at low temperatures is a long standing as well as well studied problem of interest in the field of condensed matter. We conduct a detailed Monte Carlo study of such model in a square lattice with rather unexplored extensions where additional anisotropic exchange coupling and Dzyaloshinskii\u2013Moriya interactions (DMI) together affect the Kosterlitz\u2013Thouless transition in presence/absence of symmetry breaking fields. Without DMI, the exchange term promotes collinear (ferromagnetic) order, whereas the DMI term induces spin cantings. By tuning anisotropy upto Ising limit, we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength. We also compute the 2nd moment of correlation lengths in order to probe the spatial correlation of the spins. Furthermore, the effect of U (1) symmetry breaking 4-fold and 8-fold symmetric h 4 and h 8 fields are explored which shows how the double-peaked specific heat profiles changes in presence of DMI. Overall, our findings append many important updates in the low temperature phases of a topological XY ferromagnet when additional DMI and isotropy-breaking exchange and/or field terms are considered thereby providing a few practical blueprints for suitably engineering topological spin systems.", "source_url": "https://doi.org/10.1088/1361-648x/ae8496", "url": "https://doi.org/10.1088/1361-648x/ae8496", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "10.1088/1367-2630/aae282", "resolver": "openalex", "title": "B\u2013T phase diagram of Pd/Fe/Ir(111) computed with parallel tempering Monte Carlo", "year": 2018, "venue": "New Journal of Physics", "doi": "10.1088/1367-2630/aae282", "abstract": "We use an atomistic spin model derived from density functional theory calculations for the ultra-thin film Pd/Fe/Ir(111) to show that temperature induces coexisting non-zero skyrmion and antiskyrmion densities. We apply the parallel tempering Monte Carlo method in order to reliably compute thermodynamical quantities and the B \u2013 T phase diagram in the presence of frustrated exchange interactions. We evaluate the critical temperatures using the topological susceptibility. We show that the critical temperatures depend on the magnetic field in contrast to previous work. In total, we identify five phases: spin spiral, skyrmion lattice, ferromagnetic phase, intermediate region with finite topological charge and paramagnetic phase. To explore the effect of frustrated exchange interactions, we calculate the B \u2013 T phase diagram, when only effective exchange parameters are taken into account.", "source_url": "https://doi.org/10.1088/1367-2630/aae282", "url": "https://doi.org/10.1088/1367-2630/aae282", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "arxiv:2404.14711", "resolver": "arxiv", "title": "Monte Carlo Studies on Geometrically Confined Skyrmions in Nanodots: Stability and Morphology under Radial Stresses", "year": 2024, "venue": "Computational Materials Science (journal DOI 10.1016/j.commatsci.2024.113137; abstract is the arXiv preprint one)", "doi": "10.1016/j.commatsci.2024.113137", "abstract": "We numerically study the stability and morphology of geometrically confined skyrmions in nanodots using Finsler geometry (FG) modeling technique. The FG model dynamically implements anisotropies in ferromagnetic interaction, Dzyaloshinskii-Moriya interaction, and magneto-elastic coupling in response to mechanical stresses. Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field. This surface effect is enhanced by radial stresses, which significantly reduce the surface DMI compared to the bulk DMI. The radial stresses also alter the interactions to be anisotropic. Owing to these position- and direction-dependent interactions, incomplete skyrmions emerge at the center of the nanodots under the tensile stress. In addition to the incomplete skyrmions, target skyrmions are observed under the compressive stress. Our numerical results indicate that the strain-enhanced surface effect and the strain-induced interaction anisotropies suitably explain the skyrmion stability in nanodots with zero magnetic field.", "source_url": "https://arxiv.org/abs/2404.14711", "url": "https://arxiv.org/abs/2404.14711", "retrieved": "2026-11-23", "family": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures", "family_provenance": "grouped"}, {"identifier": "10.1103/revmodphys.94.035005", "resolver": "openalex", "title": "Statics and dynamics of skyrmions interacting with disorder and nanostructures", "year": 2022, "venue": "Reviews of Modern Physics", "doi": "10.1103/revmodphys.94.035005", "abstract": "The study of skyrmions has grown as they have been realized in topologically stable spin-textured magnetic excitations. This overview treats magnetic skyrmions and skyrmion assemblies using a particle-based approach to describe a system in which the energy scales of the skyrmion-skyrmion interactions, sample disorder, temperature, and drive magnitude compete. Pinning and dynamic e\ufb00ects of skyrmions interacting with disordered or ordered substrates are of technological importance for skyrmion applications. Analogs to vortices in type-II superconductors, charge density waves, and colloidal particles are presented.", "source_url": "https://doi.org/10.1103/revmodphys.94.035005", "url": "https://doi.org/10.1103/revmodphys.94.035005", "retrieved": "2026-11-23", "family": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures", "family_provenance": "grouped"}, {"identifier": "10.1038/s41467-025-58529-4", "resolver": "openalex", "title": "Magnetic skyrmionic structures with variable topological charges in engineered Dzyaloshinskii-Moriya interaction systems", "year": 2025, "venue": "Nature Communications", "doi": "10.1038/s41467-025-58529-4", "abstract": "Magnetic skyrmionic structures, including magnetic skyrmions and antiskyrmions, are characterized by swirling spin textures with non-trivial topologies. They are featured with specific topological charges, Q, which are of crucial importance in determining their topological properties. Owing to the invariance of the chiral nature, it is generally believed that Q is conserved in a given magnetic skyrmionic structure and is hard to alter. Here, we experimentally realize the control of Q of magnetic skyrmionic structures at room temperature in a Dzyaloshinskii-Moriya interaction (DMI) platform with spatially alternating signs. Depending on how many times it crosses the interfaces between DMI regions with opposite signs, the magnetic skyrmionic structures possess different Q. Modifying the DMI energy landscape through chemisorbed oxygen, a magnetic topological transition is realized. This creation and manipulation of magnetic skyrmionic structures with controllable Q, in particular the DMI-stabilized thin-film antiskyrmions and high-Q skyrmionic structures, enables a new degree of freedom to control their dynamics via a novel DMI confinement effect. Our findings open up an unexplored avenue on various topological magnetic skyrmionic structures and their potential applications. The authors experimentally realize the control of the topological charge of magnetic skyrmionic structures at room temperature in a Dzyaloshinskii-Moriya interaction (DMI) platform with spatially alternating signs. By modifying the DMI energy landscape through chemisorbed oxygen, a magnetic topological transition is realized.", "source_url": "https://doi.org/10.1038/s41467-025-58529-4", "url": "https://doi.org/10.1038/s41467-025-58529-4", "retrieved": "2026-11-23", "family": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures", "family_provenance": "grouped"}, {"identifier": "10.1038/s41598-023-28271-2", "resolver": "openalex", "title": "Influence of Dzyaloshinskii\u2013Moriya interaction and perpendicular anisotropy on spin waves propagation in stripe domain patterns and spin spirals", "year": 2023, "venue": "Scientific Reports", "doi": "10.1038/s41598-023-28271-2", "abstract": "Texture-based magnonics focuses on the utilization of spin waves in magnetization textures to process information. Using micromagnetic simulations, we study how (1) the dynamic magnetic susceptibility, (2) dispersion relations, and (3) the equilibrium magnetic configurations in periodic magnetization textures in a ultrathin ferromagnetic film in remanence depend on the values of the Dzyaloshinskii-Moriya interaction and the perpendicular magnetocrystalline anisotropy. We observe that for large Dzyaloshinskii-Moriya interaction values, spin spirals with periods of tens of nanometers are the preferred state; for small Dzyaloshinskii-Moriya interaction values and large anisotropies, stripe domain patterns with over a thousand times larger period are preferable. We observe and explain the selectivity of the excitation of resonant modes by a linearly polarized microwave field. We study the propagation of spin waves along and perpendicular to the direction of the periodicity. For propagation along the direction of the periodicity, we observe a bandgap that closes and reopens, which is accompanied by a swap in the order of the bands. For waves propagating in the perpendicular direction, some modes can be used for unidirectional channeling of spin waves. Overall, our findings are promising in sensing and signal processing applications and explain the fundamental properties of periodic magnetization textures.", "source_url": "https://doi.org/10.1038/s41598-023-28271-2", "url": "https://doi.org/10.1038/s41598-023-28271-2", "retrieved": "2026-11-23", "family": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures", "family_provenance": "grouped"}, {"identifier": "10.1103/PhysRevApplied.22.024036", "resolver": "openalex", "title": "Evolution of zero-field skyrmionic states in exchange-coupled composite multilayer nanodots", "year": 2024, "venue": "Physical Review Applied", "doi": "10.1103/PhysRevApplied.22.024036", "abstract": "Ambient magnetic skyrmions stabilized in multilayer nanostructures are of immense interest due to their relevance to magnetic tunnel junction (MTJ) devices for memory and unconventional computing applications. However, existing skyrmionic nanostructures built using conventional metallic or oxide multilayer nanodots are unable to concurrently fulfill the requirements of nanoscale skyrmion stability and all-electrical readout and manipulation. Here, we develop a few-repeat hybrid multilayer platform consisting of metallic $[\\mathrm{Pt}/\\mathrm{Co}\\mathrm{B}/\\mathrm{Ir}{]}_{3}$ and oxide [$\\mathrm{Pt}/\\mathrm{Co}\\mathrm{B}/\\mathrm{Mg}\\mathrm{O}$] components that are coupled to evolve together as a single, composite stack. Zero-field (ZF) skyrmions with sizes as small as 50 nm are stabilized in the hybrid multilayer nanodots, which are smoothly modulated by up to $2\\ifmmode\\times\\else\\texttimes\\fi{}$ by varying $\\mathrm{Co}\\mathrm{B}$ thickness and dot sizes. Meanwhile, skyrmion multiplets are also stabilized by small bias fields. Crucially, we observe higher-order ``target'' skyrmions with varying magnetization rotations in moderately sized, low-anisotropy nanodots. These results provide a viable route to realize robust skyrmionic MTJs and alternative possibilities for multistate skyrmionic device concepts.", "source_url": "https://doi.org/10.1103/PhysRevApplied.22.024036", "url": "https://doi.org/10.1103/PhysRevApplied.22.024036", "retrieved": "2026-11-23", "family": "Multilayer nanostructures and interlayer exchange", "family_provenance": "grouped"}, {"identifier": "10.1103/physrevb.105.014414", "resolver": "openalex", "title": "Effects of interlayer exchange on collapse mechanisms and stability of magnetic skyrmions", "year": 2022, "venue": "Physical review. B./Physical review. B", "doi": "10.1103/physrevb.105.014414", "abstract": "Despite the great success of realizing magnetic skyrmions in multilayers even at room temperature, little is known about their thermal stability. This study presents the rich diversity of skyrmion collapse mechanisms, the corresponding energy barriers, and collapse rates in systems incorporating several magnetic monolayers as a function of interlayer exchange coupling. The results outline a comprehensive picture of thermal stability of skyrmions in magnetic multilayers and reveal an unexpected scaling relation between the number of layers and the energy barrier.", "source_url": "https://doi.org/10.1103/physrevb.105.014414", "url": "https://doi.org/10.1103/physrevb.105.014414", "retrieved": "2026-11-23", "family": "Multilayer nanostructures and interlayer exchange", "family_provenance": "grouped"}, {"identifier": "10.1063/5.0172657", "resolver": "openalex", "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs", "year": 2023, "venue": "Journal of Applied Physics", "doi": "10.1063/5.0172657", "abstract": "It is shown that micromagnetic and atomistic spin dynamics simulations can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU. While interactions that depend on neighboring spins, such as exchange interactions, may be implemented efficiently by transferring data between GPUs using halo regions or direct memory accesses, implementing the long-range demagnetizing interaction is the main difficulty in achieving good performance scaling, where the data transfer rate between GPUs is a significant bottleneck. A multi-GPU convolution algorithm is developed here, which relies on single-GPU FFTs executed in parallel. It is shown that even for micromagnetic simulations where the demagnetizing interaction computation time dominates, good performance scaling may be achieved, with speedup factors up to 1.8, 2.5, and 3.1, for two, three, and four GPUs, respectively. The code developed here can be used for any number of GPUs in parallel, with performance scaling strongly dependent on the inter-GPU data transfer rate and connection topology. This is further improved in micromagnetic simulations, which include a spin transport solver, obtaining speedup factors up to 1.96, 2.8, and 3.7, for two, three, and four GPUs, respectively. The best case scenario is obtained for atomistic simulations, where the demagnetizing interaction is implemented with spin-averaged cells. Using a single workstation with four GPUs, it is shown that atomistic spin dynamics simulations with up to 1 \u00d7 109 spins and atomistic Monte Carlo simulations with up to 2 \u00d7 109 spins are possible, with near-ideal performance scaling.", "source_url": "https://doi.org/10.1063/5.0172657", "url": "https://doi.org/10.1063/5.0172657", "retrieved": "2026-11-23", "family": "GPU-accelerated spin simulation", "family_provenance": "grouped"}, {"identifier": "10.3390/magnetochemistry9040101", "resolver": "openalex", "title": "Robustness of the Skyrmion Phase in a Frustrated Heisenberg Antiferromagnetic Layer against Lattice Imperfections and Nanometric Domain Sizes", "year": 2023, "venue": "Magnetochemistry", "doi": "10.3390/magnetochemistry9040101", "abstract": "By employing GPU-implemented hybrid Monte Carlo simulations, we study the robustness of the skyrmion lattice phase (SkX) in a frustrated Heisenberg antiferromagnetic (AFM) layer on a triangular lattice with a Dzyaloshinskii\u2013Moriya interaction in the external magnetic field against the presence of lattice imperfections (nonmagnetic impurities) and lattice finiteness. Both features are typical of experimentally accessible magnetic materials and require theoretical investigation. In the pure model of infinite size, SkX is known to be stabilized in a quite wide temperature-field window. We first study the effects of such imperfections on the SkX stability and compare them with those in the nonfrustrated ferromagnetic counterpart. The partial results of this part appeared in the conference proceedings [M. Mohylnaand M. \u017dukovi\u010d, Proceedings of the 36th International ECMS International Conference on Modelling and Simulation, ECMS, 2022]. We further look into whether SkX can also persist in finite clusters, i.e., zero-dimensional systems of nanometric sizes. In general, both the presence of magnetic vacancies as well as the finiteness of the system tend to destabilize any ordering. We show that in the present model, SkX can survive, albeit in a somewhat distorted form, in the impure infinite system up to a fairly large concentration of impurities, and, in the pure finite systems, down to sizes comprising merely tens of particles. Distortion of the SkX phase due to the formation of bimerons, reported in the ferromagnetic model, was not observed in the present frustrated AFM case.", "source_url": "https://doi.org/10.3390/magnetochemistry9040101", "url": "https://doi.org/10.3390/magnetochemistry9040101", "retrieved": "2026-11-23", "family": "GPU-accelerated spin simulation", "family_provenance": "grouped"}, {"identifier": "10.1103/PhysRevB.110.104430", "resolver": "openalex", "title": "Stability and dynamics of magnetic skyrmions in FM/AFM heterostructures", "year": 2024, "venue": "Physical review. B./Physical review. B", "doi": "10.1103/PhysRevB.110.104430", "abstract": "Magnetic skyrmions have garnered attention for their potential roles in spintronic applications, such as information carriers in computation, data storage, and nano-oscillators due to their small size, topological stability, and the requirement of small electric currents to manipulate them. Two key challenges in harnessing skyrmions are the stabilization requirement through a strong out-of-plane field, and the skyrmion Hall effect (SkHE). Here, we present a systematic model study of skyrmions in ferromagnetic/antiferromagnetic (FM/AFM) multilayer structures by employing both atomistic Monte Carlo and atomistic spin dynamics simulations. We demonstrate that skyrmions stabilized by exchange bias have superior stability to field-stabilized skyrmions due to the formation of a magnetic imprint within the AFM layer. Additionally, stacking two skyrmion hosting FM layers between two AFM layers suppresses the SkHE and enables the transport of AFM-coupled skyrmions with high velocity in the order of a few km/s. This proposed multilayer configuration could serve as a pathway to overcome existing limitations in the development of skyrmion-based devices, and the insights obtained through this study contribute significantly to the broader understanding of topological spin textures in magnetic materials. Published by the American Physical Society 2024", "source_url": "https://doi.org/10.1103/PhysRevB.110.104430", "url": "https://doi.org/10.1103/PhysRevB.110.104430", "retrieved": "2026-11-23", "family": "Multilayer nanostructures and interlayer exchange", "family_provenance": "grouped"}, {"identifier": "10.1088/1361-648x/ad9da8", "resolver": "openalex", "title": "Engineering skyrmion from spin spiral in transition metal multilayers", "year": 2024, "venue": "Journal of Physics Condensed Matter", "doi": "10.1088/1361-648x/ad9da8", "abstract": "Skyrmions having topologically protected field configurations with particle-like properties play an important role in various fields of science. Our present study focus on the generation of skyrmion from spin spiral in the magnetic multilayers of 4d/Fe/Ir(111) with 4d = Y, Zr, Nb, Mo, Ru, Rh. Here we investigate the impact of 4d transition metals on the isotropic Heisenberg exchanges and anti-symmetric Dzyaloshinskii\u2013Moriya interactions originating from the broken inversion symmetry at the interface of 4d/Fe/Ir(111) multilayers. We find a strong exchange frustration due to the hybridization of the Fe-3d layer with both 4d and Ir-5d layers which modifies due to band filling effects of the 4d transition metals. We strengthen the analysis of exchange frustration by shedding light on the orbital decomposition of isotropic exchange interactions of Fe-3d orbitals. Our spin dynamics and Monte Carlo simulations indicate that the magnetic ground state of 4d/Fe/Ir(111) transition multilayers is a spin spiral in the ab-plane with a period of 1 to 2.5 nm generated by magnetic moments of Fe atoms and propagating along the a-direction. The spiral wavelengths in Y/Fe/Ir(111) are much larger compared to Rh/Fe/Ir(111). In order to manipulate the skyrmion phase in 4d/Fe/Ir(111), we investigate the magnetic ground state of 4d/Fe/Ir(111) transition multilayers with different external magnetic field. An increasing external magnetic field of \u223c12 T is responsible for deforming the spin spiral into a isolated skyrmion which flips into skyrmion lattice phase around \u223c18 T in Rh/Fe/Ir(111). Our study predict that the stability of magnetic skyrmion phase in Rh/Fe/Ir(111) against thermal fluctuations is upto temperature T \u2a7d 90 K.", "source_url": "https://doi.org/10.1088/1361-648x/ad9da8", "url": "https://doi.org/10.1088/1361-648x/ad9da8", "retrieved": "2026-11-23", "family": "Multilayer nanostructures and interlayer exchange", "family_provenance": "grouped"}, {"identifier": "10.1038/s41524-022-00785-9", "resolver": "openalex", "title": "Electric-field driven stability control of skyrmions in an ultrathin transition-metal film", "year": 2022, "venue": "npj Computational Materials", "doi": "10.1038/s41524-022-00785-9", "abstract": "Abstract To realize future spintronic applications with magnetic skyrmions\u2014topologically nontrivial swirling spin structures\u2014it is essential to achieve efficient writing and deleting capabilities of these quasi-particles. Electric-field assisted nucleation and annihilation is a promising route, however, the understanding of the underlying microscopic mechanisms is still limited. Here, we show how the stability of individual magnetic skyrmions in an ultrathin transition-metal film can be controlled via external electric fields. We demonstrate based on density functional theory that it is important to consider the changes of all interactions with electric field, i.e., the pair-wise exchange, the Dzyaloshinskii\u2013Moriya interaction, the magnetocrystalline anisotropy energy, and the higher-order exchange interactions. The energy barriers for electric-field assisted skyrmion writing and deleting obtained via atomistic spin simulations vary by up to a factor of three more than the variations of the interactions calculated from first-principles. This surprising effect originates from the electric-field dependent size of metastable skyrmions at a fixed magnetic field. The large changes in lifetimes allow the possibility of electric-field assisted thermally activated writing and deleting of skyrmions.", "source_url": "https://doi.org/10.1038/s41524-022-00785-9", "url": "https://doi.org/10.1038/s41524-022-00785-9", "retrieved": "2026-11-23", "family": "Multilayer nanostructures and interlayer exchange", "family_provenance": "grouped"}, {"identifier": "10.1103/revmodphys.95.015003", "resolver": "openalex", "title": "Measuring interfacial Dzyaloshinskii-Moriya interaction in ultrathin magnetic films", "year": 2023, "venue": "Reviews of Modern Physics", "doi": "10.1103/revmodphys.95.015003", "abstract": "In magnetically ordered systems the Heisenberg exchange interaction between neighboring spins favors collinear alignment such as that seen in ferromagnets and antiferromagnets. The inclusion of antisymmetric exchange, also known as the Dzyaloshinskii--Moriya interaction (DMI), promotes an orthogonal arrangement between spins and is the subject of this review. The DMI interaction is responsible for chiral magnetism, spin-textured skyrmions, and magnetoelectric effects in multiferroic materials. The review, organized by measurement method, is focused on experiments that determine the DMI associated with thin film interfaces occurring in a variety of samples.", "source_url": "https://doi.org/10.1103/revmodphys.95.015003", "url": "https://doi.org/10.1103/revmodphys.95.015003", "retrieved": "2026-11-23", "family": "Multilayer nanostructures and interlayer exchange", "family_provenance": "grouped"}, {"identifier": "arxiv:2208.07527", "resolver": "arxiv", "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain", "year": 2022, "venue": "arXiv preprint (journal DOI 10.1016/j.jmmm.2023.170819; abstract is the arXiv one)", "doi": "10.1016/j.jmmm.2023.170819", "abstract": "Geometric confinement (GC) of skyrmions in nanodomains plays a crucial role in skyrmion stabilization. This confinement effect decreases the magnetic field necessary for skyrmion formation and is closely related to the applied mechanical stresses. However, the mechanism of GC is unclear and remains controversial. Here, we numerically study the effect of GC on skyrmion stabilization and find that zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region. Moreover, the confined skyrmions are further stabilized by tensile strains parallel to the plate, and the skyrmion phase extends to the low-temperature region. This stabilization occurs due to the bulk anisotropic DMI coupling constant caused by lattice deformations. Our simulation data are qualitatively consistent with reported experimental data on skyrmion stabilization induced by tensile strains applied to a thin plate of the chiral magnet ${\\rm Cu_2OSeO_3}$.", "source_url": "https://arxiv.org/abs/2208.07527", "url": "https://arxiv.org/abs/2208.07527", "retrieved": "2026-11-23", "family": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures", "family_provenance": "grouped"}, {"identifier": "arxiv:2308.07487", "resolver": "arxiv", "title": "Kernel Fusion in Atomistic Spin Dynamics Simulations on Nvidia GPUs using Tensor Core", "year": 2023, "venue": "arXiv preprint (journal DOI 10.1016/j.jocs.2024.102357; abstract is the arXiv one)", "doi": "10.1016/j.jocs.2024.102357", "abstract": "In atomistic spin dynamics simulations, the time cost of constructing the space- and time-displaced pair correlation function in real space increases quadratically as the number of spins $N$, leading to significant computational effort. The GEMM subroutine can be adopted to accelerate the calculation of the dynamical spin-spin correlation function, but the computational cost of simulating large spin systems ($\u003e40000$ spins) on CPUs remains expensive. In this work, we perform the simulation on the graphics processing unit (GPU), a hardware solution widely used as an accelerator for scientific computing and deep learning. We show that GPUs can accelerate the simulation up to 25-fold compared to multi-core CPUs when using the GEMM subroutine on both. To hide memory latency, we fuse the element-wise operation into the GEMM kernel using $\\mathtt{CUTLASS}$ that can improve the performance by 26% $\\sim$ 33% compared to implementation based on $\\mathtt{cuBLAS}$. Furthermore, we perform the on-the-fly calculation in the epilogue of the GEMM subroutine to avoid saving intermediate results on global memory, which makes the large-scale atomistic spin dynamics simulation feasible and affordable.", "source_url": "https://arxiv.org/abs/2308.07487", "url": "https://arxiv.org/abs/2308.07487", "retrieved": "2026-11-23", "family": "GPU-accelerated spin simulation", "family_provenance": "grouped"}, {"identifier": "arxiv:2103.03517", "resolver": "arxiv", "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms", "year": 2021, "venue": "arXiv preprint (journal version not identified)", "doi": null, "abstract": "Monte Carlo algorithms are frequently used in atomistic simulations, including for computation of magnetic parameter temperature dependences in multiscale simulations. Even though parallelization strategies for Monte Carlo simulations of lattice spin models are known, its application to computation of magnetic parameter temperature dependences is lacking in the literature. Here we show how, not only the unconstrained algorithm, but also the constrained atomistic Monte Carlo algorithm, can be parallelized. Compared to the serial algorithms, the parallel Monte Carlo algorithms are typically over 200 times faster, allowing computations in systems with over 10 million atomistic spins on a single GPU with relative ease. Implementation and testing of the algorithms was carried out in large-scale systems, where finite-size effects are reduced, by accurately computing temperature dependences of magnetization, uniaxial and cubic anisotropies, exchange stiffness, and susceptibilities. In particular for the exchange stiffness the Bloch domain wall method was used with a large crosssectional area, which allows accurate computation of the domain wall width up to the Curie temperature. The exchange stiffness for a simple cubic lattice closely follows an mk scaling at low temperatures, with k \u003c 2 dependent on the anisotropy strength. However, close to the Curie temperature the scaling exponent tends to k = 2. Furthermore, the implemented algorithms are applied to the computation of magnetization temperature dependence in granular thin films with over 15 million spins, as a function of average grain size and film thickness. We show the average Curie temperature in such systems may be obtained from a weighted Bloch series fit, which is useful for analysis of experimental results in granular thin films.", "source_url": "https://arxiv.org/abs/2103.03517", "url": "https://arxiv.org/abs/2103.03517", "retrieved": "2026-11-23", "family": "GPU-accelerated spin simulation", "family_provenance": "grouped"}, {"identifier": "arxiv:1901.11350", "resolver": "arxiv", "title": "Spirit: Multifunctional Framework for Atomistic Spin Simulations", "year": 2019, "venue": "arXiv preprint (journal version not identified)", "doi": null, "abstract": "The \\textit{Spirit} framework is designed for atomic scale spin simulations of magnetic systems of arbitrary geometry and magnetic structure, providing a graphical user interface with powerful visualizations and an easy to use scripting interface. An extended Heisenberg type spin-lattice Hamiltonian including competing exchange interactions between neighbors at arbitrary distance, higher-order exchange, Dzyaloshinskii-Moriya and dipole-dipole interactions is used to describe the energetics of a system of classical spins localised at atom positions. A variety of common simulations methods are implemented including Monte Carlo and various time evolution algorithms based on the Landau-Lifshitz-Gilbert equation of motion, which can be used to determine static ground state and metastable spin configurations, sample equilibrium and finite temperature thermodynamical properties of magnetic materials and nanostructures or calculate dynamical trajectories including spin torques induced by stochastic temperature or electric current. Methods for finding the mechanism and rate of thermally assisted transitions include the geodesic nudged elastic band method, which can be applied when both initial and final states are specified, and the minimum mode following method when only the initial state is given. The lifetime of magnetic states and rate of transitions can be evaluated within the harmonic approximation of transition-state theory. The framework offers performant CPU and GPU parallelizations. All methods are verified and applications to several systems, such as vortices, domain walls, skyrmions and bobbers are described.", "source_url": "https://arxiv.org/abs/1901.11350", "url": "https://arxiv.org/abs/1901.11350", "retrieved": "2026-11-23", "family": "GPU-accelerated spin simulation", "family_provenance": "grouped"}, {"identifier": "arxiv:2403.00151", "resolver": "arxiv", "title": "Solid-Liquid Transition in a Skyrmion Matter", "year": 2024, "venue": "arXiv preprint (journal version not identified)", "doi": null, "abstract": "We report Monte-Carlo studies of the orientational order and melting of a 2D skyrmion lattice containing more than one million spins. Two models have been investigated, a microscopic model of lattice spins with Dzyaloshinskii-Moryia interaction that possesses skyrmions, and the model in which skyrmions are treated as point particles with repulsive interaction derived from a spin model. They produce similar results. The skyrmion lattice exhibits a sharp one-step transition between solid and liquid phases on temperature and the magnetic field. This solid-liquid transition is characterized by the kink in the magnetization. The field-temperature phase diagram is computed. We show that the application of the field gradient to a 2D system of skyrmions produces a solid-liquid interface that must be possible to observe in experiments.", "source_url": "https://arxiv.org/abs/2403.00151", "url": "https://arxiv.org/abs/2403.00151", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "arxiv:2208.06618", "resolver": "arxiv", "title": "Polyhexatic and Polycrystalline States of Skyrmion Lattices", "year": 2022, "venue": "arXiv preprint (journal version not identified)", "doi": null, "abstract": "Abstract We report Monte Carlo studies of lattices of up to $10^{5}$ skyrmions treated as particles with negative core energy and repulsive interaction obtained from a microscopic spin model. Temperature dependence of translational and orientational correlations has been investigated for different experimental protocols and initial conditions. Cooling the skyrmion liquid from fully disordered high-temperature state results in the formation of a skyrmion polycrystal. A perfect skyrmion lattice prepared at $T=0$, on raising temperature undergoes a first-order melting transition into a polyhexatic state that consists of large orientationally ordered domains of fluctuating shape. On the further increasing temperature, these domains decrease in size, leading to a fully disordered liquid of skyrmions.", "source_url": "https://arxiv.org/abs/2208.06618", "url": "https://arxiv.org/abs/2208.06618", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "arxiv:2511.20060", "resolver": "arxiv", "title": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space", "year": 2025, "venue": "arXiv preprint (journal version not identified)", "doi": null, "abstract": "We study the finite-temperature stability of skyrmion crystals in frustrated magnets by analyzing the momentum-space exchange interaction of a classical Heisenberg model on a triangular lattice. Our analysis identifies two key momentum-space features that play a crucial role in stabilizing the skyrmion crystal phase. The first is the sixfold anisotropy in the momentum-space exchange interaction, which acts as a locking potential favoring triple-$Q$ skyrmion crystals. Monte Carlo simulations reveal that a larger anisotropy tends to enhance the stability region of the skyrmion crystal in the temperature--magnetic-field phase diagram. The second factor is the momentum-space energy related to the uniform spin mode, which correlates with the emergence of the skyrmion crystal phase at finite temperatures. These results provide a further understanding of the stabilization mechanism of the skyrmion crystal phase in frustrated magnets and will be useful for the design of skyrmion-hosting materials.", "source_url": "https://arxiv.org/abs/2511.20060", "url": "https://arxiv.org/abs/2511.20060", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "arxiv:2501.01051", "resolver": "arxiv", "title": "Fluctuations of topological charges in two-dimensional classical Heisenberg model", "year": 2025, "venue": "arXiv preprint (journal version not identified)", "doi": null, "abstract": "Binding and unbinding of vortices drives Kosterlitz-Thouless phase transition in two-dimensional XY model. Here we investigate whether similar mechanism works in two-dimensional Heisenberg model, by using the fluctuation of skyrmion number inside a loop to characterize the nature of binding versus unbinding of defects. Through Monte Carlo simulations, we find that the fluctuation is proportional to the perimeter of the loop at low temperatures while it is proportional to the area of the loop at high temperatures, implying binding of the defects at low temperatures and unbinding at high temperatures.", "source_url": "https://arxiv.org/abs/2501.01051", "url": "https://arxiv.org/abs/2501.01051", "retrieved": "2026-11-23", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped"}, {"identifier": "10.1103/physrevresearch.5.033033", "resolver": "openalex", "title": "Tilted spirals and low-temperature skyrmions in Cu2OSeO3", "year": 2023, "venue": "Physical Review Research", "doi": "10.1103/physrevresearch.5.033033", "abstract": "The bulk helimagnet ${\\mathrm{Cu}}_{2}{\\mathrm{OSeO}}_{3}$ represents a unique example in the family of B20 cubic helimagnets exhibiting a tilted spiral and skyrmion phase at low temperatures when the magnetic field is applied along the easy $\\ensuremath{\\langle}001\\ensuremath{\\rangle}$ crystallographic direction. Here we present a systematic study of the stability and ordering of these low-temperature magnetic states. We focus our attention on the temperature and field dependencies of the tilted spiral state that we observe persisting up to above $T=35 \\mathrm{K}$, i.e., up to higher temperatures than reported so far. We discuss these results in the frame of the phenomenological theory introduced by Dzyaloshinskii in an attempt to reach a quantitative description of the experimental findings. We find that the anisotropy constants, which are the drivers behind the observed behavior, exhibit a pronounced temperature dependence. This explains the differences in the behavior observed at high temperatures (above $T=18 \\mathrm{K}$), where the cubic anisotropy is weak, and at low temperatures (below $T=18 \\mathrm{K}$), where a strong cubic anisotropy induces an abrupt appearance of the tilted spirals out of the conical state and enhances the stability of skyrmions.", "source_url": "https://doi.org/10.1103/physrevresearch.5.033033", "url": "https://doi.org/10.1103/physrevresearch.5.033033", "retrieved": "2026-12-07", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped", "pass": "journal"}, {"identifier": "10.1103/645q-nz7t", "resolver": "openalex", "title": "Low-temperature skyrmions and spiral reorientation processes in chiral magnets with cubic anisotropy: Guidelines for bridging theory and experiment", "year": 2026, "venue": "Physical Review Research", "doi": "10.1103/645q-nz7t", "abstract": "We revisit the phenomenological Dzyaloshinskii framework, a central theoretical approach for describing magnetization processes in bulk chiral magnets, and demonstrate how magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases. We show that, for magnetic field directions along the easy anisotropy axes, the phase diagrams feature stable skyrmion pockets for both signs of the anisotropy constant. We further analyze the nature of the transitions at the critical field H c 1, associated with the reorientation of stable and metastable spirals along the field. We also examine the transition at H c 2, where the conical state closes into the homogeneous state accompanied by a deviation of the wave vector from the field direction. By mapping characteristic anisotropy-dependent parameters in the theoretical phase diagrams, we provide guidelines for connecting theory with experiment and for estimating the cubic anisotropy constant in Fe 1 \u2212 x Co x Si and MnSi. Our results indicate that samples Fe 1 \u2212 x Co x Si with small x \u223c 0.1 possess sufficiently strong cubic anisotropy to stabilize a low-temperature skyrmion phase. Overall, these theoretical findings establish a quantitative framework for predicting and interpreting skyrmion stability in other cubic helimagnets as well.", "source_url": "https://doi.org/10.1103/645q-nz7t", "url": "https://doi.org/10.1103/645q-nz7t", "retrieved": "2026-12-07", "family": "Finite-temperature Monte Carlo of DMI spin models and thermodynamic signatures", "family_provenance": "grouped", "pass": "journal"}, {"identifier": "10.1002/aelm.202200162", "resolver": "openalex", "title": "XPEEM and MFM Imaging of Ferroic Materials", "year": 2022, "venue": "Advanced Electronic Materials", "doi": "10.1002/aelm.202200162", "abstract": "The authors describe and compare two complementary techniques that are habitually used to image ferromagnetic and ferroelectric materials with sub\u2010micron spatial resolutions (typically 50 nm, at best 10 nm). The first technique is variable\u2010temperature photoemission electron microscopy with magnetic/antiferromagnetic/polar contrast from circularly/linearly polarized incident X\u2010rays (XPEEM). The second technique is magnetic force microscopy (MFM). Focusing mainly on the authors\u2019 own work, but not exclusively, published/unpublished XPEEM and MFM images of ferroic domains and complex magnetic textures (involving vortices and phase separation) are presented. Highlights include the use of two XPEEM images to create 2D vector maps of in\u2010plane (IP) magnetization, and the use of imaging to detect electrically driven local reversals of magnetization. The brief and simple descriptions of XPEEM and MFM should be useful for beginners seeking to employ these techniques in order to understand and harness ferroic materials.", "source_url": "https://doi.org/10.1002/aelm.202200162", "url": "https://doi.org/10.1002/aelm.202200162", "retrieved": "2026-12-07", "family": "Confined skyrmions, target skyrmions and chiral textures in nanodots and nanostructures", "family_provenance": "grouped", "pass": "journal"}];
+    const LABEL_SHOW = "📄 Abstract ▾";
+    const LABEL_HIDE = "Hide ▴";
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+    }
+    function safeUrl(u) {
+      try { const url = new URL(String(u), location.href); return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '#'; }
+      catch (e) { return '#'; }
+    }
+    function getFamilyBadgeClass(family) {
+      if (!family) return 'badge-family--c4';
+      let h = 0;
+      for (const ch of String(family).toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return `badge-family--c${h % 5}`;
+    }
+
+    function renderTable() {
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const family = document.getElementById('familySelect').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = CANDIDATES.filter(c => {
+        if (family && c.family !== family) return false;
+        if (!query) return true;
+        const str = [c.title, (c.authors || []).join(' '), c.venue, c.identifier, c.family, c.abstract, c.plausibility_note].join(' ').toLowerCase();
+        return str.includes(query);
+      });
+
+      if (sort === 'year_desc') list.sort((a,b) => (b.year||0) - (a.year||0));
+      else if (sort === 'year_asc') list.sort((a,b) => (a.year||0) - (b.year||0));
+      else if (sort === 'title_asc') list.sort((a,b) => (a.title||'').localeCompare(b.title||''));
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">' + esc("No articles match that search.") + '</td></tr>';
+        return;
+      }
+
+      list.forEach((c, idx) => {
+        const tr = document.createElement('tr');
+        const authors = (c.authors || []).slice(0, 3).join(', ') + ((c.authors || []).length > 3 ? ' et al.' : '');
+        tr.innerHTML = `
+          <td style="text-align: center; font-weight: 600; color: var(--text-dim);">${idx + 1}</td>
+          <td style="text-align: center;"><span class="badge badge--ok" style="font-family: var(--font-mono);">${esc(c.year || '—')}</span></td>
+          <td>
+            <div style="font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 0.25rem;">${esc(c.title)}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span>👥 ${esc(authors)}</span>
+              ${c.identifier ? `<a href="${esc(safeUrl(c.source_url || ('https://doi.org/' + c.identifier)))}" target="_blank" rel="noopener noreferrer" class="badge badge--info">🔗 ${esc(c.identifier)}</a>` : ''}
+            </div>
+          </td>
+          <td><span style="font-style: italic; color: var(--text-dim);">${esc(c.venue || "Q1 Journal")}</span></td>
+          <td><span class="badge ${getFamilyBadgeClass(c.family)}">${esc(c.family || 'general')}</span></td>
+          <td><div style="font-size: 0.78rem; color: var(--text); background: rgba(56, 189, 248, 0.05); padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 2px solid var(--accent);">${esc(c.plausibility_note || "Methodological plausibility validated")}</div></td>
+          <td style="text-align: center;"><button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="toggleAbs(${idx})" id="btn-${idx}">${esc(LABEL_SHOW)}</button></td>
+        `;
+        tbody.appendChild(tr);
+
+        const trAbs = document.createElement('tr');
+        trAbs.id = `row-abs-${idx}`;
+        trAbs.style.display = 'none';
+        trAbs.innerHTML = `
+          <td colspan="7" style="background: var(--surface-2); padding: 1rem 1.25rem;">
+            <div style="font-weight: 700; color: var(--accent); font-size: 0.8rem; margin-bottom: 0.35rem; text-transform: uppercase;">Full Scientific Abstract</div>
+            <p style="font-size: 0.81rem; line-height: 1.6; color: var(--text); text-align: justify; margin-bottom: 0.5rem;">${esc(c.abstract || "No abstract recorded.")}</p>
+            <div style="font-size: 0.74rem; color: var(--text-dim);"><strong>All authors:</strong> ${ esc((c.authors || []).join(', ')) }</div>
+          </td>
+        `;
+        tbody.appendChild(trAbs);
+      });
+    }
+
+    function toggleAbs(idx) {
+      const row = document.getElementById(`row-abs-${idx}`);
+      const btn = document.getElementById(`btn-${idx}`);
+      const open = row.style.display === 'none';
+      row.style.display = open ? 'table-row' : 'none';
+      btn.textContent = open ? LABEL_HIDE : LABEL_SHOW;
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

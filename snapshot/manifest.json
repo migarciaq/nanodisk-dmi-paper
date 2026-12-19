@@ -1,0 +1,1167 @@
+{
+ "version": 1,
+ "generated": "2026-12-19T13:22:30Z",
+ "workspace": "PaperNanodisk",
+ "languages": [
+  "en",
+  "es"
+ ],
+ "ai_history": true,
+ "entries": {
+  "/api/agents": {
+   "file": "snapshot/en/api/agents.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/agents?lang=es": {
+   "file": "snapshot/es/api/agents__0a4d7d9d82bd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/ai-history": {
+   "file": "snapshot/en/api/ai-history.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/ai-history/session?lang=es&ref=claude-code%3A46cee191": {
+   "file": "snapshot/en/api/ai-history/session__c6d62a990a31.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/ai-history/session?lang=es&ref=claude-code%3A91b26eba": {
+   "file": "snapshot/en/api/ai-history/session__6b97a3cc3f74.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/ai-history/session?ref=claude-code%3A46cee191": {
+   "file": "snapshot/en/api/ai-history/session__c6d62a990a31.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/ai-history/session?ref=claude-code%3A91b26eba": {
+   "file": "snapshot/en/api/ai-history/session__6b97a3cc3f74.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/ai-history?lang=es": {
+   "file": "snapshot/es/api/ai-history__0a4d7d9d82bd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=analysis%2Flog.jsonl": {
+   "file": "snapshot/en/api/artifact__1296d4b1d0f9.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v01.md": {
+   "file": "snapshot/en/api/artifact__6b63baa3a317.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v02.md": {
+   "file": "snapshot/en/api/artifact__94002dab2afc.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v03.md": {
+   "file": "snapshot/en/api/artifact__cf46ed10543d.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v04.md": {
+   "file": "snapshot/en/api/artifact__4ee1ecc7df8f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": {
+   "file": "snapshot/en/api/artifact__a2aac5164ea3.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fchi_maxima.pdf": {
+   "file": "snapshot/en/api/artifact__c7fe7dada711.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fdelta_q_map.pdf": {
+   "file": "snapshot/en/api/artifact__b8368b5ede0c.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fm0_branches.pdf": {
+   "file": "snapshot/en/api/artifact__9993004bd47f.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fm0_vs_dmi.pdf": {
+   "file": "snapshot/en/api/artifact__10c764d0ecdc.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fref_curves_hex.pdf": {
+   "file": "snapshot/en/api/artifact__7205f8d94200.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fref_curves_kan.pdf": {
+   "file": "snapshot/en/api/artifact__13c51a7fac6d.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fref_evolution.pdf": {
+   "file": "snapshot/en/api/artifact__5ce5b3702a00.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fref_maps.pdf": {
+   "file": "snapshot/en/api/artifact__f25ec8e5846a.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2FFigures%2Fref_states.pdf": {
+   "file": "snapshot/en/api/artifact__fa5f3f325159.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2Fmain.pdf": {
+   "file": "snapshot/en/api/pdf.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=paper%2Fmain.tex": {
+   "file": "snapshot/en/api/artifact__1ef44ebe2108.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=papersmith.yaml": {
+   "file": "snapshot/en/api/artifact__24b6d9e062f2.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r01.md": {
+   "file": "snapshot/en/api/artifact__b52864a10f66.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r02.md": {
+   "file": "snapshot/en/api/artifact__826313c29497.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r03.md": {
+   "file": "snapshot/en/api/artifact__51cba718aaeb.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md": {
+   "file": "snapshot/en/api/artifact__dbb135281d31.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r05.md": {
+   "file": "snapshot/en/api/artifact__de36d9b4c48b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r06.md": {
+   "file": "snapshot/en/api/artifact__71a981eef50f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r07.md": {
+   "file": "snapshot/en/api/artifact__db5c483c901f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md": {
+   "file": "snapshot/en/api/artifact__6d69bfc7f81b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r09.md": {
+   "file": "snapshot/en/api/artifact__a810e73bd065.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md": {
+   "file": "snapshot/en/api/artifact__dd6b1013ac7e.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md": {
+   "file": "snapshot/en/api/artifact__0fa74bd6927d.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r12.md": {
+   "file": "snapshot/en/api/artifact__5dcc4ee13535.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md": {
+   "file": "snapshot/en/api/artifact__9834adef617b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": {
+   "file": "snapshot/en/api/artifact__cd60a69c4e2f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=protocol%2Fstudy-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v01.md": {
+   "file": "snapshot/en/api/artifact__6d96552ac5fa.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=protocol%2Fstudy-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md": {
+   "file": "snapshot/en/api/artifact__fdaebe0f0e2e.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F01-title-and-keywords.md": {
+   "file": "snapshot/en/api/artifact__d2f154d8960c.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F02-abstract.md": {
+   "file": "snapshot/en/api/artifact__3265f3fd7aa7.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F03-introduction.md": {
+   "file": "snapshot/en/api/artifact__55d6bbb4a8cd.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F03b-related-work.md": {
+   "file": "snapshot/en/api/artifact__a68e2df9222a.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F04-methods.md": {
+   "file": "snapshot/en/api/artifact__ee741db5a11d.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F05-results.md": {
+   "file": "snapshot/en/api/artifact__e5e65fbea8e0.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F06-discussion.md": {
+   "file": "snapshot/en/api/artifact__62521c5194f0.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F07-limitations.md": {
+   "file": "snapshot/en/api/artifact__198eb0265e7b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F08-conclusions.md": {
+   "file": "snapshot/en/api/artifact__6a2cdd52d854.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sections%2F10-back-matter.md": {
+   "file": "snapshot/en/api/artifact__335eb307b2af.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sota-pool%2Fatlas.json": {
+   "file": "snapshot/en/api/artifact__8c3a94cfe6e5.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=sota-pool%2Fcandidates.json": {
+   "file": "snapshot/en/api/artifact__af7a2d0390ad.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=study%2Fethics.json": {
+   "file": "snapshot/en/api/artifact__ade4ad260bdd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=study%2Finstruments.json": {
+   "file": "snapshot/en/api/artifact__a64d3efec493.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=study%2Fmeasurements.json": {
+   "file": "snapshot/en/api/artifact__eb4dd0c0d5ab.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=study%2Fprotocol.lock.json": {
+   "file": "snapshot/en/api/artifact__fce6d820c9fc.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?lang=es&path=study%2Funcertainty%2FM0.json": {
+   "file": "snapshot/en/api/artifact__f1f5cfdf471d.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=analysis%2Flog.jsonl": {
+   "file": "snapshot/en/api/artifact__1296d4b1d0f9.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v01.md": {
+   "file": "snapshot/en/api/artifact__6b63baa3a317.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v02.md": {
+   "file": "snapshot/en/api/artifact__94002dab2afc.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v03.md": {
+   "file": "snapshot/en/api/artifact__cf46ed10543d.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v04.md": {
+   "file": "snapshot/en/api/artifact__4ee1ecc7df8f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=experiments%2Fexperiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": {
+   "file": "snapshot/en/api/artifact__a2aac5164ea3.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fchi_maxima.pdf": {
+   "file": "snapshot/en/api/artifact__c7fe7dada711.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fdelta_q_map.pdf": {
+   "file": "snapshot/en/api/artifact__b8368b5ede0c.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fm0_branches.pdf": {
+   "file": "snapshot/en/api/artifact__9993004bd47f.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fm0_vs_dmi.pdf": {
+   "file": "snapshot/en/api/artifact__10c764d0ecdc.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fref_curves_hex.pdf": {
+   "file": "snapshot/en/api/artifact__7205f8d94200.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fref_curves_kan.pdf": {
+   "file": "snapshot/en/api/artifact__13c51a7fac6d.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fref_evolution.pdf": {
+   "file": "snapshot/en/api/artifact__5ce5b3702a00.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fref_maps.pdf": {
+   "file": "snapshot/en/api/artifact__f25ec8e5846a.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2FFigures%2Fref_states.pdf": {
+   "file": "snapshot/en/api/artifact__fa5f3f325159.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2Fmain.pdf": {
+   "file": "snapshot/en/api/pdf.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/artifact?path=paper%2Fmain.tex": {
+   "file": "snapshot/en/api/artifact__1ef44ebe2108.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=papersmith.yaml": {
+   "file": "snapshot/en/api/artifact__24b6d9e062f2.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r01.md": {
+   "file": "snapshot/en/api/artifact__b52864a10f66.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r02.md": {
+   "file": "snapshot/en/api/artifact__826313c29497.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r03.md": {
+   "file": "snapshot/en/api/artifact__51cba718aaeb.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r04.md": {
+   "file": "snapshot/en/api/artifact__dbb135281d31.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r05.md": {
+   "file": "snapshot/en/api/artifact__de36d9b4c48b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r06.md": {
+   "file": "snapshot/en/api/artifact__71a981eef50f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r07.md": {
+   "file": "snapshot/en/api/artifact__db5c483c901f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r08.md": {
+   "file": "snapshot/en/api/artifact__6d69bfc7f81b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r09.md": {
+   "file": "snapshot/en/api/artifact__a810e73bd065.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r10.md": {
+   "file": "snapshot/en/api/artifact__dd6b1013ac7e.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r11.md": {
+   "file": "snapshot/en/api/artifact__0fa74bd6927d.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r12.md": {
+   "file": "snapshot/en/api/artifact__5dcc4ee13535.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r13.md": {
+   "file": "snapshot/en/api/artifact__9834adef617b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=proposals%2Fresearch-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": {
+   "file": "snapshot/en/api/artifact__cd60a69c4e2f.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=protocol%2Fstudy-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v01.md": {
+   "file": "snapshot/en/api/artifact__6d96552ac5fa.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=protocol%2Fstudy-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md": {
+   "file": "snapshot/en/api/artifact__fdaebe0f0e2e.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F01-title-and-keywords.md": {
+   "file": "snapshot/en/api/artifact__d2f154d8960c.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F02-abstract.md": {
+   "file": "snapshot/en/api/artifact__3265f3fd7aa7.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F03-introduction.md": {
+   "file": "snapshot/en/api/artifact__55d6bbb4a8cd.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F03b-related-work.md": {
+   "file": "snapshot/en/api/artifact__a68e2df9222a.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F04-methods.md": {
+   "file": "snapshot/en/api/artifact__ee741db5a11d.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F05-results.md": {
+   "file": "snapshot/en/api/artifact__e5e65fbea8e0.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F06-discussion.md": {
+   "file": "snapshot/en/api/artifact__62521c5194f0.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F07-limitations.md": {
+   "file": "snapshot/en/api/artifact__198eb0265e7b.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F08-conclusions.md": {
+   "file": "snapshot/en/api/artifact__6a2cdd52d854.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sections%2F10-back-matter.md": {
+   "file": "snapshot/en/api/artifact__335eb307b2af.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/artifact?path=sota-pool%2Fatlas.json": {
+   "file": "snapshot/en/api/artifact__8c3a94cfe6e5.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=sota-pool%2Fcandidates.json": {
+   "file": "snapshot/en/api/artifact__af7a2d0390ad.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=study%2Fethics.json": {
+   "file": "snapshot/en/api/artifact__ade4ad260bdd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=study%2Finstruments.json": {
+   "file": "snapshot/en/api/artifact__a64d3efec493.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=study%2Fmeasurements.json": {
+   "file": "snapshot/en/api/artifact__eb4dd0c0d5ab.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=study%2Fprotocol.lock.json": {
+   "file": "snapshot/en/api/artifact__fce6d820c9fc.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/artifact?path=study%2Funcertainty%2FM0.json": {
+   "file": "snapshot/en/api/artifact__f1f5cfdf471d.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/candidates/view": {
+   "file": "snapshot/en/api/atlas/candidates/view.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/candidates/view?lang=es": {
+   "file": "snapshot/es/api/atlas/candidates/view__0a4d7d9d82bd.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/cited-papers": {
+   "file": "snapshot/en/api/atlas/cited-papers.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/cited-papers?lang=es": {
+   "file": "snapshot/en/api/atlas/cited-papers.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/coverage": {
+   "file": "snapshot/en/api/atlas/coverage.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/coverage?lang=es": {
+   "file": "snapshot/en/api/atlas/coverage.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/manuscript": {
+   "file": "snapshot/en/api/atlas/manuscript.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/manuscript-graph": {
+   "file": "snapshot/en/api/atlas/manuscript-graph.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/manuscript-graph/view": {
+   "file": "snapshot/en/api/atlas/manuscript-graph/view.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/manuscript-graph/view?lang=es": {
+   "file": "snapshot/es/api/atlas/manuscript-graph/view__0a4d7d9d82bd.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/manuscript-graph?lang=es": {
+   "file": "snapshot/en/api/atlas/manuscript-graph.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/manuscript?lang=es": {
+   "file": "snapshot/en/api/atlas/manuscript.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/novelty/view": {
+   "file": "snapshot/en/api/atlas/novelty/view.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/novelty/view?lang=es": {
+   "file": "snapshot/es/api/atlas/novelty/view__0a4d7d9d82bd.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1002%2Faelm.202200162": {
+   "file": "snapshot/en/api/atlas/reference__d8a5c88cd9fb.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1002%2Faelm.202200162&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__d8a5c88cd9fb.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1038%2Fs41467-025-58529-4": {
+   "file": "snapshot/en/api/atlas/reference__75ad80e74c74.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1038%2Fs41467-025-58529-4&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__75ad80e74c74.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1038%2Fs41524-022-00785-9": {
+   "file": "snapshot/en/api/atlas/reference__817c94e87357.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1038%2Fs41524-022-00785-9&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__817c94e87357.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1038%2Fs41598-023-28271-2": {
+   "file": "snapshot/en/api/atlas/reference__852632e42464.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1038%2Fs41598-023-28271-2&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__852632e42464.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1361-648x%2Fad9da8": {
+   "file": "snapshot/en/api/atlas/reference__64f151f779aa.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1361-648x%2Fad9da8&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__64f151f779aa.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1361-648x%2Fae7e30": {
+   "file": "snapshot/en/api/atlas/reference__916f6672bd1b.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1361-648x%2Fae7e30&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__916f6672bd1b.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1361-648x%2Fae8496": {
+   "file": "snapshot/en/api/atlas/reference__afd8adae9b99.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1361-648x%2Fae8496&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__afd8adae9b99.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1367-2630%2Faae282": {
+   "file": "snapshot/en/api/atlas/reference__52b50c3dfbaa.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1088%2F1367-2630%2Faae282&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__52b50c3dfbaa.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2F645q-nz7t": {
+   "file": "snapshot/en/api/atlas/reference__b0f20ddeef72.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2F645q-nz7t&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__b0f20ddeef72.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2FPhysRevApplied.22.024036": {
+   "file": "snapshot/en/api/atlas/reference__abb5828baada.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2FPhysRevApplied.22.024036&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__abb5828baada.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2FPhysRevB.110.134430": {
+   "file": "snapshot/en/api/atlas/reference__600128449cde.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2FPhysRevB.110.134430&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__600128449cde.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2FPhysRevE.109.064113": {
+   "file": "snapshot/en/api/atlas/reference__df5e4840dc5c.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2FPhysRevE.109.064113&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__df5e4840dc5c.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2Fphysrevb.105.014414": {
+   "file": "snapshot/en/api/atlas/reference__45c8bba63f3e.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2Fphysrevb.105.014414&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__45c8bba63f3e.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2Fphysrevresearch.5.033033": {
+   "file": "snapshot/en/api/atlas/reference__8ec1bfdf682d.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2Fphysrevresearch.5.033033&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__8ec1bfdf682d.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2Frevmodphys.95.015003": {
+   "file": "snapshot/en/api/atlas/reference__9144c4473e9f.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.1103%2Frevmodphys.95.015003&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__9144c4473e9f.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.3390%2Fmagnetochemistry9040101": {
+   "file": "snapshot/en/api/atlas/reference__f5b3c082c8ff.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=10.3390%2Fmagnetochemistry9040101&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__f5b3c082c8ff.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A1901.11350": {
+   "file": "snapshot/en/api/atlas/reference__c98f357d2b37.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A1901.11350&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__c98f357d2b37.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2103.03517": {
+   "file": "snapshot/en/api/atlas/reference__2b6ba790092f.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2103.03517&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__2b6ba790092f.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2208.06618": {
+   "file": "snapshot/en/api/atlas/reference__77a893d4a469.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2208.06618&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__77a893d4a469.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2208.07527": {
+   "file": "snapshot/en/api/atlas/reference__10c0c2d0f108.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2208.07527&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__10c0c2d0f108.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2404.14711": {
+   "file": "snapshot/en/api/atlas/reference__b9a996ff8636.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2404.14711&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__b9a996ff8636.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2501.01051": {
+   "file": "snapshot/en/api/atlas/reference__96842a762654.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/reference?id=arxiv%3A2501.01051&lang=es": {
+   "file": "snapshot/en/api/atlas/reference__96842a762654.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/atlas/view": {
+   "file": "snapshot/en/api/atlas/view.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/atlas/view?lang=es": {
+   "file": "snapshot/en/api/atlas/view.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/candidates": {
+   "file": "snapshot/en/api/candidates.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/candidates?lang=es": {
+   "file": "snapshot/en/api/candidates.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/citations": {
+   "file": "snapshot/en/api/citations.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/citations?lang=es": {
+   "file": "snapshot/en/api/citations.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/experiments": {
+   "file": "snapshot/en/api/experiments.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/experiments?lang=es": {
+   "file": "snapshot/en/api/experiments.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/flow": {
+   "file": "snapshot/en/api/flow.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/flow?lang=es": {
+   "file": "snapshot/en/api/flow.html",
+   "type": "text/html",
+   "status": 200
+  },
+  "/api/idea": {
+   "file": "snapshot/en/api/idea.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/idea?lang=es": {
+   "file": "snapshot/en/api/idea.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/journals": {
+   "file": "snapshot/en/api/journals.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/journals?lang=es": {
+   "file": "snapshot/en/api/journals.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model": {
+   "file": "snapshot/en/api/model.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model/findings": {
+   "file": "snapshot/en/api/model/findings.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model/findings?lang=es": {
+   "file": "snapshot/en/api/model/findings.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model/math": {
+   "file": "snapshot/en/api/model/math.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model/math?lang=es": {
+   "file": "snapshot/en/api/model/math.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model/steps": {
+   "file": "snapshot/en/api/model/steps.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model/steps?lang=es": {
+   "file": "snapshot/en/api/model/steps.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/model?lang=es": {
+   "file": "snapshot/es/api/model__0a4d7d9d82bd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/novelty/status": {
+   "file": "snapshot/en/api/novelty/status.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/novelty/status?lang=es": {
+   "file": "snapshot/en/api/novelty/status.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/paper-type": {
+   "file": "snapshot/en/api/paper-type.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/paper-type?lang=es": {
+   "file": "snapshot/en/api/paper-type.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/paper/qa": {
+   "file": "snapshot/en/api/paper/qa.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/paper/qa?lang=es": {
+   "file": "snapshot/en/api/paper/qa.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/paper/review": {
+   "file": "snapshot/en/api/paper/review.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/paper/review?lang=es": {
+   "file": "snapshot/en/api/paper/review.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/pdf": {
+   "file": "snapshot/en/api/pdf.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/pdf/annotations": {
+   "file": "snapshot/en/api/pdf/annotations.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/pdf/annotations?lang=es": {
+   "file": "snapshot/en/api/pdf/annotations.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/pdf?lang=es": {
+   "file": "snapshot/en/api/pdf.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/pdf?lang=es&venue=scientific-reports": {
+   "file": "snapshot/en/api/pdf__ddb6a419318c.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/pdf?venue=scientific-reports": {
+   "file": "snapshot/en/api/pdf__ddb6a419318c.pdf",
+   "type": "application/pdf",
+   "status": 200
+  },
+  "/api/revisions": {
+   "file": "snapshot/en/api/revisions.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/revisions/draft-evaluation": {
+   "file": "snapshot/en/api/revisions/draft-evaluation.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/revisions/draft-evaluation?lang=es": {
+   "file": "snapshot/en/api/revisions/draft-evaluation.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/revisions/plan": {
+   "file": "snapshot/en/api/revisions/plan.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/revisions/plan?lang=es": {
+   "file": "snapshot/en/api/revisions/plan.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/revisions?lang=es": {
+   "file": "snapshot/en/api/revisions.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/section-translation?file=01-title-and-keywords.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=02-abstract.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=03-introduction.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=03b-related-work.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=04-methods.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=05-results.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=06-discussion.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=07-limitations.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=08-conclusions.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__e38bb04efd01.json",
+   "type": "application/json",
+   "status": 404
+  },
+  "/api/section-translation?file=10-back-matter.md&lang=es": {
+   "file": "snapshot/es/api/section-translation__5858c1cbabe0.txt",
+   "type": "text/plain",
+   "status": 200
+  },
+  "/api/status": {
+   "file": "snapshot/en/api/status.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/status?lang=es": {
+   "file": "snapshot/es/api/status__0a4d7d9d82bd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/study": {
+   "file": "snapshot/en/api/study.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/study/checklist": {
+   "file": "snapshot/en/api/study/checklist.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/study/checklist?lang=es": {
+   "file": "snapshot/en/api/study/checklist.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/study?lang=es": {
+   "file": "snapshot/en/api/study.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/translations?lang=es": {
+   "file": "snapshot/es/api/translations__0a4d7d9d82bd.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/venues": {
+   "file": "snapshot/en/api/venues.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/venues/scientific-reports": {
+   "file": "snapshot/en/api/venues/scientific-reports.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/venues/scientific-reports?lang=es": {
+   "file": "snapshot/en/api/venues/scientific-reports.json",
+   "type": "application/json",
+   "status": 200
+  },
+  "/api/venues?lang=es": {
+   "file": "snapshot/en/api/venues.json",
+   "type": "application/json",
+   "status": 200
+  }
+ }
+}
