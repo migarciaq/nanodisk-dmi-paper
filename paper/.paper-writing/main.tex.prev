@@ -86,7 +86,8 @@ To address these limitations, this work presents a Monte Carlo study of a confin
 
 A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated cooling runs at every grid point, and the GPU-accelerated Monte Carlo engine is compared with the earlier CPU reference code. The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and a bootstrap confidence interval or an expanded uncertainty for each confirmatory outcome; an exploratory reference database of earlier runs complements them through its textures. Most maxima turn out to be texture rearrangements, so a susceptibility maximum alone is not a reliable sign of a topological change in such a disk. The protocol, charge definition and uncertainty budget can be reused for other confined, layered elements.
 %% paper-writing block introduction.block-5 end
-%% paper-writing block introduction.block-6 begin sha256=b7858906cea1631310db44d5067dfdc6c0c409bf5f9f88506b98007cbe356dbc
+%% paper-writing block introduction.block-6 begin sha256=a0a4d23a3480faa8d8bdeef9ecc917673f56ce940db09a9b8c86e7b449ba9a9b
+
 The remainder of this paper is organized as follows: Section~\ref{sec:results} presents the outcomes of the protocol and their uncertainties. Section~\ref{sec:discussion} discusses them, with their limitations and concluding remarks. Finally, Section~\ref{sec:methods} details the model, the simulation campaign and the analysis.
 %% paper-writing block introduction.block-6 end
 

@@ -2,7 +2,7 @@
   "bibliography_style": "sn-nature",
   "blocks": [
     {
-      "digest": "c41a10da12de1bc74c321c0f428b6ccfb1d925d21400aec8bc6ff9c80a2d33ba",
+      "digest": "43afa228a8c5fb640c8cd484ad49a485f6620eb3cbd5b86858d169c0138c5196",
       "id": "title-and-keywords.title"
     },
     {
@@ -206,8 +206,8 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-19T00:19:28.791250+00:00",
-  "canonical_sha256": "0dfa5dbb7c07ee7902cfa4b5c87372c147108e09b3620e0c69abd586328033ae",
+  "built_at": "2026-12-19T00:37:12.843930+00:00",
+  "canonical_sha256": "99a0fb503156b98b7c9e78cd34036443bb969d318edbe9927c9d74fa361537c1",
   "document_class": "sn-jnl",
   "family": "springer",
   "figure_print": {
@@ -290,7 +290,7 @@
   "notes": [
     "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "e74dd8fb816262ac83e400eaaa47264c63b33d71f369f0f007ab47ed07d6286d",
+  "output_sha256": "afab0b5ac6a017731e439177c3790728a870ff2ed0e025f8f6bc129e119136c0",
   "preamble": {
     "deferred": [
       "babel",

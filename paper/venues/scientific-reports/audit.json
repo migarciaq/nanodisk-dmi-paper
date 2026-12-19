@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "0dfa5dbb7c07ee7902cfa4b5c87372c147108e09b3620e0c69abd586328033ae",
+  "canonical_sha256": "99a0fb503156b98b7c9e78cd34036443bb969d318edbe9927c9d74fa361537c1",
   "findings": [
     {
       "basis": "structure",
@@ -864,7 +864,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-19T00:19:28.553618+00:00",
+  "generated_at": "2026-12-19T00:37:12.586153+00:00",
   "measurements": {
     "abstract_words": 194,
     "figures": 5,
@@ -873,7 +873,7 @@
     "pages": null,
     "references": 30,
     "tables": 3,
-    "title_words": 20
+    "title_words": 14
   },
   "needs_plan": true,
   "requirements_sha256": "db6e2f7f99e76b9d2f86bba7f0e2e9c811dd2107fd6851a70b7dc6cfe7501dc1",
