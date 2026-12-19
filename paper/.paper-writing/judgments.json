@@ -126,11 +126,11 @@
   "judged_at": "2026-12-18T21:08:46.441184+00:00"
  },
  "methods.m-design": {
-  "digest": "07a89cdeb298ba3378373c798d58852fc5362b742ed2bb2a6c686dedcf0e4c42",
+  "digest": "2f43e859eb38dd3baaf9339ac3220c415819e510b53682cff92963b7d599624a",
   "contract": "1eb5265273c3e2248da7a833aba0482c026cddc8cf12dd6af99c4bc16fd685a0",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:43.828589+00:00"
+  "judged_at": "2026-12-19T13:20:46.598738+00:00"
  },
  "methods.m-model-definition": {
   "digest": "1a9150a28cb049f420f9e474b24d82e2e27ae80e80949c4c5baf0211d1cf77c0",
@@ -273,11 +273,11 @@
   "judged_at": "2026-12-19T00:50:34.557490+00:00"
  },
  "conclusions.concl-future": {
-  "digest": "312869a86a8bf5ba7bd4807529c565d72760e4a510f76509da3cf35fafa30533",
+  "digest": "52b18938290f117b97dabc0b907df0039ff5d21e24ae4abeb4eb1eac79198b53",
   "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
   "via": "recheck",
   "fired": [],
-  "judged_at": "2026-12-19T00:50:34.929582+00:00"
+  "judged_at": "2026-12-19T13:21:16.815742+00:00"
  },
  "conclusions.concl-answers": {
   "digest": "7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6",
