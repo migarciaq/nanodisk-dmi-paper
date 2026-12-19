@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "4e03a10f4713db8e350d34ca6863128d6fef21855a0d22c0820138d1de70bada",
+  "canonical_sha256": "83a5dcaaa1afe801301c320876770a04481d8382c9bc25fa3dc8d3235dba4f62",
   "findings": [
     {
       "basis": "structure",
@@ -628,10 +628,10 @@
         "methods.m-replicates-grid",
         "methods.m-protocol",
         "methods.m-calibration",
+        "methods.m-reference-database",
         "methods.m-observables",
         "methods.m-analysis",
         "methods.m-uncertainty",
-        "methods.m-reference-database",
         "results.r-reference-states",
         "results.r-calibration",
         "results.r-model-verification",
@@ -647,12 +647,12 @@
       ],
       "id": "over-limit:main_text_words",
       "kind": "over-limit",
-      "message": "the manuscript measures 7438 for main_text_words; the venue's maximum is 4500",
+      "message": "the manuscript measures 7450 for main_text_words; the venue's maximum is 4500",
       "resolved_by": "text-change",
       "severity": "major",
       "smith": {
         "unit": "count",
-        "value": 7438
+        "value": 7450
       },
       "subject": "main_text_words",
       "venue": {
@@ -731,10 +731,10 @@
         "methods.m-replicates-grid",
         "methods.m-protocol",
         "methods.m-calibration",
+        "methods.m-reference-database",
         "methods.m-observables",
         "methods.m-analysis",
         "methods.m-uncertainty",
-        "methods.m-reference-database",
         "results.r-reference-states",
         "results.r-calibration",
         "results.r-model-verification",
@@ -827,12 +827,12 @@
       }
     }
   ],
-  "generated_at": "2026-12-19T01:32:23.334635+00:00",
+  "generated_at": "2026-12-19T02:28:28.652622+00:00",
   "measurements": {
     "abstract_words": 194,
     "figures": 5,
     "keywords": 6,
-    "main_text_words": 7438,
+    "main_text_words": 7450,
     "pages": null,
     "references": 30,
     "tables": 3,

@@ -98,12 +98,16 @@
       "id": "methods.m-replicates-grid"
     },
     {
-      "digest": "db9b002b7370f4eaedac3fafd3d5fad03051674faa8f31248488c944192f4172",
+      "digest": "bee534760c8128ff2d5501c6f70b27849dcd2ca78455fb64c9ada0e42b2b3471",
       "id": "methods.m-protocol"
     },
     {
       "digest": "a672f64a5c99777b88687d0c86476d6be73b40ed882050d854132dc243a70e15",
       "id": "methods.m-calibration"
+    },
+    {
+      "digest": "eb2e161c7474512c3d61e36fb084db9282dfd89238846c1ae1d52c8481137d95",
+      "id": "methods.m-reference-database"
     },
     {
       "digest": "4b3ada9c5f27e74d08ddc0827be3677eb8a527a598f0a563ea79c8c7825484b5",
@@ -118,10 +122,6 @@
       "id": "methods.m-uncertainty"
     },
     {
-      "digest": "5e52348f2a68dedd6e91d8b868269498bd8849ba1c112a7c4ca34ab76df4d2ee",
-      "id": "methods.m-reference-database"
-    },
-    {
       "digest": "b4e093119365b0bd35bbf33f1fb88dea8d33ef76940232f561fcc7b129a6510d",
       "id": "results.r-reference-states"
     },
@@ -134,7 +134,7 @@
       "id": "results.r-model-verification"
     },
     {
-      "digest": "8a831d0c9cb185430008cd613c2518eab91d23cb5fb44246cf3845d8286aab96",
+      "digest": "7ce891f22e783a934a1b5f727ff2412cdf5f4dede0c5b5fb71827384535992c2",
       "id": "results.r-observables"
     },
     {
@@ -142,7 +142,7 @@
       "id": "results.r-uncertainty-budgets"
     },
     {
-      "digest": "6fece8bfd1dc6691bcc9c1f224d6d34bd242121d7766f2a91c2d44d8bde14141",
+      "digest": "61ab29eb3521194b515ae5fcdf7203152f48c9a7cf4efbe548e4aa4fcaf97b14",
       "id": "results.r-parameter-sweeps"
     },
     {
@@ -206,8 +206,8 @@
       "id": "back-matter.bm-ai-use-declaration"
     }
   ],
-  "built_at": "2026-12-19T01:32:28.325424+00:00",
-  "canonical_sha256": "4e03a10f4713db8e350d34ca6863128d6fef21855a0d22c0820138d1de70bada",
+  "built_at": "2026-12-19T02:28:28.891838+00:00",
+  "canonical_sha256": "83a5dcaaa1afe801301c320876770a04481d8382c9bc25fa3dc8d3235dba4f62",
   "document_class": "sn-jnl",
   "family": "springer",
   "figure_print": {
@@ -290,7 +290,7 @@
   "notes": [
     "authors and affiliations were mapped best-effort from the canonical \\author block; check them against the journal's author format before submitting"
   ],
-  "output_sha256": "bfa1fc331422690d13e1a012581d1774b7b470559dc999a075e6778d13e9bbef",
+  "output_sha256": "219cc4ab7db422e19e5784a2b1230d73f292f0980e02c695dc5df281dd0f0cab",
   "preamble": {
     "deferred": [
       "babel",
