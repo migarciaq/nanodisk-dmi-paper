@@ -1,7 +1,7 @@
 # Computational Study of Magnetic Phase Transitions in Nanodisk with Dzyaloshinskii-Moriya Interaction — OpenCode Entrypoint
 
 Generated from the canonical `.claude/` agent definitions by `papersmith`
-0.92.9. Read the workspace configuration and the relevant skill before
+0.92.12. Read the workspace configuration and the relevant skill before
 changing research artifacts.
 
 ## Canonical context
