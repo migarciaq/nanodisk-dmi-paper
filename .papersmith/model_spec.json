@@ -129,33 +129,33 @@
     "source_revision": "r14"
   },
   "contribution_type": {
-    "type": "Use-Inspired",
-    "why": "r14 poses an applied problem: the \"uncharacterized finite-temperature stability of chiral textures\" in \"confined five-layer cylindrical nanodisks\", where imaging is \"costly and limited\" and studies of confined textures \"do not follow M(T) and chi(T)\". It answers with a device-specific model (R = 20, interior-only cubic anisotropy, DMI \"along the bond, as the code evaluates it\", a 20 K to 0.1 K cooling protocol) and a diagnostic route (Berg-Luscher Q, kappa, Q(z)) to tell a texture rearrangement from a phase transition (H3). Its limits are stated openly: no dipolar term, a single radius, and states \"selected by the cooling protocol, not equilibrium ground states\". That fits a use-inspired simulation study, not a theorem, a general method or a failed-result analysis.",
+    "type": "General",
+    "why": "r14 is a computational study that tests four hypotheses (H1-H4) on one system, with no theorem or real application: \"The problem is the uncharacterized finite-temperature stability of chiral textures … in confined five-layer cylindrical nanodisks.\"",
     "affinity": [
       {
         "type": "General",
-        "score": 35,
-        "reason": "H1-H4 over M(T), chi(T), Q and kappa read like a general empirical study. But r14 has one radius, one fixed J and no comparative benchmark claim, so it lacks what a General paper needs."
-      },
-      {
-        "type": "Theory",
-        "score": 10,
-        "reason": "r14 contains no derivation or proof. Eq. 1 is the Hamiltonian and Eq. 2 is a definition of D_ij 'as the code evaluates it'. Every hypothesis is a numerical-simulation claim."
+        "score": 80,
+        "reason": "Four testable hypotheses, Q/κ/χ(T) diagnostics and a stated gap fit the standard four criteria."
       },
       {
         "type": "Use-Inspired",
-        "score": 80,
-        "reason": "The nanodisk setting is explicit: confinement, edge spins twisted by the DMI, 'costly and limited' imaging, and 'thermal survival windows ... remain unknown'. The model is built for this case and stays honest about its limits (no dipolar term, one radius, cooling-protocol states)."
+        "score": 30,
+        "reason": "Spintronic and LTEM motivation is implicit, with no real use case or non-ML baseline."
       },
       {
         "type": "Concept & Feasibility",
         "score": 25,
-        "reason": "Using Q and kappa to separate a rearrangement from a transition is a conceptual tool. r14 presents it as a pillar (C2) of a full study, not as an idea shown to work only at pilot scale."
+        "reason": "A single-radius, cooling-only protocol is a pilot of an idea, not a new way to approach the problem."
+      },
+      {
+        "type": "Theory",
+        "score": 5,
+        "reason": "No theorem or derivation; the Hamiltonian terms are taken as given."
       },
       {
         "type": "Negative Results",
-        "score": 20,
-        "reason": "H3 says the apparent double chi peak is 'not accompanied by a change of Q', which is partly a null claim. It is a hypothesis awaiting test, not a surprising result grounded in analysis of a failed run, and H1, H2 and H4 are positive."
+        "score": 5,
+        "reason": "H3 says no phase transition, but it is not framed as a failed or surprising null."
       }
     ]
   },
