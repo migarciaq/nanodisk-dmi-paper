@@ -1,10 +1,1 @@
-{
- "support": [
-  {
-   "fact": "sample",
-   "sentence": "The protocol fixes the sample as every eligible run of the two datasets, 177 grid points in all: 114 at zero field and 63 in the field series.",
-   "verdict": "supported",
-   "span": "177 grid points (114 at zero field, 63 in the field series)"
-  }
- ]
-}
+{"support": [{"fact": "sample", "sentence": "The two series add up to 177 grid points: 114 at zero field and 63 in the field series.", "verdict": "supported", "span": "177 grid points (114 at zero field, 63 in the field series)"}]}

@@ -1,8 +1,8 @@
 {
- "latex": "\nThe protocol fixes the sample as every eligible run of the two datasets, 177 grid points in all: 114 at zero field and 63 in the field series. The zero-field series crosses $K_{\\mathrm{An1}}$ from 0 to 0.45~meV with $K_{\\mathrm{DM}}$ from 0 to 1.00~meV, with extra values of $K_{\\mathrm{DM}}$ at $K_{\\mathrm{An1}} = 0$ (Table~\\ref{tab:settings}). The field series crosses seven fields from 0.05 to 0.50~meV with nine values of $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV. Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, for 19,400 runs over all settings. Every run starts from its own random state, so the runs of a point are separate realizations of the cooling and not repeated readings of one state. The protocol justifies this sample as the fixed population of completed runs, since it generated no run of its own. The texture class of a point rests on one final state, whereas the curves of $M(T)$ and $\\chi(T)$ are means over all runs of the point.\n",
+ "latex": "\nThe two series add up to 177 grid points: 114 at zero field and 63 in the field series. The zero-field series crosses $K_{\\mathrm{An1}}$ from 0 to 0.45~meV with $K_{\\mathrm{DM}}$ from 0 to 1.00~meV, with extra values of $K_{\\mathrm{DM}}$ at $K_{\\mathrm{An1}} = 0$ (Table~\\ref{tab:settings}). The field series crosses seven fields from 0.05 to 0.50~meV with nine values of $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV. Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, for 19,400 runs in total. Every run starts from its own random state, so the runs of a point are independent realizations of the cooling. The texture class of a point rests on one final state, whereas $M(T)$ and $\\chi(T)$ are means over all its runs.\n",
  "bindings": [
   {
-   "sentence": "The protocol fixes the sample as every eligible run of the two datasets, 177 grid points in all: 114 at zero field and 63 in the field series.",
+   "sentence": "The two series add up to 177 grid points: 114 at zero field and 63 in the field series.",
    "binding": "fact:sample"
   },
   {
@@ -14,19 +14,15 @@
    "binding": "evidence:E-table"
   },
   {
-   "sentence": "Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, for 19,400 runs over all settings.",
+   "sentence": "Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, for 19,400 runs in total.",
    "binding": "evidence:E-v03"
   },
   {
-   "sentence": "Every run starts from its own random state, so the runs of a point are separate realizations of the cooling and not repeated readings of one state.",
+   "sentence": "Every run starts from its own random state, so the runs of a point are independent realizations of the cooling.",
    "binding": "evidence:E-db"
   },
   {
-   "sentence": "The protocol justifies this sample as the fixed population of completed runs, since it generated no run of its own.",
-   "binding": "evidence:E-v03"
-  },
-  {
-   "sentence": "The texture class of a point rests on one final state, whereas the curves of $M(T)$ and $\\chi(T)$ are means over all runs of the point.",
+   "sentence": "The texture class of a point rests on one final state, whereas $M(T)$ and $\\chi(T)$ are means over all its runs.",
    "binding": "evidence:E-db"
   }
  ]
