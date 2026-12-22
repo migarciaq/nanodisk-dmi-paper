@@ -111,9 +111,9 @@ The remainder of this paper is organized as follows: Section~\ref{sec:methods} d
 \section{Methods}\label{sec:methods}
 
 \subsection{Model and study design}\label{sec:m-design}
-%% paper-writing block methods.m-design begin sha256=801615e83edca0904b1accf70b6ea94f6eb2eeb7dc338da5038c7a480d240afc
+%% paper-writing block methods.m-design begin sha256=8627398f4f5599f7989583539d5f7fa98fa6bd6b7f586ee5322d9a1369c0037d
 
-The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The field direction along $+z$, normal to the layers, and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with the group's Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.
+The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The field direction along $+z$, normal to the layers, and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with a Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.
 %% paper-writing block methods.m-design end
 %% paper-writing block methods.m-model-definition begin sha256=9bf19496dbea7355d3d813f2b3d0156de6e25d2e51739c7105e64f0ac4aae654
 
@@ -134,14 +134,9 @@ where the exchange sum runs over the six nearest neighbours within and between l
 The two series add up to 177 grid points: 114 at zero field and 63 in the field series. Table~\ref{tab:settings} lists every grid point, including the extra values of $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0$. Each point holds 100 runs, 200 at $K_{\mathrm{DM}} = 0$, and eight points at $K_{\mathrm{An1}} = 0$ hold a second set of 100 runs with the longer schedule, for 19,400 runs in total. Since each run has its own random initial state, the runs of a point are independent realizations of the cooling. The texture class of a point rests on one final state, whereas $M(T)$ and $\chi(T)$ are means over all its runs.
 %% paper-writing block methods.m-replicates-grid end
 
-\subsection{Protocol and reference datasets}\label{sec:m-datasets}
-%% paper-writing block methods.m-protocol begin sha256=b592a0a5e6dd3aece19f8f94cd7aba6993fb0e9a4254d6f813a86c0be151f080
-
-The analysis follows a written study protocol that fixes the research question, the three outcomes, the eligibility of runs, the parameter grid and the analysis plan. After it was first locked, the protocol was amended twice, and the second amendment narrowed it to the Fortran runs reported here. The first amendment had moved the runs to a GPU engine, and the campaign run under it is not reported in this article. The protocol is retrospective, because it was written after the Fortran runs had been completed. Its five texture classes were taken from a first reading of the final states in an earlier draft of this work.
+%% paper-writing block methods.m-protocol begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block methods.m-protocol end
-%% paper-writing block methods.m-calibration begin sha256=c795e6ad74a4a199f96e5067048567f5556574967e46506d63cd597e5df88fbe
-
-No analytical solution, benchmark case or measured reference was reproduced with the Fortran code before or within this protocol. The model output is therefore not calibrated against known values, and this limit is stated again in the Limitations. No correction was applied to the stored results, which the analysis read directly from the result files of each point.
+%% paper-writing block methods.m-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block methods.m-calibration end
 %% paper-writing block methods.m-reference-database begin sha256=6a3a6acfd80469aeb0e50ca7b33dbf6608bf671713f10f755960e777391200d2
 
@@ -906,7 +901,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=04256ce41775e348c599e81aa631e1f77de0863665f6ae1aab8513f88b2771b5
+%% paper-writing provenance begin sha256=9ef271b6a09487987e01fa13d8ed2b68f150d31072d00fc92193e77b6185c6b4
 %% {
 %%   "records": [
 %%     {
@@ -1246,13 +1241,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-22T23:10:20.048223+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-design",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:41:05.862937+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-model-definition",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1265,6 +1253,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-22T23:41:24.562827+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-design",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-22T23:44:01.964139+00:00"
 %%     }
 %%   ]
 %% }
