@@ -111,11 +111,11 @@ The remainder of this paper is organized as follows: Section~\ref{sec:methods} d
 \section{Methods}\label{sec:methods}
 
 \subsection{Model and study design}\label{sec:m-design}
-%% paper-writing block methods.m-design begin sha256=5f5bf6195986c250bd603ac8418a66dbb0550511c01c8df07b32da65d756f90e
+%% paper-writing block methods.m-design begin sha256=aece4368c50f45dddea81f1ffb0465071706fa5aef785837a3d13c5b1b612a69
 
-The study is a retrospective analysis of sequential-cooling Monte Carlo runs of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The exchange coupling $J = 1$~meV, the field direction along $+z$, normal to the layers, the open boundaries of the disk and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The runs were made with the group's Fortran code before the protocol was written, and the records do not name the computing facility or the dates of the runs. Their outputs were first published as Kaggle datasets in March 2025 for the zero-field series and in August 2026 for the field series.
+The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The exchange coupling $J = 1$~meV, the field direction along $+z$, normal to the layers, the open boundaries of the disk and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with the group's Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.
 %% paper-writing block methods.m-design end
-%% paper-writing block methods.m-model-definition begin sha256=e53874ab1e83f72c8e6ce03fe44978a411b328db039394d3d024d04f326bd20c
+%% paper-writing block methods.m-model-definition begin sha256=0ed74ba03498b52f1d68eadd2fbddabb2615d8be928aaca31eb11ecabea315e0
 
 The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers. The disk holds 6,525 sites, and no boundary is periodic, so the lateral edge and the top and bottom layers are free surfaces. The Hamiltonian is
 \begin{equation}
@@ -127,7 +127,7 @@ The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit leng
 \end{split}
 \label{eq:hamiltonian}
 \end{equation}
-where the exchange sum runs over the six nearest neighbours within and between layers. The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge, and the model has no dipolar term. The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model. The settings $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ take, in meV, the values of Table~\ref{tab:settings}, as model settings of the operator and not values measured on or fitted to a material. The model was solved with the group's Fortran code, a copy of which is stored in every point folder of the datasets, and the code sets no explicit random seed. The lattice fixes the discretization, and the temperature step of the cooling was 0.1~K. No convergence study in the number of steps per temperature, the temperature step or the number of runs was run, because the datasets store run means only and no run was added for this protocol.
+where the exchange sum runs over the six nearest neighbours within and between layers. The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge. The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model. The settings $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ take, in meV, the values of Table~\ref{tab:settings}; they are generic model parameters, not values measured on or fitted to a material. The Fortran source code is distributed with the datasets, and it draws its random numbers without a fixed seed. The lattice itself is the spatial discretization, and the temperature step is 0.1~K. The number of Monte Carlo steps per temperature, the temperature step and the number of runs per point were not varied in a convergence study, and the stored averages over runs do not allow one to be made afterwards.
 %% paper-writing block methods.m-model-definition end
 %% paper-writing block methods.m-replicates-grid begin sha256=928adc1185eac649d8fb30794f0d004230cf0f6e3f6a3547cf761e17260b50cb
 
@@ -906,7 +906,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=cec2969e9d53139653e254819c282e66501fe39f4d1e20de1fcd8f2e7e1b7edd
+%% paper-writing provenance begin sha256=a9fe9d8cbc0a481a124b2087dae61d6eba558fbdabf22c0fe63aba47b10569f4
 %% {
 %%   "records": [
 %%     {
@@ -1204,20 +1204,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-17T22:04:40.652066+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-design",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:09:22.855129+00:00"
-%%     },
-%%     {
-%%       "block": "methods.m-model-definition",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:09:23.389356+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-reference-database",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1265,6 +1251,20 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-22T23:10:20.048223+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-design",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-22T23:30:14.797757+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-model-definition",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-22T23:30:15.253558+00:00"
 %%     }
 %%   ]
 %% }

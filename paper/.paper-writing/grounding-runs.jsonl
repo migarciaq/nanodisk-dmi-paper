@@ -150,3 +150,5 @@
 {"timestamp": "2026-12-22T23:09:55.209233+00:00", "block_id": "methods.m-protocol", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-22T23:09:56.468724+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-22T23:10:20.051538+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-22T23:30:14.800792+00:00", "block_id": "methods.m-design", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:30:15.256423+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}

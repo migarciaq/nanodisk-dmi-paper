@@ -126,18 +126,18 @@
   "judged_at": "2026-12-18T21:08:46.441184+00:00"
  },
  "methods.m-design": {
-  "digest": "5f5bf6195986c250bd603ac8418a66dbb0550511c01c8df07b32da65d756f90e",
+  "digest": "aece4368c50f45dddea81f1ffb0465071706fa5aef785837a3d13c5b1b612a69",
   "contract": "48612b26f5cc7058796b03dac33d7c0e029b2ab38af4228a705c7b75c07ae5c0",
   "via": "write",
   "fired": [],
-  "judged_at": "2026-12-22T23:09:22.858636+00:00"
+  "judged_at": "2026-12-22T23:30:14.800930+00:00"
  },
  "methods.m-model-definition": {
-  "digest": "e53874ab1e83f72c8e6ce03fe44978a411b328db039394d3d024d04f326bd20c",
+  "digest": "0ed74ba03498b52f1d68eadd2fbddabb2615d8be928aaca31eb11ecabea315e0",
   "contract": "48612b26f5cc7058796b03dac33d7c0e029b2ab38af4228a705c7b75c07ae5c0",
   "via": "write",
   "fired": [],
-  "judged_at": "2026-12-22T23:09:23.392742+00:00"
+  "judged_at": "2026-12-22T23:30:15.256592+00:00"
  },
  "methods.m-replicates-grid": {
   "digest": "928adc1185eac649d8fb30794f0d004230cf0f6e3f6a3547cf761e17260b50cb",

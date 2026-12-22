@@ -1,8 +1,8 @@
 {
- "latex": "\nThe study is a retrospective analysis of sequential-cooling Monte Carlo runs of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\\mathrm{An1}} = 0.05$~meV. The exchange coupling $J = 1$~meV, the field direction along $+z$, normal to the layers, the open boundaries of the disk and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The runs were made with the group's Fortran code before the protocol was written, and the records do not name the computing facility or the dates of the runs. Their outputs were first published as Kaggle datasets in March 2025 for the zero-field series and in August 2026 for the field series.\n",
+ "latex": "\nThe study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\\mathrm{An1}} = 0.05$~meV. The exchange coupling $J = 1$~meV, the field direction along $+z$, normal to the layers, the open boundaries of the disk and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with the group's Fortran code, and their outputs are publicly available as two Kaggle datasets: \\url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \\url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.\n",
  "bindings": [
   {
-   "sentence": "The study is a retrospective analysis of sequential-cooling Monte Carlo runs of a classical Heisenberg model of the nanodisk over two parameter series.",
+   "sentence": "The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series.",
    "binding": "evidence:E-v03"
   },
   {
@@ -26,12 +26,8 @@
    "binding": "evidence:E-db"
   },
   {
-   "sentence": "The runs were made with the group's Fortran code before the protocol was written, and the records do not name the computing facility or the dates of the runs.",
-   "binding": "evidence:E-db"
-  },
-  {
-   "sentence": "Their outputs were first published as Kaggle datasets in March 2025 for the zero-field series and in August 2026 for the field series.",
-   "binding": "evidence:E-kaggle"
+   "sentence": "The simulations were run with the group's Fortran code, and their outputs are publicly available as two Kaggle datasets: \\url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \\url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.",
+   "binding": "evidence:E-split"
   }
  ]
 }
