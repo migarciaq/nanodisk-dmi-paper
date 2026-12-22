@@ -129,9 +129,9 @@ The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit leng
 \end{equation}
 where the exchange sum runs over the six nearest neighbours within and between layers. The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge. The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model. The settings $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ take, in meV, the values of Table~\ref{tab:settings}; they are generic model parameters, not values measured on or fitted to a material. The Fortran source code is distributed with the datasets, and it draws its random numbers without a fixed seed. The lattice itself is the spatial discretization. The number of Monte Carlo steps per temperature, the temperature step and the number of runs per point were not varied in a convergence study, and the stored averages over runs do not allow one to be made afterwards.
 %% paper-writing block methods.m-model-definition end
-%% paper-writing block methods.m-replicates-grid begin sha256=680e99afd53613590174c02203cda5269e7136ab97d74ff43fe0e646789cddec
+%% paper-writing block methods.m-replicates-grid begin sha256=48e435f6347c541e92eebf93c55115cab34d8c8b5701ff5c3eccba102b4321bb
 
-The two series add up to 177 grid points: 114 at zero field and 63 in the field series. The zero-field series crosses $K_{\mathrm{An1}}$ from 0 to 0.45~meV with $K_{\mathrm{DM}}$ from 0 to 1.00~meV, with extra values of $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0$ (Table~\ref{tab:settings}). The field series crosses seven fields from 0.05 to 0.50~meV with nine values of $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV. Each point holds 100 runs, 200 at $K_{\mathrm{DM}} = 0$, for 19,400 runs in total. Every run starts from its own random state, so the runs of a point are independent realizations of the cooling. The texture class of a point rests on one final state, whereas $M(T)$ and $\chi(T)$ are means over all its runs.
+The two series add up to 177 grid points: 114 at zero field and 63 in the field series. Table~\ref{tab:settings} lists every grid point, including the extra values of $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0$. Each point holds 100 runs, 200 at $K_{\mathrm{DM}} = 0$, and eight points at $K_{\mathrm{An1}} = 0$ hold a second set of 100 runs with the longer schedule, for 19,400 runs in total. Since each run has its own random initial state, the runs of a point are independent realizations of the cooling. The texture class of a point rests on one final state, whereas $M(T)$ and $\chi(T)$ are means over all its runs.
 %% paper-writing block methods.m-replicates-grid end
 
 \subsection{Protocol and reference datasets}\label{sec:m-datasets}
@@ -906,7 +906,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=1c8183b94c84601bf7b4c3b7faf9b3b2321e7a82cc19cc0a99d2fdd159272c2e
+%% paper-writing provenance begin sha256=04256ce41775e348c599e81aa631e1f77de0863665f6ae1aab8513f88b2771b5
 %% {
 %%   "records": [
 %%     {
@@ -1246,13 +1246,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-22T23:10:20.048223+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-replicates-grid",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:33:31.646835+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-design",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1265,6 +1258,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-22T23:41:06.347568+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-replicates-grid",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-22T23:41:24.562827+00:00"
 %%     }
 %%   ]
 %% }
