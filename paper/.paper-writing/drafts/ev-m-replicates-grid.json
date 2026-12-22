@@ -3,7 +3,7 @@
   "id": "E-table",
   "regime": "none",
   "source": "analysis/reference-table/ref_settings_table.tex (analysis log)",
-  "quote": "K_An1, H_ex, K_DM values, MC steps per T (10000 or 12000), averaged steps (5001--10000, 5001--12000 or 6001--12000), runs (100, or 200 at K_DM = 0.00); field rows at K_An1 = 0.05 for H_ex 0.05 to 0.50 with K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; zero-field rows for K_An1 0.00 to 0.45, with extra K_DM values at K_An1 = 0.00"
+  "quote": "K_An1, H_ex, K_DM values, MC steps per T (10000 or 12000), averaged steps (5001--10000, 5001--12000 or 6001--12000), runs (100, or 200 at K_DM = 0.00); field rows at K_An1 = 0.05 for H_ex 0.05 to 0.50 with K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; zero-field rows for K_An1 0.00 to 0.45, with extra K_DM values at K_An1 = 0.00; rows at K_An1 = 0.00, H_ex = 0.00: '0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.17, 0.20, 0.25, 0.30, 0.33, 0.50 & 10000 & 5001--10000 & 100' and '0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.14, 0.19, 0.25, 0.45, 0.60, 0.80, 1.00 & 12000 & 5001--12000 & 100' share eight K_DM values (0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.14, 0.25); summing runs over every row gives 19,400 runs over 177 distinct points, nine of them with 200 runs at K_DM = 0"
  },
  {
   "id": "E-v03",
