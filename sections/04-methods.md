@@ -158,20 +158,20 @@ operator's, pinned by the version or the commit the analysis log records.
 
 ## Block `m-reference-database`
 
-The reference database: the model's earlier set of cooling runs, whose states
-the results describe before the protocol's runs. The code that ran it (the
-group's Fortran code); how each run starts (a random initial state) and how it
-is cooled (from 20 K to 0.1 K in steps of 0.1 K, with Metropolis updates); the
+The runs of the locked protocol: the group's Fortran cooling runs, stored in
+the Kaggle datasets the protocol names. The code that ran them (the group's
+Fortran code); how each run starts (a random initial state) and how it is
+cooled (from 20 K to 0.1 K in steps of 0.1 K, with Metropolis updates); the
 Monte Carlo steps per temperature and the steps the averages are taken over,
-as `provenance.csv` records them point by point (at least 10,000 steps per
-temperature, with averages over at least the second half of the steps), and the number of runs per point (at least 100).
-Then what each figure reads: the maps and the panels drawn from final states
-read the final state of each run, a point holding two runs shows the longer
-one, and a run the provenance marks excluded is left out. The settings of
-every point are listed in a supplementary table generated from
-`provenance.csv`, which this block cites. A setting is reported without a
-reason when the records give none. The block says once that the database is
-not part of the protocol and that its analyses are exploratory.
+as `provenance.csv` records them point by point, and the number of runs per
+point. Then what each figure reads: the maps and the panels drawn from final
+states read the final state of one run of each point, a point holding runs of
+two settings shows the longer one, and a run the provenance marks excluded is
+left out; the thermal-evolution panels read the temperature snapshots of the
+snapshot dataset the protocol names. The settings of every point are listed in
+a table generated from `provenance.csv`, which this block cites. A setting is
+reported without a reason when the records give none. The block says once
+that the runs were completed before the protocol was locked.
 
 ## Block `m-protocol`
 
@@ -215,7 +215,9 @@ solution, a benchmark case or a measured reference that the model reproduces
 before it is used. Every correction applied (zero offset, drift, temperature)
 and every constant used is given with its source and its uncertainty. An
 instrument used past its due date is reported with the reason the operator
-recorded.
+recorded. When no analytical solution, benchmark case or measured reference
+was reproduced, the block says so plainly and names it as a limit; it never
+describes a check that was not run.
 
 ## Block `m-uncertainty`
 
@@ -233,6 +235,9 @@ freedom from the Welch-Satterthwaite formula, and the expanded uncertainty
 with its coverage factor and the level of confidence that factor gives, or the
 declared factor with its basis. Correlations between inputs are stated, or
 their absence justified, and a component left out is named with the reason.
+When the locked protocol plans no uncertainty budget, the block says so and
+why (a descriptive analysis, records that hold run means only, an outcome read
+from one state per point), and states what spread, if any, the results report.
 
 ## Block `m-analysis`
 
@@ -279,11 +284,10 @@ No paper of this line has been measured yet: the rules below carry the group's w
 - A primary observable, factor level, parameter grid or number of replicates that differs from the locked protocol without the amendment that changed it.
 - Repeated readings of one specimen counted as independent replicates.
 - An instrument without its calibration certificate and due date, or a correction or constant without its source.
-- An uncertainty budget that leaves out a component without saying why, or an expanded uncertainty without its coverage factor and level of confidence.
-- A model parameter without its value, unit and source, or a simulation without its convergence study.
+- When a budget is reported: an uncertainty budget that leaves out a component without saying why, or an expanded uncertainty without its coverage factor and level of confidence.
+- A model parameter without its value, unit and source, or a simulation whose text hides that no convergence study was run (a stated absence, with its reason, does not fire).
 - An analysis described as planned that the locked analysis plan does not contain, or no statement of which analyses were confirmatory and which exploratory.
 - [block: m-reference-database] A reason given for a run setting (the number of steps, the averaging window, the number of runs) that no record gives.
-- [block: m-reference-database] A reference-database run presented as part of the protocol, or one of its analyses called confirmatory.
 - [block: m-sample-matrix, m-model-definition] A variant block (`m-sample-matrix`, `m-model-definition`) written in a workspace of another variant.
 
 ## Inputs
