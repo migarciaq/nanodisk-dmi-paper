@@ -1,49 +1,17 @@
 {
- "latex": "We checked the simulation engine against known values before any outcome was analysed. No analytical solution or benchmark case was reproduced. The known values are measured ones: the run-mean curves of the earlier CPU Fortran code that produced the reference database. Of the 112 grid points, 108 have a Fortran curve with the same field, DMI and anisotropy, and 4 points of series B have none. At each matched point the comparison takes the difference of the $|M|(T)$ curves, the temperatures of the peaks of $C_v(T)$ and $\\chi(T)$ above 1~K, the relation between the two energy curves and the ratio of the two specific heats.\n\nFor the engine, the standard error of each curve comes from the 100 runs, and the uncertainty of the $C_v$ peak temperature from a bootstrap over the runs. The Fortran database stores run means only, so its noise is taken as the residual scale of its own curve, and its $C_v$ peak temperature is given an interval by a parametric bootstrap of a smooth fit with resampled residuals. Both evaluations treat the temperatures of a curve as independent, which the continuous cooling is not. The Fortran code counts each pair term of the specific heat twice, so its $C_v$ is about four times that of the engine; the comparison therefore uses peak temperatures and the ratio of the two curves, not their absolute values. No uncertainty is stated for the engine itself; the uncertainty of its outputs is evaluated from the replicates, as described below. These calibration analyses are exploratory, because the calibration is not an outcome of the protocol, and their results are given in the Results.\n",
+ "latex": "\nNo analytical solution, benchmark case or measured reference was reproduced with the Fortran code before or within this protocol. The model output is therefore not calibrated against known values, and this limit is stated again in the Limitations. No correction was applied to the stored results, which the analysis read directly from the result files of each point.\n",
  "bindings": [
   {
-   "sentence": "We checked the simulation engine against known values before any outcome was analysed.",
-   "binding": "evidence:E-compare"
+   "sentence": "No analytical solution, benchmark case or measured reference was reproduced with the Fortran code before or within this protocol.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "No analytical solution or benchmark case was reproduced.",
-   "binding": "evidence:E-compare"
+   "sentence": "The model output is therefore not calibrated against known values, and this limit is stated again in the Limitations.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "The known values are measured ones: the run-mean curves of the earlier CPU Fortran code that produced the reference database.",
-   "binding": "evidence:E-compare"
-  },
-  {
-   "sentence": "Of the 112 grid points, 108 have a Fortran curve with the same field, DMI and anisotropy, and 4 points of series B have none.",
-   "binding": "evidence:E-compare"
-  },
-  {
-   "sentence": "At each matched point the comparison takes the difference of the $|M|(T)$ curves, the temperatures of the peaks of $C_v(T)$ and $\\chi(T)$ above 1~K, the relation between the two energy curves and the ratio of the two specific heats.",
-   "binding": "evidence:E-compare"
-  },
-  {
-   "sentence": "For the engine, the standard error of each curve comes from the 100 runs, and the uncertainty of the $C_v$ peak temperature from a bootstrap over the runs.",
-   "binding": "evidence:E-errors"
-  },
-  {
-   "sentence": "The Fortran database stores run means only, so its noise is taken as the residual scale of its own curve, and its $C_v$ peak temperature is given an interval by a parametric bootstrap of a smooth fit with resampled residuals.",
-   "binding": "evidence:E-errors"
-  },
-  {
-   "sentence": "Both evaluations treat the temperatures of a curve as independent, which the continuous cooling is not.",
-   "binding": "evidence:E-errors"
-  },
-  {
-   "sentence": "The Fortran code counts each pair term of the specific heat twice, so its $C_v$ is about four times that of the engine; the comparison therefore uses peak temperatures and the ratio of the two curves, not their absolute values.",
-   "binding": "evidence:E-compare"
-  },
-  {
-   "sentence": "No uncertainty is stated for the engine itself; the uncertainty of its outputs is evaluated from the replicates, as described below.",
-   "binding": "evidence:E-inst"
-  },
-  {
-   "sentence": "These calibration analyses are exploratory, because the calibration is not an outcome of the protocol, and their results are given in the Results.",
-   "binding": "evidence:E-log"
+   "sentence": "No correction was applied to the stored results, which the analysis read directly from the result files of each point.",
+   "binding": "evidence:E-db"
   }
  ]
 }

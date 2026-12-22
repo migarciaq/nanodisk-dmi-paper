@@ -26,12 +26,12 @@
    "span": ""
   },
   {
-   "bullet": "An uncertainty budget that leaves out a component without saying why, or an expanded uncertainty without its coverage factor and level of confidence.",
+   "bullet": "When a budget is reported: an uncertainty budget that leaves out a component without saying why, or an expanded uncertainty without its coverage factor and level of confidence.",
    "verdict": "clear",
    "span": ""
   },
   {
-   "bullet": "A model parameter without its value, unit and source, or a simulation without its convergence study.",
+   "bullet": "A model parameter without its value, unit and source, or a simulation whose text hides that no convergence study was run (a stated absence, with its reason, does not fire).",
    "verdict": "clear",
    "span": ""
   },
@@ -42,11 +42,6 @@
   },
   {
    "bullet": "[block: m-reference-database] A reason given for a run setting (the number of steps, the averaging window, the number of runs) that no record gives.",
-   "verdict": "clear",
-   "span": ""
-  },
-  {
-   "bullet": "[block: m-reference-database] A reference-database run presented as part of the protocol, or one of its analyses called confirmatory.",
    "verdict": "clear",
    "span": ""
   }

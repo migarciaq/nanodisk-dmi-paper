@@ -1,80 +1,40 @@
 {
- "latex": "The primary model of the protocol classifies each maximum of $\\chi(T)$ as a texture rearrangement or a topological change, with a rule fixed before any run. For every maximum $k$ of $\\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\\Delta Q_k = \\langle Q\\rangle(T_k - 0.5~\\mathrm{K}) - \\langle Q\\rangle(T_k + 0.5~\\mathrm{K})$, the average taken over the runs of that point, and its 95\\,\\% confidence interval is obtained by bootstrap over the runs. A maximum counts as a texture rearrangement when that interval includes zero and $|\\Delta Q_k| < 0.5$; otherwise it counts as a topological change. The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure. Only runs that finish the whole cooling schedule are used, and a grid point enters the $\\Delta Q_k$ analysis when its $\\chi(T)$ has at least one maximum between 0.1 and 20~K. A run that does not finish is repeated with a new seed.\n\nThe bootstrap of Efron~\\cite{efron1979} estimates the sampling distribution of a statistic from the observed data alone. Here each of the $B = 10{,}000$ resamples draws whole runs with replacement, with the fixed seed 20261210, so that the two temperatures of one run stay paired. The maxima are the peaks of the run-mean $\\chi(T)$, and a maximum is called resolved when a peak lies within $\\pm 0.2$~K of it in at least 95\\,\\% of the resamples. For each maximum the two-sided bootstrap P value of $\\Delta Q_k = 0$ is computed, and the P values of the maxima of one grid point are adjusted together. Holm's step-down procedure~\\cite{aickin1996} orders the P values and compares the $i$-th smallest of $n$ with $\\alpha/(n - i + 1)$. A maximum is classified as a texture rearrangement when its Holm-adjusted P value is at least $\\alpha = 0.05$ and $|\\Delta Q_k| < 0.5$. The protocol states the rule through the interval and asks separately for the Holm correction; the script joins the two by applying the interval condition to the Holm-adjusted P value. At a grid point with a single maximum the adjusted and unadjusted P values are equal, and a two-sided P value of at least 0.05 then means, up to the resolution of the resamples, that the 2.5th and 97.5th percentiles of the bootstrap distribution enclose zero; at a point with several maxima the adjustment makes the classification as a texture rearrangement less strict than the unadjusted interval would. Two choices that the protocol leaves open are fixed in the analysis script: every peak is tested, with its resolved flag reported beside it, and when $T_k + 0.5$~K exceeds 20~K the window is cut at 20~K and the maximum is flagged.\n\nThe analyses ran in Python 3.12.16 with NumPy 2.5.4, with the code deposited in the record given under Code Availability. Every analysis run is recorded with checksums of its code, inputs and outputs in an analysis record included in that deposit. The analyses of the three outcomes of the protocol are confirmatory. The comparison of the engine with the Fortran reference curves and the model-verification analyses, the convergence study in the number of runs among them, are not outcomes of the protocol and are exploratory.\n",
+ "latex": "\nThe analysis plan of the protocol is descriptive and contains no hypothesis test. Its primary model has two authors classify the final state of each grid point independently, reports their agreement and Cohen's kappa, and resolves disagreements by consensus. The classification reported here departs from that plan, because it was made once, in an earlier draft, without a second independent classification. No measure of agreement is therefore available, and the deviation is reported again in the Limitations. The classes are read from the state maps of the two series and from the selected final states. The curves of $\\chi(T)$ and $M(T)$ are read from the run-mean curves of each point and shown against temperature, one row per value of $K_{\\mathrm{DM}}$ in each series. Only the runs with an in-plane field were left out, as the eligibility criteria of the protocol require. The figures and the settings table were produced by Python scripts deposited with the code, and each run of them is recorded with checksums of its script, inputs and outputs. The analyses of the three outcomes were run after the protocol was locked and are confirmatory in the analysis record, while the classification itself predates the lock.\n",
  "bindings": [
   {
-   "sentence": "The primary model of the protocol classifies each maximum of $\\chi(T)$ as a texture rearrangement or a topological change, with a rule fixed before any run.",
+   "sentence": "The analysis plan of the protocol is descriptive and contains no hypothesis test.",
    "binding": "fact:analysis-plan"
   },
   {
-   "sentence": "For every maximum $k$ of $\\chi(T)$ at a grid point, the change of the interior charge across the maximum is $\\Delta Q_k = \\langle Q\\rangle(T_k - 0.5~\\mathrm{K}) - \\langle Q\\rangle(T_k + 0.5~\\mathrm{K})$, the average taken over the runs of that point, and its 95\\,\\% confidence interval is obtained by bootstrap over the runs.",
-   "binding": "fact:analysis-plan"
+   "sentence": "Its primary model has two authors classify the final state of each grid point independently, reports their agreement and Cohen's kappa, and resolves disagreements by consensus.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "A maximum counts as a texture rearrangement when that interval includes zero and $|\\Delta Q_k| < 0.5$; otherwise it counts as a topological change.",
-   "binding": "fact:analysis-plan"
+   "sentence": "The classification reported here departs from that plan, because it was made once, in an earlier draft, without a second independent classification.",
+   "binding": "evidence:E-draft"
   },
   {
-   "sentence": "The maxima tested at one grid point are corrected together for multiplicity with the Holm procedure.",
-   "binding": "fact:analysis-plan"
+   "sentence": "No measure of agreement is therefore available, and the deviation is reported again in the Limitations.",
+   "binding": "evidence:E-draft"
   },
   {
-   "sentence": "Only runs that finish the whole cooling schedule are used, and a grid point enters the $\\Delta Q_k$ analysis when its $\\chi(T)$ has at least one maximum between 0.1 and 20~K.",
-   "binding": "fact:analysis-plan"
+   "sentence": "The classes are read from the state maps of the two series and from the selected final states.",
+   "binding": "evidence:E-draft"
   },
   {
-   "sentence": "A run that does not finish is repeated with a new seed.",
-   "binding": "fact:analysis-plan"
+   "sentence": "The curves of $\\chi(T)$ and $M(T)$ are read from the run-mean curves of each point and shown against temperature, one row per value of $K_{\\mathrm{DM}}$ in each series.",
+   "binding": "evidence:E-fig"
   },
   {
-   "sentence": "The bootstrap of Efron~\\cite{efron1979} estimates the sampling distribution of a statistic from the observed data alone.",
-   "binding": "evidence:E-efron"
+   "sentence": "Only the runs with an in-plane field were left out, as the eligibility criteria of the protocol require.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "Here each of the $B = 10{,}000$ resamples draws whole runs with replacement, with the fixed seed 20261210, so that the two temperatures of one run stay paired.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "The maxima are the peaks of the run-mean $\\chi(T)$, and a maximum is called resolved when a peak lies within $\\pm 0.2$~K of it in at least 95\\,\\% of the resamples.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "For each maximum the two-sided bootstrap P value of $\\Delta Q_k = 0$ is computed, and the P values of the maxima of one grid point are adjusted together.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "Holm's step-down procedure~\\cite{aickin1996} orders the P values and compares the $i$-th smallest of $n$ with $\\alpha/(n - i + 1)$.",
-   "binding": "evidence:E-aickin"
-  },
-  {
-   "sentence": "A maximum is classified as a texture rearrangement when its Holm-adjusted P value is at least $\\alpha = 0.05$ and $|\\Delta Q_k| < 0.5$.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "The protocol states the rule through the interval and asks separately for the Holm correction; the script joins the two by applying the interval condition to the Holm-adjusted P value.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "At a grid point with a single maximum the adjusted and unadjusted P values are equal, and a two-sided P value of at least 0.05 then means, up to the resolution of the resamples, that the 2.5th and 97.5th percentiles of the bootstrap distribution enclose zero; at a point with several maxima the adjustment makes the classification as a texture rearrangement less strict than the unadjusted interval would.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "Two choices that the protocol leaves open are fixed in the analysis script: every peak is tested, with its resolved flag reported beside it, and when $T_k + 0.5$~K exceeds 20~K the window is cut at 20~K and the maximum is flagged.",
-   "binding": "evidence:E-script"
-  },
-  {
-   "sentence": "The analyses ran in Python 3.12.16 with NumPy 2.5.4, with the code deposited in the record given under Code Availability.",
-   "binding": "evidence:E-env"
-  },
-  {
-   "sentence": "Every analysis run is recorded with checksums of its code, inputs and outputs in an analysis record included in that deposit.",
+   "sentence": "The figures and the settings table were produced by Python scripts deposited with the code, and each run of them is recorded with checksums of its script, inputs and outputs.",
    "binding": "evidence:E-log"
   },
   {
-   "sentence": "The analyses of the three outcomes of the protocol are confirmatory.",
-   "binding": "evidence:E-log"
-  },
-  {
-   "sentence": "The comparison of the engine with the Fortran reference curves and the model-verification analyses, the convergence study in the number of runs among them, are not outcomes of the protocol and are exploratory.",
+   "sentence": "The analyses of the three outcomes were run after the protocol was locked and are confirmatory in the analysis record, while the classification itself predates the lock.",
    "binding": "evidence:E-log"
   }
  ]

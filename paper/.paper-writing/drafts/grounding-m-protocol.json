@@ -2,39 +2,9 @@
  "support": [
   {
    "fact": "protocol",
-   "sentence": "The runs use the GPU engine spin-colour-kernel 1.5.1 rather than the earlier CPU Fortran code, because the CPU code needs months for the 11,200 runs while the GPU engine evaluates the same Hamiltonian within days.",
+   "sentence": "The analysis follows a written study protocol that fixes the research question, the three outcomes, the eligibility of runs, the parameter grid and the analysis plan.",
    "verdict": "supported",
-   "span": "The CPU Fortran code needs months for the 11,200 runs; the GPU engine runs the same Hamiltonian in days."
-  },
-  {
-   "fact": "protocol",
-   "sentence": "The protocol sets the schedule at each temperature to 3,380 sweeps of the whole lattice, with averages taken over the final 1,690; counted in attempted single-spin moves, this matches the Fortran schedule of 10,000 steps of 2,205 attempts with averages from step 5,001.",
-   "verdict": "supported",
-   "span": "3,380 full lattice sweeps per temperature, averaged over the last 1,690; this equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each, averaged from step 5,001"
-  },
-  {
-   "fact": "protocol",
-   "sentence": "The schedule was matched to the Fortran code so that the new curves stay comparable with the reference curves of that code.",
-   "verdict": "supported",
-   "span": "The sweep schedule is matched to the Fortran code so the new curves stay comparable with draft Figures 4 and 6."
-  },
-  {
-   "fact": "protocol",
-   "sentence": "The engine differs from the Fortran code in two respects: a two-colour checkerboard update order instead of random site selection and an independent random initial state with its own seed for every run.",
-   "verdict": "supported",
-   "span": "Two differences are declared: sites are updated in a two-colour checkerboard order instead of random site selection, and every run of a grid point starts from its own random state with its own seed."
-  },
-  {
-   "fact": "protocol",
-   "sentence": "The protocol also fixes the computation of the interior charge $Q$: one Berg-L\\\"uscher routine and one interior zone for all grid points, applied to the spin state stored when each temperature step ends.",
-   "verdict": "supported",
-   "span": "The interior charge Q of O1 is computed from the spin configuration saved at the end of each temperature step, with the same Berg-Lüscher routine and zone (r ≤ R − 3) at every grid point"
-  },
-  {
-   "fact": "protocol",
-   "sentence": "The run-averaged curves of the Fortran database predate the protocol and are not runs of it; the protocol uses them only as the reference for the new runs, compared before $Q$ is analysed.",
-   "verdict": "supported",
-   "span": "The run-averaged M(T), E(T) and χ(T) curves of the Fortran database (guidance/data-paper) are the reference against which the new runs are compared before any O1 analysis."
+   "span": "**Research question:** In a confined five-layer cylindrical nanodisk"
   }
  ]
 }

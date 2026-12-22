@@ -2,45 +2,9 @@
  "support": [
   {
    "fact": "sample",
-   "sentence": "The parameter space of the study is spanned by two series of the study protocol, each crossing the DMI constant $K_{\\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\\ref{tab:grid}).",
+   "sentence": "The protocol fixes the sample as every eligible run of the two datasets, 177 grid points in all: 114 at zero field and 63 in the field series.",
    "verdict": "supported",
-   "span": "over two parameter series: series A (field × DMI)"
-  },
-  {
-   "fact": "sample",
-   "sentence": "Series~A crosses seven values of the field $H_{\\mathrm{ex}}$ with seven values of $K_{\\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\\mathrm{An1}} = 0.05$~meV, for 49 grid points.",
-   "verdict": "supported",
-   "span": "H_ex ∈ {0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50} × K_DM ∈ {0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00} with K_An1 = 0.05 meV and K_An2 = K_AnS = 0 (49 points"
-  },
-  {
-   "fact": "sample",
-   "sentence": "Series~B crosses nine values of $K_{\\mathrm{An1}}$ with seven values of $K_{\\mathrm{DM}}$ at zero field, for 63 grid points.",
-   "verdict": "supported",
-   "span": "K_An1 ∈ {0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.45} × K_DM ∈ {0.0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00} with H_ex = 0 and K_An2 = K_AnS = 0 (63 points"
-  },
-  {
-   "fact": "sample",
-   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the study protocol (exchange $J = 1$~meV in every run).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all.",
-   "verdict": "supported",
-   "span": "100 independent runs per grid point over 112 grid points (11,200 runs)"
-  },
-  {
-   "fact": "sample",
-   "sentence": "Each run is a separate realization of the cooling: it starts from its own random spin state with its own seed, so the runs of a grid point are independent replicates and not repeated readings of one state.",
-   "verdict": "undecidable",
-   "span": ""
-  },
-  {
-   "fact": "sample",
-   "sentence": "The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series.",
-   "verdict": "supported",
-   "span": "100 runs per point over the 112-point grid reproduces the run count and grid of the existing magnetization, energy and susceptibility curves of series A and B (draft Figures 6 and 4)"
-  },
-  {
-   "fact": "sample",
-   "sentence": "With this choice $Q(T)$ is computed in the same runs as $M(T)$ and $\\chi(T)$, and the new curves can be compared with the reference curves at every grid point.",
-   "verdict": "supported",
-   "span": "so that Q(T) is computed in the same runs as M(T) and χ(T) and is directly comparable with those figures at every grid point"
+   "span": "177 grid points (114 at zero field, 63 in the field series)"
   }
  ]
 }

@@ -1,5 +1,20 @@
 [
- {"id": "E-lock", "regime": "none", "source": "study/protocol.lock.json (python skills/_core/empirical/study_cli.py protocol status --root .)", "quote": "gate G-STUDY-PROTOCOL; revision protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md sha256 1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd; approved_at 2026-12-07T22:21:14Z; amendments: 1, at 2026-12-09T16:39:17Z, from_revision ...-v01.md from_sha256 92854679d3394c2d1245da1b4a358d0d098824877fe9130dd8063b7877d31f7a, reason: Runs move to the GPU engine spin-colour-kernel 1.5.1 with a sweep schedule equal in update attempts to the Fortran code; state current"},
- {"id": "E-diff", "regime": "none", "source": "diff of protocol/...-v01.md and protocol/...-v02.md", "quote": "the two revisions differ only in the Design line (sweep schedule), the added section 'Simulation engine (amendment v02)' and the Changes entry; research question, outcomes O1-O3, eligibility, sample size, primary model, missing data and multiplicity lines are identical"},
- {"id": "E-commit", "regime": "none", "source": "implementations/Nanodiscos git log -- tools/kaggle/sck_campaign/jobs", "quote": "aec577f 2026-12-09 22:53:42 -0500 feat(kaggle): add the protocol v02 GPU campaign builder for 112 grid points over two accounts"}
+ {
+  "id": "E-lock",
+  "regime": "none",
+  "source": "study/protocol.lock.json",
+  "quote": "gate G-STUDY-PROTOCOL; approved_by Maria; amendments: \"Runs move to the GPU engine spin-colour-kernel 1.5.1 ...\" (v01 to v02); \"Scope narrowed to the Fortran reference runs for Scientific Reports\" (v02 to v03)"
+ },
+ {
+  "id": "E-v03",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+  "quote": "Design: retrospective analysis of Metropolis sequential-cooling runs of the CPU Fortran code Nanodisk14DM.f95 ... cooling from 20 K to 0.1 K in steps of 0.1 K, each run from its own random initial spin state, sites chosen at random for each trial; series B (zero field): K_An1 from 0 to 0.45 crossed with K_DM from 0 to 1.00; series A (field): K_An1 = 0.05, H_ex from 0.05 to 0.50 crossed with K_DM from 0.05 to 1.00. Sample size: 177 grid points (114 at zero field, 63 in the field series) with 100 runs each, 200 at K_DM = 0 ... (19,400 runs over all settings). Sample size justification: fixed population ... no run was generated for this revision. Primary outcome: O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical) ... s_z of the first layer. Secondary outcome: O2 -- number and temperatures of the local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3). Secondary outcome: O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation. Primary model: two authors classify ... independently ... agreement ... Cohen's kappa, disagreements are resolved by consensus. Multiplicity: not applicable (descriptive analysis, no hypothesis test). It is retrospective: the runs were completed before this revision was written. Eligibility: runs with an in-plane field (gamma = 0) are excluded; where a grid point holds runs of two settings, the longer setting is used for O1."
+ },
+ {
+  "id": "E-draft",
+  "regime": "none",
+  "source": ".papersmith/revisions/draft/v01/original.docx",
+  "quote": "Jex was set to 1 meV per spin pair, to establish a reference transition. ... El estado a) corresponde a un estado predominantemente ferromagnético ... El estado b) corresponde a un estado de skyrmion ... la Figura 3 presenta el mapa de estados en función de ambos parámetros"
+ }
 ]

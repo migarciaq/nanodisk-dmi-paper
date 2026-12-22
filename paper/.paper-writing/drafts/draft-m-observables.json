@@ -1,49 +1,53 @@
 {
- "latex": "The protocol names three outcomes: a primary observable and two secondary ones. The primary observable is the interior topological charge $Q$ of Berg and L\\\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs. It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\\chi(T)$. For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products. The sum divided by $4\\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.\n\nThe first secondary observable is the number of maxima of $\\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin. We computed $\\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\\langle M^2\\rangle - \\langle |M|\\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports. Only the positions of its maxima enter this observable, so $\\chi$ is given in arbitrary units.\n\nThe second secondary observable is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\\mathrm{K})$, normalized to saturation and therefore dimensionless. For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point give its $M_0$. No observable was added after the protocol was fixed.\n",
+ "latex": "\nThe primary observable, O1, is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior. The secondary observable O2 is the number of local maxima of the run-mean susceptibility $\\chi(T)$ over the cooling and the temperature of each maximum, in kelvin. Before the maxima are read, $\\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units. The secondary observable O3 is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.\n",
  "bindings": [
   {
-   "sentence": "The protocol names three outcomes: a primary observable and two secondary ones.",
+   "sentence": "The primary observable, O1, is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical.",
    "binding": "fact:outcomes"
   },
   {
-   "sentence": "The primary observable is the interior topological charge $Q$ of Berg and L\\\"uscher, taken over the sites within $R-3$ of the disk axis, averaged over the five layers and then over the runs.",
-   "binding": "fact:outcomes"
+   "sentence": "The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk.",
+   "binding": "evidence:E-classes"
   },
   {
-   "sentence": "It is followed through every temperature step of the cooling from 20~K to 0.1~K and is read across each maximum of $\\chi(T)$.",
-   "binding": "fact:outcomes"
+   "sentence": "The chiral twist of the outermost ring of sites appears in every class and does not decide it.",
+   "binding": "evidence:E-classes"
   },
   {
-   "sentence": "For each layer we split every square plaquette whose four corners lie at a distance of at most 17 lattice units from the axis into two triangles, and summed the solid angle of each triangle, computed as $2\\arctan$ of the ratio of the triple product of its three spins to one plus the sum of their pairwise scalar products.",
-   "binding": "evidence:E-q"
+   "sentence": "A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall.",
+   "binding": "evidence:E-classes"
   },
   {
-   "sentence": "The sum divided by $4\\pi$ gives the charge of the layer, a dimensionless number, which we stored for every run, every temperature and every layer from the spin state at the end of each temperature step.",
-   "binding": "evidence:E-q"
+   "sentence": "A multi-core state has two or more such cores, each enclosed by its own wall.",
+   "binding": "evidence:E-classes"
   },
   {
-   "sentence": "The first secondary observable is the number of maxima of $\\chi(T)$ over the whole cooling curve and the temperature of each maximum, in kelvin.",
-   "binding": "fact:outcomes"
+   "sentence": "A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction.",
+   "binding": "evidence:E-classes"
   },
   {
-   "sentence": "We computed $\\chi$ for each run and temperature from the fluctuation of the magnetization modulus over the measurement sweeps, $(\\langle M^2\\rangle - \\langle |M|\\rangle^2)/T$, scaled by one constant factor so that its run mean equals the susceptibility the engine reports.",
-   "binding": "evidence:E-chi"
+   "sentence": "When one state combines two patterns, it is assigned to whichever pattern fills most of the interior.",
+   "binding": "evidence:E-classes"
   },
   {
-   "sentence": "Only the positions of its maxima enter this observable, so $\\chi$ is given in arbitrary units.",
-   "binding": "evidence:E-chi"
+   "sentence": "The secondary observable O2 is the number of local maxima of the run-mean susceptibility $\\chi(T)$ over the cooling and the temperature of each maximum, in kelvin.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "The second secondary observable is the magnetization at the end of the cooling, $M_0 = |M|(T = 0.1~\\mathrm{K})$, normalized to saturation and therefore dimensionless.",
-   "binding": "fact:outcomes"
+   "sentence": "Before the maxima are read, $\\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3.",
+   "binding": "evidence:E-fig"
   },
   {
-   "sentence": "For each run it is the modulus of the magnetization per spin averaged over the measurement sweeps at 0.1~K, and the 100 run values of each grid point give its $M_0$.",
-   "binding": "evidence:E-m0"
+   "sentence": "The Fortran code computed $\\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "No observable was added after the protocol was fixed.",
-   "binding": "evidence:E-diff"
+   "sentence": "The secondary observable O3 is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless.",
+   "binding": "evidence:E-v03"
+  },
+  {
+   "sentence": "The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.",
+   "binding": "evidence:E-db"
   }
  ]
 }

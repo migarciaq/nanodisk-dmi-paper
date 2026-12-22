@@ -1,26 +1,14 @@
 [
  {
-  "id": "E-inst",
+  "id": "E-v03",
   "regime": "none",
-  "source": "python skills/_core/measurement/measure_cli.py instrument status --root .",
-  "quote": "instruments state recorded on 2026-12-11; sck151-T: model spin-colour-kernel 1.5.1 (temperature axis), serial 2b841b5, resolution 0.1 K, stated_uncertainty null, calibration_certificate analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM), calibrated 2026-12-10, due 2027-12-10, calibration current, by Maria at 2026-12-10T15:47:23Z; sck151: model spin-colour-kernel 1.5.1, serial 2b841b5, resolution 1.2e-07 (unit 1), stated_uncertainty null, same certificate, calibrated 2026-12-10, due 2027-12-10, calibration current; past_due []; stated_uncertainty null for both records"
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+  "quote": "Design: retrospective analysis of Metropolis sequential-cooling runs of the CPU Fortran code Nanodisk14DM.f95 ... cooling from 20 K to 0.1 K in steps of 0.1 K, each run from its own random initial spin state, sites chosen at random for each trial; series B (zero field): K_An1 from 0 to 0.45 crossed with K_DM from 0 to 1.00; series A (field): K_An1 = 0.05, H_ex from 0.05 to 0.50 crossed with K_DM from 0.05 to 1.00. Sample size: 177 grid points (114 at zero field, 63 in the field series) with 100 runs each, 200 at K_DM = 0 ... (19,400 runs over all settings). Sample size justification: fixed population ... no run was generated for this revision. Primary outcome: O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical) ... s_z of the first layer. Secondary outcome: O2 -- number and temperatures of the local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3). Secondary outcome: O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation. Primary model: two authors classify ... independently ... agreement ... Cohen's kappa, disagreements are resolved by consensus. Multiplicity: not applicable (descriptive analysis, no hypothesis test). It is retrospective: the runs were completed before this revision was written. Eligibility: runs with an in-plane field (gamma = 0) are excluded; where a grid point holds runs of two settings, the longer setting is used for O1."
  },
  {
-  "id": "E-compare",
+  "id": "E-db",
   "regime": "none",
-  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/compare_fortran.py and its output analysis/g-calibration/compare_fortran.txt (log entries A0001-A0002); the engine has no other calibration record",
-  "quote": "Compare the protocol v02 sck campaign against the Fortran reference curves. Matches each sck point to the Fortran curve with the same (H_ex, K_DM, K_An1) and reports the |M|(T) difference, the Cv and chi peak temperatures (T > 1 K), the energy relation and the Cv ratio (Fortran counts pair terms twice, so Cv_fortran is about 4 x Cv_sck). Output: matched 108 no Fortran reference: 4 ['B_H0.00_D0.80_K0.45', 'B_H0.00_D0.00_K0.45', 'B_H0.00_D0.33_K0.00', 'B_H0.00_D1.00_K0.45']; Cv ratio median/IQR [3.792 3.977 3.999]. Log times: A0001 G-CALIBRATION 2026-12-10T15:35:47Z; first outcome analysis A0005 (O3) 2026-12-10T15:47:56Z."
- },
- {
-  "id": "E-errors",
-  "regime": "none",
-  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/fortran_errors.py (log entries A0003-A0004)",
-  "quote": "sck: standard error over the 100 replicas; Cv peak by bootstrap over replicas. Fortran stores run means only, so its noise is the residual scale of its own curve (noise_scale) and its Cv peak comes from a parametric bootstrap (smooth fit + resampled residuals). Treats temperatures as independent, which the continuous cooling ramp is not."
- },
- {
-  "id": "E-log",
-  "regime": "none",
-  "source": "python skills/_core/empirical/analysis_cli.py status --root .",
-  "quote": "G-CALIBRATION: confirmatory 0, exploratory 2; warning OUTCOME_NOT_IN_PROTOCOL; log entries A0001-A0004 precede the first outcome entry A0005"
+  "source": "guidance/data-paper/cpu-cooling-database/cpu-cooling-database.md",
+  "quote": "Synthetic dataset produced by the operator's CPU Monte Carlo code (Fortran, Nanodisk14DM.f95, shipped in every point folder). Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units, N = 5 layers, open boundaries. exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV; DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij; cubic magnetocrystalline anisotropy on bulk sites only; Zeeman term; no dipolar interaction. Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K; each trial draws a new spin direction uniformly on the sphere. 100 runs per parameter point from independent random initial states. The code sets no explicit seed. Specific heat and susceptibility are computed per run from the fluctuations of E and abs(M) over the measurement sweeps and then averaged over runs. Per parameter point: run-averaged curves versus temperature of energy, magnetization, specific heat and susceptibility and of each energy term, one final spin configuration (EstFinal.dat) and sampled spin snapshots. No observable is stored per run, so uncertainties over runs cannot be computed from the database. the study reads ResultadosVsT.dat directly. Excluded: sweeps that apply the field in the layer plane (gamma = 0), which the study does not model. Low-temperature states are those selected by the cooling protocol, not equilibrium ground states."
  }
 ]

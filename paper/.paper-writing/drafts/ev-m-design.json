@@ -1,32 +1,20 @@
 [
  {
-  "id": "E-protocol",
+  "id": "E-v03",
   "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (Design line and section 'Simulation engine (amendment v02)'; lock: python skills/_core/empirical/study_cli.py protocol status --root ., amendment 2026-12-09T16:39:17Z)",
-  "quote": "Design: sequential-cooling Metropolis Monte Carlo of the Hamiltonian of proposal r14 (3,380 full lattice sweeps per temperature, averaged over the last 1,690; this equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each, averaged from step 5,001, of the Fortran code that produced the reference curves), γ = 90°, independent random initial states per run, over two parameter series ... Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units (written R = 20), N = 5 layers, open boundaries, no periodic boundary in z ... J = 1 meV ... K_An2 = K_AnS = 0 ... Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K (200 temperatures) ... The kernel evaluates the same Hamiltonian ... and the field along +z (gamma = 90 degrees) ... Trials draw a new spin direction uniformly on the sphere, as in the Fortran code. Two differences are declared: sites are updated in a two-colour checkerboard order instead of random site selection, and every run of a grid point starts from its own random state with its own seed."
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+  "quote": "Design: retrospective analysis of Metropolis sequential-cooling runs of the CPU Fortran code Nanodisk14DM.f95 ... cooling from 20 K to 0.1 K in steps of 0.1 K, each run from its own random initial spin state, sites chosen at random for each trial; series B (zero field): K_An1 from 0 to 0.45 crossed with K_DM from 0 to 1.00; series A (field): K_An1 = 0.05, H_ex from 0.05 to 0.50 crossed with K_DM from 0.05 to 1.00. Sample size: 177 grid points (114 at zero field, 63 in the field series) with 100 runs each, 200 at K_DM = 0 ... (19,400 runs over all settings). Sample size justification: fixed population ... no run was generated for this revision. Primary outcome: O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical) ... s_z of the first layer. Secondary outcome: O2 -- number and temperatures of the local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3). Secondary outcome: O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation. Primary model: two authors classify ... independently ... agreement ... Cohen's kappa, disagreements are resolved by consensus. Multiplicity: not applicable (descriptive analysis, no hypothesis test). It is retrospective: the runs were completed before this revision was written. Eligibility: runs with an in-plane field (gamma = 0) are excluded; where a grid point holds runs of two settings, the longer setting is used for O1."
  },
  {
-  "id": "E-run",
+  "id": "E-db",
   "regime": "none",
-  "source": "implementations/Nanodiscos/Chiral-Crossovers/Data/raw/sck_v02_kaggle/part-*/<point>/run.json",
-  "quote": "model heisenberg; crystal sc; box [41, 41, 5]; periodic [false, false, false]; shape rho <= 20.3; J {1: 1.0}; Ks 0.0; T_max 20.0, T_min 0.1, T_step 0.1; thermalization 1690; measurement 1690; replicas 100; units meV"
+  "source": "guidance/data-paper/cpu-cooling-database/cpu-cooling-database.md",
+  "quote": "Synthetic dataset produced by the operator's CPU Monte Carlo code (Fortran, Nanodisk14DM.f95, shipped in every point folder). Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units, N = 5 layers, open boundaries. exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV; DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij; cubic magnetocrystalline anisotropy on bulk sites only; Zeeman term; no dipolar interaction. Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K; each trial draws a new spin direction uniformly on the sphere. 100 runs per parameter point from independent random initial states. The code sets no explicit seed. Specific heat and susceptibility are computed per run from the fluctuations of E and abs(M) over the measurement sweeps and then averaged over runs. Per parameter point: run-averaged curves versus temperature of energy, magnetization, specific heat and susceptibility and of each energy term, one final spin configuration (EstFinal.dat) and sampled spin snapshots. No observable is stored per run, so uncertainties over runs cannot be computed from the database. the study reads ResultadosVsT.dat directly. Excluded: sweeps that apply the field in the layer plane (gamma = 0), which the study does not model. Low-temperature states are those selected by the cooling protocol, not equilibrium ground states."
  },
  {
-  "id": "E-metropolis",
-  "regime": "resolution",
-  "source": "guidance/methods/metropolis-1953/metropolis-1953.md (cite key metropolis1953, DOI 10.1063/1.1699114)",
-  "quote": "If∆E<0, i.e., if the move would bring the system to a state of lower energy, we allow the move and put the particle in its new position. If ∆E>0, we allow the move with probability exp(-∆E/kT)"
- },
- {
-  "id": "E-exec",
+  "id": "E-kaggle",
   "regime": "none",
-  "source": "point_summary.json of every point (package, commit, gpus); implementations/Nanodiscos/tools/kaggle/sck_campaign/jobs/*/kernel-metadata.json; git -C implementations/Nanodiscos log -- tools/kaggle/sck_campaign/jobs; part-*/log.txt (last time stamp) and file times of the retrieved outputs",
-  "quote": "point_summary: package 1.5.1, commit 2b841b5, gpus ['Tesla T4', 'Tesla T4']; kernel-metadata: enable_gpu true, machine_shape NvidiaTeslaT4; jobs sck-nanodisk-v02-part-1..6; commits: aec577f 2026-12-09 22:53:42 -0500 feat(kaggle): add the protocol v02 GPU campaign builder for 112 grid points over two accounts; 6b7ec65 2026-12-09 23:33:50 -0500 chore(kaggle): run campaign parts 3 and 6 on a third account so all six run at once; part durations 8.75, 8.62, 8.60, 8.65, 8.03, 8.02 h; outputs retrieved 2026-12-10 08:15:46 -0500; sum of the six part durations 50.67 h (8.745 + 8.618 + 8.601 + 8.651 + 8.033 + 8.019)"
- },
- {
-  "id": "E-agents",
-  "regime": "none",
-  "source": ".papersmith/ai-history/claude-code-*.jsonl (archived Claude Code session transcripts, the operator's harness record) and git -C implementations/Nanodiscos log -- tools/kaggle/sck_campaign; operator statement in conversation, 2026-12-11: Claude Opus in Claude Code, Gemini in Antigravity, agents wrote and ran the simulation and analysis code",
-  "quote": "session transcripts contain the tool calls that wrote and ran tools/kaggle/sck_campaign/{build_campaign, analyse_o1_o2, tk_budget, compare_fortran, fortran_errors, convergence_runs, convergence_o1_direction, model_verification_tables, figures_v02, borderline_table, export_m0, export_reference_csv, m0_branches}.py; analysis log entries record script, inputs and outputs with sha256; G-CALIBRATION entries A0001-A0004 precede the first outcome entry A0005; convergence_runs.py: assert np.allclose(... full_dq); convergence_o1_direction.py self-check against convergence_runs.csv agreement totals"
+  "source": "Kaggle dataset pages jdarioagudelog/nanodiskrandomstatestemp and migarciaq/nanodiscoshexvskdm, read 2026-12-22",
+  "quote": "nanodiskrandomstatestemp: version 8 of 2025-09-16, initial release 2025-03-17, CC BY-SA 4.0; nanodiscoshexvskdm: version 2 of 2026-12-17, initial release 2026-08-28, MIT"
  }
 ]

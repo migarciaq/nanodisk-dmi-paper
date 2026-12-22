@@ -141,3 +141,12 @@
 {"timestamp": "2026-12-17T21:07:27.421691+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T21:41:55.083614+00:00", "block_id": "results.r-reference-states", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-17T22:04:40.654673+00:00", "block_id": "results.r-reference-states", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:09:22.858251+00:00", "block_id": "methods.m-design", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:09:23.392591+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:09:23.940435+00:00", "block_id": "methods.m-reference-database", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:09:26.087005+00:00", "block_id": "methods.m-calibration", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:09:26.677163+00:00", "block_id": "methods.m-uncertainty", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-22T23:09:53.225618+00:00", "block_id": "methods.m-replicates-grid", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-22T23:09:55.209233+00:00", "block_id": "methods.m-protocol", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-22T23:09:56.468724+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-22T23:10:20.051538+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}

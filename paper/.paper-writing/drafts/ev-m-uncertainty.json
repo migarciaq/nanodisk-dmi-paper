@@ -1,38 +1,14 @@
 [
  {
-  "id": "E-gum",
-  "regime": "resolution",
-  "source": "guidance/methods/jcgm-100-2008/jcgm-100-2008.md (cite key jcgm2008, DOI 10.59161/jcgm100-2008e), clause 6.2.1",
-  "quote": "The expanded uncertainty U is obtained by multiplying the combined standard uncertainty uc(y) by a coverage factor k"
+  "id": "E-v03",
+  "regime": "none",
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+  "quote": "Design: retrospective analysis of Metropolis sequential-cooling runs of the CPU Fortran code Nanodisk14DM.f95 ... cooling from 20 K to 0.1 K in steps of 0.1 K, each run from its own random initial spin state, sites chosen at random for each trial; series B (zero field): K_An1 from 0 to 0.45 crossed with K_DM from 0 to 1.00; series A (field): K_An1 = 0.05, H_ex from 0.05 to 0.50 crossed with K_DM from 0.05 to 1.00. Sample size: 177 grid points (114 at zero field, 63 in the field series) with 100 runs each, 200 at K_DM = 0 ... (19,400 runs over all settings). Sample size justification: fixed population ... no run was generated for this revision. Primary outcome: O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical) ... s_z of the first layer. Secondary outcome: O2 -- number and temperatures of the local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3). Secondary outcome: O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation. Primary model: two authors classify ... independently ... agreement ... Cohen's kappa, disagreements are resolved by consensus. Multiplicity: not applicable (descriptive analysis, no hypothesis test). It is retrospective: the runs were completed before this revision was written. Eligibility: runs with an in-plane field (gamma = 0) are excluded; where a grid point holds runs of two settings, the longer setting is used for O1."
  },
  {
-  "id": "E-budgets",
+  "id": "E-db",
   "regime": "none",
-  "source": "study/uncertainty/M0.json (O3) and analysis/o2-tk/tk_budget.csv (O2, log entries A0015-A0016); no budget file exists for O1",
-  "quote": "M0.json: quantity M0, 112 budgets, method JCGM 100:2008 (GUM); tk_budget.py: GUM budget (JCGM 100:2008) of the temperature T_k of every chi maximum of the O2 table"
- },
- {
-  "id": "E-protocol",
-  "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
-  "quote": "Primary model: for each χ(T) maximum k at each grid point, ΔQ_k = ⟨Q⟩(T_k − 0.5 K) − ⟨Q⟩(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs; a maximum is classified as a texture rearrangement when the interval contains 0 and |ΔQ_k| < 0.5 ... every run of a grid point starts from its own random state with its own seed"
- },
- {
-  "id": "E-m0",
-  "regime": "none",
-  "source": "study/uncertainty/M0.json (python skills/_core/measurement/measure_cli.py uncertainty status --root .); inputs study/data/sck_v02/M0/<point>.csv registered in study/measurements.json",
-  "quote": "112 budgets; model 'Y = mean of the readings (direct measurement)'; inputs: files study/data/sck_v02/M0/<point>.csv, rows 100; type_a n 100, dof 99; components: repeatability type A source replicates u = sd/sqrt(n), sensitivity 1.0; resolution type B source 'sck151 resolution 1.2e-07 / (2 sqrt(3))' u 3.4641016151377544e-08, dof null, sensitivity 1.0; combined_standard_uncertainty; effective_dof min 99.00000000204089 max 99.01692790277424; coverage method student-t, k 1.9842169515864612, level 0.95; instrument records (study/instruments.json): sck151 resolution 1.2e-07, sck151-T resolution 0.1 K, both calibration_certificate analysis/log.jsonl A0002+A0004, due 2027-12-10"
- },
- {
-  "id": "E-inst",
-  "regime": "none",
-  "source": "python skills/_core/measurement/measure_cli.py instrument status --root .",
-  "quote": "sck151: model spin-colour-kernel 1.5.1, resolution 1.2e-07 (unit 1), stated_uncertainty null"
- },
- {
-  "id": "E-tk",
-  "regime": "none",
-  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/tk_budget.py and analysis/o2-tk/tk_budget.csv (log entries A0015-A0016)",
-  "quote": "Measurement model: T_k = T_peak + delta_res, with type A u_A = bootstrap standard deviation of the peak temperature over B resamples of whole runs (the same bootstrap_peaks call and seed as O2), nu_A = n_runs - 1; type B u_B = resolution of the temperature axis (instrument sck151-T) / (2 sqrt 3), nu_B = infinity. u_c = sqrt(u_A^2 + u_B^2), nu_eff by Welch-Satterthwaite, k = t_{0.975}(nu_eff), U = k u_c. u_A counts only the resamples that put a peak within +-0.2 K of the centre (bootstrap_peaks), so for an unresolved maximum (fraction < 0.95) it is conditional on detection and underestimates the scatter; the row says so in u_A_conditional. CSV: 136 rows; resolved False 128, True 8; u_A_conditional True 128; u_B 0.0289; k min 1.964 max 1.983; level 0.95; B = 10,000 (analyse_o1_o2.py); instrument records (study/instruments.json): sck151 resolution 1.2e-07, sck151-T resolution 0.1 K, both calibration_certificate analysis/log.jsonl A0002+A0004, due 2027-12-10"
+  "source": "guidance/data-paper/cpu-cooling-database/cpu-cooling-database.md",
+  "quote": "Synthetic dataset produced by the operator's CPU Monte Carlo code (Fortran, Nanodisk14DM.f95, shipped in every point folder). Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units, N = 5 layers, open boundaries. exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV; DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij; cubic magnetocrystalline anisotropy on bulk sites only; Zeeman term; no dipolar interaction. Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K; each trial draws a new spin direction uniformly on the sphere. 100 runs per parameter point from independent random initial states. The code sets no explicit seed. Specific heat and susceptibility are computed per run from the fluctuations of E and abs(M) over the measurement sweeps and then averaged over runs. Per parameter point: run-averaged curves versus temperature of energy, magnetization, specific heat and susceptibility and of each energy term, one final spin configuration (EstFinal.dat) and sampled spin snapshots. No observable is stored per run, so uncertainties over runs cannot be computed from the database. the study reads ResultadosVsT.dat directly. Excluded: sweeps that apply the field in the layer plane (gamma = 0), which the study does not model. Low-temperature states are those selected by the cooling protocol, not equilibrium ground states."
  }
 ]

@@ -1,32 +1,26 @@
 [
  {
-  "id": "E-efron",
-  "regime": "resolution",
-  "source": "guidance/methods/efron-1979/efron-1979.md (cite key efron1979, DOI 10.1214/aos/1176344552)",
-  "quote": "estimate the sampling distribution of some prespecified random variable R(X, F), on the basis of the observed data x"
- },
- {
-  "id": "E-aickin",
-  "regime": "resolution",
-  "source": "guidance/methods/aickin-1996/aickin-1996.md (cite key aickin1996, DOI 10.2105/AJPH.86.5.726)",
-  "quote": "First, the Pi values are placed in increasing order. ... each P, is compared with ... a/(n - i + 1) for rejection. Third, starting with the smallest P value, one continues applying these comparisons (from i = 1 and proceeding in order) until the first nonrejection."
- },
- {
-  "id": "E-script",
+  "id": "E-v03",
   "regime": "none",
-  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/analyse_o1_o2.py (run as analysis log entries A0007-A0010)",
-  "quote": "B, SEED, ALPHA, WINDOW, DQ_MAX = 10_000, 20261210, 0.05, 0.5, 0.5; idx = rng.integers(0, Q.shape[0], (B, Q.shape[0])); d = Q[:, i_lo] - Q[:, i_hi]; boots = d[idx].mean(axis=1); p_two = min(1.0, 2 * min(np.mean(boots <= 0), np.mean(boots >= 0))); holm([x['p'] for x in rows]); class = 'texture rearrangement' if a >= ALPHA and abs(row['dQ']) < DQ_MAX else 'topological change'. Docstring: the maxima are the tier-2 peaks of the run mean (bootstrap_peaks, B = 10,000 resamples of whole runs): a peak is resolved when a peak lies within +-0.2 K of it in at least 95 percent of the resamples. Choices the protocol leaves open, stated here: every tier-2 peak is tested (the resolved flag is reported beside it); when T_k + 0.5 K exceeds 20 K the window is cut at 20 K and the row is flagged."
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+  "quote": "Design: retrospective analysis of Metropolis sequential-cooling runs of the CPU Fortran code Nanodisk14DM.f95 ... cooling from 20 K to 0.1 K in steps of 0.1 K, each run from its own random initial spin state, sites chosen at random for each trial; series B (zero field): K_An1 from 0 to 0.45 crossed with K_DM from 0 to 1.00; series A (field): K_An1 = 0.05, H_ex from 0.05 to 0.50 crossed with K_DM from 0.05 to 1.00. Sample size: 177 grid points (114 at zero field, 63 in the field series) with 100 runs each, 200 at K_DM = 0 ... (19,400 runs over all settings). Sample size justification: fixed population ... no run was generated for this revision. Primary outcome: O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical) ... s_z of the first layer. Secondary outcome: O2 -- number and temperatures of the local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3). Secondary outcome: O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation. Primary model: two authors classify ... independently ... agreement ... Cohen's kappa, disagreements are resolved by consensus. Multiplicity: not applicable (descriptive analysis, no hypothesis test). It is retrospective: the runs were completed before this revision was written. Eligibility: runs with an in-plane field (gamma = 0) are excluded; where a grid point holds runs of two settings, the longer setting is used for O1."
  },
  {
-  "id": "E-env",
+  "id": "E-draft",
   "regime": "none",
-  "source": ".micromamba/envs/papersmith/bin/python -c 'import numpy,sys; print(sys.version, numpy.__version__)' (the interpreter named in the log entries); git -C implementations/Nanodiscos log -1 b1c6e3d",
-  "quote": "3.12.16 2.5.4; b1c6e3d 2026-12-11 06:54:10 -0500 feat(campaign): add run-number convergence, O1 direction and model-verification tables scripts"
+  "source": ".papersmith/revisions/draft/v01/original.docx",
+  "quote": "Jex was set to 1 meV per spin pair, to establish a reference transition. ... El estado a) corresponde a un estado predominantemente ferromagnético ... El estado b) corresponde a un estado de skyrmion ... la Figura 3 presenta el mapa de estados en función de ambos parámetros"
+ },
+ {
+  "id": "E-fig",
+  "regime": "none",
+  "source": "implementations/Nanodiscos/Chiral-Crossovers/Notebooks/paper_reference_figures.py",
+  "quote": "Final states (EstFinal.dat, first layer) of the two state maps, from both Kaggle datasets ... where two runs share a point the longer one (Mcsmax) is kept; the M(T) and chi(T) curves are smoothed as in the notebook (Savitzky-Golay, window 11, order 3)"
  },
  {
   "id": "E-log",
   "regime": "none",
-  "source": "python skills/_core/empirical/analysis_cli.py status --root .",
-  "quote": "log analysis/log.jsonl, entries 38; outcomes: G-CALIBRATION confirmatory 0 exploratory 2; O3 confirmatory 6; O2 confirmatory 4; O1 confirmatory 4; model-verification exploratory 3; labels: confirmatory 14, exploratory 5; each entry records command, script, inputs and outputs with sha256; warnings: OUTCOME_NOT_IN_PROTOCOL G-CALIBRATION was analysed (2 exploratory entries) but is not an outcome of the locked protocol; OUTCOME_NOT_IN_PROTOCOL model-verification was analysed (3 exploratory entries) but is not an outcome of the locked protocol"
+  "source": "analysis/log.jsonl",
+  "quote": "paper_reference_figures.py and paper_reference_table.py run with implementations/Nanodiscos/.venv/bin/python; each entry records the sha256 of its script, inputs and outputs; outcomes O1, O2, O3 of the locked protocol"
  }
 ]

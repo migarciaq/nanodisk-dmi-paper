@@ -1,53 +1,45 @@
 {
- "latex": "The model is a lattice of classical Heisenberg spins $\\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers, which leaves 6,525 sites. There is no periodic boundary in any direction, so the lateral edge and the top and bottom layers are free surfaces. The Hamiltonian is\n\\begin{equation}\n\\begin{split}\n\\mathcal{H} = {}& -J\\sum_{\\langle ij\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j\n- K_{\\mathrm{DM}}\\sum_{\\langle ij\\rangle_\\parallel}\\mathbf{r}_{ij}\\cdot(\\mathbf{S}_i\\times\\mathbf{S}_j) \\\\\n& + K_{\\mathrm{An1}}\\sum_{i\\in\\mathrm{bulk}}\\left(S_{i,x}^2S_{i,y}^2 + S_{i,y}^2S_{i,z}^2 + S_{i,z}^2S_{i,x}^2\\right)\n- H_{\\mathrm{ex}}\\sum_i S_{i,z},\n\\end{split}\n\\label{eq:hamiltonian}\n\\end{equation}\nwhere the exchange sum runs over the six nearest neighbours within and between layers, and the DMI sum over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$. The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and favours the cube axes. The field points along $+z$, normal to the layers ($\\gamma = 90^\\circ$). The exchange coupling is $J = 1$~meV, and $K_{\\mathrm{DM}}$, $K_{\\mathrm{An1}}$ and $H_{\\mathrm{ex}}$ are given in meV at the grid values of Table~\\ref{tab:grid}; all of them are model settings fixed by the protocol to reproduce the Hamiltonian of the earlier Fortran database, not values measured on or fitted to a material. Temperatures are in kelvin, with the Boltzmann constant set to $k_{\\mathrm{B}} = 0.086173404$~meV\\,K$^{-1}$ in the run configuration of the engine.\n\nThe model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, the same release at every grid point. The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K. The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results. That study is exploratory, since the protocol does not plan it. No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.\n",
+ "latex": "\nThe model is a lattice of classical Heisenberg spins $\\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers. The disk holds 6,525 sites, and no boundary is periodic, so the lateral edge and the top and bottom layers are free surfaces. The Hamiltonian is\n\\begin{equation}\n\\begin{split}\n\\mathcal{H} = {}& -J\\sum_{\\langle ij\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j\n- K_{\\mathrm{DM}}\\sum_{\\langle ij\\rangle_\\parallel}\\mathbf{r}_{ij}\\cdot(\\mathbf{S}_i\\times\\mathbf{S}_j) \\\\\n& + K_{\\mathrm{An1}}\\sum_{i\\in\\mathrm{bulk}}\\left(S_{i,x}^2S_{i,y}^2 + S_{i,y}^2S_{i,z}^2 + S_{i,z}^2S_{i,x}^2\\right)\n- H_{\\mathrm{ex}}\\sum_i S_{i,z},\n\\end{split}\n\\label{eq:hamiltonian}\n\\end{equation}\nwhere the exchange sum runs over the six nearest neighbours within and between layers. The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge, and the model has no dipolar term. The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model. The settings $K_{\\mathrm{DM}}$, $K_{\\mathrm{An1}}$ and $H_{\\mathrm{ex}}$ take, in meV, the values of Table~\\ref{tab:settings}, as model settings of the operator and not values measured on or fitted to a material. The model was solved with the group's Fortran code, a copy of which is stored in every point folder of the datasets, and the code sets no explicit random seed. The lattice fixes the discretization, and the temperature step of the cooling was 0.1~K. No convergence study in the number of steps per temperature, the temperature step or the number of runs was run, because the datasets store run means only and no run was added for this protocol.\n",
  "bindings": [
   {
-   "sentence": "The model is a lattice of classical Heisenberg spins $\\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers, which leaves 6,525 sites.",
-   "binding": "evidence:E-protocol"
+   "sentence": "The model is a lattice of classical Heisenberg spins $\\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "There is no periodic boundary in any direction, so the lateral edge and the top and bottom layers are free surfaces.",
-   "binding": "evidence:E-run"
+   "sentence": "The disk holds 6,525 sites, and no boundary is periodic, so the lateral edge and the top and bottom layers are free surfaces.",
+   "binding": "evidence:E-sites"
   },
   {
-   "sentence": "The Hamiltonian is\n\\begin{equation}\n\\begin{split}\n\\mathcal{H} = {}& -J\\sum_{\\langle ij\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j\n- K_{\\mathrm{DM}}\\sum_{\\langle ij\\rangle_\\parallel}\\mathbf{r}_{ij}\\cdot(\\mathbf{S}_i\\times\\mathbf{S}_j) \\\\\n& + K_{\\mathrm{An1}}\\sum_{i\\in\\mathrm{bulk}}\\left(S_{i,x}^2S_{i,y}^2 + S_{i,y}^2S_{i,z}^2 + S_{i,z}^2S_{i,x}^2\\right)\n- H_{\\mathrm{ex}}\\sum_i S_{i,z},\n\\end{split}\n\\label{eq:hamiltonian}\n\\end{equation}\nwhere the exchange sum runs over the six nearest neighbours within and between layers, and the DMI sum over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$.",
-   "binding": "evidence:E-protocol"
+   "sentence": "The Hamiltonian is\n\\begin{equation}\n\\begin{split}\n\\mathcal{H} = {}& -J\\sum_{\\langle ij\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j\n- K_{\\mathrm{DM}}\\sum_{\\langle ij\\rangle_\\parallel}\\mathbf{r}_{ij}\\cdot(\\mathbf{S}_i\\times\\mathbf{S}_j) \\\\\n& + K_{\\mathrm{An1}}\\sum_{i\\in\\mathrm{bulk}}\\left(S_{i,x}^2S_{i,y}^2 + S_{i,y}^2S_{i,z}^2 + S_{i,z}^2S_{i,x}^2\\right)\n- H_{\\mathrm{ex}}\\sum_i S_{i,z},\n\\end{split}\n\\label{eq:hamiltonian}\n\\end{equation}\nwhere the exchange sum runs over the six nearest neighbours within and between layers.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "The cubic anisotropy acts only on sites whose six neighbours all lie inside the disk and favours the cube axes.",
-   "binding": "evidence:E-protocol"
+   "sentence": "The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "The field points along $+z$, normal to the layers ($\\gamma = 90^\\circ$).",
-   "binding": "evidence:E-protocol"
+   "sentence": "The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge, and the model has no dipolar term.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "The exchange coupling is $J = 1$~meV, and $K_{\\mathrm{DM}}$, $K_{\\mathrm{An1}}$ and $H_{\\mathrm{ex}}$ are given in meV at the grid values of Table~\\ref{tab:grid}; all of them are model settings fixed by the protocol to reproduce the Hamiltonian of the earlier Fortran database, not values measured on or fitted to a material.",
-   "binding": "evidence:E-protocol"
+   "sentence": "The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model.",
+   "binding": "evidence:E-draft"
   },
   {
-   "sentence": "Temperatures are in kelvin, with the Boltzmann constant set to $k_{\\mathrm{B}} = 0.086173404$~meV\\,K$^{-1}$ in the run configuration of the engine.",
-   "binding": "evidence:E-run"
+   "sentence": "The settings $K_{\\mathrm{DM}}$, $K_{\\mathrm{An1}}$ and $H_{\\mathrm{ex}}$ take, in meV, the values of Table~\\ref{tab:settings}, as model settings of the operator and not values measured on or fitted to a material.",
+   "binding": "evidence:E-table"
   },
   {
-   "sentence": "The model is solved by Metropolis Monte Carlo on the GPU engine spin-colour-kernel 1.5.1, the same release at every grid point.",
-   "binding": "evidence:E-summary"
+   "sentence": "The model was solved with the group's Fortran code, a copy of which is stored in every point folder of the datasets, and the code sets no explicit random seed.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "The discretization is fixed by the lattice itself, and the temperature step of the cooling is 0.1~K.",
-   "binding": "evidence:E-run"
+   "sentence": "The lattice fixes the discretization, and the temperature step of the cooling was 0.1~K.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "The convergence study covers the number of runs: the analyses were repeated on 20 random subsets of 25 and of 50 of the 100 runs at each of the 112 grid points, and the results of the full set are compared with those of the subsets in the Results.",
-   "binding": "evidence:E-conv"
-  },
-  {
-   "sentence": "That study is exploratory, since the protocol does not plan it.",
-   "binding": "evidence:E-conv"
-  },
-  {
-   "sentence": "No study of the number of sweeps per temperature or of the temperature step was run; the schedule was fixed to equal, in single-spin update attempts, that of the reference code, and the comparison with that code is the only check of it.",
-   "binding": "evidence:E-noschedule"
+   "sentence": "No convergence study in the number of steps per temperature, the temperature step or the number of runs was run, because the datasets store run means only and no run was added for this protocol.",
+   "binding": "evidence:E-db"
   }
  ]
 }

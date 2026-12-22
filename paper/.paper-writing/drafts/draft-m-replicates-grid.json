@@ -1,33 +1,33 @@
 {
- "latex": "The parameter space of the study is spanned by two series of the study protocol, each crossing the DMI constant $K_{\\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\\ref{tab:grid}). Series~A crosses seven values of the field $H_{\\mathrm{ex}}$ with seven values of $K_{\\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\\mathrm{An1}} = 0.05$~meV, for 49 grid points. Series~B crosses nine values of $K_{\\mathrm{An1}}$ with seven values of $K_{\\mathrm{DM}}$ at zero field, for 63 grid points.\n\n\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the study protocol (exchange $J = 1$~meV in every run).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all. Each run is a separate realization of the cooling: it starts from its own random spin state with its own seed, so the runs of a grid point are independent replicates and not repeated readings of one state. The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series. With this choice $Q(T)$ is computed in the same runs as $M(T)$ and $\\chi(T)$, and the new curves can be compared with the reference curves at every grid point.\n",
+ "latex": "\nThe protocol fixes the sample as every eligible run of the two datasets, 177 grid points in all: 114 at zero field and 63 in the field series. The zero-field series crosses $K_{\\mathrm{An1}}$ from 0 to 0.45~meV with $K_{\\mathrm{DM}}$ from 0 to 1.00~meV, with extra values of $K_{\\mathrm{DM}}$ at $K_{\\mathrm{An1}} = 0$ (Table~\\ref{tab:settings}). The field series crosses seven fields from 0.05 to 0.50~meV with nine values of $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV. Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, for 19,400 runs over all settings. Every run starts from its own random state, so the runs of a point are separate realizations of the cooling and not repeated readings of one state. The protocol justifies this sample as the fixed population of completed runs, since it generated no run of its own. The texture class of a point rests on one final state, whereas the curves of $M(T)$ and $\\chi(T)$ are means over all runs of the point.\n",
  "bindings": [
   {
-   "sentence": "The parameter space of the study is spanned by two series of the study protocol, each crossing the DMI constant $K_{\\mathrm{DM}}$ with one other term of the Hamiltonian (Table~\\ref{tab:grid}).",
+   "sentence": "The protocol fixes the sample as every eligible run of the two datasets, 177 grid points in all: 114 at zero field and 63 in the field series.",
    "binding": "fact:sample"
   },
   {
-   "sentence": "Series~A crosses seven values of the field $H_{\\mathrm{ex}}$ with seven values of $K_{\\mathrm{DM}}$ at a fixed cubic anisotropy $K_{\\mathrm{An1}} = 0.05$~meV, for 49 grid points.",
-   "binding": "fact:sample"
+   "sentence": "The zero-field series crosses $K_{\\mathrm{An1}}$ from 0 to 0.45~meV with $K_{\\mathrm{DM}}$ from 0 to 1.00~meV, with extra values of $K_{\\mathrm{DM}}$ at $K_{\\mathrm{An1}} = 0$ (Table~\\ref{tab:settings}).",
+   "binding": "evidence:E-table"
   },
   {
-   "sentence": "Series~B crosses nine values of $K_{\\mathrm{An1}}$ with seven values of $K_{\\mathrm{DM}}$ at zero field, for 63 grid points.",
-   "binding": "fact:sample"
+   "sentence": "The field series crosses seven fields from 0.05 to 0.50~meV with nine values of $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV.",
+   "binding": "evidence:E-table"
   },
   {
-   "sentence": "\\begin{table}[t]\n\\centering\n\\caption{Parameter grid of the study protocol (exchange $J = 1$~meV in every run).}\n\\label{tab:grid}\n\\footnotesize\n\\begin{tabular}{lll}\n\\hline\nParameter (meV) & Series A (field $\\times$ DMI) & Series B (anisotropy $\\times$ DMI) \\\\\n\\hline\n$H_{\\mathrm{ex}}$ & 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50 & 0 \\\\\n$K_{\\mathrm{DM}}$ & 0.05, 0.15, 0.20, 0.33, 0.45, 0.60, 1.00 & 0, 0.10, 0.33, 0.45, 0.60, 0.80, 1.00 \\\\\n$K_{\\mathrm{An1}}$ & 0.05 & 0 to 0.30 in steps of 0.05; 0.40; 0.45 \\\\\nGrid points & 49 & 63 \\\\\n\\hline\n\\end{tabular}\n\\end{table}\n\nAt each of the 112 grid points the protocol fixes 100 runs, 11,200 runs in all.",
-   "binding": "fact:sample"
+   "sentence": "Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, for 19,400 runs over all settings.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "Each run is a separate realization of the cooling: it starts from its own random spin state with its own seed, so the runs of a grid point are independent replicates and not repeated readings of one state.",
-   "binding": "fact:sample"
+   "sentence": "Every run starts from its own random state, so the runs of a point are separate realizations of the cooling and not repeated readings of one state.",
+   "binding": "evidence:E-db"
   },
   {
-   "sentence": "The run count and the grid reproduce those of the existing magnetization, energy and susceptibility curves of the Fortran database, restricted in each series to the subset of points shown in the earlier figures of the two series.",
-   "binding": "fact:sample"
+   "sentence": "The protocol justifies this sample as the fixed population of completed runs, since it generated no run of its own.",
+   "binding": "evidence:E-v03"
   },
   {
-   "sentence": "With this choice $Q(T)$ is computed in the same runs as $M(T)$ and $\\chi(T)$, and the new curves can be compared with the reference curves at every grid point.",
-   "binding": "fact:sample"
+   "sentence": "The texture class of a point rests on one final state, whereas the curves of $M(T)$ and $\\chi(T)$ are means over all runs of the point.",
+   "binding": "evidence:E-db"
   }
  ]
 }

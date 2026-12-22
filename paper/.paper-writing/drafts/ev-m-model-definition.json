@@ -1,32 +1,26 @@
 [
  {
-  "id": "E-protocol",
+  "id": "E-db",
   "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (reference section 'Model' of the Fortran database and section 'Simulation engine (amendment v02)'; Design line)",
-  "quote": "Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units (written R = 20), N = 5 layers, open boundaries, no periodic boundary in z. The energy the code evaluates: exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV; DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij; cubic magnetocrystalline anisotropy +K_an ((S_x S_y)^2 + (S_y S_z)^2 + (S_z S_x)^2) ... so K_an > 0 favours the cube axes; Zeeman term -H_ex (sin(gamma) S_z + cos(gamma) S_x), gamma being the field angle in degrees from the layer plane; no dipolar interaction (k_D = 0). Amendment: The kernel evaluates the same Hamiltonian: exchange J over the six nearest neighbours, DMI -K_DM r_ij . (S_i x S_j) on in-plane nearest-neighbour bonds only, cubic anisotropy K_An1 on sites with all six neighbours inside the disk and zero on the surface, and the field along +z (gamma = 90 degrees); the disk input radius 20.3 over 5 layers gives the same 6,525 sites. Trials draw a new spin direction uniformly on the sphere. Design: 3,380 full lattice sweeps per temperature ... this equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each ... of the Fortran code that produced the reference curves; Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K (200 temperatures)"
+  "source": "guidance/data-paper/cpu-cooling-database/cpu-cooling-database.md",
+  "quote": "Synthetic dataset produced by the operator's CPU Monte Carlo code (Fortran, Nanodisk14DM.f95, shipped in every point folder). Classical Heisenberg spins on a simple cubic lattice cut to a disk of input radius 20.3 lattice units, N = 5 layers, open boundaries. exchange -J S_i . S_j over the six nearest neighbours within and between layers, J = 1 meV; DMI -k_DM r_ij . (S_i x S_j) over the four in-plane nearest neighbours in every layer, with the DM vector along the bond r_ij; cubic magnetocrystalline anisotropy on bulk sites only; Zeeman term; no dipolar interaction. Metropolis sequential cooling from 20 K to 0.1 K in steps of 0.1 K; each trial draws a new spin direction uniformly on the sphere. 100 runs per parameter point from independent random initial states. The code sets no explicit seed. Specific heat and susceptibility are computed per run from the fluctuations of E and abs(M) over the measurement sweeps and then averaged over runs. Per parameter point: run-averaged curves versus temperature of energy, magnetization, specific heat and susceptibility and of each energy term, one final spin configuration (EstFinal.dat) and sampled spin snapshots. No observable is stored per run, so uncertainties over runs cannot be computed from the database. the study reads ResultadosVsT.dat directly. Excluded: sweeps that apply the field in the layer plane (gamma = 0), which the study does not model. Low-temperature states are those selected by the cooling protocol, not equilibrium ground states."
  },
  {
-  "id": "E-run",
+  "id": "E-sites",
   "regime": "none",
-  "source": "implementations/Nanodiscos/Chiral-Crossovers/Data/raw/sck_v02_kaggle/part-*/<point>/run.json",
-  "quote": "model heisenberg; crystal sc; box [41, 41, 5]; periodic [false, false, false]; coords cylindrical; shape rho <= 20.3; units meV; T_step 0.1; kB 0.086173404"
+  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+  "quote": "the disk input radius 20.3 over 5 layers gives the same 6,525 sites"
  },
  {
-  "id": "E-summary",
+  "id": "E-draft",
   "regime": "none",
-  "source": "point_summary.json of every grid point; study/instruments.json",
-  "quote": "package 1.5.1, commit 2b841b5, gpus ['Tesla T4', 'Tesla T4']; instruments sck151 and sck151-T: model spin-colour-kernel 1.5.1, serial 2b841b5"
+  "source": ".papersmith/revisions/draft/v01/original.docx",
+  "quote": "Jex was set to 1 meV per spin pair, to establish a reference transition. ... El estado a) corresponde a un estado predominantemente ferromagnético ... El estado b) corresponde a un estado de skyrmion ... la Figura 3 presenta el mapa de estados en función de ambos parámetros"
  },
  {
-  "id": "E-conv",
+  "id": "E-table",
   "regime": "none",
-  "source": "analysis/model-verification/convergence_runs_summary.json (implementations/Nanodiscos/tools/kaggle/sck_campaign/convergence_runs.py, log entries A0033-A0034); python skills/_core/empirical/analysis_cli.py status --root .",
-  "quote": "n_sub [25, 50]; subsets_per_n 20; points 112; model-verification: confirmatory 0, exploratory 3"
- },
- {
-  "id": "E-noschedule",
-  "regime": "none",
-  "source": "analysis/log.jsonl (all entries): no entry varies the sweeps per temperature or the temperature step; protocol Design line",
-  "quote": "log outcomes: G-CALIBRATION, O1, O2, O3, model-verification; the model-verification scripts are convergence_runs.py, convergence_o1_direction.py and model_verification_tables.py, none of which reruns the engine; Design: 3,380 full lattice sweeps per temperature ... equals in single-spin update attempts the 10,000 Monte Carlo steps of 2,205 attempts each ... of the Fortran code"
+  "source": "analysis/reference-table/ref_settings_table.tex (analysis log)",
+  "quote": "K_An1, H_ex, K_DM values, MC steps per T (10000 or 12000), averaged steps (5001--10000, 5001--12000 or 6001--12000), runs (100, or 200 at K_DM = 0.00); field rows at K_An1 = 0.05 for H_ex 0.05 to 0.50 with K_DM 0.05, 0.10, 0.15, 0.20, 0.33, 0.45, 0.60, 0.80, 1.00; zero-field rows for K_An1 0.00 to 0.45, with extra K_DM values at K_An1 = 0.00"
  }
 ]
