@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "gate": "G-STUDY-PROTOCOL",
-  "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
-  "sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd",
+  "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+  "sha256": "eb268afaadb7533956ee78ed5c331f877982679cfeda9291af134965b78aac0f",
   "approved_by": "Maria",
   "approved_at": "2026-12-07T22:21:14Z",
   "amendments": [
@@ -14,6 +14,15 @@
       "from_sha256": "92854679d3394c2d1245da1b4a358d0d098824877fe9130dd8063b7877d31f7a",
       "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
       "sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd"
+    },
+    {
+      "by": "Maria",
+      "at": "2026-12-22T22:46:19Z",
+      "reason": "Scope narrowed to the Fortran reference runs for Scientific Reports",
+      "from_revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
+      "from_sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd",
+      "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+      "sha256": "eb268afaadb7533956ee78ed5c331f877982679cfeda9291af134965b78aac0f"
     }
   ]
 }
