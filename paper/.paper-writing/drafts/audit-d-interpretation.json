@@ -7,8 +7,8 @@
   },
   {
    "bullet": "A claim about other studies without a citation that holds it.",
-   "verdict": "fires",
-   "span": "Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed."
+   "verdict": "clear",
+   "span": ""
   },
   {
    "bullet": "An agreement or a difference claimed without comparing both uncertainties.",
