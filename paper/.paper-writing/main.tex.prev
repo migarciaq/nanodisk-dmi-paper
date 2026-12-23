@@ -193,9 +193,11 @@ $K_{\mathrm{An1}}$ & $H_{\mathrm{ex}}$ & $K_{\mathrm{DM}}$ values & MC steps per
 \end{table}
 
 \subsection{Observables}\label{sec:m-observables}
-%% paper-writing block methods.m-observables begin sha256=4e8534cb628ec648c3569e3824a7373f04eb51d21f443737dde5b62a230ff051
+%% paper-writing block methods.m-observables begin sha256=463495b816bd9aabd1e84ec63ba6a2900f14aaac0d9cdffc6a04795047d15c84
 
-The primary observable, O1, is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior. The secondary observable O2 is the number of local maxima of the run-mean susceptibility $\chi(T)$ over the cooling and the temperature of each maximum, in kelvin. Before the maxima are read, $\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units. The secondary observable O3 is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.
+The primary observable is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior.
+
+The first secondary observable is the number of local maxima of the run-mean susceptibility $\chi(T)$ over the cooling and the temperature of each maximum, in kelvin. Before the maxima are read, $\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units. The second secondary observable is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.
 %% paper-writing block methods.m-observables end
 
 \subsection{Texture classification and analysis}\label{sec:m-classification}
@@ -901,7 +903,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=061b4a22864e66e2815083b50456418f8f42acd0edc4df18229feb2791a509f7
+%% paper-writing provenance begin sha256=9a936f66343c8fd659b24721faf824a898f94bab68e0e4c1695af9deda1e8dd6
 %% {
 %%   "records": [
 %%     {
@@ -1227,13 +1229,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-22T23:09:56.465712+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:10:20.048223+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-replicates-grid",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1260,6 +1255,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-22T23:57:47.055262+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-23T00:01:04.090435+00:00"
 %%     }
 %%   ]
 %% }

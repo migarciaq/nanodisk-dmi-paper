@@ -6,12 +6,6 @@
   "quote": "Design: retrospective analysis of Metropolis sequential-cooling runs of the CPU Fortran code Nanodisk14DM.f95 ... cooling from 20 K to 0.1 K in steps of 0.1 K, each run from its own random initial spin state, sites chosen at random for each trial; series B (zero field): K_An1 from 0 to 0.45 crossed with K_DM from 0 to 1.00; series A (field): K_An1 = 0.05, H_ex from 0.05 to 0.50 crossed with K_DM from 0.05 to 1.00. Sample size: 177 grid points (114 at zero field, 63 in the field series) with 100 runs each, 200 at K_DM = 0 ... (19,400 runs over all settings). Sample size justification: fixed population ... no run was generated for this revision. Primary outcome: O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical) ... s_z of the first layer. Secondary outcome: O2 -- number and temperatures of the local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3). Secondary outcome: O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation. Primary model: two authors classify ... independently ... agreement ... Cohen's kappa, disagreements are resolved by consensus. Multiplicity: not applicable (descriptive analysis, no hypothesis test). It is retrospective: the runs were completed before this revision was written. Eligibility: runs with an in-plane field (gamma = 0) are excluded; where a grid point holds runs of two settings, the longer setting is used for O1."
  },
  {
-  "id": "E-draft",
-  "regime": "none",
-  "source": ".papersmith/revisions/draft/v01/original.docx",
-  "quote": "Jex was set to 1 meV per spin pair, to establish a reference transition. ... El estado a) corresponde a un estado predominantemente ferromagnético ... El estado b) corresponde a un estado de skyrmion ... la Figura 3 presenta el mapa de estados en función de ambos parámetros"
- },
- {
   "id": "E-fig",
   "regime": "none",
   "source": "implementations/Nanodiscos/Chiral-Crossovers/Notebooks/paper_reference_figures.py",
@@ -21,6 +15,12 @@
   "id": "E-log",
   "regime": "none",
   "source": "analysis/log.jsonl",
-  "quote": "paper_reference_figures.py and paper_reference_table.py run with implementations/Nanodiscos/.venv/bin/python; each entry records the sha256 of its script, inputs and outputs; outcomes O1, O2, O3 of the locked protocol"
+  "quote": "paper_reference_figures.py and paper_reference_table.py run with implementations/Nanodiscos/.venv/bin/python; each entry records the sha256 of its script, inputs and outputs; outcomes O1, O2, O3 of the locked protocol; entries A0107-A0114 (settings table and figure scripts for outcomes O1, O2 and O3) are labelled confirmatory, run under the current locked protocol"
+ },
+ {
+  "id": "E-draft-sota",
+  "regime": "none",
+  "source": ".papersmith/revisions/draft/v01/original.docx (Borrador, Results)",
+  "quote": "El estado d y e) para este valor de Kdm se esperan texturas helical como se reportan en las investigaciones [https://doi.org/10.3390/magnetochemistry9040101]; las configuraciones transitan desde multinúcleo a skyrmiones bien definidos, desde laberintos a configuraciones multi núcleo y de franjas a formas tipo laberinto. Estructuras similares se obtuvieron en otros estudios [https://doi.org/10.1016/j.commatsci.2018.08.022]; En la franja central, predomina la interacción de intercambio que favorece una fase helicoidal que se ha observado en películas delgadas"
  }
 ]

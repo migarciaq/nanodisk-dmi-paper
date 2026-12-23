@@ -1,10 +1,1 @@
-{
- "support": [
-  {
-   "fact": "analysis-plan",
-   "sentence": "The analysis plan of the protocol is descriptive and contains no hypothesis test.",
-   "verdict": "supported",
-   "span": "not applicable (descriptive analysis, no hypothesis test)"
-  }
- ]
-}
+{"support": [{"fact": "analysis-plan", "sentence": "The analysis of the figures is descriptive.", "verdict": "supported", "span": "Both are reported descriptively, per series, as curves against T for each K_DM."}]}
