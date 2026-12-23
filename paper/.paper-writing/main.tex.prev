@@ -284,8 +284,9 @@ At 15 and 13~K every disc shows a disordered $s_z$ of both signs. Between 11 and
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
-%% paper-writing block discussion.d-key-results begin sha256=a66d4c73298fe3425b4281209a8e625b592d9440935b5559276532dabc560828
-The question was whether a maximum of the susceptibility marks a change of the interior topological charge. For the disk and the grid of the protocol the answer is mostly negative: most maxima of $\chi(T)$ came with no change of the interior charge beyond the decision rule, and the topological changes all fell at unresolved maxima. The answer closes the gap only in part, since it holds for one disk size and for two lines of the parameter space.
+%% paper-writing block discussion.d-key-results begin sha256=9afd25a12625532c56823ace7341f607a2838d7875c171c4b6ee0a8bb6063a9a
+
+The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria. For the first aim, the zero-field maps of Fig.~\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes. At $K_{\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. For the second aim, at zero field the global maximum of $\chi$ lies at $\approx 14.5$~K without DMI and moves to $\approx 2.5$ to $\approx 5.5$~K for $K_{\mathrm{DM}}\geq 0.60$ at most anisotropies, while $M$ at 0.1~K falls from $\approx 1.00$ to $\approx 0.01$ to $\approx 0.02$ (Fig.~\ref{fig:ref-curves-kan}). These values are read from curves of run means and are therefore approximate, without an uncertainty. For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical and multi-core classes, and the labyrinth class to cells of the maps. All of these readings are confirmatory analyses of the locked protocol.
 %% paper-writing block discussion.d-key-results end
 %% paper-writing block discussion.d-interpretation begin sha256=c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc
 
@@ -851,7 +852,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=7b9ef8bacff59a7cbc603dbc1c92c74b58664f6ca3b33ac86725288572e0dfc0
+%% paper-writing provenance begin sha256=87e7ca6b10b8a697cc21d36febdcdf85be9bf710fca01fcd3ae2714261629492
 %% {
 %%   "records": [
 %%     {
@@ -1000,13 +1001,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:45.498074+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-key-results",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:55.397304+00:00"
 %%     },
 %%     {
 %%       "block": "discussion.d-interpretation",
@@ -1210,6 +1204,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
 %%       "generation": 67,
 %%       "written": "2026-12-23T22:09:26.516281+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-key-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T22:09:44.802451+00:00"
 %%     }
 %%   ]
 %% }

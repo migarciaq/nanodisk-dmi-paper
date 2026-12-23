@@ -8,7 +8,7 @@
   {
    "bullet": "A claim about other studies without a citation that holds it.",
    "verdict": "fires",
-   "span": "These comparisons are qualitative, because the other studies and this one report textures rather than values with uncertainties."
+   "span": "Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed."
   },
   {
    "bullet": "An agreement or a difference claimed without comparing both uncertainties.",

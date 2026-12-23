@@ -1,12 +1,12 @@
 {
- "latex": "\nAgainst the gap stated in the Introduction, the joint sweep and the explicit criteria answer the first and third problems for this disc, and the thermal evolution narrows the second. The Bloch-type walls of the skyrmion and helical panels follow from the form of the DMI, whose vector lies along the bond. In a frustrated antiferromagnetic layer, a Dzyaloshinskii--Moriya vector along the vector between neighbouring sites likewise results in Bloch-type skyrmions~\\cite{mohylna2023}. Across a range of chiral ferromagnets, bulk DMI gives rise to skyrmions of Bloch type~\\cite{birch2020}. The parallel stripes that fill the disc at large DMI and zero field agree with the helical state, which has been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}. A Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\\cite{mohylna2023}. One earlier nanodot study varied a uniaxial anisotropy~\\cite{wan2025}. Here the cubic anisotropy favours the three cube axes, which is why the uniform discs at weak DMI settle either along $z$ or in the plane. These comparisons are qualitative, because the other studies and this one report textures rather than values with uncertainties.\n\nUnder the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\\mathrm{DM}}=1.00$ to a dense lattice of cores. In noncentrosymmetric magnets, an applied field likewise turns a helical spiral into a crystal of skyrmions~\\cite{yu2012}. In films governed by dipolar interactions, a field breaks stripe domains into a regular array of bubbles or skyrmions~\\cite{yu2012}. The edge cores and the twist along the rim show that the boundary shapes the textures of the disc. In confined FeGe, skyrmion tubes forming at the edge of the sample point to the same importance of confinement and edge effects~\\cite{birch2020}. Monte Carlo of small thin plates likewise attributes confinement to the absence of DMI on the boundary surfaces~\\cite{confinement2023}. Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed.\n\nAt zero field and large DMI, the low-temperature maximum of $\\chi$ does not coincide with a visible change of texture. In Fig.~\\ref{fig:ref-evolution} the pattern of each column first appears between 11 and 8~K and is kept below about 5~K, where only its contrast sharpens, so the maximum at $\\approx 2.5$ to $\\approx 5.5$~K falls where the texture already exists. It is therefore read as a rearrangement of an existing texture that then freezes, not as a transition between states. Two alternative explanations were weighed before this reading was kept. Residual noise in the run means could produce a spurious maximum, but only the global maximum is read, and at zero field it falls in the same window for the curves with $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies. The evolution columns are chains of similar snapshots rather than recorded cooling paths, so a change of texture between them cannot be excluded, and the reading stays tentative. This texture-based reading answers the second problem only qualitatively, because the curves carry no uncertainty.\n",
+ "latex": "\nAgainst the gap stated in the Introduction, the joint sweep and the explicit criteria answer the first and third problems for this disc, and the thermal evolution narrows the second. The Bloch-type walls of panels (b) and (c) of Fig.~\\ref{fig:ref-states} follow from the form of the DMI, whose vector lies along the bond. In a frustrated antiferromagnetic layer, a Dzyaloshinskii--Moriya vector along the vector between neighbouring sites likewise results in Bloch-type skyrmions~\\cite{mohylna2023}. Across a range of chiral ferromagnets, bulk DMI gives rise to skyrmions of Bloch type~\\cite{birch2020}. The parallel stripes that fill the disc at large DMI and zero field agree with the helical state, which has been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}. A frustrated antiferromagnetic Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\\cite{mohylna2023}. One earlier nanodot study varied a uniaxial anisotropy~\\cite{wan2025}. Here the cubic anisotropy favours the three cube axes, which is why the uniform discs at weak DMI settle either along $z$ or in the plane. These and the following comparisons are of textures only and are qualitative; no uncertainty is attached to the textures of this study.\n\nUnder the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\\mathrm{DM}}=1.00$ to a dense lattice of cores. In noncentrosymmetric magnets, an applied field likewise turns a helical spiral into a crystal of skyrmions~\\cite{yu2012}. In films governed by dipolar interactions, a field breaks stripe domains into a regular array of bubbles or skyrmions~\\cite{yu2012}. The edge cores and the twist along the rim show that the boundary shapes the textures of the disc. In confined FeGe, skyrmion tubes forming at the edge of the sample point to the same importance of confinement and edge effects~\\cite{birch2020}. Monte Carlo of small thin plates attributes confinement to the absence of DMI on the boundary surfaces~\\cite{confinement2023}. In the present model, by contrast, the DMI acts on the in-plane bonds of every layer, the top and bottom layers included. Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed.\n\nOf the zero-field columns of Fig.~\\ref{fig:ref-evolution}, only the one at $K_{\\mathrm{An1}}=0$ and $K_{\\mathrm{DM}}=0.60$ lies where the global maximum of $\\chi$ is at low temperature. In that column the stripe pattern first appears between 11 and 8~K and is kept below about 5~K, where only its contrast sharpens, so the low-temperature maximum falls where the texture already exists. For that disc the maximum is therefore read, tentatively, as a rearrangement of an existing texture that then freezes, not as a transition between states. For the other points with a low-temperature maximum no evolution is shown, and their maximum is reported without this reading. Two alternative explanations were weighed before this reading was kept. Residual noise in the run means could produce a spurious maximum, but only the global maximum is read, and at zero field it falls in the same window for the curves with $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies. The evolution columns are chains of similar snapshots rather than recorded cooling paths, so a change of texture between them cannot be excluded, and the reading stays tentative. This texture-based reading answers the second problem only qualitatively, because the curves carry no uncertainty.\n",
  "bindings": [
   {
    "sentence": "Against the gap stated in the Introduction, the joint sweep and the explicit criteria answer the first and third problems for this disc, and the thermal evolution narrows the second.",
    "binding": "evidence:E-intro"
   },
   {
-   "sentence": "The Bloch-type walls of the skyrmion and helical panels follow from the form of the DMI, whose vector lies along the bond.",
+   "sentence": "The Bloch-type walls of panels (b) and (c) of Fig.~\\ref{fig:ref-states} follow from the form of the DMI, whose vector lies along the bond.",
    "binding": "evidence:E-methods"
   },
   {
@@ -22,7 +22,7 @@
    "binding": "evidence:E-birch-helical"
   },
   {
-   "sentence": "A Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\\cite{mohylna2023}.",
+   "sentence": "A frustrated antiferromagnetic Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\\cite{mohylna2023}.",
    "binding": "evidence:E-mohylna-hl"
   },
   {
@@ -34,7 +34,7 @@
    "binding": "evidence:E-results"
   },
   {
-   "sentence": "These comparisons are qualitative, because the other studies and this one report textures rather than values with uncertainties.",
+   "sentence": "These and the following comparisons are of textures only and are qualitative; no uncertainty is attached to the textures of this study.",
    "binding": "evidence:E-methods"
   },
   {
@@ -58,24 +58,32 @@
    "binding": "evidence:E-birch-edge"
   },
   {
-   "sentence": "Monte Carlo of small thin plates likewise attributes confinement to the absence of DMI on the boundary surfaces~\\cite{confinement2023}.",
+   "sentence": "Monte Carlo of small thin plates attributes confinement to the absence of DMI on the boundary surfaces~\\cite{confinement2023}.",
    "binding": "evidence:E-conf"
+  },
+  {
+   "sentence": "In the present model, by contrast, the DMI acts on the in-plane bonds of every layer, the top and bottom layers included.",
+   "binding": "evidence:E-hamiltonian"
   },
   {
    "sentence": "Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed.",
    "binding": "evidence:E-nanodots"
   },
   {
-   "sentence": "At zero field and large DMI, the low-temperature maximum of $\\chi$ does not coincide with a visible change of texture.",
-   "binding": "evidence:E-draft"
+   "sentence": "Of the zero-field columns of Fig.~\\ref{fig:ref-evolution}, only the one at $K_{\\mathrm{An1}}=0$ and $K_{\\mathrm{DM}}=0.60$ lies where the global maximum of $\\chi$ is at low temperature.",
+   "binding": "evidence:E-evolution-fig"
   },
   {
-   "sentence": "In Fig.~\\ref{fig:ref-evolution} the pattern of each column first appears between 11 and 8~K and is kept below about 5~K, where only its contrast sharpens, so the maximum at $\\approx 2.5$ to $\\approx 5.5$~K falls where the texture already exists.",
+   "sentence": "In that column the stripe pattern first appears between 11 and 8~K and is kept below about 5~K, where only its contrast sharpens, so the low-temperature maximum falls where the texture already exists.",
    "binding": "evidence:E-results"
   },
   {
-   "sentence": "It is therefore read as a rearrangement of an existing texture that then freezes, not as a transition between states.",
+   "sentence": "For that disc the maximum is therefore read, tentatively, as a rearrangement of an existing texture that then freezes, not as a transition between states.",
    "binding": "evidence:E-draft"
+  },
+  {
+   "sentence": "For the other points with a low-temperature maximum no evolution is shown, and their maximum is reported without this reading.",
+   "binding": "evidence:E-results"
   },
   {
    "sentence": "Two alternative explanations were weighed before this reading was kept.",

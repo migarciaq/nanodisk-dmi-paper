@@ -16,5 +16,11 @@
   "regime": "none",
   "source": "paper/main.tex (Methods)",
   "quote": "In the zero-field series the cubic anisotropy $K_{\\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\\mathrm{DM}}$ from 0 to 1.00~meV. ... In the field series the field $H_{\\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\\mathrm{An1}} = 0.05$~meV. ... was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates ... cut to a disk of input radius 20.3 lattice units over five layers. The disk holds 6,525 sites, and no boundary is periodic ... with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites ... The exchange coupling $J = 1$~meV ... the Monte Carlo steps per temperature of every point, 10,000 or 12,000 ... runs with the field in the layer plane, which the model does not include, were left out. ... A column is thus a chain of similar snapshots, not a recorded cooling path."
+ },
+ {
+  "id": "E-evolution-fig",
+  "regime": "none",
+  "source": "paper/main.tex (caption of fig:ref-evolution; the column labels of paper/Figures/ref_evolution.pdf read K_An1 = 0.00 with K_DM 0.05, 0.10, 0.19, 0.30, 0.60; K_An1 = 0.10 with 0.10, 0.20, 0.33; K_An1 = 0.15 with 0.10, 0.33)",
+  "quote": "for $H_{\\mathrm{ex}}=0$ and three values of $K_{\\mathrm{An1}}$ (\\textbf{a}) ... at the $K_{\\mathrm{DM}}$ below each column."
  }
 ]

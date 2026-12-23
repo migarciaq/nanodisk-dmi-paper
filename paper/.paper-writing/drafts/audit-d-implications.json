@@ -2,8 +2,8 @@
  "verdicts": [
   {
    "bullet": "A result or a number that the results section does not report.",
-   "verdict": "fires",
-   "span": "At zero field and $K_{\\mathrm{DM}}\\geq 0.60$, the low-temperature maximum of $\\chi$ falls where the patterns"
+   "verdict": "clear",
+   "span": ""
   },
   {
    "bullet": "A claim about other studies without a citation that holds it.",
@@ -32,7 +32,7 @@
   },
   {
    "bullet": "An implication or recommendation stronger than the uncertainty allows, or a closing appeal with no result behind it.",
-   "verdict": "clear",
+   "verdict": "undecidable",
    "span": ""
   }
  ]

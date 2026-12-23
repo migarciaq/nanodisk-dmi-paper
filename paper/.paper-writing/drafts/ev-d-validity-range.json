@@ -15,6 +15,6 @@
   "id": "E-hamiltonian",
   "regime": "none",
   "source": "paper/main.tex (Methods, Hamiltonian)",
-  "quote": "where the exchange sum runs over the six nearest neighbours within and between layers. ... - H_{\\mathrm{ex}}\\sum_i S_{i,z},"
+  "quote": "The DMI sum runs over the in-plane nearest-neighbour bonds of every layer ... where the exchange sum runs over the six nearest neighbours within and between layers. ... - H_{\\mathrm{ex}}\\sum_i S_{i,z},"
  }
 ]

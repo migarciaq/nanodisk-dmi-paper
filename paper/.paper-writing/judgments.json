@@ -266,11 +266,11 @@
   "judged_at": "2026-12-23T22:09:26.518990+00:00"
  },
  "discussion.d-implications": {
-  "digest": "a47bb702d4a31abfa3ef6fbb761d51cee5a9e894f7c8f3a23f8074e161d985f9",
+  "digest": "5927f1c2bfb88cc1ab3021757f1fbc47fc5cdab31742c721168160e00eb5faed",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T00:50:34.557490+00:00"
+  "judged_at": "2026-12-23T22:19:38.969343+00:00"
  },
  "conclusions.concl-future": {
   "digest": "52b18938290f117b97dabc0b907df0039ff5d21e24ae4abeb4eb1eac79198b53",
