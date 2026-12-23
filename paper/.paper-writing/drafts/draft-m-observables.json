@@ -1,8 +1,8 @@
 {
- "latex": "\nThe primary observable, O1, is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior. The secondary observable O2 is the number of local maxima of the run-mean susceptibility $\\chi(T)$ over the cooling and the temperature of each maximum, in kelvin. Before the maxima are read, $\\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units. The secondary observable O3 is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.\n",
+ "latex": "\nThe primary observable is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior.\n\nThe first secondary observable is the number of local maxima of the run-mean susceptibility $\\chi(T)$ over the cooling and the temperature of each maximum, in kelvin. Before the maxima are read, $\\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units. The second secondary observable is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.\n",
  "bindings": [
   {
-   "sentence": "The primary observable, O1, is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical.",
+   "sentence": "The primary observable is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical.",
    "binding": "fact:outcomes"
   },
   {
@@ -30,7 +30,7 @@
    "binding": "evidence:E-classes"
   },
   {
-   "sentence": "The secondary observable O2 is the number of local maxima of the run-mean susceptibility $\\chi(T)$ over the cooling and the temperature of each maximum, in kelvin.",
+   "sentence": "The first secondary observable is the number of local maxima of the run-mean susceptibility $\\chi(T)$ over the cooling and the temperature of each maximum, in kelvin.",
    "binding": "evidence:E-v03"
   },
   {
@@ -42,7 +42,7 @@
    "binding": "evidence:E-db"
   },
   {
-   "sentence": "The secondary observable O3 is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless.",
+   "sentence": "The second secondary observable is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless.",
    "binding": "evidence:E-v03"
   },
   {
