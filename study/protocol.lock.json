@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "gate": "G-STUDY-PROTOCOL",
-  "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
-  "sha256": "eb268afaadb7533956ee78ed5c331f877982679cfeda9291af134965b78aac0f",
+  "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v04.md",
+  "sha256": "15ca3ac35fad496e33a0ff1ea71a77e0dbac81e9e9ab84a6d93af37ab20da1c8",
   "approved_by": "Maria",
   "approved_at": "2026-12-07T22:21:14Z",
   "amendments": [
@@ -23,6 +23,15 @@
       "from_sha256": "1f48a0462e0961adc3d93382954ccb0d22778092a46319096cc6c18de56fdabd",
       "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
       "sha256": "eb268afaadb7533956ee78ed5c331f877982679cfeda9291af134965b78aac0f"
+    },
+    {
+      "by": "Maria",
+      "at": "2026-12-23T01:14:37Z",
+      "reason": "O2 reads the global and low-temperature chi(T) maxima instead of counting maxima",
+      "from_revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v03.md",
+      "from_sha256": "eb268afaadb7533956ee78ed5c331f877982679cfeda9291af134965b78aac0f",
+      "revision": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v04.md",
+      "sha256": "15ca3ac35fad496e33a0ff1ea71a77e0dbac81e9e9ab84a6d93af37ab20da1c8"
     }
   ]
 }
