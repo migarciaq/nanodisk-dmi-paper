@@ -6,7 +6,7 @@
     "value": "transposition",
     "source": {
       "file": "sections/05-results.md",
-      "quote": "Every value comes from a registered data file, an uncertainty budget or an output the analysis log hashes, and carries its expanded uncertainty."
+      "quote": "Every value comes from a registered data file, an uncertainty budget or an output the analysis log hashes, and carries its expanded uncertainty when the protocol plans a budget for it."
     }
   },
   "blocks": [
@@ -68,7 +68,7 @@
 
 # Results (lab and simulation line)
 
-GUM clause 7.2, paraphrased. Every value comes from a registered data file, an uncertainty budget or an output the analysis log hashes, and carries its expanded uncertainty.
+GUM clause 7.2, paraphrased. Every value comes from a registered data file, an uncertainty budget or an output the analysis log hashes, and carries its expanded uncertainty when the protocol plans a budget for it.
 The results report; interpretation, comparison with other studies and
 implications wait for the discussion.
 
@@ -76,26 +76,21 @@ implications wait for the discussion.
 
 ## Block `r-reference-states`
 
-The magnetic states of the reference database, described in full, before the
-results of the protocol: the database is the model's earlier set of cooling
-runs, and the protocol's runs complement it and are calibrated against it.
+The final textures at 0.1 K, the primary observable, described in full.
 Every figure of this block is drawn by a run the analysis log records from the
-database files it hashes, and the block says once that these results come from
-single cooling runs of the reference database, carry no uncertainty budget
-and are exploratory. Four figures, in this order: the twelve representative
-final states, panels (a) to (l), one by one, each with the texture class it
-belongs to (a texture class is not a thermodynamic phase); the two maps of the
-final states of the first layer, over the DMI and the anisotropy at zero field
-and over the DMI and the external field at an anisotropy of 0.05; the
-magnetization and the susceptibility against temperature for several
-anisotropies at zero field; and the same two quantities for several fields.
+dataset files it hashes, and the block says once that each texture comes from
+the single final state stored for its point and carries no uncertainty. Two
+figures, in this order: the twelve representative final states, panels (a) to
+(l), one by one, each with the texture class it belongs to (a texture class is
+not a thermodynamic phase); and the two maps of the final states of the first
+layer, over the DMI and the anisotropy at zero field and over the DMI and the
+external field at an anisotropy of 0.05.
 Each texture is described by what the figure shows (orientation of the spins,
 domain walls, number of cores, edge twist) and by the competition among
 exchange, anisotropy, DMI and field that the description names; a value read
 from a curve is written as approximate (≈) and names the figure it is read
-from. A map cell with no run is left empty and the caption says so. The
-thermal evolution of whole cooling paths is a supplementary figure, not a
-figure of this block: the block cites it once, by its supplementary number.
+from. A map cell with no run is left empty and the caption says so. A
+comparison with other studies waits for the discussion.
 
 ## Block `r-calibration`
 
@@ -129,12 +124,20 @@ every run that failed or did not converge, with the reason.
 
 ## Block `r-observables`
 
-GUM 7.2.1 to 7.2.6, paraphrased. The outcomes of the locked protocol are reported in its order, the primary observable first. Each value comes from its budget in
+GUM 7.2.1 to 7.2.6, paraphrased. The outcomes of the locked protocol are reported in its order, the primary observable first. When the protocol plans a budget, each value comes from its budget in
 `study/uncertainty/<quantity>.json` and is written as the estimate, its
 expanded uncertainty, the coverage factor with the level of confidence it
 gives, and the unit, with the relative uncertainty when it helps the reader.
 The uncertainty keeps at most two significant digits and the estimate is
-rounded to the same decimal place. Only entries that `analysis/log.jsonl`
+rounded to the same decimal place. When it plans none, a value read from a
+curve is written as approximate (≈) and names the figure it is read from.
+The secondary observables are drawn as the magnetization and the
+susceptibility against temperature for several anisotropies at zero field and
+for several fields, and the thermal evolution of the first layer is drawn
+beside them. Each curve and each snapshot sequence is described by what the
+figure shows and by the competition among exchange, anisotropy, DMI and field
+that the description names; a broader physical interpretation and every
+comparison with other studies wait for the discussion. Only entries that `analysis/log.jsonl`
 labels confirmatory support a confirmatory claim (`python
 skills/_core/empirical/analysis_cli.py status --root .`). A planned observable
 that was not measured or computed is reported as such, with the reason, never
@@ -193,15 +196,17 @@ No paper of this line has been measured yet: the rules below carry the group's w
 ## Disqualifiers
 
 - A table of two columns or two rows whose values a plot, or the sentence, could carry.
-- [block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.
+- [block: r-calibration, r-sample-characterization, r-model-verification, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.
+- [block: r-observables] When the protocol plans a budget: a value without its expanded uncertainty, coverage factor and unit; when it plans none: a value read from a curve that is not marked approximate or does not name its figure.
 - A value with no registered data file, budget or analysis-log entry behind it.
-- A calibration check against known values not reported, or a failed one left out.
+- When the protocol plans a calibration check: a check against known values not reported, or a failed one left out.
 - A confirmatory claim supported by an entry the analysis log labels exploratory, or an exploratory sweep not labelled exploratory.
 - A simulated value called measured.
 - A primary observable other than the locked protocol's, or a planned observable silently left out.
-- [block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.
-- [block: r-reference-states] A recommendation, or an implication for the protocol's hypotheses: those belong to the discussion.
-- [block: r-reference-states] A reference-database result called confirmatory, measured or carrying an uncertainty it does not have, or one not stated once as coming from single exploratory cooling runs.
+- [block: r-calibration, r-sample-characterization, r-model-verification, r-uncertainty-budgets, r-parameter-sweeps] An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.
+- [block: r-observables] A comparison with other studies, a recommendation or an interpretation beyond the competition among the interactions of the model: those belong to the discussion.
+- [block: r-reference-states] A recommendation, a comparison with other studies, or an implication for the protocol's hypotheses: those belong to the discussion.
+- [block: r-reference-states] A texture called measured or carrying an uncertainty it does not have, or the textures not stated once as coming from the single final state stored for each point.
 - [block: r-reference-states] A value read from a curve that is not marked approximate or does not name its figure.
 - [block: r-reference-states] A texture class called a thermodynamic phase, or a figure with no analysis-log run behind it.
 - [block: r-sample-characterization, r-model-verification] A variant block (`r-sample-characterization`, `r-model-verification`) written in a workspace of another variant.
