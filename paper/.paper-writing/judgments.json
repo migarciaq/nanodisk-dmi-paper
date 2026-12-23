@@ -329,11 +329,11 @@
   "judged_at": "2026-12-18T21:15:32.293480+00:00"
  },
  "methods.m-reference-database": {
-  "digest": "fa82eda6f1ab14556236f71808301b22b240b665018ced22c2ba8db177701df2",
+  "digest": "7ba12e405b46718ed3d01e92146bd0fde79eee8a7b442631bb8565dd9e58c7b5",
   "contract": "48612b26f5cc7058796b03dac33d7c0e029b2ab38af4228a705c7b75c07ae5c0",
   "via": "write",
   "fired": [],
-  "judged_at": "2026-12-22T23:53:53.356416+00:00"
+  "judged_at": "2026-12-23T00:22:54.296703+00:00"
  },
  "results.r-reference-states": {
   "digest": "b4e093119365b0bd35bbf33f1fb88dea8d33ef76940232f561fcc7b129a6510d",

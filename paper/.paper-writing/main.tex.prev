@@ -206,9 +206,9 @@ The first secondary observable is the number of local maxima of the run-mean sus
 The analysis of the figures is descriptive. The five classes were assigned by visual inspection of the final states under the criteria above, and the authors made the classification by comparing the states with the textures reported in the literature. The curves of $\chi(T)$ and $M(T)$ are shown against temperature, one row per value of $K_{\mathrm{DM}}$ in each series. The figures and Table~\ref{tab:settings} were generated with Python scripts that are deposited with the code. All the analyses reported here are part of the planned analysis, and none is exploratory.
 %% paper-writing block methods.m-analysis end
 
-%% paper-writing block methods.m-uncertainty begin sha256=6a2a549df7c380ddedea0f1482f93003f2aad0f729a00423ba001e4d7d71c62c
+%% paper-writing block methods.m-uncertainty begin sha256=03db7c5b1a612cc66e3e352cb79577403c507885ec656178f1e5c49cfcb08fc4
 
-The protocol plans no uncertainty budget, because its analysis is descriptive and the datasets store only run-mean curves and one final state per point. No observable is stored per run, so the spread over the runs of a point cannot be computed from the records. The curves of $M(T)$ and $\chi(T)$ are reported as means over the 100 or 200 runs of each point, without an expanded uncertainty. The temperatures of the maxima of $\chi(T)$ are resolved only to the 0.1~K step of the cooling. The texture class rests on one final state per point, so it carries no estimate of how often the cooling selects that class.
+No uncertainty is computed for the curves, because the datasets store only averages over runs and one final state per point, without the values of each run. The curves of $M(T)$ and $\chi(T)$ are reported as means over the 100 or 200 runs of each point. The temperatures of the maxima of $\chi(T)$ are resolved to the 0.1~K step of the cooling. The texture class rests on one final state per point, so it does not show how often the cooling selects that class.
 %% paper-writing block methods.m-uncertainty end
 
 
@@ -902,7 +902,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=4c783d4160ee7312b4f76bcfbdeebf1789816c0a37a85582c63741f916f4127f
+%% paper-writing provenance begin sha256=0cca02da99e3ff370d2f09955e008a1b797cbe98e73c853056d673d5c98242f1
 %% {
 %%   "records": [
 %%     {
@@ -1207,13 +1207,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-22T23:09:26.083817+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-uncertainty",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:09:26.673764+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-protocol",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1261,6 +1254,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-23T00:11:11.500654+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-uncertainty",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-23T00:14:17.809206+00:00"
 %%     }
 %%   ]
 %% }
