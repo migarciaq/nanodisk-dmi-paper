@@ -1,8 +1,12 @@
 {
- "latex": "The remainder of this paper is organized as follows: Section~\\ref{sec:related-work} reviews prior studies, Section~\\ref{sec:methods} describes the model and procedures, Section~\\ref{sec:results} presents the results, Section~\\ref{sec:discussion} interprets them, Section~\\ref{sec:limitations} states the limitations. Finally, Section~\\ref{sec:conclusions} gives the concluding remarks.\n",
+ "latex": "\nThe remainder of this paper is organized as follows: Section~\\ref{sec:methods} details the model, the observables and the classification. Section~\\ref{sec:results} presents the final textures and the thermal response, and Section~\\ref{sec:discussion} discusses them against other studies. Finally, Section~\\ref{sec:conclusions} gives the concluding remarks.\n",
  "bindings": [
   {
-   "sentence": "The remainder of this paper is organized as follows: Section~\\ref{sec:related-work} reviews prior studies, Section~\\ref{sec:methods} describes the model and procedures, Section~\\ref{sec:results} presents the results, Section~\\ref{sec:discussion} interprets them, Section~\\ref{sec:limitations} states the limitations.",
+   "sentence": "The remainder of this paper is organized as follows: Section~\\ref{sec:methods} details the model, the observables and the classification.",
+   "binding": "evidence:E-skeleton"
+  },
+  {
+   "sentence": "Section~\\ref{sec:results} presents the final textures and the thermal response, and Section~\\ref{sec:discussion} discusses them against other studies.",
    "binding": "evidence:E-skeleton"
   },
   {

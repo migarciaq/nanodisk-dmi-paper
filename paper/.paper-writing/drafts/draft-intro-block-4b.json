@@ -1,25 +1,21 @@
 {
- "latex": "\\begin{itemize}\n\\item GPU-accelerated Monte Carlo engine: it evaluates the same Hamiltonian within days where the earlier CPU Fortran code needed months, which makes the replicate campaign affordable and resolves the uncertainty quantification of Monte Carlo estimates.\n\\item Interior topological charge: it computes the Berg--L\\\"uscher charge on sites away from the open boundary, averaged over layers and runs, which resolves the topological charge under open boundaries.\n\\item Prespecified classification of the susceptibility maxima: it labels each maximum as a texture rearrangement or a topological change from the change of the interior charge across it, with a rule fixed in the protocol before any run, which resolves the finite-size thermodynamic signatures.\n\\item GUM uncertainty budget with bootstrap resampling: it combines type A uncertainty from the replicates, type B uncertainty from the engine resolution and a bootstrap over runs, so that every reported value carries its expanded uncertainty or bootstrap interval, which resolves the uncertainty quantification of Monte Carlo estimates.\n\\end{itemize}\n",
+ "latex": "\n\\begin{itemize}\n\\item Model and study design: a five-layer disk with open boundaries is swept over the DMI against the cubic anisotropy and over the DMI against the field, cooled from 20~K to 0.1~K, which maps the edge and confinement effects across the joint parameter space. \\item Observables: the global and below-8~K maxima of the susceptibility and the magnetization against temperature read the finite-size thermodynamic signatures without taking each maximum as a transition. \\item Texture classification and analysis: written visual criteria assign each final state to one of five classes, which resolves texture identification without an integer topological charge.\n\\end{itemize}\n",
  "bindings": [
   {
-   "sentence": "\\begin{itemize}\n\\item GPU-accelerated Monte Carlo engine: it evaluates the same Hamiltonian within days where the earlier CPU Fortran code needed months, which makes the replicate campaign affordable and resolves the uncertainty quantification of Monte Carlo estimates.",
+   "sentence": "\\begin{itemize}\n\\item Model and study design: a five-layer disk with open boundaries is swept over the DMI against the cubic anisotropy and over the DMI against the field, cooled from 20~K to 0.1~K, which maps the edge and confinement effects across the joint parameter space.",
    "binding": "evidence:E-components"
   },
   {
-   "sentence": "\\item Interior topological charge: it computes the Berg--L\\\"uscher charge on sites away from the open boundary, averaged over layers and runs, which resolves the topological charge under open boundaries.",
+   "sentence": "\\item Observables: the global and below-8~K maxima of the susceptibility and the magnetization against temperature read the finite-size thermodynamic signatures without taking each maximum as a transition.",
    "binding": "evidence:E-components"
   },
   {
-   "sentence": "\\item Prespecified classification of the susceptibility maxima: it labels each maximum as a texture rearrangement or a topological change from the change of the interior charge across it, with a rule fixed in the protocol before any run, which resolves the finite-size thermodynamic signatures.",
-   "binding": "evidence:E-components"
-  },
-  {
-   "sentence": "\\item GUM uncertainty budget with bootstrap resampling: it combines type A uncertainty from the replicates, type B uncertainty from the engine resolution and a bootstrap over runs, so that every reported value carries its expanded uncertainty or bootstrap interval, which resolves the uncertainty quantification of Monte Carlo estimates.",
+   "sentence": "\\item Texture classification and analysis: written visual criteria assign each final state to one of five classes, which resolves texture identification without an integer topological charge.",
    "binding": "evidence:E-components"
   },
   {
    "sentence": "\\end{itemize}",
-   "binding": "structural"
+   "binding": "evidence:E-components"
   }
  ]
 }

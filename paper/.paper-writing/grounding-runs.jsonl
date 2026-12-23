@@ -168,3 +168,9 @@
 {"timestamp": "2026-12-23T01:19:36.102286+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-23T21:19:48.707517+00:00", "block_id": "results.r-reference-states", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-23T21:19:57.221718+00:00", "block_id": "results.r-observables", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T21:32:02.597142+00:00", "block_id": "introduction.block-4b", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T21:32:10.346038+00:00", "block_id": "introduction.block-5", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T21:32:11.352808+00:00", "block_id": "introduction.block-6", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T21:34:13.799216+00:00", "block_id": "introduction.block-2", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T21:34:14.963680+00:00", "block_id": "introduction.block-3", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T21:34:16.078992+00:00", "block_id": "introduction.block-4a", "status": "unmeasured", "subjects": 0}

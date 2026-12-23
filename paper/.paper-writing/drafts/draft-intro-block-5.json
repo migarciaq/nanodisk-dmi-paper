@@ -1,29 +1,29 @@
 {
- "latex": "A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated runs at every grid point. The GPU-accelerated Monte Carlo engine is compared with the earlier CPU code, and topological change with texture rearrangement at each maximum. The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and the expanded uncertainty of every value. An exploratory reference database of earlier runs complements them through its textures. The interior charge stayed constant across most maxima, so here a susceptibility maximum alone does not mark a topological transition. A confined, layered element thus needs a topological criterion to call a phase transition, and the protocol, charge definition and uncertainty budget can be reused elsewhere.\n",
+ "latex": "\nThe study simulates a confined, layered nanodisk with open boundaries over two parameter grids, with many cooling runs at every point. The comparisons run along the DMI, the anisotropy and the field. The criteria are the maps of the final textures over the two grids, the magnetization and susceptibility curves with the thermal evolution of the patterns, and the class assigned to each final state. Counts of reversed cores in the field series complement them. The DMI sets the stripe width and carries the disk from uniform to helical, labyrinth and multi-core states, the field needed to make it uniform rises with the DMI, and the patterns form well above the lowest temperature. The maps and the classification criteria can guide the choice of interactions for chiral textures in confined, layered nanodots.\n",
  "bindings": [
   {
-   "sentence": "A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated runs at every grid point.",
-   "binding": "evidence:E-evaluation"
+   "sentence": "The study simulates a confined, layered nanodisk with open boundaries over two parameter grids, with many cooling runs at every point.",
+   "binding": "evidence:E-protocol"
   },
   {
-   "sentence": "The GPU-accelerated Monte Carlo engine is compared with the earlier CPU code, and topological change with texture rearrangement at each maximum.",
-   "binding": "evidence:E-evaluation"
+   "sentence": "The comparisons run along the DMI, the anisotropy and the field.",
+   "binding": "evidence:E-protocol"
   },
   {
-   "sentence": "The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and the expanded uncertainty of every value.",
-   "binding": "evidence:E-evaluation"
+   "sentence": "The criteria are the maps of the final textures over the two grids, the magnetization and susceptibility curves with the thermal evolution of the patterns, and the class assigned to each final state.",
+   "binding": "evidence:E-chain"
   },
   {
-   "sentence": "An exploratory reference database of earlier runs complements them through its textures.",
-   "binding": "evidence:E-evaluation"
+   "sentence": "Counts of reversed cores in the field series complement them.",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "The interior charge stayed constant across most maxima, so here a susceptibility maximum alone does not mark a topological transition.",
-   "binding": "evidence:E-evaluation"
+   "sentence": "The DMI sets the stripe width and carries the disk from uniform to helical, labyrinth and multi-core states, the field needed to make it uniform rises with the DMI, and the patterns form well above the lowest temperature.",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "A confined, layered element thus needs a topological criterion to call a phase transition, and the protocol, charge definition and uncertainty budget can be reused elsewhere.",
-   "binding": "evidence:E-evaluation"
+   "sentence": "The maps and the classification criteria can guide the choice of interactions for chiral textures in confined, layered nanodots.",
+   "binding": "evidence:E-chain"
   }
  ]
 }

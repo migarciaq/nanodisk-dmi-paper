@@ -21,11 +21,6 @@
    "span": ""
   },
   {
-   "bullet": "This section's gap and the Related Work section's closing gap disagreeing.",
-   "verdict": "clear",
-   "span": ""
-  },
-  {
    "bullet": "A panorama paragraph added to the introduction.",
    "verdict": "clear",
    "span": ""
@@ -76,7 +71,7 @@
    "span": ""
   },
   {
-   "bullet": "An introduction deviating from the canonical seven-paragraph sequence.",
+   "bullet": "An introduction deviating from the canonical sequence of seven paragraphs, or eight when the state of the art takes three.",
    "verdict": "clear",
    "span": ""
   }

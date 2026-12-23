@@ -31,11 +31,6 @@
    "span": ""
   },
   {
-   "bullet": "This section's gap and the Related Work section's closing gap disagreeing.",
-   "verdict": "undecidable",
-   "span": ""
-  },
-  {
    "bullet": "A panorama paragraph added to the introduction.",
    "verdict": "clear",
    "span": ""
@@ -71,13 +66,13 @@
    "span": ""
   },
   {
-   "bullet": "An introduction deviating from the canonical seven-paragraph sequence.",
+   "bullet": "An introduction deviating from the canonical sequence of seven paragraphs, or eight when the state of the art takes three.",
    "verdict": "clear",
    "span": ""
   },
   {
    "bullet": "[block: block-1, block-2, block-3] A claim wider than what its source measured, or a source older than five years cited alone for the present state of a field.",
-   "verdict": "undecidable",
+   "verdict": "clear",
    "span": ""
   }
  ]

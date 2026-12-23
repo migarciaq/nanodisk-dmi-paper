@@ -1,92 +1,100 @@
 {
- "latex": "Finite-temperature Monte Carlo of chiral spin models addresses the finite-size thermodynamic signatures of systems with DMI. Its primary methods pair Metropolis sampling with single histogram reweighting and finite-size scaling for the Heisenberg model with DMI~\\cite{albuquerque2024}. Such simulations yield the thermodynamic behaviour of a simple cubic lattice in the thermodynamic limit~\\cite{albuquerque2024}. Critical temperatures have also been evaluated from the topological susceptibility~\\cite{bottcher2018}. In a confined element, however, a maximum of the susceptibility does not by itself establish a phase transition. Because confinement is the setting where that ambiguity arises, the study of chiral textures in confined nanodots addresses the topological charge under open boundaries. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}. In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\\cite{nanodots2024}. Those simulations, however, fix the temperature at a single low value~\\cite{nanodots2024}. Moreover, near the edge of a confined element the topological charge is not an integer.\n\nBecause the charge is not an integer near the edge, the topological charge as a diagnostic approaches the same problem through the texture itself. Besides the charge, the vorticity and helicity numbers characterize a skyrmion texture~\\cite{zhang2020}. In FeGe nanocylinders the charge stays near unity below a critical field angle and vanishes above it~\\cite{saavedra2026}. For the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\\cite{tang2025}. Under open boundaries, however, such a charge needs a definition away from the edge, where it is not an integer. Beyond the charge, GPU-accelerated atomistic simulation and statistical error addresses the uncertainty quantification of Monte Carlo estimates. Atomistic spin simulations can use several GPUs to shorten computation time and to reach larger sizes~\\cite{lepadatu2023}. GPUs speed up atomistic spin dynamics by as much as 25-fold over multi-core CPUs~\\cite{chen2023kernel}. On the statistical side, the bootstrap estimates the sampling distribution of a statistic from the observed data~\\cite{efron1979}. The GUM scales the combined standard uncertainty by a coverage factor to obtain the expanded uncertainty~\\cite{jcgm2008}. Uncertainty quantification of Monte Carlo estimates remains the problem these accelerations leave open. Existing studies therefore resolve the finite-size thermodynamic signatures, the topological charge under open boundaries and the uncertainty quantification of Monte Carlo estimates separately and not simultaneously, so none of them jointly provides a topological criterion for each maximum, a charge defined away from the open boundary and a quantified uncertainty from enough replicates.\n",
+ "latex": "\nStudies of chiral textures in confined nanodots address the edge and confinement effects. Confined geometries can host clusters containing multiple skyrmions~\\cite{wan2025}. One study of nanodots has varied the magnetic field and a uniaxial anisotropy~\\cite{wan2025}. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}. Helical states have been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}. Monte Carlo of nanodots also shows that the size of the dot changes which confined textures appear~\\cite{nanodots2024}. That Finsler-geometry Monte Carlo fixes the temperature at a single low value~\\cite{nanodots2024}. These studies vary one or two interactions at a time, mostly at a fixed temperature and with uniaxial anisotropy, so the joint effect of the DMI, a cubic anisotropy and the field on a confined, layered disk followed through a cooling remains unmapped.\n\nFollowing a disk through a cooling turns the question to its thermal response, which finite-temperature Monte Carlo of spin models with DMI reads from thermodynamic quantities. Monte Carlo of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtains the thermodynamic behaviour in the thermodynamic limit~\\cite{albuquerque2024}. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field--temperature phase diagram with five phases~\\cite{bottcher2018}. Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid--liquid transition in temperature and field~\\cite{garanin2024}. Monte Carlo estimates of the magnetic entropy change point to a weak first-order transition, driven by fluctuations, in the precursor phase of skyrmions~\\cite{saikia2024}. In a frustrated triangular-lattice Heisenberg model, a larger sixfold anisotropy enlarges the skyrmion-crystal region of the temperature--field diagram~\\cite{okigami2025}. For a frustrated antiferromagnetic layer, hybrid Monte Carlo shows that the skyrmion lattice survives in finite clusters down to tens of spins~\\cite{mohylna2023}. These studies read transitions in extended lattices or in clusters without the open edge of a layered disk, so in such a disk a maximum of the susceptibility still cannot be taken as a transition.\n\nEven where a texture forms, naming it is a further problem, which topological diagnostics address. Critical temperatures have been evaluated from the topological susceptibility~\\cite{bottcher2018}. Besides the topological charge, the vorticity and helicity numbers characterize a skyrmion texture~\\cite{zhang2020}. In micromagnetic simulations of FeGe nanocylinders, the topological charge is near unity below a critical field angle and vanishes above it~\\cite{saavedra2026}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\\cite{tang2025}. Metadynamics maps the free energy of a magnetic thin film as a function of its topological charge and magnetization~\\cite{charalampidis2023}. These diagnostics rest on a charge that is an integer only away from an open edge, so the textures of a confined disk still lack explicit criteria. Each family thus resolves at most one of the three problems, and none jointly sweeps the interactions of a confined, layered disk, reads its thermal response without taking each maximum as a transition and classifies its final states by explicit criteria.\n",
  "bindings": [
   {
-   "sentence": "Finite-temperature Monte Carlo of chiral spin models addresses the finite-size thermodynamic signatures of systems with DMI.",
+   "sentence": "Studies of chiral textures in confined nanodots address the edge and confinement effects.",
    "binding": "evidence:E-chain"
   },
   {
-   "sentence": "Its primary methods pair Metropolis sampling with single histogram reweighting and finite-size scaling for the Heisenberg model with DMI~\\cite{albuquerque2024}.",
-   "binding": "evidence:E-albuquerque2024-b"
+   "sentence": "Confined geometries can host clusters containing multiple skyrmions~\\cite{wan2025}.",
+   "binding": "evidence:E-wan2025"
   },
   {
-   "sentence": "Such simulations yield the thermodynamic behaviour of a simple cubic lattice in the thermodynamic limit~\\cite{albuquerque2024}.",
-   "binding": "evidence:E-albuquerque2024"
-  },
-  {
-   "sentence": "Critical temperatures have also been evaluated from the topological susceptibility~\\cite{bottcher2018}.",
-   "binding": "evidence:E-bottcher2018-b"
-  },
-  {
-   "sentence": "In a confined element, however, a maximum of the susceptibility does not by itself establish a phase transition.",
-   "binding": "evidence:E-chain"
-  },
-  {
-   "sentence": "Because confinement is the setting where that ambiguity arises, the study of chiral textures in confined nanodots addresses the topological charge under open boundaries.",
-   "binding": "evidence:E-chain"
+   "sentence": "One study of nanodots has varied the magnetic field and a uniaxial anisotropy~\\cite{wan2025}.",
+   "binding": "evidence:E-wan2025-b"
   },
   {
    "sentence": "Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\\cite{confinement2023}.",
    "binding": "evidence:E-confinement2023"
   },
   {
-   "sentence": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\\cite{nanodots2024}.",
-   "binding": "evidence:E-nanodots2024"
+   "sentence": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}.",
+   "binding": "evidence:E-birch2020"
   },
   {
-   "sentence": "Those simulations, however, fix the temperature at a single low value~\\cite{nanodots2024}.",
+   "sentence": "Monte Carlo of nanodots also shows that the size of the dot changes which confined textures appear~\\cite{nanodots2024}.",
    "binding": "evidence:E-nanodots2024-b"
   },
   {
-   "sentence": "Moreover, near the edge of a confined element the topological charge is not an integer.",
+   "sentence": "That Finsler-geometry Monte Carlo fixes the temperature at a single low value~\\cite{nanodots2024}.",
+   "binding": "evidence:E-nanodots2024"
+  },
+  {
+   "sentence": "These studies vary one or two interactions at a time, mostly at a fixed temperature and with uniaxial anisotropy, so the joint effect of the DMI, a cubic anisotropy and the field on a confined, layered disk followed through a cooling remains unmapped.",
    "binding": "evidence:E-chain"
   },
   {
-   "sentence": "Because the charge is not an integer near the edge, the topological charge as a diagnostic approaches the same problem through the texture itself.",
+   "sentence": "Following a disk through a cooling turns the question to its thermal response, which finite-temperature Monte Carlo of spin models with DMI reads from thermodynamic quantities.",
    "binding": "evidence:E-chain"
   },
   {
-   "sentence": "Besides the charge, the vorticity and helicity numbers characterize a skyrmion texture~\\cite{zhang2020}.",
+   "sentence": "Monte Carlo of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtains the thermodynamic behaviour in the thermodynamic limit~\\cite{albuquerque2024}.",
+   "binding": "evidence:E-albuquerque2024"
+  },
+  {
+   "sentence": "Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field--temperature phase diagram with five phases~\\cite{bottcher2018}.",
+   "binding": "evidence:E-bottcher2018"
+  },
+  {
+   "sentence": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid--liquid transition in temperature and field~\\cite{garanin2024}.",
+   "binding": "evidence:E-garanin2024"
+  },
+  {
+   "sentence": "Monte Carlo estimates of the magnetic entropy change point to a weak first-order transition, driven by fluctuations, in the precursor phase of skyrmions~\\cite{saikia2024}.",
+   "binding": "evidence:E-saikia2024"
+  },
+  {
+   "sentence": "In a frustrated triangular-lattice Heisenberg model, a larger sixfold anisotropy enlarges the skyrmion-crystal region of the temperature--field diagram~\\cite{okigami2025}.",
+   "binding": "evidence:E-okigami2025"
+  },
+  {
+   "sentence": "For a frustrated antiferromagnetic layer, hybrid Monte Carlo shows that the skyrmion lattice survives in finite clusters down to tens of spins~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna2023-b"
+  },
+  {
+   "sentence": "These studies read transitions in extended lattices or in clusters without the open edge of a layered disk, so in such a disk a maximum of the susceptibility still cannot be taken as a transition.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Even where a texture forms, naming it is a further problem, which topological diagnostics address.",
+   "binding": "evidence:E-chain"
+  },
+  {
+   "sentence": "Critical temperatures have been evaluated from the topological susceptibility~\\cite{bottcher2018}.",
+   "binding": "evidence:E-bottcher2018-b"
+  },
+  {
+   "sentence": "Besides the topological charge, the vorticity and helicity numbers characterize a skyrmion texture~\\cite{zhang2020}.",
    "binding": "evidence:E-zhang2020"
   },
   {
-   "sentence": "In FeGe nanocylinders the charge stays near unity below a critical field angle and vanishes above it~\\cite{saavedra2026}.",
+   "sentence": "In micromagnetic simulations of FeGe nanocylinders, the topological charge is near unity below a critical field angle and vanishes above it~\\cite{saavedra2026}.",
    "binding": "evidence:E-saavedra2026"
   },
   {
-   "sentence": "For the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\\cite{tang2025}.",
+   "sentence": "In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\\cite{tang2025}.",
    "binding": "evidence:E-tang2025"
   },
   {
-   "sentence": "Under open boundaries, however, such a charge needs a definition away from the edge, where it is not an integer.",
+   "sentence": "Metadynamics maps the free energy of a magnetic thin film as a function of its topological charge and magnetization~\\cite{charalampidis2023}.",
+   "binding": "evidence:E-charalampidis2023"
+  },
+  {
+   "sentence": "These diagnostics rest on a charge that is an integer only away from an open edge, so the textures of a confined disk still lack explicit criteria.",
    "binding": "evidence:E-chain"
   },
   {
-   "sentence": "Beyond the charge, GPU-accelerated atomistic simulation and statistical error addresses the uncertainty quantification of Monte Carlo estimates.",
-   "binding": "evidence:E-chain"
-  },
-  {
-   "sentence": "Atomistic spin simulations can use several GPUs to shorten computation time and to reach larger sizes~\\cite{lepadatu2023}.",
-   "binding": "evidence:E-lepadatu2023"
-  },
-  {
-   "sentence": "GPUs speed up atomistic spin dynamics by as much as 25-fold over multi-core CPUs~\\cite{chen2023kernel}.",
-   "binding": "evidence:E-chen2023kernel"
-  },
-  {
-   "sentence": "On the statistical side, the bootstrap estimates the sampling distribution of a statistic from the observed data~\\cite{efron1979}.",
-   "binding": "evidence:E-efron1979"
-  },
-  {
-   "sentence": "The GUM scales the combined standard uncertainty by a coverage factor to obtain the expanded uncertainty~\\cite{jcgm2008}.",
-   "binding": "evidence:E-jcgm2008"
-  },
-  {
-   "sentence": "Uncertainty quantification of Monte Carlo estimates remains the problem these accelerations leave open.",
-   "binding": "evidence:E-chain"
-  },
-  {
-   "sentence": "Existing studies therefore resolve the finite-size thermodynamic signatures, the topological charge under open boundaries and the uncertainty quantification of Monte Carlo estimates separately and not simultaneously, so none of them jointly provides a topological criterion for each maximum, a charge defined away from the open boundary and a quantified uncertainty from enough replicates.",
+   "sentence": "Each family thus resolves at most one of the three problems, and none jointly sweeps the interactions of a confined, layered disk, reads its thermal response without taking each maximum as a transition and classifies its final states by explicit criteria.",
    "binding": "evidence:E-chain"
   }
  ]

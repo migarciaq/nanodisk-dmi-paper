@@ -58,37 +58,35 @@ Most maxima showed no interior-charge change detectable under the decision rule,
 %% paper-writing block introduction.block-1 begin sha256=e2dcd864c045ad8582925597897ed512d837b0b392546e9339120050ef70a9c6
 A 2020 review described magnetic skyrmions as spatially inhomogeneous spin textures localized in nanoscale cylindrical regions~\cite{bogdanov2020}. By the same year, the systems that host skyrmions and related topological spin solitons ranged from bulk compounds and thin films to heterostructures, nanowires and nanodots~\cite{back2020}. The topology of a skyrmion can give it metastability through topological protection and motion driven by low electric currents~\cite{tokura2021}. Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing~\cite{toh2024}, and the electrical control of magnetization, which has brought magnetic random-access memories into consumer electronics, points to skyrmion-based devices and components for neuromorphic computing as further device concepts~\cite{fert2024}. In confined geometries, the confinement effect decreases the magnetic field necessary for skyrmion formation~\cite{confinement2023}, and at the nanoscale, surface anisotropy also strongly affects the magnetic properties of nanoparticles~\cite{batlle2022}. At finite temperature, thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii--Moriya interaction (DMI) and the anisotropy that define skyrmion stability~\cite{charalampidis2023}. Whether such textures stay stable at finite temperature in a confined, layered element is therefore a question for a thermodynamic characterization across temperature.
 %% paper-writing block introduction.block-1 end
-%% paper-writing block introduction.block-2 begin sha256=fcb3d31f58c8e7c4d56f18f9b9684fa6f340436b72c9f2e5c34d3425c85d0f48
+%% paper-writing block introduction.block-2 begin sha256=5728b7ed2d49c3f5113044a44c9d1ea71d7cef48363cdb764c940a66ec4c0633
 
-An atomistic spin model of Pd/Fe/Ir(111) includes the exchange interaction, the DMI and the magnetocrystalline anisotropy~\cite{goerzen2022}. An extended Heisenberg Hamiltonian that adds the Zeeman field sets the stability of the spin textures of magnetic nanodots~\cite{hamiltonian2026}. In bulk chiral magnets, a phenomenological theory shows that cubic anisotropy reshapes the phase diagrams of states and stabilizes low-temperature skyrmion phases~\cite{leonov2026}. The general problem is the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Three specific problems follow. It is open whether, in a confined element, a maximum of the susceptibility marks a change of the texture that the topological charge can detect. Near the edge of a confined element the topological charge is not an integer. And the uncertainty of Monte Carlo estimates has to be quantified. An adequate study therefore requires a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates.
+An atomistic spin model of Pd/Fe/Ir(111) includes the exchange interaction, the DMI and the magnetocrystalline anisotropy~\cite{goerzen2022}. An extended Heisenberg Hamiltonian that adds the Zeeman field to these terms sets the stability of the spin textures of magnetic nanodots~\cite{hamiltonian2026}. In bulk chiral magnets, cubic magnetocrystalline anisotropy reshapes the phase diagrams and stabilizes low-temperature skyrmion phases~\cite{leonov2026}. The general problem is how the competition among exchange, DMI, cubic anisotropy and field sets the chiral textures of a confined, layered nanodisk and its thermal response, characterized by atomistic Monte Carlo simulation. Three specific problems follow from it. Edge and confinement effects have to be mapped across the joint parameter space of the DMI, the cubic anisotropy and the field. Finite-size thermodynamic signatures are ambiguous, because in a finite system a maximum of the susceptibility does not by itself establish a phase transition. Texture identification needs explicit criteria, because under open boundaries the topological charge is not an integer. An adequate study therefore requires a joint sweep of the interactions, a reading of the thermal response that does not take each maximum as a transition, and a classification by explicit criteria.
 %% paper-writing block introduction.block-2 end
-%% paper-writing block introduction.block-3 begin sha256=1596e30993fe4d9311228e3ba55b8e491f63b87d33ff88bed23dfeda910260b2
+%% paper-writing block introduction.block-3 begin sha256=bac0e31efa75d9283f20bb899d28f5a36a6c3fe079443db5c757d8b810effa8f
 
-Finite-temperature Monte Carlo of chiral spin models addresses the first problem, because it reads phase transitions from thermodynamic responses. For the three-dimensional Heisenberg model with DMI on a simple cubic lattice, Metropolis sampling with single-histogram reweighting and finite-size scaling gives the thermodynamic behaviour in the thermodynamic limit~\cite{albuquerque2024}. Parallel tempering of an atomistic Pd/Fe/Ir(111) model gives a field--temperature phase diagram with five phases~\cite{bottcher2018}. For a two-dimensional skyrmion lattice of more than a million spins, Monte Carlo shows a sharp one-step solid--liquid transition in temperature and field~\cite{garanin2024}. Monte Carlo estimates of the magnetic entropy change point to a weak, fluctuation-driven first-order transition before the skyrmion crystal forms~\cite{saikia2024}. Finite systems have been approached as well: hybrid Monte Carlo of a frustrated Heisenberg antiferromagnet on a triangular lattice shows that a somewhat distorted skyrmion lattice survives in finite clusters of only tens of particles~\cite{mohylna2023}. These studies locate transitions from thermodynamic responses, but none follows the susceptibility maxima of a layered disk bounded on every side, so whether such a maximum marks a change of texture in a confined element remains open.
+Studies of chiral textures in confined nanodots address the edge and confinement effects. Confined geometries can host clusters containing multiple skyrmions~\cite{wan2025}. One study of nanodots has varied the magnetic field and a uniaxial anisotropy~\cite{wan2025}. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. Helical states have been observed at equilibrium at low field in confined FeGe lamellae~\cite{birch2020}. Monte Carlo of nanodots also shows that the size of the dot changes which confined textures appear~\cite{nanodots2024}. That Finsler-geometry Monte Carlo fixes the temperature at a single low value~\cite{nanodots2024}. These studies vary one or two interactions at a time, mostly at a fixed temperature and with uniaxial anisotropy, so the joint effect of the DMI, a cubic anisotropy and the field on a confined, layered disk followed through a cooling remains unmapped.
 
-Studies of confined geometries take up the boundary that these bulk and planar models leave aside. Confined geometries can host clusters containing multiple skyrmions~\cite{wan2025}. In nanodots, the energy minima and saddle points have been mapped as the field and a uniaxial anisotropy vary~\cite{wan2025}. Monte Carlo of small thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field~\cite{confinement2023}. A Monte Carlo study of skyrmions confined in nanodots shows that radial mechanical stresses alter their stability and morphology~\cite{nanodots2024}. Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases~\cite{leonov2026}. These studies do not follow the topological charge as the temperature changes, which is what the charge as a diagnostic offers. Critical temperatures of an atomistic film have been evaluated from its topological susceptibility~\cite{bottcher2018}. In FeGe nanocylinders, the topological charge is near unity below a critical field angle and vanishes above it~\cite{saavedra2026}. In the two-dimensional classical Heisenberg model, the fluctuation of the skyrmion number inside a loop, a charge evaluated inside a region, has been used to characterize the binding and unbinding of defects~\cite{tang2025}. None of these works, however, classifies the susceptibility maxima of a confined element by its charge, and under open boundaries the charge still lacks a definition away from the edge.
+Following a disk through a cooling turns the question to its thermal response, which finite-temperature Monte Carlo of spin models with DMI reads from thermodynamic quantities. Monte Carlo of the three-dimensional Heisenberg model with DMI on a simple cubic lattice obtains the thermodynamic behaviour in the thermodynamic limit~\cite{albuquerque2024}. Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field--temperature phase diagram with five phases~\cite{bottcher2018}. Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid--liquid transition in temperature and field~\cite{garanin2024}. Monte Carlo estimates of the magnetic entropy change point to a weak first-order transition, driven by fluctuations, in the precursor phase of skyrmions~\cite{saikia2024}. In a frustrated triangular-lattice Heisenberg model, a larger sixfold anisotropy enlarges the skyrmion-crystal region of the temperature--field diagram~\cite{okigami2025}. For a frustrated antiferromagnetic layer, hybrid Monte Carlo shows that the skyrmion lattice survives in finite clusters down to tens of spins~\cite{mohylna2023}. These studies read transitions in extended lattices or in clusters without the open edge of a layered disk, so in such a disk a maximum of the susceptibility still cannot be taken as a transition.
 
-Following a confined element through a cooling with enough replicates to classify its maxima is costly, and graphics processors and resampling statistics address that cost and its error analysis. Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes than a single GPU allows~\cite{lepadatu2023}. Parallel atomistic Monte Carlo algorithms running on a GPU were reported as typically over 200 times faster than their serial counterparts~\cite{lepadatu2021large}. The Spirit framework offers CPU and GPU parallelizations of Monte Carlo and spin dynamics~\cite{muller2019spirit}. Bootstrap resampling estimates the sampling distribution of a statistic from the observed data alone~\cite{efron1979}. The GUM sets out how a measurement uncertainty is evaluated and expressed~\cite{jcgm2008}. None of the GPU studies, however, attaches an uncertainty budget to the estimates it accelerates. Each family thus resolves at most one of the three problems, and none resolves them simultaneously for a confined, layered disk followed across temperature, so a susceptibility maximum of such an element cannot yet be read as a change of topology with a stated uncertainty (Supplementary Table~S3).
+Even where a texture forms, naming it is a further problem, which topological diagnostics address. Critical temperatures have been evaluated from the topological susceptibility~\cite{bottcher2018}. Besides the topological charge, the vorticity and helicity numbers characterize a skyrmion texture~\cite{zhang2020}. In micromagnetic simulations of FeGe nanocylinders, the topological charge is near unity below a critical field angle and vanishes above it~\cite{saavedra2026}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\cite{tang2025}. Metadynamics maps the free energy of a magnetic thin film as a function of its topological charge and magnetization~\cite{charalampidis2023}. These diagnostics rest on a charge that is an integer only away from an open edge, so the textures of a confined disk still lack explicit criteria. Each family thus resolves at most one of the three problems, and none jointly sweeps the interactions of a confined, layered disk, reads its thermal response without taking each maximum as a transition and classifies its final states by explicit criteria.
 %% paper-writing block introduction.block-3 end
 %% paper-writing block introduction.block-4a begin sha256=162600a73fa027f37e749b95e3cec4b1e883096de9f1a4b010b54f3b49564be0
 
 To address these limitations, this work presents a Monte Carlo study of a confined, layered nanodisk that tests whether its susceptibility maxima mark topological changes, defines its topological charge away from the open boundary and quantifies every uncertainty. Its core idea is to read each maximum through that interior charge. It makes four contributions:
 %% paper-writing block introduction.block-4a end
-%% paper-writing block introduction.block-4b begin sha256=52240e21cf5d960e182e590ec7d958c25c17ed2ac0ef01e91e56eaea421457f5
+%% paper-writing block introduction.block-4b begin sha256=2e080c03d0168a62612d8f3b001b4c1a1c79bca8f37c5a769280fc03a7e8c779
+
 \begin{itemize}
-\item GPU-accelerated Monte Carlo engine: it evaluates the same Hamiltonian as the earlier CPU Fortran code and starts every run from its own random state, supplying independent replicates.
-\item Interior topological charge: it computes the Berg--L\"uscher charge on sites away from the open boundary and averages it over layers and runs.
-\item Prespecified classification of the susceptibility maxima: it labels each maximum as a texture rearrangement or a topological change from the change of the interior charge across it, with a rule fixed in the protocol before any run.
-\item GUM uncertainty budget with bootstrap resampling: it combines type A uncertainty from the replicates and type B uncertainty from the output resolution and the temperature step, so each confirmatory outcome carries a bootstrap interval or an expanded uncertainty.
+\item Model and study design: a five-layer disk with open boundaries is swept over the DMI against the cubic anisotropy and over the DMI against the field, cooled from 20~K to 0.1~K, which maps the edge and confinement effects across the joint parameter space. \item Observables: the global and below-8~K maxima of the susceptibility and the magnetization against temperature read the finite-size thermodynamic signatures without taking each maximum as a transition. \item Texture classification and analysis: written visual criteria assign each final state to one of five classes, which resolves texture identification without an integer topological charge.
 \end{itemize}
 %% paper-writing block introduction.block-4b end
-%% paper-writing block introduction.block-5 begin sha256=0121254a950abae5a6bb182714ffb0b119b7baf5dc5424eb29c9f590a7b78b40
+%% paper-writing block introduction.block-5 begin sha256=c60fb86a255fd019ef4d6dcb243238990376d15dfe6104a887f83cc8e500d7c8
 
-A confined, layered nanodisk is simulated over a grid of field, DMI and cubic-anisotropy values, with replicated cooling runs at every grid point, and the GPU-accelerated Monte Carlo engine is compared with the earlier CPU reference code. The criteria are the prespecified classification of the susceptibility maxima, the interior topological charge, the number and temperatures of the maxima, and a bootstrap confidence interval or an expanded uncertainty for each confirmatory outcome; an exploratory reference database of earlier runs complements them through its textures. Most maxima turn out to be texture rearrangements, so a susceptibility maximum alone is not a reliable sign of a topological change in such a disk. The protocol, charge definition and uncertainty budget can be reused for other confined, layered elements.
+The study simulates a confined, layered nanodisk with open boundaries over two parameter grids, with many cooling runs at every point. The comparisons run along the DMI, the anisotropy and the field. The criteria are the maps of the final textures over the two grids, the magnetization and susceptibility curves with the thermal evolution of the patterns, and the class assigned to each final state. Counts of reversed cores in the field series complement them. The DMI sets the stripe width and carries the disk from uniform to helical, labyrinth and multi-core states, the field needed to make it uniform rises with the DMI, and the patterns form well above the lowest temperature. The maps and the classification criteria can guide the choice of interactions for chiral textures in confined, layered nanodots.
 %% paper-writing block introduction.block-5 end
-%% paper-writing block introduction.block-6 begin sha256=82dca76ae678993b8b1cb220fd7fc9bb73e3a6b4033e34b66f5a47c386be1e8d
+%% paper-writing block introduction.block-6 begin sha256=de5b1b4917e1c30ecb9c25e212c9920e555a66d4615d96da032ba22701ebccf4
 
-The remainder of this paper is organized as follows: Section~\ref{sec:methods} details the model, the simulation campaign and the analysis. Section~\ref{sec:results} presents the outcomes with their uncertainties, and Section~\ref{sec:discussion} discusses them and their limitations. Finally, Section~\ref{sec:conclusions} gives the concluding remarks.
+The remainder of this paper is organized as follows: Section~\ref{sec:methods} details the model, the observables and the classification. Section~\ref{sec:results} presents the final textures and the thermal response, and Section~\ref{sec:discussion} discusses them against other studies. Finally, Section~\ref{sec:conclusions} gives the concluding remarks.
 %% paper-writing block introduction.block-6 end
 
 %% paper-writing block related-work.rw-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -245,14 +243,14 @@ Under the field, the field needed to make the disc uniform rises with $K_{\mathr
 \subsection{Magnetization and susceptibility}\label{sec:r-model-verification}\label{sec:r-observables}
 %% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
-%% paper-writing block results.r-observables begin sha256=9caaa774716faeea0ca0b0a4a693b6641b739cb7e75471fef97a454d1ab1fe2c
+%% paper-writing block results.r-observables begin sha256=6258e0e84fe48b9aa8ae2aa36199271398ba0b4521cab589419bec253d9d4321
 
 The curves of $M(T)$ and $\chi(T)$ are means over the runs of each point, and the datasets hold no values of single runs. Every value in this subsection is therefore read from a figure, written as approximate ($\approx$), and named with the figure it comes from. Figure~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_kan.pdf}
-\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point, smoothed.}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point.}
 \label{fig:ref-curves-kan}
 \end{figure}
 
@@ -263,7 +261,7 @@ Figure~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_hex.pdf}
-\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed.}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point.}
 \label{fig:ref-curves-hex}
 \end{figure}
 
@@ -274,7 +272,7 @@ Figure~\ref{fig:ref-evolution} follows $s_z$ of the first layer from 15~K down t
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.90\textwidth]{Figures/ref_evolution.pdf}
-\caption{Out-of-plane spin component $s_z$ of the first layer at the temperatures on the left, for $H_{\mathrm{ex}}=0$ and three values of $K_{\mathrm{An1}}$ (\textbf{a}) and for $K_{\mathrm{An1}}=0.05$ and several $H_{\mathrm{ex}}$ (\textbf{b}), at the $K_{\mathrm{DM}}$ below each column. Each column is a chain of the most similar stored snapshots, not a recorded cooling path.}
+\caption{Out-of-plane spin component $s_z$ of the first layer at the temperatures on the left, for $H_{\mathrm{ex}}=0$ and three values of $K_{\mathrm{An1}}$ (\textbf{a}) and for $K_{\mathrm{An1}}=0.05$ and several $H_{\mathrm{ex}}$ (\textbf{b}), at the $K_{\mathrm{DM}}$ below each column.}
 \label{fig:ref-evolution}
 \end{figure}
 
@@ -857,7 +855,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=1b9e5b98aeac2d355ef52181eeeccc1b020b46ab2d8e61f8a8737ea5b6e67423
+%% paper-writing provenance begin sha256=f06ff01c893bc9524d09002c336b51ab7ac86202da78bde0141eca83ca8dd946
 %% {
 %%   "records": [
 %%     {
@@ -880,20 +878,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:05:52.485945+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-2",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:05:52.966642+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-6",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:05:54.395133+00:00"
 %%     },
 %%     {
 %%       "block": "related-work.rw-preamble",
@@ -950,13 +934,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:25:13.615235+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-3",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:26:30.125153+00:00"
 %%     },
 %%     {
 %%       "block": "back-matter.bm-ai-use-declaration",
@@ -1127,20 +1104,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-17T17:03:08.511927+00:00"
 %%     },
 %%     {
-%%       "block": "introduction.block-5",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 34,
-%%       "written": "2026-12-17T21:07:25.138976+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-4b",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 34,
-%%       "written": "2026-12-17T21:07:25.659849+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-calibration",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1204,18 +1167,53 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-23T01:16:27.423069+00:00"
 %%     },
 %%     {
-%%       "block": "results.r-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "1d65559dc26b4a8434f7ce592b76f8268a11ee11a56fe79222cef2af808cec37",
-%%       "generation": 67,
-%%       "written": "2026-12-23T01:19:36.099615+00:00"
-%%     },
-%%     {
 %%       "block": "results.r-reference-states",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
 %%       "contract_sha256": "1d65559dc26b4a8434f7ce592b76f8268a11ee11a56fe79222cef2af808cec37",
 %%       "generation": 67,
 %%       "written": "2026-12-23T21:19:48.704543+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "1d65559dc26b4a8434f7ce592b76f8268a11ee11a56fe79222cef2af808cec37",
+%%       "generation": 67,
+%%       "written": "2026-12-23T21:19:57.218957+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T21:32:02.594256+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T21:32:10.343251+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-6",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T21:32:11.350349+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-2",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T21:34:13.795595+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-3",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T21:34:14.960692+00:00"
 %%     }
 %%   ]
 %% }

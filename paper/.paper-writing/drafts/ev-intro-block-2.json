@@ -1,21 +1,9 @@
 [
  {
-  "id": "E-system",
-  "regime": "none",
-  "source": "paper/main.tex methods.m-design and methods.m-model-definition (written)",
-  "quote": "A classical Heisenberg model of a cylindrical nanodisk on a simple cubic lattice, input radius 20.3 lattice units over five layers (6,525 sites), open boundaries in every direction, with exchange J = 1 meV, Dzyaloshinskii-Moriya interaction on the in-plane bonds, a cubic anisotropy on interior (bulk) sites only and a Zeeman field along +z; cooled from 20 K to 0.1 K by sequential-cooling Metropolis Monte Carlo."
- },
- {
   "id": "E-chain",
   "regime": "none",
   "source": "sections/03-introduction.md, Settled chain for this paper (operator-approved)",
-  "quote": "P1 finite-size thermodynamic signatures: in a confined element a maximum of the susceptibility does not by itself establish a phase transition. P2 topological charge under open boundaries: near the edge of a confined element the charge is not an integer. P3 uncertainty quantification of Monte Carlo estimates. General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Requirements: a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates. Contributions in methods order: GPU-accelerated Monte Carlo engine (answers P3 by making the replicate campaign affordable); Interior topological charge (answers P2); Prespecified classification of the susceptibility maxima (answers P1); GUM uncertainty budget with bootstrap resampling (answers P3)."
- },
- {
-  "id": "E-hamiltonian2026",
-  "regime": "discovery",
-  "source": "cite key hamiltonian2026; claim: The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, Dzyaloshinskii-Moriya interaction, anisotropy and Zeeman field.",
-  "quote": "Magnetic nanodots host topological spin textures whose stability is dictated by an extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshins"
+  "quote": "| P1 — edge and confinement effects across the joint parameter space: how the Dzyaloshinskii–Moriya interaction (DMI), the cubic anisotropy and the field together set the textures of a confined, layered disk | F1 — chiral textures in confined nanodots, by micromagnetic or Monte Carlo simulation, mostly at a fixed temperature and with uniaxial anisotropy | C1 — Model and study design: a five-layer disk with open boundaries swept over two grids, DMI against cubic anisotropy at zero field and DMI against field, each point cooled from 20 K to 0.1 K | maps of the final textures over the two grids | | P2 — finite-size thermodynamic signatures: in a finite system a maximum of the susceptibility does not by itself establish a phase transition | F2 — finite-temperature Monte Carlo of spin models with DMI, in bulk or planar lattices with periodic boundaries | C2 — Observables: the global maximum of the susceptibility and its largest value below 8 K, the magnetization against temperature and its final value | the magnetization and susceptibility curves and the thermal evolution of the patterns | | P3 — texture identification: under open boundaries the topological charge is not an integer, so a texture must be named by explicit criteria | F3 — diagnosis and classification of chiral textures (topological charge, phase maps) | C3 — Texture classification and analysis: written visual criteria that assign each final state to one of five classes | the class assigned to each final state, in the reference panels and the maps | The general problem that names the paradigm is how the competition among exchange, DMI, cubic anisotropy and field sets the chiral textures of a confined, layered nanodisk and its thermal response, characterized by atomistic Monte Carlo simulation. The disk has open boundaries, not periodic ones. The requirements an adequate study must satisfy, stated at the end of block 2 and measured in block 5, are: a joint sweep of the interactions, a reading of the thermal response that does not take each maximum as a transition, and a classification by explicit criteria."
  },
  {
   "id": "E-goerzen2022",
@@ -24,39 +12,15 @@
   "quote": "We apply an atomistic spin model, which includes the exchange interaction, the Dzyaloshinskii-Moriya interaction, and the magnetocrystalline anisotropy energy"
  },
  {
-  "id": "E-lepadatu2021mc",
+  "id": "E-hamiltonian2026",
   "regime": "discovery",
-  "source": "cite key lepadatu2021mc; claim: Markov chain Monte Carlo is used to compute thermodynamic equilibrium states at the micromagnetic length scale.",
-  "quote": "An efficient method for computing thermodynamic equilibrium states at the micromagnetic length scale is introduced, using the Markov chain Monte Carlo method"
+  "source": "cite key hamiltonian2026; claim: The stability of the spin textures of magnetic nanodots is set by an extended Heisenberg Hamiltonian of exchange, Dzyaloshinskii-Moriya interaction, anisotropy and Zeeman field.",
+  "quote": "Magnetic nanodots host topological spin textures whose stability is dictated by an extended Heisenberg Hamiltonian combining symmetric exchange, the Dzyaloshins"
  },
  {
-  "id": "E-albuquerque2024",
+  "id": "E-leonov2026",
   "regime": "discovery",
-  "source": "cite key albuquerque2024; claim: Metropolis Monte Carlo with histogram reweighting and finite-size scaling is used to obtain the thermodynamic behaviour in the thermodynamic limit.",
-  "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic beha"
- },
- {
-  "id": "E-mohylna2023",
-  "regime": "discovery",
-  "source": "cite key mohylna2023; claim: The finiteness of a spin system tends to destabilize its ordering.",
-  "quote": "both the presence of magnetic vacancies as well as the finiteness of the system tend to destabilize any ordering"
- },
- {
-  "id": "E-bottcher2018",
-  "regime": "discovery",
-  "source": "cite key bottcher2018; claim: Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility.",
-  "quote": "We evaluate the critical temperatures using the topological susceptibility"
- },
- {
-  "id": "E-efron1979",
-  "regime": "discovery",
-  "source": "cite key efron1979; claim: The bootstrap estimates the sampling distribution of a statistic from the observed data.",
-  "quote": "estimate the sampling distribution of some prespecified random variable R(X, F), on the basis of the observed data x"
- },
- {
-  "id": "E-jcgm2008",
-  "regime": "discovery",
-  "source": "cite key jcgm2008; claim: The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
-  "quote": "The expanded uncertainty U is obtained by multiplying the combined standard uncertainty uc(y) by a coverage factor k"
+  "source": "cite key leonov2026; claim: Cubic magnetocrystalline anisotropy reshapes the phase diagrams of bulk chiral magnets and stabilizes low-temperature skyrmion phases.",
+  "quote": "magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases"
  }
 ]
