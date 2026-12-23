@@ -245,34 +245,40 @@ Under the field, the field needed to make the disc uniform rises with $K_{\mathr
 \subsection{Magnetization and susceptibility}\label{sec:r-model-verification}\label{sec:r-observables}
 %% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
-%% paper-writing block results.r-observables begin sha256=7ce891f22e783a934a1b5f727ff2412cdf5f4dede0c5b5fb71827384535992c2
+%% paper-writing block results.r-observables begin sha256=9caaa774716faeea0ca0b0a4a693b6641b739cb7e75471fef97a454d1ab1fe2c
 
-With the campaign complete, we report the outcomes of the protocol in its order, beginning with the primary observable; every value comes from the confirmatory analyses of the protocol. The primary observable $\Delta Q_k$, the change of the run-averaged interior topological charge across the maximum $k$ of $\chi(T)$, was computed at the 136 maxima found at 101 of the 112 grid points, each with its 95\,\% bootstrap confidence interval over runs from 10\,000 resamples. By the decision rule of the protocol, 123 maxima were classified as texture rearrangements and 13 as topological changes (Fig.~\ref{fig:delta-q-map}). Across the point estimates of the texture rearrangements, a descriptive summary, the median of $|\Delta Q_k|$ was 0.068 and the largest value was 0.46. All 13 topological changes had a confidence interval that excluded zero, with Holm-adjusted $P$ from below 0.0001 to 0.056, and 11 of them also had $|\Delta Q_k| \geq 0.5$. Ten lay in series~A and three in series~B, and six lay at $K_{\mathrm{DM}} = 1$. Their values ranged from $\Delta Q_k = -1.34$ (95\,\% interval $-1.67$ to $-0.99$) at $H_{\mathrm{ex}} = 0.40$, $K_{\mathrm{DM}} = 1$ to $+0.56$ (0.21 to 0.91) at $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 1$, and the smallest, $\Delta Q_k = -0.09$ ($-0.17$ to $-0.01$), occurred in series~B at $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$. None of the 13 occurred at a resolved maximum. At four maxima above 19.5~K in series~A, the window of $\pm 0.5$~K was cut at 20~K.
+The curves of $M(T)$ and $\chi(T)$ are means over the runs of each point, and the datasets hold no values of single runs. Every value in this subsection is therefore read from a figure, written as approximate ($\approx$), and named with the figure it comes from. Figure~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/delta_q_map.pdf}
-\caption{Largest $|\Delta Q_k|$ per grid point, signed, for series~A (\textbf{a}, left, $K_{\mathrm{An1}} = 0.05$) and series~B (\textbf{b}, right, $H_{\mathrm{ex}} = 0$); each point is the interior charge change over $n = 100$ runs, circles mark topological changes and crosses mark points without a maximum of $\chi(T)$.}
-\label{fig:delta-q-map}
+\includegraphics[width=\textwidth]{Figures/ref_curves_kan.pdf}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point, smoothed.}
+\label{fig:ref-curves-kan}
 \end{figure}
 
-The first secondary observable counts the maxima of $\chi(T)$ and gives their temperatures (Fig.~\ref{fig:chi-maxima}). Of the 112 grid points, 73 showed one maximum, 22 showed two, five showed three and one showed four, for 136 maxima whose point estimates span 2.7~K to 19.8~K, a descriptive range; each $T_k$ carries its own expanded uncertainty $U$ from its GUM budget (Section~\ref{sec:m-uncertainty}). The 11 points without a maximum all lay in series~A at $H_{\mathrm{ex}} \geq 0.30$ and $K_{\mathrm{DM}} \leq 0.60$. Eight maxima were resolved, that is, located within $\pm 0.2$~K in at least 95\,\% of the bootstrap resamples. Six of them lay in series~B at $K_{\mathrm{DM}} = 0$, between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \approx 1.97$--1.98, 95\,\% level). The other two lay in series~B at $K_{\mathrm{DM}} = 0.10$, $K_{\mathrm{An1}} = 0.30$, with $T_1 = 13.600 \pm 0.081$~K, and in series~A at $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.20$, with $T_1 = 16.10 \pm 0.23$~K (both $k = 1.97$--1.98, 95\,\% level).
+All values in this paragraph are read from Fig.~\ref{fig:ref-curves-kan}. Without DMI the global maximum of $\chi$ lies at $\approx 14.5$~K for every $K_{\mathrm{An1}}$, with $\chi_{\max}\approx 11$ to $\approx 12$ and $M\approx 1.00$ at 0.1~K, and no maximum appears below 8~K. A DMI of $K_{\mathrm{DM}}=0.10$ places the maximum at $\approx 12.5$ to $\approx 13.5$~K, and $M$ at 0.1~K then rises with $K_{\mathrm{An1}}$ from $\approx 0.64$ at 0.05 to $\approx 0.97$ at 0.45. A larger anisotropy thus keeps the magnetization higher at a fixed temperature, because it holds the spins against the twist of the DMI and leaves a nearly saturated ferromagnet. The global maximum weakens as $K_{\mathrm{DM}}$ grows, to $\chi_{\max}\approx 3.5$ to $\approx 3.6$ at $K_{\mathrm{DM}}=0.33$ and $\approx 2.0$ to $\approx 2.2$ at 0.45. The largest value of $\chi$ below 8~K lies at the window edge at $K_{\mathrm{DM}}=0.10$ for every $K_{\mathrm{An1}}$ except 0.20, whereas at $K_{\mathrm{DM}}=0.33$ and 0.45 it is a maximum at $\approx 6.5$ to $\approx 7.5$~K and $\approx 5.5$ to $\approx 7.5$~K, with $\chi\approx 3.3$ to $\approx 3.5$ and $\approx 1.9$ to $\approx 2.2$, close to the global maximum. For $K_{\mathrm{DM}}\geq 0.60$ the global maximum moves to the low-temperature window, at $\approx 2.5$ to $\approx 5.5$~K, except at $K_{\mathrm{DM}}=0.60$ with $K_{\mathrm{An1}}\geq 0.25$, where it stays at $\approx 11.5$ to $\approx 13$~K. Over $K_{\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\chi_{\max}\approx 1.2$, $\approx 0.73$ to $\approx 0.78$ and $\approx 0.54$ to $\approx 0.55$, with $M\approx 0.01$ to $\approx 0.02$ at 0.1~K. From $K_{\mathrm{DM}}=0.60$ on, the curves no longer order by $K_{\mathrm{An1}}$, so the DMI dominates the anisotropy.
 
-\begin{figure}[t]
+Figure~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row per $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
+
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/chi_maxima.pdf}
-\caption{Run-mean $\chi(T)$ over $n = 100$ runs with its 95\,\% bootstrap band at three grid points (\textbf{a}--\textbf{c}, left to right: series~B with $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$; series~A with $H_{\mathrm{ex}} = 0.15$, $K_{\mathrm{DM}} = 0.45$; series~B with $K_{\mathrm{DM}} = 0.33$, $K_{\mathrm{An1}} = 0$); vertical lines mark $T_k$ (solid when resolved) and grey strips $T_k \pm U$, with $U$ the GUM expanded uncertainty at the 95\,\% level.}
-\label{fig:chi-maxima}
+\includegraphics[width=\textwidth]{Figures/ref_curves_hex.pdf}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed.}
+\label{fig:ref-curves-hex}
 \end{figure}
 
-The second secondary observable is the low-temperature magnetization $M_0 = |M|(T = 0.1$~K$)$, normalized to saturation, with its GUM expanded uncertainty at the 95\,\% level ($k = 1.98$) at each grid point (Fig.~\ref{fig:m0-dmi}). In series~B, the point estimates of $M_0$ stayed between 0.992 and 0.998 at $K_{\mathrm{DM}} = 0$ and fell to at most 0.071 at every point with $K_{\mathrm{DM}} \geq 0.33$. At $K_{\mathrm{DM}} = 0.10$ it was $0.6665 \pm 0.0058$ at $K_{\mathrm{An1}} = 0$ and $0.967 \pm 0.014$ at $K_{\mathrm{An1}} = 0.45$, where the expanded uncertainties of up to 0.021 were the largest of the grid. In series~A, $M_0$ decreased with $K_{\mathrm{DM}}$ more slowly at higher field: at $K_{\mathrm{DM}} = 1$ it rose from $0.05237 \pm 0.00077$ at $H_{\mathrm{ex}} = 0.05$ to $0.6189 \pm 0.0012$ at $H_{\mathrm{ex}} = 0.50$.
+All values in this paragraph are read from Fig.~\ref{fig:ref-curves-hex}. For $K_{\mathrm{DM}}=0.05$ the field shifts the global maximum of $\chi$ upward, from $\approx 16.5$~K at $H_{\mathrm{ex}}=0.05$ to $\approx 18$~K at 0.10 and $\approx 18.5$ to $\approx 19$~K at 0.15 and 0.20, and for $H_{\mathrm{ex}}\geq 0.30$ it lies at or beyond the upper edge of the simulated range. In the same series $\chi_{\max}$ falls from $\approx 2.6$ to $\approx 1.5$, $\approx 1.1$ and $\approx 0.90$ for $H_{\mathrm{ex}}=0.05$ to 0.20, and $M$ at 20~K rises from $\approx 0.07$ at 0.05 to $\approx 0.42$ at 0.50. Below 8~K no maximum of $\chi$ appears for $K_{\mathrm{DM}}\leq 0.20$ at any field, nor for $K_{\mathrm{DM}}=0.33$ and 0.45 from $H_{\mathrm{ex}}=0.15$ on, where the largest value stays at the window edge. The Zeeman term aligns the spins with the field against thermal agitation, which is why the field magnetizes the disc already at 20~K. The DMI lowers the final magnetization: at $H_{\mathrm{ex}}=0.05$, $M$ at 0.1~K falls with $K_{\mathrm{DM}}$ from $\approx 1.00$ at 0.05 to $\approx 0.66$, $\approx 0.43$, $\approx 0.21$ and $\approx 0.05$ at 0.33, 0.45, 0.60 and 1.00. Even for $K_{\mathrm{DM}}=1.00$ the field raises $M$ at 0.1~K from $\approx 0.05$ at $H_{\mathrm{ex}}=0.05$ to $\approx 0.62$ at 0.50, while the global maximum of $\chi$ stays within the range at $\approx 12$ to $\approx 15.5$~K.
 
-\begin{figure}[t]
+Figure~\ref{fig:ref-evolution} follows $s_z$ of the first layer from 15~K down to 0.1~K for chosen settings of both series.
+
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/m0_vs_dmi.pdf}
-\caption{$M_0$ versus $K_{\mathrm{DM}}$ for series~A at each $H_{\mathrm{ex}}$ (\textbf{a}, left) and series~B at each $K_{\mathrm{An1}}$ (\textbf{b}, right); each point is the mean of $n = 100$ runs, and error bars are the GUM expanded uncertainties $U$ at the 95\,\% level, mostly smaller than the markers.}
-\label{fig:m0-dmi}
+\includegraphics[width=0.90\textwidth]{Figures/ref_evolution.pdf}
+\caption{Out-of-plane spin component $s_z$ of the first layer at the temperatures on the left, for $H_{\mathrm{ex}}=0$ and three values of $K_{\mathrm{An1}}$ (\textbf{a}) and for $K_{\mathrm{An1}}=0.05$ and several $H_{\mathrm{ex}}$ (\textbf{b}), at the $K_{\mathrm{DM}}$ below each column. Each column is a chain of the most similar stored snapshots, not a recorded cooling path.}
+\label{fig:ref-evolution}
 \end{figure}
+
+At 15 and 13~K every disc shows a disordered $s_z$ of both signs. Between 11 and 8~K the pattern of the lowest temperatures first appears: stripes at zero field for $K_{\mathrm{DM}}\geq 0.19$, a uniform disc for $K_{\mathrm{DM}}=0.05$ and 0.10, and round reversed cores under the field. Below about 5~K each column keeps its pattern down to 0.1~K while the contrast sharpens. The number of cores at $K_{\mathrm{DM}}=0.60$ with $H_{\mathrm{ex}}=0.10$, 0.15 and 0.20 stays the same from 5~K to 0.1~K, and the dense lattice of cores at $K_{\mathrm{DM}}=1.00$ and $H_{\mathrm{ex}}=0.30$ is visible from 8~K.
 %% paper-writing block results.r-observables end
 %% paper-writing block results.r-uncertainty-budgets begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-uncertainty-budgets end
@@ -851,7 +857,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=bbe68323eab0b6a36275a0abf38ee5996d79a5ca76a2d013e69ae7a8f093b127
+%% paper-writing provenance begin sha256=c96035dc6a44ed3418372acc1dadecdc96da038da0583f0302ae3867d6bef08a
 %% {
 %%   "records": [
 %%     {
@@ -1135,13 +1141,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-17T21:07:25.659849+00:00"
 %%     },
 %%     {
-%%       "block": "results.r-observables",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
-%%       "generation": 34,
-%%       "written": "2026-12-17T21:07:27.419030+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-calibration",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1210,6 +1209,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-23T01:16:27.423069+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-observables",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "1d65559dc26b4a8434f7ce592b76f8268a11ee11a56fe79222cef2af808cec37",
+%%       "generation": 67,
+%%       "written": "2026-12-23T01:19:36.099615+00:00"
 %%     }
 %%   ]
 %% }

@@ -182,11 +182,11 @@
   "judged_at": "2026-12-18T21:08:45.004045+00:00"
  },
  "results.r-observables": {
-  "digest": "7ce891f22e783a934a1b5f727ff2412cdf5f4dede0c5b5fb71827384535992c2",
-  "contract": "065ddc25ff94bdec496ba96b7d6a8dfe005c46bfe131c47ed1480dcb10cd1cb3",
-  "via": "recheck",
+  "digest": "9caaa774716faeea0ca0b0a4a693b6641b739cb7e75471fef97a454d1ab1fe2c",
+  "contract": "8349a5e1f5ce1737f95792b62690b5bcafb06c603f93dc8bfb3d415736390100",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T02:30:59.079888+00:00"
+  "judged_at": "2026-12-23T01:19:36.102437+00:00"
  },
  "results.r-uncertainty-budgets": {
   "digest": "38c7f0fce7387b759c2ffad6ec9a2b165fb26d8b3f12152fc4f47f5bc558b948",

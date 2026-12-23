@@ -6,7 +6,7 @@
    "span": ""
   },
   {
-   "bullet": "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] A value without its expanded uncertainty, coverage factor and unit, or one that differs from its budget.",
+   "bullet": "[block: r-observables] When the protocol plans a budget: a value without its expanded uncertainty, coverage factor and unit; when it plans none: a value read from a curve that is not marked approximate or does not name its figure.",
    "verdict": "clear",
    "span": ""
   },
@@ -16,7 +16,7 @@
    "span": ""
   },
   {
-   "bullet": "A calibration check against known values not reported, or a failed one left out.",
+   "bullet": "When the protocol plans a calibration check: a check against known values not reported, or a failed one left out.",
    "verdict": "clear",
    "span": ""
   },
@@ -36,7 +36,7 @@
    "span": ""
   },
   {
-   "bullet": "[block: r-calibration, r-sample-characterization, r-model-verification, r-observables, r-uncertainty-budgets, r-parameter-sweeps] An interpretation, a comparison with other studies or a recommendation: those belong to the discussion.",
+   "bullet": "[block: r-observables] A comparison with other studies, a recommendation or an interpretation beyond the competition among the interactions of the model: those belong to the discussion.",
    "verdict": "clear",
    "span": ""
   }
