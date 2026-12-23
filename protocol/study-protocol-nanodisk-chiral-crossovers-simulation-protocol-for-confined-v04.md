@@ -9,7 +9,7 @@ Study protocol: final textures and thermal response of the Fortran reference run
 
 **Primary outcome:** O1 -- texture class of the final state at 0.1 K (ferromagnetic, skyrmion, multi-core, labyrinth or helical), assigned by visual classification of the out-of-plane component s_z of the first layer under the written criteria below; time point: 0.1 K, end of cooling
 
-**Secondary outcome:** O2 -- number and temperatures of the prominent local maxima of the run-mean susceptibility chi(T), smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3), a maximum counting when its prominence is at least 10 % of the largest value of chi(T) on the same curve; time point: full cooling curve, 20 K to 0.1 K
+**Secondary outcome:** O2 -- temperature and value of the global maximum of the run-mean susceptibility chi(T), and temperature and value of its largest value below 8 K, both read from chi(T) smoothed with a Savitzky-Golay filter (window 11 temperatures, order 3); time point: full cooling curve, 20 K to 0.1 K
 
 **Secondary outcome:** O3 -- run-mean magnetization M(T) and its value M0 at the end of cooling, normalized to saturation; time point: full cooling curve, 20 K to 0.1 K, and 0.1 K
 
@@ -43,7 +43,7 @@ A state that mixes two patterns takes the class of the pattern that covers the l
 
 ### Analysis of O2 and O3
 
-O2 and O3 are read from the run-mean curves of each grid point, M(T) and chi(T) per run averaged over the runs of the point; the maxima of O2 are the local maxima of the smoothed chi(T) whose prominence, the height of the maximum above the higher of the two minima that separate it from a higher maximum or from the ends of the curve, is at least 10 % of the largest value of chi(T) on the same curve. A count of every local maximum is dominated by the residual noise of the run means, which leaves tens of maxima on most curves with K_DM >= 0.10, so the threshold keeps only the maxima a reader can see in the curves. Both are reported descriptively, per series, as curves against T for each K_DM.
+O2 and O3 are read from the run-mean curves of each grid point, M(T) and chi(T) per run averaged over the runs of the point; O2 reads two points of the smoothed chi(T): its global maximum, and its largest value below 8 K, which counts as a low-temperature maximum only when it lies inside the window and not at its upper edge. The maxima are not counted, because a count of every local maximum is dominated by the residual noise of the run means, which leaves tens of maxima on most curves with K_DM >= 0.10. Both are reported descriptively, per series, as curves against T for each K_DM.
 
 ## Reference Sources
 
@@ -88,7 +88,7 @@ A single radius, so finite-size effects are not separated from confinement. Two 
 
 ## Changes
 
-**What:** O2 counts only the prominent maxima of chi(T): prominence at least 10 % of chi_max of the same curve.
+**What:** O2 reads the global maximum of the smoothed chi(T) and its largest value below 8 K, without a count of maxima.
 
-**Why:** A count of every local maximum of the smoothed run-mean chi(T) is dominated by residual noise (tens of maxima on most curves with K_DM >= 0.10); the operator chose a prominence threshold of 10 % of chi_max.
+**Why:** A count of every local maximum of the smoothed run-mean chi(T) is dominated by residual noise (tens of maxima on most curves with K_DM >= 0.10); the operator chose to report the global and the low-temperature maxima instead.
 
