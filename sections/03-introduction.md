@@ -234,7 +234,7 @@ The block extents below are written to fit it, and no block adds a paragraph of 
 1. **Paragraph 1 (General context)** — `block-1`, 145–200 words: the physical domain and the motivating phenomenon.
 2. **Paragraph 2 (Simulation context and problem statement)** — `block-2`, 130–220 words: how atomistic spin models and Monte Carlo simulation are used for this phenomenon, ending with two or three sentences that declare the technical problem and its causes, in continuous running text (no bullet items, no bold highlights, no numbered questions).
 3. **Paragraph 3 (State of the art, first families)** — `block-3`, 130–300 words.
-4. **Paragraph 4, and optionally 5 (State of the art, remaining families and joint gap)** — `block-3`, 130–300 words each. The two or three state-of-the-art paragraphs together present the four families of the settled chain; the last one closes on the joint gap.
+4. **Paragraph 4, and optionally 5 (State of the art, remaining families and joint gap)** — `block-3`, 130–300 words each. The two or three state-of-the-art paragraphs together present the three families of the settled chain; the last one closes on the joint gap.
 5. **Paragraph 5 (Study and contributions)** — `block-4a` + `block-4b`, 120–180 words: the presentation of the study ending in a colon, followed by its contributions in 3 to 4 short items. The list continues the paragraph.
 6. **Paragraph 6 (Evaluation, results and impact)** — `block-5`, 65–135 words.
 7. **Paragraph 7 (Roadmap)** — `block-6`, 32–42 words, in the fixed roadmap formula.
@@ -247,15 +247,17 @@ in block 4b, the component of the methods section, and the instrument in block 5
 
 | Specific problem | State-of-the-art family | Contribution | Evaluation instrument |
 |---|---|---|---|
-| P1 — finite-size thermodynamic signatures: in a confined element a maximum of the susceptibility does not by itself establish a phase transition | F1 — finite-temperature Monte Carlo of spin models with Dzyaloshinskii–Moriya interaction, bulk or planar | C1 — prespecified classification of the susceptibility maxima, fixed in the protocol before any run | the change of the interior topological charge across each maximum, over the parameter grid |
-| P2 — topological charge under open boundaries: near the edge of a confined element the charge is not an integer | F2 — chiral textures in confined nanodots, including anisotropy; F3 — the topological charge as a diagnostic | C2 — interior topological charge, the Berg–Lüscher charge restricted to sites at most R − 3 from the axis and averaged over layers and runs | number and temperatures of the maxima; textures of the exploratory reference database as a complementary analysis |
-| P3 — uncertainty quantification of Monte Carlo estimates | F4 — GPU-accelerated atomistic spin simulation and statistical error | C3 — GUM uncertainty budget with bootstrap resampling; C4 — GPU-accelerated Monte Carlo engine that makes the replicate campaign affordable | expanded uncertainty of every reported value |
+| P1 — edge and confinement effects across the joint parameter space: how the Dzyaloshinskii–Moriya interaction (DMI), the cubic anisotropy and the field together set the textures of a confined, layered disk | F1 — chiral textures in confined nanodots, by micromagnetic or Monte Carlo simulation, mostly at a fixed temperature and with uniaxial anisotropy | C1 — Model and study design: a five-layer disk with open boundaries swept over two grids, DMI against cubic anisotropy at zero field and DMI against field, each point cooled from 20 K to 0.1 K | maps of the final textures over the two grids |
+| P2 — finite-size thermodynamic signatures: in a finite system a maximum of the susceptibility does not by itself establish a phase transition | F2 — finite-temperature Monte Carlo of spin models with DMI, in bulk or planar lattices with periodic boundaries | C2 — Observables: the global maximum of the susceptibility and its largest value below 8 K, the magnetization against temperature and its final value | the magnetization and susceptibility curves and the thermal evolution of the patterns |
+| P3 — texture identification: under open boundaries the topological charge is not an integer, so a texture must be named by explicit criteria | F3 — diagnosis and classification of chiral textures (topological charge, phase maps) | C3 — Texture classification and analysis: written visual criteria that assign each final state to one of five classes | the class assigned to each final state, in the reference panels and the maps |
 
-The general problem that names the paradigm is the finite-temperature thermodynamic
-characterization of chiral textures in confined, layered nanomagnets by atomistic Monte
-Carlo simulation. The requirements an adequate study must satisfy, stated at the end of
-block 2 and measured in block 5, are: a topological criterion for each maximum, a charge
-defined away from the open boundary, and a quantified uncertainty from enough replicates.
+The general problem that names the paradigm is how the competition among exchange,
+DMI, cubic anisotropy and field sets the chiral textures of a confined, layered nanodisk
+and its thermal response, characterized by atomistic Monte Carlo simulation. The disk has
+open boundaries, not periodic ones. The requirements an adequate study must satisfy,
+stated at the end of block 2 and measured in block 5, are: a joint sweep of the
+interactions, a reading of the thermal response that does not take each maximum as a
+transition, and a classification by explicit criteria.
 
 ## Inputs per block
 
@@ -281,7 +283,7 @@ defined away from the open boundary, and a quantified uncertainty from enough re
 ### Structural decisions
 
 - Block 3 carries the whole state of the art, because this paper has no Related Work section. Its families
-  are the four of the settled chain, F1 to F4, in that order.
+  are the three of the settled chain, F1 to F3, in that order.
 - `block-4a` and `block-4b` share paragraph 5 and are separate ids because they are
   drafted from different inputs: the presentation and the purpose clause come from block 2, mirroring its specific problems in the same order; the core idea comes from the methods section, where each component is defined and named; the announcement of the count comes from `introduction.block-4b`.
 - The contributions are read from the locked protocol and the methods section that implements it.
@@ -374,7 +376,7 @@ subject.
 - [block: block-3] A paragraph of block 3 that does not end in a limitation.
 - [block: block-3] Block 3 without a joint-gap closing, or with a gap stated as a sum of separate limitations.
 - [block: block-3] Block 3 in other than two or three paragraphs, or outside 260–600 words.
-- [block: block-3] Block 3 families differing in number or order from the four families of the settled chain.
+- [block: block-3] Block 3 families differing in number or order from the three families of the settled chain.
 - A panorama paragraph added to the introduction.
 - [block: block-4a, block-4b] The count announced in 4a not matching the number of items in 4b.
 - [block: block-4a, block-4b] Block 4 presenting fewer than 3 or more than 4 contribution items.
