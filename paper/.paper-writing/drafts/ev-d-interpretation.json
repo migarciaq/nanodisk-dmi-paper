@@ -1,104 +1,92 @@
 [
  {
-  "id": "E-o1",
+  "id": "E-intro",
   "regime": "none",
-  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010, confirmatory), reported in results.r-observables",
-  "quote": "136 maxima at 101 of 112 grid points; texture rearrangement 123, topological change 13; topological changes from dQ = -1.34 (95 % interval -1.67 to -0.99) at H_ex 0.40, K_DM 1 to +0.56 (0.21 to 0.91) at H_ex 0.15, K_DM 1; six at K_DM = 1; none at a resolved maximum; window_cut at four maxima above 19.5 K"
+  "source": "paper/main.tex (Introduction, written blocks 2, 3, 4a and 4b)",
+  "quote": "An adequate study therefore requires a joint sweep of the interactions, a reading of the thermal response that does not take each maximum as a transition, and a classification by explicit criteria. ... Each family thus resolves at most one of the three problems, and none jointly sweeps the interactions of a confined, layered disk, reads its thermal response without taking each maximum as a transition and classifies its final states by explicit criteria. ... this work presents a Monte Carlo study of a five-layer nanodisk with open boundaries that maps its edge and confinement effects, reads its finite-size thermodynamic signatures without taking each maximum as a transition, and identifies its textures by explicit criteria."
  },
  {
-  "id": "E-o2",
+  "id": "E-results",
   "regime": "none",
-  "source": "analysis/o1-o2/o2_chi_maxima.csv and analysis/o2-tk/tk_budget.csv (log A0007-A0008, A0015-A0016, confirmatory), reported in results.r-observables",
-  "quote": "73 points with one maximum, 22 with two, five with three, one with four; 136 maxima between 2.7 K and 19.8 K; eight resolved, six in series B at K_DM = 0 between 14.3 K and 14.5 K with U from 0.098 K to 0.21 K (k 1.97-1.98, 95 %)"
+  "source": "paper/main.tex (Results section)",
+  "quote": "At zero field the weakest DMI, $K_{\\mathrm{DM}}=0.05$, leaves every disc uniform. ... One or two straight stripes cross the disc at $K_{\\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear at $K_{\\mathrm{DM}}=0.33$. ... The stripes bend and branch into labyrinths at $K_{\\mathrm{DM}}=0.45$ and 0.60. ... At $K_{\\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes at every $K_{\\mathrm{An1}}$ ... Under the field, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$. ... Without DMI the global maximum of $\\chi$ lies at $\\approx 14.5$~K for every $K_{\\mathrm{An1}}$, with $\\chi_{\\max}\\approx 11$ to $\\approx 12$ and $M\\approx 1.00$ at 0.1~K ... For $K_{\\mathrm{DM}}\\geq 0.60$ the global maximum moves to the low-temperature window, at $\\approx 2.5$ to $\\approx 5.5$~K, except at $K_{\\mathrm{DM}}=0.60$ with $K_{\\mathrm{An1}}\\geq 0.25$ ... with $M\\approx 0.01$ to $\\approx 0.02$ at 0.1~K. ... Of the twelve panels, (a) and (g) are ferromagnetic, (b) and (h) skyrmion, (c) to (f) helical and (i) to (l) multi-core, and the labyrinth class appears only in the maps. ... Panel (b) is a skyrmion state obtained at low anisotropy, in which the spins point up along $z$ at the centre and rotate with distance from it through Bloch-type domain walls. ... The largest DMI, $K_{\\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50. ... Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour. ... The magnetization lies out of the plane, with either sign, at $K_{\\mathrm{An1}}=0.05$, 0.15 and 0.20, and in the plane at $K_{\\mathrm{An1}}=0.10$ and from 0.25 to 0.40. ... The cubic anisotropy favours the three cube axes, which is why the uniform discs settle either along $z$ or in the plane. ... Between 11 and 8~K the pattern of the lowest temperatures first appears ... Below about 5~K each column keeps its pattern down to 0.1~K while the contrast sharpens."
  },
  {
-  "id": "E-scope",
+  "id": "E-results2",
   "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md (Design line); limitations.lim-reported",
-  "quote": "series A (field \u00d7 DMI) at K_An1 = 0.05 meV; series B (anisotropy \u00d7 DMI) at H_ex = 0; disk of input radius 20.3, 5 layers; Primary model: ... \u0394Q_k = \u27e8Q\u27e9(T_k \u2212 0.5 K) \u2212 \u27e8Q\u27e9(T_k + 0.5 K) with a 95% bootstrap confidence interval over runs"
+  "source": "paper/main.tex (Results section)",
+  "quote": "over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (63 points) ... The texture class rests on one final state per point, so it does not show how often the cooling selects that class. ... Every value in this subsection is therefore read from a figure, written as approximate ($\\approx$), and named with the figure it comes from. ... Under the field, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$. ... Below about 5~K each column keeps its pattern down to 0.1~K while the contrast sharpens."
  },
  {
-  "id": "E-ban",
+  "id": "E-methods",
+  "regime": "none",
+  "source": "paper/main.tex (Methods)",
+  "quote": "In the zero-field series the cubic anisotropy $K_{\\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\\mathrm{DM}}$ from 0 to 1.00~meV. ... In the field series the field $H_{\\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\\mathrm{An1}} = 0.05$~meV. ... was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates ... cut to a disk of input radius 20.3 lattice units over five layers. The disk holds 6,525 sites, and no boundary is periodic ... with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites ... The exchange coupling $J = 1$~meV ... the Monte Carlo steps per temperature of every point, 10,000 or 12,000 ... runs with the field in the layer plane, which the model does not include, were left out. ... A column is thus a chain of similar snapshots, not a recorded cooling path."
+ },
+ {
+  "id": "E-draft",
+  "regime": "none",
+  "source": ".papersmith/revisions/draft-evaluation/packet.json (operator draft, Borrador)",
+  "quote": "El máximo de χ entre 2.5 y 5 K y su caída cuando T → 0 apuntan a reacomodos de la textura que luego se congelan, no a una transición de estado."
+ },
+ {
+  "id": "E-mohylna-bloch",
   "regime": "discovery",
-  "source": "guidance/introduction/2604.04104/2604.04104.md (cite key banerjee2026)",
-  "quote": "shows how the double-peaked specific heat profiles changes in presence of DMI"
+  "source": "cite key mohylna2023; claim: In a frustrated antiferromagnetic Heisenberg layer, a DM vector along the vector between neighbouring sites results in Bloch-type skyrmions.",
+  "quote": "which results in the formation of Bloch-type skyrmions"
  },
  {
-  "id": "E-saa",
+  "id": "E-birch-bloch",
   "regime": "discovery",
-  "source": "guidance/discussion/JMMM-642-173916-Saavedra-FeGe-nanocylinders/JMMM-642-173916-Saavedra-FeGe-nanocylinders.md (cite key saavedra2026)",
-  "quote": "Topological charge analysis confirms that below the critical angle, slices exhibit values near unity, while above it, the topological character vanishes"
+  "source": "cite key birch2020; claim: Bulk DMI is responsible for the formation of Bloch-type skyrmions in a range of chiral ferromagnets.",
+  "quote": "is responsible for the formation of Bloch-type skyrmions in a range of chiral ferromagnets"
  },
  {
-  "id": "E-nano",
+  "id": "E-birch-helical",
   "regime": "discovery",
-  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024)",
-  "quote": "The temperature is fixed to \ud835\udc47 =0.5 in all simulations"
- },
- {
-  "id": "E-alb",
-  "regime": "discovery",
-  "source": "guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC.md (cite key albuquerque2024)",
-  "quote": "has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
- },
- {
-  "id": "E-conv",
-  "regime": "none",
-  "source": "analysis/model-verification/convergence_o1_direction_summary.json (log A0035-A0036, exploratory)",
-  "quote": "n50: texture_cases 2460, texture_to_topological 133"
- },
- {
-  "id": "E-noschedule",
-  "regime": "none",
-  "source": "analysis/log.jsonl; methods.m-model-definition",
-  "quote": "no entry varies the sweeps per temperature or the temperature step"
- },
- {
-  "id": "E-systems",
-  "regime": "none",
-  "source": "the ingested papers of the four studies named in the introduction (guidance/introduction/2604.04104, guidance/discussion/JMMM-642-173916-Saavedra-FeGe-nanocylinders, guidance/discussion/2404.14711, guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC) and introduction.intro-evidence-gap",
-  "quote": "2D XY ferromagnet on a square lattice (Monte Carlo); FeGe nanocylinders 50 nm long, 50-100 nm diameter (micromagnetic, MuMax3, field angles 1-91 degrees); Finsler-geometry nanodots at fixed T = 0.5; 3D Heisenberg model with DMI on a simple cubic lattice in the thermodynamic limit"
- },
- {
-  "id": "E-conf",
-  "regime": "discovery",
-  "source": "guidance/introduction/1-s2.0-S0304885323004687-main/1-s2.0-S0304885323004687-main.md (cite key confinement2023)",
-  "quote": "zero Dzyaloshinskii\u2013Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
- },
- {
-  "id": "E-model",
-  "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md, section 'Simulation engine (amendment v02)'; methods.m-model-definition",
-  "quote": "DMI -K_DM r_ij . (S_i x S_j) on in-plane nearest-neighbour bonds only, cubic anisotropy K_An1 on sites with all six neighbours inside the disk and zero on the surface"
- },
- {
-  "id": "E-refdb",
-  "regime": "none",
-  "source": "paper/main.tex blocks methods.m-reference-database and results.r-reference-states (written); analysis log A0074, A0076, A0078 (exploratory)",
-  "quote": "The reference database is the model's earlier set of cooling runs, produced with a Fortran code; it is not part of the protocol and its analyses are exploratory. At least 10,000 Monte Carlo steps per temperature, averages over at least the second half, at least 100 runs per point. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. Supplementary Figure S1: each column is a chain of similar snapshots, not a recorded cooling path. The textures were classified by inspection into six texture classes; reversed cores counted in the first layer only."
- },
- {
-  "id": "E-refstates",
-  "regime": "none",
-  "source": "results.r-reference-states (written), Figs. ref-states and ref-maps",
-  "quote": "Zero-field map: at K_DM = 0.15 and 0.20 one or two straight stripes cross the disc; at 0.33 three to five stripes; at 0.45 and 0.60 the stripes bend and branch into labyrinths; at 0.80 and 1.00 straight, parallel, narrow stripes at every K_An1, narrower as K_DM grows. Field map (K_An1 = 0.05): uniform up to K_DM = 0.20; at K_DM = 0.60 labyrinth-like stripes at H_ex = 0.05, five round cores at 0.10; at K_DM = 1.00 parallel stripes at H_ex = 0.05 to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30 to 0.50. No biskyrmion appears in either map. Curves: for K_DM >= 0.60 the largest susceptibility moves to low temperature, at approx. 2.5 to 5.5 K (Fig. ref-curves-kan). These are texture classes, not thermodynamic phases; the results are exploratory."
- },
- {
-  "id": "E-birch",
-  "regime": "discovery",
-  "source": "guidance/results/birch2020/birch2020.md (cite key birch2020)",
+  "source": "cite key birch2020; claim: Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
   "quote": "At low applied magnetic fields the helical state is at equilibrium, consisting of a continuous rotation of spins orthogonal to a propagation vector"
  },
  {
-  "id": "E-mohylna",
+  "id": "E-mohylna-hl",
   "regime": "discovery",
-  "source": "guidance/results/mohylna2023/mohylna2023.md (cite key mohylna2023)",
+  "source": "cite key mohylna2023; claim: The phase diagram of an isotropic model with moderate DMI includes a helical phase with chiral stripes rotating in the x-y plane.",
   "quote": "the helical (HL) phase with chiral stripes rotating in the x-y plane"
  },
  {
   "id": "E-wan",
   "regime": "discovery",
-  "source": "guidance/results/wan2025/wan2025.md (cite key wan2025)",
-  "quote": "In confined geometries, however, more complex configurations can emerge, such as multi-\u03c0 skyrmions6,20 and clusters containing multiple skyrmions21"
+  "source": "cite key wan2025; claim: Nanodots have been studied under varying magnetic fields and uniaxial anisotropies.",
+  "quote": "under varying magnetic fields and uniaxial anisotropies"
+ },
+ {
+  "id": "E-yu-helical",
+  "regime": "discovery",
+  "source": "cite key yu2012; claim: In noncentrosymmetric magnets a field transforms the helical spiral into the skyrmion crystal.",
+  "quote": "A closely related field-induced transformation of the helical spiral into the skyrmion crystal occurs in noncentrosymmetric magnets"
+ },
+ {
+  "id": "E-yu-stripes",
+  "regime": "discovery",
+  "source": "cite key yu2012; claim: An applied magnetic field turns the stripe domain state into a periodic array of magnetic bubbles or skyrmions.",
+  "quote": "An applied magnetic field turns the stripe domain state into a periodic array of magnetic bubbles/skyrmions"
+ },
+ {
+  "id": "E-birch-edge",
+  "regime": "discovery",
+  "source": "cite key birch2020; claim: The formation of skyrmion tubes at the edge of a confined FeGe sample highlights the importance of confinement and edge effects.",
+  "quote": "The formation of these structures at the edge of the sample highlights the importance of confinement and edge effects"
+ },
+ {
+  "id": "E-conf",
+  "regime": "discovery",
+  "source": "cite key confinement2023; claim: Monte Carlo of thin plates attributes confinement to zero DMI on the boundary surfaces, which stabilizes skyrmions at low field.",
+  "quote": "zero Dzyaloshinskii–Moriya interaction (DMI) coupling constants imposed on the boundary surfaces of small thin plates cause confinement effects, stabilizing skyrmions in the low-field region"
+ },
+ {
+  "id": "E-nanodots",
+  "regime": "discovery",
+  "source": "cite key nanodots2024; claim: In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.",
+  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
  }
 ]

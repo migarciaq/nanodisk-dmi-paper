@@ -1,93 +1,97 @@
 {
- "latex": "The introduction left open whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge. For the disk and the grid of this study the answer is mostly negative, since 123 of the 136 maxima of $\\chi(T)$ carried no change of the interior charge beyond the decision rule. The answer closes the gap only in part, because it holds for one disk size and for two lines of the parameter space, as the limitations state.\n\nThe studies named in the introduction report no value that can be set against ours through both uncertainties, because each simulated a different system, so the comparisons below are qualitative. In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\\cite{banerjee2026}. Our disk also showed more than one maximum of $\\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern and not a measured value. In FeGe nanocylinders, the topological charge falls from near unity to zero across a critical field angle~\\cite{saavedra2026}. Across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other. In small thin plates, Monte Carlo simulations trace the confinement of skyrmions at low field to a Dzyaloshinskii--Moriya coupling that vanishes on the boundary surfaces~\\cite{confinement2023}. In our model that coupling acts on the in-plane nearest-neighbour bonds of every layer and only the anisotropy vanishes on the surface, so the textures we report are confined without that mechanism. The confined skyrmions of the Finsler-geometry nanodots were obtained with the temperature held at a single low value~\\cite{nanodots2024}, which leaves no temperature to compare with our maxima. The three-dimensional Heisenberg model with that interaction was studied in the thermodynamic limit~\\cite{albuquerque2024}, whereas our disk is a small confined element far from that limit, and we did not quantify how its finite size moves the maxima.\n\nThe textures of the exploratory reference database come from single runs without an uncertainty budget and are texture classes, not thermodynamic phases, so their comparison with other studies is qualitative. At zero field the stripes multiply and narrow as $K_{\\mathrm{DM}}$ grows and pass through labyrinths. Helical states have been observed in confined FeGe lamellae~\\cite{birch2020}. A helical phase with chiral stripes has also been simulated in a Heisenberg layer with Dzyaloshinskii--Moriya interaction~\\cite{mohylna2023}. Under the field the stripes give way to clusters of round cores. Confined geometries are known to host clusters containing multiple skyrmions~\\cite{wan2025}.\n\nAlternatives to a genuinely constant charge remain. The window of $\\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K. Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.\n",
+ "latex": "\nAgainst the gap stated in the Introduction, the joint sweep and the explicit criteria answer the first and third problems for this disc, and the thermal evolution narrows the second. The Bloch-type walls of the skyrmion and helical panels follow from the form of the DMI, whose vector lies along the bond. In a frustrated antiferromagnetic layer, a Dzyaloshinskii--Moriya vector along the vector between neighbouring sites likewise results in Bloch-type skyrmions~\\cite{mohylna2023}. Across a range of chiral ferromagnets, bulk DMI gives rise to skyrmions of Bloch type~\\cite{birch2020}. The parallel stripes that fill the disc at large DMI and zero field agree with the helical state, which has been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}. A Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\\cite{mohylna2023}. One earlier nanodot study varied a uniaxial anisotropy~\\cite{wan2025}. Here the cubic anisotropy favours the three cube axes, which is why the uniform discs at weak DMI settle either along $z$ or in the plane. These comparisons are qualitative, because the other studies and this one report textures rather than values with uncertainties.\n\nUnder the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\\mathrm{DM}}=1.00$ to a dense lattice of cores. In noncentrosymmetric magnets, an applied field likewise turns a helical spiral into a crystal of skyrmions~\\cite{yu2012}. In films governed by dipolar interactions, a field breaks stripe domains into a regular array of bubbles or skyrmions~\\cite{yu2012}. The edge cores and the twist along the rim show that the boundary shapes the textures of the disc. In confined FeGe, skyrmion tubes forming at the edge of the sample point to the same importance of confinement and edge effects~\\cite{birch2020}. Monte Carlo of small thin plates likewise attributes confinement to the absence of DMI on the boundary surfaces~\\cite{confinement2023}. Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed.\n\nAt zero field and large DMI, the low-temperature maximum of $\\chi$ does not coincide with a visible change of texture. In Fig.~\\ref{fig:ref-evolution} the pattern of each column first appears between 11 and 8~K and is kept below about 5~K, where only its contrast sharpens, so the maximum at $\\approx 2.5$ to $\\approx 5.5$~K falls where the texture already exists. It is therefore read as a rearrangement of an existing texture that then freezes, not as a transition between states. Two alternative explanations were weighed before this reading was kept. Residual noise in the run means could produce a spurious maximum, but only the global maximum is read, and at zero field it falls in the same window for the curves with $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies. The evolution columns are chains of similar snapshots rather than recorded cooling paths, so a change of texture between them cannot be excluded, and the reading stays tentative. This texture-based reading answers the second problem only qualitatively, because the curves carry no uncertainty.\n",
  "bindings": [
   {
-   "sentence": "The introduction left open whether a maximum of a thermodynamic response met during cooling of a confined, layered disk marks a change of the topological charge.",
-   "binding": "fact:gap"
+   "sentence": "Against the gap stated in the Introduction, the joint sweep and the explicit criteria answer the first and third problems for this disc, and the thermal evolution narrows the second.",
+   "binding": "evidence:E-intro"
   },
   {
-   "sentence": "For the disk and the grid of this study the answer is mostly negative, since 123 of the 136 maxima of $\\chi(T)$ carried no change of the interior charge beyond the decision rule.",
-   "binding": "evidence:E-o1"
+   "sentence": "The Bloch-type walls of the skyrmion and helical panels follow from the form of the DMI, whose vector lies along the bond.",
+   "binding": "evidence:E-methods"
   },
   {
-   "sentence": "The answer closes the gap only in part, because it holds for one disk size and for two lines of the parameter space, as the limitations state.",
-   "binding": "evidence:E-scope"
+   "sentence": "In a frustrated antiferromagnetic layer, a Dzyaloshinskii--Moriya vector along the vector between neighbouring sites likewise results in Bloch-type skyrmions~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna-bloch"
   },
   {
-   "sentence": "The studies named in the introduction report no value that can be set against ours through both uncertainties, because each simulated a different system, so the comparisons below are qualitative.",
-   "binding": "evidence:E-systems"
+   "sentence": "Across a range of chiral ferromagnets, bulk DMI gives rise to skyrmions of Bloch type~\\cite{birch2020}.",
+   "binding": "evidence:E-birch-bloch"
   },
   {
-   "sentence": "In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\\cite{banerjee2026}.",
-   "binding": "evidence:E-ban"
+   "sentence": "The parallel stripes that fill the disc at large DMI and zero field agree with the helical state, which has been observed at equilibrium at low field in confined FeGe lamellae~\\cite{birch2020}.",
+   "binding": "evidence:E-birch-helical"
   },
   {
-   "sentence": "Our disk also showed more than one maximum of $\\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern and not a measured value.",
-   "binding": "evidence:E-o2"
+   "sentence": "A Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\\cite{mohylna2023}.",
+   "binding": "evidence:E-mohylna-hl"
   },
   {
-   "sentence": "In FeGe nanocylinders, the topological charge falls from near unity to zero across a critical field angle~\\cite{saavedra2026}.",
-   "binding": "evidence:E-saa"
-  },
-  {
-   "sentence": "Across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other.",
-   "binding": "evidence:E-o1"
-  },
-  {
-   "sentence": "In small thin plates, Monte Carlo simulations trace the confinement of skyrmions at low field to a Dzyaloshinskii--Moriya coupling that vanishes on the boundary surfaces~\\cite{confinement2023}.",
-   "binding": "evidence:E-conf"
-  },
-  {
-   "sentence": "In our model that coupling acts on the in-plane nearest-neighbour bonds of every layer and only the anisotropy vanishes on the surface, so the textures we report are confined without that mechanism.",
-   "binding": "evidence:E-model"
-  },
-  {
-   "sentence": "The confined skyrmions of the Finsler-geometry nanodots were obtained with the temperature held at a single low value~\\cite{nanodots2024}, which leaves no temperature to compare with our maxima.",
-   "binding": "evidence:E-nano"
-  },
-  {
-   "sentence": "The three-dimensional Heisenberg model with that interaction was studied in the thermodynamic limit~\\cite{albuquerque2024}, whereas our disk is a small confined element far from that limit, and we did not quantify how its finite size moves the maxima.",
-   "binding": "evidence:E-alb"
-  },
-  {
-   "sentence": "The textures of the exploratory reference database come from single runs without an uncertainty budget and are texture classes, not thermodynamic phases, so their comparison with other studies is qualitative.",
-   "binding": "evidence:E-refdb"
-  },
-  {
-   "sentence": "At zero field the stripes multiply and narrow as $K_{\\mathrm{DM}}$ grows and pass through labyrinths.",
-   "binding": "evidence:E-refstates"
-  },
-  {
-   "sentence": "Helical states have been observed in confined FeGe lamellae~\\cite{birch2020}.",
-   "binding": "evidence:E-birch"
-  },
-  {
-   "sentence": "A helical phase with chiral stripes has also been simulated in a Heisenberg layer with Dzyaloshinskii--Moriya interaction~\\cite{mohylna2023}.",
-   "binding": "evidence:E-mohylna"
-  },
-  {
-   "sentence": "Under the field the stripes give way to clusters of round cores.",
-   "binding": "evidence:E-refstates"
-  },
-  {
-   "sentence": "Confined geometries are known to host clusters containing multiple skyrmions~\\cite{wan2025}.",
+   "sentence": "One earlier nanodot study varied a uniaxial anisotropy~\\cite{wan2025}.",
    "binding": "evidence:E-wan"
   },
   {
-   "sentence": "Alternatives to a genuinely constant charge remain.",
-   "binding": "structural"
+   "sentence": "Here the cubic anisotropy favours the three cube axes, which is why the uniform discs at weak DMI settle either along $z$ or in the plane.",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "The window of $\\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K the window was cut at 20~K.",
-   "binding": "evidence:E-o1"
+   "sentence": "These comparisons are qualitative, because the other studies and this one report textures rather than values with uncertainties.",
+   "binding": "evidence:E-methods"
   },
   {
-   "sentence": "Sampling noise could hide topological changes, since in the exploratory convergence study 133 of 2460 texture classifications turned topological with 50 of the 100 runs.",
-   "binding": "evidence:E-conv"
+   "sentence": "Under the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\\mathrm{DM}}=1.00$ to a dense lattice of cores.",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.",
-   "binding": "evidence:E-noschedule"
+   "sentence": "In noncentrosymmetric magnets, an applied field likewise turns a helical spiral into a crystal of skyrmions~\\cite{yu2012}.",
+   "binding": "evidence:E-yu-helical"
+  },
+  {
+   "sentence": "In films governed by dipolar interactions, a field breaks stripe domains into a regular array of bubbles or skyrmions~\\cite{yu2012}.",
+   "binding": "evidence:E-yu-stripes"
+  },
+  {
+   "sentence": "The edge cores and the twist along the rim show that the boundary shapes the textures of the disc.",
+   "binding": "evidence:E-results"
+  },
+  {
+   "sentence": "In confined FeGe, skyrmion tubes forming at the edge of the sample point to the same importance of confinement and edge effects~\\cite{birch2020}.",
+   "binding": "evidence:E-birch-edge"
+  },
+  {
+   "sentence": "Monte Carlo of small thin plates likewise attributes confinement to the absence of DMI on the boundary surfaces~\\cite{confinement2023}.",
+   "binding": "evidence:E-conf"
+  },
+  {
+   "sentence": "Since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed.",
+   "binding": "evidence:E-nanodots"
+  },
+  {
+   "sentence": "At zero field and large DMI, the low-temperature maximum of $\\chi$ does not coincide with a visible change of texture.",
+   "binding": "evidence:E-draft"
+  },
+  {
+   "sentence": "In Fig.~\\ref{fig:ref-evolution} the pattern of each column first appears between 11 and 8~K and is kept below about 5~K, where only its contrast sharpens, so the maximum at $\\approx 2.5$ to $\\approx 5.5$~K falls where the texture already exists.",
+   "binding": "evidence:E-results"
+  },
+  {
+   "sentence": "It is therefore read as a rearrangement of an existing texture that then freezes, not as a transition between states.",
+   "binding": "evidence:E-draft"
+  },
+  {
+   "sentence": "Two alternative explanations were weighed before this reading was kept.",
+   "binding": "evidence:E-results"
+  },
+  {
+   "sentence": "Residual noise in the run means could produce a spurious maximum, but only the global maximum is read, and at zero field it falls in the same window for the curves with $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies.",
+   "binding": "evidence:E-results"
+  },
+  {
+   "sentence": "The evolution columns are chains of similar snapshots rather than recorded cooling paths, so a change of texture between them cannot be excluded, and the reading stays tentative.",
+   "binding": "evidence:E-methods"
+  },
+  {
+   "sentence": "This texture-based reading answers the second problem only qualitatively, because the curves carry no uncertainty.",
+   "binding": "evidence:E-results2"
   }
  ]
 }

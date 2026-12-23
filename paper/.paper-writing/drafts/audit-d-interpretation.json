@@ -7,8 +7,8 @@
   },
   {
    "bullet": "A claim about other studies without a citation that holds it.",
-   "verdict": "clear",
-   "span": ""
+   "verdict": "fires",
+   "span": "These comparisons are qualitative, because the other studies and this one report textures rather than values with uncertainties."
   },
   {
    "bullet": "An agreement or a difference claimed without comparing both uncertainties.",

@@ -1,0 +1,18 @@
+{
+  "identifier": "10.1016/j.commatsci.2018.08.022",
+  "resolver": "openalex",
+  "metadata_digest": "d37843ebf91a60a4551d4ffefced74e863ece8852bd5d967e92a0ff61c38f29a",
+  "title": "Scalable magnetic skyrmions in nanostructures",
+  "doi": "https://doi.org/10.1016/j.commatsci.2018.08.022",
+  "year": 2018,
+  "full_text_url": null,
+  "authors": [
+    "Abhishek Talapatra",
+    "Jyoti Ranjan Mohanty"
+  ],
+  "venue": "Computational Materials Science",
+  "abstract": null,
+  "volume": "154",
+  "issue": null,
+  "pages": "481--487"
+}

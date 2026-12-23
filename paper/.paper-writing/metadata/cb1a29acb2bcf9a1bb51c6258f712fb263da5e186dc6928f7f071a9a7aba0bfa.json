@@ -1,0 +1,25 @@
+{
+  "identifier": "10.1073/pnas.1118496109",
+  "resolver": "openalex",
+  "metadata_digest": "cb1a29acb2bcf9a1bb51c6258f712fb263da5e186dc6928f7f071a9a7aba0bfa",
+  "title": "Magnetic stripes and skyrmions with helicity reversals",
+  "doi": "https://doi.org/10.1073/pnas.1118496109",
+  "year": 2012,
+  "full_text_url": "https://pure.rug.nl/ws/files/6779648/2012ProcNatlAcadSciYu.pdf",
+  "authors": [
+    "Xiuzhen Yu",
+    "Maxim V. Mostovoy",
+    "Yusuke Tokunaga",
+    "Weizhu Zhang",
+    "Koji Kimoto",
+    "Yoshio Matsui",
+    "Yoshio Kaneko",
+    "Naoto Nagaosa",
+    "Y. Tokura"
+  ],
+  "venue": "Proceedings of the National Academy of Sciences",
+  "abstract": "It was recently realized that topological spin textures do not merely have mathematical beauty but can also give rise to unique functionalities of magnetic materials. An example is the skyrmion--a nano-sized bundle of noncoplanar spins--that by virtue of its nontrivial topology acts as a flux of magnetic field on spin-polarized electrons. Lorentz transmission electron microscopy recently emerged as a powerful tool for direct visualization of skyrmions in noncentrosymmetric helimagnets. Topologically, skyrmions are equivalent to magnetic bubbles (cylindrical domains) in ferromagnetic thin films, which were extensively explored in the 1970s for data storage applications. In this study we use Lorentz microscopy to image magnetic domain patterns in the prototypical magnetic oxide-M-type hexaferrite with a hint of scandium. Surprisingly, we find that the magnetic bubbles and stripes in the hexaferrite have a much more complex structure than the skyrmions and spirals in helimagnets, which we associate with the new degree of freedom--helicity (or vector spin chirality) describing the direction of spin rotation across the domain walls. We observe numerous random reversals of helicity in the stripe domain state. Random helicity of cylindrical domain walls coexists with the positional order of magnetic bubbles in a triangular lattice. Most unexpectedly, we observe regular helicity reversals inside skyrmions with an unusual multiple-ring structure.",
+  "volume": "109",
+  "issue": "23",
+  "pages": "8856--8860"
+}

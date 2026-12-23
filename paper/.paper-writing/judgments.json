@@ -245,11 +245,11 @@
   "judged_at": "2026-12-17T16:59:45.092380+00:00"
  },
  "discussion.d-key-results": {
-  "digest": "a66d4c73298fe3425b4281209a8e625b592d9440935b5559276532dabc560828",
+  "digest": "9afd25a12625532c56823ace7341f607a2838d7875c171c4b6ee0a8bb6063a9a",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T00:50:34.115964+00:00"
+  "judged_at": "2026-12-23T22:09:44.805401+00:00"
  },
  "discussion.d-interpretation": {
   "digest": "c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc",
@@ -259,11 +259,11 @@
   "judged_at": "2026-12-18T21:08:45.851971+00:00"
  },
  "discussion.d-validity-range": {
-  "digest": "e81318aae3e2bfcf71f81d1ab03fcb38b50a31fba8ab50bc2578943036a0f13f",
+  "digest": "8db7ec7b06f2e872b1e91de3d3bfa77c262389602408c2dcfa372295b5d11b44",
   "contract": "c8d4a4e61464eb86201824a07514ec8c54220d513ee6d8605229908b30f3f1fb",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T00:50:34.333770+00:00"
+  "judged_at": "2026-12-23T22:09:26.518990+00:00"
  },
  "discussion.d-implications": {
   "digest": "a47bb702d4a31abfa3ef6fbb761d51cee5a9e894f7c8f3a23f8074e161d985f9",

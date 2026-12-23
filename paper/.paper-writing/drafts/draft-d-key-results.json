@@ -1,25 +1,33 @@
 {
- "latex": "The research question is answered by the primary observable: of the 136 maxima of $\\chi(T)$, found at 101 of the 112 grid points, 123 were texture rearrangements and 13 were topological changes, so in this disk the interior charge stayed constant across most maxima, as a rearrangement of the texture predicts. The topological changes ranged from $\\Delta Q_k = -1.34$ (95\\,\\% interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), six of them lay at $K_{\\mathrm{DM}} = 1$, and none occurred at a resolved maximum. For the maxima of $\\chi(T)$, the grid points showed up to four maxima between 2.7~K and 19.8~K, and eight of them were resolved, six at $K_{\\mathrm{DM}} = 0$ between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \\approx 1.97$--1.98, 95\\,\\% level). For the low-temperature magnetization, $M_0$ stayed between 0.992 and 0.998 at $K_{\\mathrm{DM}} = 0$ in series~B and fell to at most 0.071 for $K_{\\mathrm{DM}} \\geq 0.33$, while in series~A at $K_{\\mathrm{DM}} = 1$ it rose with the field from $0.05237 \\pm 0.00077$ to $0.6189 \\pm 0.0012$ ($k = 1.98$, 95\\,\\% level). These results come from the confirmatory analyses; the convergence study in the number of runs and the comparison with the Fortran code are exploratory.\n",
+ "latex": "\nThe study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria. For the first aim, the zero-field maps of Fig.~\\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes. At $K_{\\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$. For the second aim, at zero field the global maximum of $\\chi$ lies at $\\approx 14.5$~K without DMI and moves to $\\approx 2.5$ to $\\approx 5.5$~K for $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies, while $M$ at 0.1~K falls from $\\approx 1.00$ to $\\approx 0.01$ to $\\approx 0.02$ (Fig.~\\ref{fig:ref-curves-kan}). These values are read from curves of run means and are therefore approximate, without an uncertainty. For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical and multi-core classes, and the labyrinth class to cells of the maps. All of these readings are confirmatory analyses of the locked protocol.\n",
  "bindings": [
   {
-   "sentence": "The research question is answered by the primary observable: of the 136 maxima of $\\chi(T)$, found at 101 of the 112 grid points, 123 were texture rearrangements and 13 were topological changes, so in this disk the interior charge stayed constant across most maxima, as a rearrangement of the texture predicts.",
-   "binding": "evidence:E-o1"
+   "sentence": "The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria.",
+   "binding": "evidence:E-intro"
   },
   {
-   "sentence": "The topological changes ranged from $\\Delta Q_k = -1.34$ (95\\,\\% interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), six of them lay at $K_{\\mathrm{DM}} = 1$, and none occurred at a resolved maximum.",
-   "binding": "evidence:E-o1"
+   "sentence": "For the first aim, the zero-field maps of Fig.~\\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes.",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "For the maxima of $\\chi(T)$, the grid points showed up to four maxima between 2.7~K and 19.8~K, and eight of them were resolved, six at $K_{\\mathrm{DM}} = 0$ between 14.3~K and 14.5~K with expanded uncertainties from 0.098~K to 0.21~K ($k \\approx 1.97$--1.98, 95\\,\\% level).",
-   "binding": "evidence:E-o2"
+   "sentence": "At $K_{\\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$.",
+   "binding": "evidence:E-results2"
   },
   {
-   "sentence": "For the low-temperature magnetization, $M_0$ stayed between 0.992 and 0.998 at $K_{\\mathrm{DM}} = 0$ in series~B and fell to at most 0.071 for $K_{\\mathrm{DM}} \\geq 0.33$, while in series~A at $K_{\\mathrm{DM}} = 1$ it rose with the field from $0.05237 \\pm 0.00077$ to $0.6189 \\pm 0.0012$ ($k = 1.98$, 95\\,\\% level).",
-   "binding": "evidence:E-o3"
+   "sentence": "For the second aim, at zero field the global maximum of $\\chi$ lies at $\\approx 14.5$~K without DMI and moves to $\\approx 2.5$ to $\\approx 5.5$~K for $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies, while $M$ at 0.1~K falls from $\\approx 1.00$ to $\\approx 0.01$ to $\\approx 0.02$ (Fig.~\\ref{fig:ref-curves-kan}).",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "These results come from the confirmatory analyses; the convergence study in the number of runs and the comparison with the Fortran code are exploratory.",
-   "binding": "evidence:E-log"
+   "sentence": "These values are read from curves of run means and are therefore approximate, without an uncertainty.",
+   "binding": "evidence:E-results2"
+  },
+  {
+   "sentence": "For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical and multi-core classes, and the labyrinth class to cells of the maps.",
+   "binding": "evidence:E-results"
+  },
+  {
+   "sentence": "All of these readings are confirmatory analyses of the locked protocol.",
+   "binding": "evidence:E-protocol"
   }
  ]
 }

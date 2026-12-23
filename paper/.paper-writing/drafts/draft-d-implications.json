@@ -1,21 +1,21 @@
 {
- "latex": "In this disk most maxima of $\\chi(T)$, 123 of the 136, came with no change of the interior topological charge beyond the decision rule, so a susceptibility maximum alone does not mark a topological transition here, and a study that uses the maxima of $\\chi(T)$ as phase boundaries in a confined nanodisk should test the charge across them. The 13 topological changes occurred at unresolved maxima, six of them at $K_{\\mathrm{DM}} = 1$, and in the exploratory convergence study with 50 of the 100 runs only 193 of their 260 subset classifications stayed topological, so a firm map of where the topology changes would need more runs per point at large DMI than the 100 used here. At six points of series~B with $K_{\\mathrm{DM}} = 0.10$ the run values of $M_0$ split into two branches, a descriptive finding that suggests reporting branch statistics next to run means where cooling ends in more than one state. Finally, in the exploratory comparison at 108 of the 112 grid points, the magnetization curves of the two engines differed by more than two combined standard errors at a median of 0.06 of the temperature points, and the 95\\,\\% interval of the difference in specific-heat peak temperature contained zero at every point, with the reference uncertainties estimated from the residual noise of the Fortran curves; this supports the use of the GPU engine for these two observables of this model, while for the peak temperatures of $\\chi(T)$ no such agreement was shown.\n",
+ "latex": "\nFor the design of confined, layered nanodots, the zero-field maps indicate which combinations of DMI and cubic anisotropy gave uniform, striped or labyrinth final states, and the field map at $K_{\\mathrm{An1}}=0.05$ indicates how much field turned a striped disc into isolated cores or a uniform state. Since each cell holds one final state, these maps locate the textures without giving how often a cooling selects them. At zero field and $K_{\\mathrm{DM}}\\geq 0.60$, the low-temperature maximum of $\\chi$ falls where the patterns of Fig.~\\ref{fig:ref-evolution} are already formed, so in such a disc that maximum alone should not be read as a transition. Because the radius was fixed, maps for other radii would show how far the edge cores depend on the size of the disc.\n",
  "bindings": [
   {
-   "sentence": "In this disk most maxima of $\\chi(T)$, 123 of the 136, came with no change of the interior topological charge beyond the decision rule, so a susceptibility maximum alone does not mark a topological transition here, and a study that uses the maxima of $\\chi(T)$ as phase boundaries in a confined nanodisk should test the charge across them.",
-   "binding": "evidence:E-o1"
+   "sentence": "For the design of confined, layered nanodots, the zero-field maps indicate which combinations of DMI and cubic anisotropy gave uniform, striped or labyrinth final states, and the field map at $K_{\\mathrm{An1}}=0.05$ indicates how much field turned a striped disc into isolated cores or a uniform state.",
+   "binding": "evidence:E-results2"
   },
   {
-   "sentence": "The 13 topological changes occurred at unresolved maxima, six of them at $K_{\\mathrm{DM}} = 1$, and in the exploratory convergence study with 50 of the 100 runs only 193 of their 260 subset classifications stayed topological, so a firm map of where the topology changes would need more runs per point at large DMI than the 100 used here.",
-   "binding": "evidence:E-conv"
+   "sentence": "Since each cell holds one final state, these maps locate the textures without giving how often a cooling selects them.",
+   "binding": "evidence:E-results2"
   },
   {
-   "sentence": "At six points of series~B with $K_{\\mathrm{DM}} = 0.10$ the run values of $M_0$ split into two branches, a descriptive finding that suggests reporting branch statistics next to run means where cooling ends in more than one state.",
-   "binding": "evidence:E-branches"
+   "sentence": "At zero field and $K_{\\mathrm{DM}}\\geq 0.60$, the low-temperature maximum of $\\chi$ falls where the patterns of Fig.~\\ref{fig:ref-evolution} are already formed, so in such a disc that maximum alone should not be read as a transition.",
+   "binding": "evidence:E-results"
   },
   {
-   "sentence": "Finally, in the exploratory comparison at 108 of the 112 grid points, the magnetization curves of the two engines differed by more than two combined standard errors at a median of 0.06 of the temperature points, and the 95\\,\\% interval of the difference in specific-heat peak temperature contained zero at every point, with the reference uncertainties estimated from the residual noise of the Fortran curves; this supports the use of the GPU engine for these two observables of this model, while for the peak temperatures of $\\chi(T)$ no such agreement was shown.",
-   "binding": "evidence:E-cal"
+   "sentence": "Because the radius was fixed, maps for other radii would show how far the edge cores depend on the size of the disc.",
+   "binding": "evidence:E-methods"
   }
  ]
 }

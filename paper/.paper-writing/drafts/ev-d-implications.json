@@ -1,26 +1,20 @@
 [
  {
-  "id": "E-o1",
+  "id": "E-results",
   "regime": "none",
-  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010), reported in results.r-observables",
-  "quote": "136 maxima; texture rearrangement 123, topological change 13; resolved False 128, True 8; none of the 13 topological changes at a resolved maximum; six at K_DM = 1"
+  "source": "paper/main.tex (Results section)",
+  "quote": "At zero field the weakest DMI, $K_{\\mathrm{DM}}=0.05$, leaves every disc uniform. ... One or two straight stripes cross the disc at $K_{\\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear at $K_{\\mathrm{DM}}=0.33$. ... The stripes bend and branch into labyrinths at $K_{\\mathrm{DM}}=0.45$ and 0.60. ... At $K_{\\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes at every $K_{\\mathrm{An1}}$ ... Under the field, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$. ... Without DMI the global maximum of $\\chi$ lies at $\\approx 14.5$~K for every $K_{\\mathrm{An1}}$, with $\\chi_{\\max}\\approx 11$ to $\\approx 12$ and $M\\approx 1.00$ at 0.1~K ... For $K_{\\mathrm{DM}}\\geq 0.60$ the global maximum moves to the low-temperature window, at $\\approx 2.5$ to $\\approx 5.5$~K, except at $K_{\\mathrm{DM}}=0.60$ with $K_{\\mathrm{An1}}\\geq 0.25$ ... with $M\\approx 0.01$ to $\\approx 0.02$ at 0.1~K. ... Of the twelve panels, (a) and (g) are ferromagnetic, (b) and (h) skyrmion, (c) to (f) helical and (i) to (l) multi-core, and the labyrinth class appears only in the maps. ... Panel (b) is a skyrmion state obtained at low anisotropy, in which the spins point up along $z$ at the centre and rotate with distance from it through Bloch-type domain walls. ... The largest DMI, $K_{\\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50. ... Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour. ... The magnetization lies out of the plane, with either sign, at $K_{\\mathrm{An1}}=0.05$, 0.15 and 0.20, and in the plane at $K_{\\mathrm{An1}}=0.10$ and from 0.25 to 0.40. ... The cubic anisotropy favours the three cube axes, which is why the uniform discs settle either along $z$ or in the plane. ... Between 11 and 8~K the pattern of the lowest temperatures first appears ... Below about 5~K each column keeps its pattern down to 0.1~K while the contrast sharpens."
  },
  {
-  "id": "E-conv",
+  "id": "E-results2",
   "regime": "none",
-  "source": "analysis/model-verification/convergence_o1_direction_summary.json (log A0035-A0036), reported in results.r-model-verification",
-  "quote": "n50: topological_cases 260, topological_kept 193; the analysis log labels these entries exploratory"
+  "source": "paper/main.tex (Results section)",
+  "quote": "over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (63 points) ... The texture class rests on one final state per point, so it does not show how often the cooling selects that class. ... Every value in this subsection is therefore read from a figure, written as approximate ($\\approx$), and named with the figure it comes from. ... Under the field, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$. ... Below about 5~K each column keeps its pattern down to 0.1~K while the contrast sharpens."
  },
  {
-  "id": "E-branches",
+  "id": "E-methods",
   "regime": "none",
-  "source": "implementations/Nanodiscos/tools/kaggle/sck_campaign/m0_branches.py output (log A0013-A0014), reported in results.r-parameter-sweeps as descriptive",
-  "quote": "fifteen grid points split into two branches; six in series B at K_DM = 0.10 for K_An1 from 0.10 to 0.45; the analysis is not an entry of the analysis plan and is reported as descriptive"
- },
- {
-  "id": "E-cal",
-  "regime": "none",
-  "source": "analysis/g-calibration/compare_fortran.txt and fortran_errors.txt (log A0001-A0004), reported in results.r-calibration",
-  "quote": "|M|(T): median fraction beyond k = 2 of the combined standard error 0.06, chi2 per point median 1.09; Cv peak: dT 95 % interval contains 0 in 100 % of 108 points; chi peak temperature: not assessable (no reference uncertainty); the analysis log labels these entries exploratory; matched 108, no Fortran reference at 4 points; Fortran noise taken as the residual scale of its own curve"
+  "source": "paper/main.tex (Methods)",
+  "quote": "In the zero-field series the cubic anisotropy $K_{\\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\\mathrm{DM}}$ from 0 to 1.00~meV. ... In the field series the field $H_{\\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\\mathrm{An1}} = 0.05$~meV. ... was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates ... cut to a disk of input radius 20.3 lattice units over five layers. The disk holds 6,525 sites, and no boundary is periodic ... with the Dzyaloshinskii--Moriya vector along the bond vector $\\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites ... The exchange coupling $J = 1$~meV ... the Monte Carlo steps per temperature of every point, 10,000 or 12,000 ... runs with the field in the layer plane, which the model does not include, were left out. ... A column is thus a chain of similar snapshots, not a recorded cooling path."
  }
 ]

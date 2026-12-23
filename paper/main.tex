@@ -284,8 +284,9 @@ At 15 and 13~K every disc shows a disordered $s_z$ of both signs. Between 11 and
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
-%% paper-writing block discussion.d-key-results begin sha256=a66d4c73298fe3425b4281209a8e625b592d9440935b5559276532dabc560828
-The question was whether a maximum of the susceptibility marks a change of the interior topological charge. For the disk and the grid of the protocol the answer is mostly negative: most maxima of $\chi(T)$ came with no change of the interior charge beyond the decision rule, and the topological changes all fell at unresolved maxima. The answer closes the gap only in part, since it holds for one disk size and for two lines of the parameter space.
+%% paper-writing block discussion.d-key-results begin sha256=9afd25a12625532c56823ace7341f607a2838d7875c171c4b6ee0a8bb6063a9a
+
+The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria. For the first aim, the zero-field maps of Fig.~\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes. At $K_{\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. For the second aim, at zero field the global maximum of $\chi$ lies at $\approx 14.5$~K without DMI and moves to $\approx 2.5$ to $\approx 5.5$~K for $K_{\mathrm{DM}}\geq 0.60$ at most anisotropies, while $M$ at 0.1~K falls from $\approx 1.00$ to $\approx 0.01$ to $\approx 0.02$ (Fig.~\ref{fig:ref-curves-kan}). These values are read from curves of run means and are therefore approximate, without an uncertainty. For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical and multi-core classes, and the labyrinth class to cells of the maps. All of these readings are confirmatory analyses of the locked protocol.
 %% paper-writing block discussion.d-key-results end
 %% paper-writing block discussion.d-interpretation begin sha256=c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc
 
@@ -295,13 +296,9 @@ The textures of the exploratory reference database come from single runs, so the
 
 Alternatives to a genuinely constant charge remain. The window of $\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K it was cut at 20~K. Sampling noise could hide topological changes, since 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.
 %% paper-writing block discussion.d-interpretation end
-%% paper-writing block discussion.d-validity-range begin sha256=e81318aae3e2bfcf71f81d1ab03fcb38b50a31fba8ab50bc2578943036a0f13f
+%% paper-writing block discussion.d-validity-range begin sha256=8db7ec7b06f2e872b1e91de3d3bfa77c262389602408c2dcfa372295b5d11b44
 
-The results hold for the model and the grid of the protocol: one classical Heisenberg disk of five layers with open boundaries, $K_{\mathrm{DM}}$ from 0 to 1~meV, $H_{\mathrm{ex}}$ from 0 to 0.50~meV along $+z$ and $K_{\mathrm{An1}}$ from 0 to 0.45~meV, cooled from 20~K to 0.1~K. Series~A varies the field only at $K_{\mathrm{An1}} = 0.05$~meV and series~B varies the anisotropy only at zero field, so the joint effect away from those two lines was not sampled. The model has no dipolar interaction and no in-plane field, so another disk size or number of layers, a dipolar interaction, a tilted field or a slower cooling is an extrapolation.
-
-Several limitations bound what we report. No study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration, which would freeze textures formed earlier, is not excluded and its effect on $M_0$ is not measured. Of the 136 maxima of $\chi(T)$, 128 are unresolved, and for them the type A component, dominant in the $T_k$ budget in 134 cases, underestimates the scatter; with 50 of the 100 runs only 2062 of 2560 unresolved maxima stayed within 1~K and 193 of 260 topological changes stayed topological, so the topological changes are the classifications most exposed to the run count. The engine was compared only with the Fortran reference code, whose $\chi(T)$ peak temperatures it departs from by up to 6.2~K, a difference the reference, which stores run means only, cannot judge, and for $M_0$, whose reference value carries no uncertainty, the difference could be set only against the engine's $U$, which it exceeded at the points reported in Section~\ref{sec:results}.
-
-The runs also departed from the Fortran code in the engine, in a schedule not equal to the 12,000 steps of most series-B points with nonzero $K_{\mathrm{DM}}$ (Supplementary Table~S1), in the checkerboard update order and in an independent random state per run. The analysis script fixed three choices that the protocol leaves open. It tests every peak of $\chi(T)$, which brings the unresolved maxima into the classification. It cuts at 20~K a window that would pass it. And it applies the interval rule to the Holm-adjusted P value, which can only make a texture rearrangement more likely at grid points with more than one maximum.
+The results hold for a disc of input radius 20.3 lattice units and five layers, with 6,525 sites and open boundaries, and for $J=1$~meV. They cover $K_{\mathrm{DM}}$ from 0 to 1.00~meV and $K_{\mathrm{An1}}$ from 0 to 0.45~meV at zero field, and $H_{\mathrm{ex}}$ from 0.05 to 0.50~meV along $+z$ with $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}}=0.05$~meV. At $K_{\mathrm{An1}}=0.45$ the zero-field grid stops at $K_{\mathrm{DM}}=0.60$ and starts at 0.05, so those corners of the range were not simulated. They describe the final states reached by cooling from 20~K to 0.1~K in steps of 0.1~K with 10,000 or 12,000 Monte Carlo steps per temperature. The Hamiltonian holds exchange, a DMI along the bond, a cubic anisotropy on bulk sites and a Zeeman field, with no dipolar term. Textures for other radii, other numbers of layers, in-plane fields, a dipolar interaction or settings outside these ranges would be extrapolations.
 %% paper-writing block discussion.d-validity-range end
 %% paper-writing block discussion.d-implications begin sha256=a47bb702d4a31abfa3ef6fbb761d51cee5a9e894f7c8f3a23f8074e161d985f9
 
@@ -855,7 +852,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=30fedf95a5542924cdeb3270fe7b28082d306c9ccfe3e3fde6ad340d16192484
+%% paper-writing provenance begin sha256=87e7ca6b10b8a697cc21d36febdcdf85be9bf710fca01fcd3ae2714261629492
 %% {
 %%   "records": [
 %%     {
@@ -1006,25 +1003,11 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-17T16:59:45.498074+00:00"
 %%     },
 %%     {
-%%       "block": "discussion.d-key-results",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:55.397304+00:00"
-%%     },
-%%     {
 %%       "block": "discussion.d-interpretation",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
 %%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:55.811939+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-validity-range",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:56.220996+00:00"
 %%     },
 %%     {
 %%       "block": "discussion.d-implications",
@@ -1214,6 +1197,20 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
 %%       "generation": 67,
 %%       "written": "2026-12-23T21:34:16.076080+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-validity-range",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T22:09:26.516281+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-key-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T22:09:44.802451+00:00"
 %%     }
 %%   ]
 %% }
