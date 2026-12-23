@@ -1,24 +1,20 @@
 {
- "latex": "\nThe protocol plans no uncertainty budget, because its analysis is descriptive and the datasets store only run-mean curves and one final state per point. No observable is stored per run, so the spread over the runs of a point cannot be computed from the records. The curves of $M(T)$ and $\\chi(T)$ are reported as means over the 100 or 200 runs of each point, without an expanded uncertainty. The temperatures of the maxima of $\\chi(T)$ are resolved only to the 0.1~K step of the cooling. The texture class rests on one final state per point, so it carries no estimate of how often the cooling selects that class.\n",
+ "latex": "\nNo uncertainty is computed for the curves, because the datasets store only averages over runs and one final state per point, without the values of each run. The curves of $M(T)$ and $\\chi(T)$ are reported as means over the 100 or 200 runs of each point. The temperatures of the maxima of $\\chi(T)$ are resolved to the 0.1~K step of the cooling. The texture class rests on one final state per point, so it does not show how often the cooling selects that class.\n",
  "bindings": [
   {
-   "sentence": "The protocol plans no uncertainty budget, because its analysis is descriptive and the datasets store only run-mean curves and one final state per point.",
-   "binding": "evidence:E-v03"
-  },
-  {
-   "sentence": "No observable is stored per run, so the spread over the runs of a point cannot be computed from the records.",
+   "sentence": "No uncertainty is computed for the curves, because the datasets store only averages over runs and one final state per point, without the values of each run.",
    "binding": "evidence:E-db"
   },
   {
-   "sentence": "The curves of $M(T)$ and $\\chi(T)$ are reported as means over the 100 or 200 runs of each point, without an expanded uncertainty.",
+   "sentence": "The curves of $M(T)$ and $\\chi(T)$ are reported as means over the 100 or 200 runs of each point.",
    "binding": "evidence:E-db"
   },
   {
-   "sentence": "The temperatures of the maxima of $\\chi(T)$ are resolved only to the 0.1~K step of the cooling.",
+   "sentence": "The temperatures of the maxima of $\\chi(T)$ are resolved to the 0.1~K step of the cooling.",
    "binding": "evidence:E-db"
   },
   {
-   "sentence": "The texture class rests on one final state per point, so it carries no estimate of how often the cooling selects that class.",
+   "sentence": "The texture class rests on one final state per point, so it does not show how often the cooling selects that class.",
    "binding": "evidence:E-db"
   }
  ]

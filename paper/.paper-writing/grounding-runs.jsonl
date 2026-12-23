@@ -161,3 +161,4 @@
 {"timestamp": "2026-12-22T23:57:47.057836+00:00", "block_id": "methods.m-model-definition", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-23T00:01:04.093467+00:00", "block_id": "methods.m-observables", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-23T00:11:11.503796+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
+{"timestamp": "2026-12-23T00:14:17.812008+00:00", "block_id": "methods.m-uncertainty", "status": "unmeasured", "subjects": 0}
