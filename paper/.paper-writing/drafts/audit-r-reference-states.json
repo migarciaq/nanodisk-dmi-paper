@@ -11,7 +11,7 @@
    "span": ""
   },
   {
-   "bullet": "A calibration check against known values not reported, or a failed one left out.",
+   "bullet": "When the protocol plans a calibration check: a check against known values not reported, or a failed one left out.",
    "verdict": "clear",
    "span": ""
   },
@@ -31,12 +31,12 @@
    "span": ""
   },
   {
-   "bullet": "[block: r-reference-states] A recommendation, or an implication for the protocol's hypotheses: those belong to the discussion.",
+   "bullet": "[block: r-reference-states] A recommendation, a comparison with other studies, or an implication for the protocol's hypotheses: those belong to the discussion.",
    "verdict": "clear",
    "span": ""
   },
   {
-   "bullet": "[block: r-reference-states] A reference-database result called confirmatory, measured or carrying an uncertainty it does not have, or one not stated once as coming from single exploratory cooling runs.",
+   "bullet": "[block: r-reference-states] A texture called measured or carrying an uncertainty it does not have, or the textures not stated once as coming from the single final state stored for each point.",
    "verdict": "clear",
    "span": ""
   },

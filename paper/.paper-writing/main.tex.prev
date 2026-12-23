@@ -138,9 +138,9 @@ The two series add up to 177 grid points: 114 at zero field and 63 in the field 
 %% paper-writing block methods.m-protocol end
 %% paper-writing block methods.m-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block methods.m-calibration end
-%% paper-writing block methods.m-reference-database begin sha256=fa82eda6f1ab14556236f71808301b22b240b665018ced22c2ba8db177701df2
+%% paper-writing block methods.m-reference-database begin sha256=7ba12e405b46718ed3d01e92146bd0fde79eee8a7b442631bb8565dd9e58c7b5
 
-The runs of the protocol come from two Kaggle datasets: the field series from migarciaq/nanodiscoshexvskdm, and the zero-field series from jdarioagudelog/nanodiskrandomstatestemp. Each point folder holds the run-mean curves of energy, magnetization, specific heat and susceptibility against temperature, one final spin configuration at 0.1~K and sampled spin snapshots. Table~\ref{tab:settings} lists the Monte Carlo steps per temperature of every point, 10,000 or 12,000, the step from which the averages were taken and the number of runs. Every cell of the maps in Fig.~\ref{fig:ref-maps} and every final-state panel shows the first layer of the final configuration stored for its point. Where a point holds runs of two settings, the longer one is shown, and runs with the field in the layer plane, which the model does not include, were left out. The thermal-evolution panels read the temperature snapshots of the Kaggle dataset sgarizado/datasets-unidos. Each of their columns starts from a snapshot at 0.1~K drawn with a fixed seed and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below. A column is thus a chain of similar snapshots, not a recorded cooling path.
+Each point folder of the datasets holds the run-mean curves of energy, magnetization, specific heat and susceptibility against temperature, one final spin configuration at 0.1~K and sampled spin snapshots. Table~\ref{tab:settings} lists the Monte Carlo steps per temperature of every point, 10,000 or 12,000, the step from which the averages were taken and the number of runs. Every cell of the maps in Fig.~\ref{fig:ref-maps} and every final-state panel shows the first layer of the final configuration stored for its point. Where a point holds runs of two settings, the longer one is shown, and runs with the field in the layer plane, which the model does not include, were left out. The thermal-evolution panels read the temperature snapshots of the Kaggle dataset sgarizado/datasets-unidos. Each of their columns starts from a snapshot at 0.1~K drawn with a fixed seed and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below. A column is thus a chain of similar snapshots, not a recorded cooling path.
 %% paper-writing block methods.m-reference-database end
 
 \begin{table}[tbp]
@@ -213,7 +213,7 @@ No uncertainty is computed for the curves, because the datasets store only avera
 
 
 \section{Results}\label{sec:results}
-\subsection{Exploratory reference database and comparison with the Fortran code}\label{sec:r-reference-states}\label{sec:r-calibration}
+\subsection{Final textures at 0.1~K}\label{sec:r-reference-states}\label{sec:r-calibration}
 %% paper-writing block results.r-reference-states begin sha256=b4e093119365b0bd35bbf33f1fb88dea8d33ef76940232f561fcc7b129a6510d
 The reference database is the model's earlier set of simulated cooling runs, and its results are exploratory. Each state is the final configuration of a single cooling run, each curve is the mean over the runs of its point, and no result carries an uncertainty budget, so a value read from a curve is written as approximate ($\approx$) and names its figure. The final states at 0.1~K fall into six texture classes: ferromagnetic with an edge twist, isolated skyrmion, multi-core skyrmion clusters, helical or stripe, labyrinth in the transitional regions of the maps, and mixed stripe states with edge cores. These are texture classes, not thermodynamic phases. Twelve of the states are in Supplementary Fig.~S2, which the Supplementary Note reads panel by panel, with the curves of Supplementary Figs.~S3 and~S4.
 
@@ -226,35 +226,10 @@ Fig.~\ref{fig:ref-maps} maps the final states at 0.1~K, through $s_z$ of the fir
 \label{fig:ref-maps}
 \end{figure}
 %% paper-writing block results.r-reference-states end
-%% paper-writing block results.r-calibration begin sha256=38d90343b8bed7da8c3098b10bfe0996fd26d1100ac0baefc6ff65e4bcf0dc3a
-
-We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the four points without a reference curve all belong to series~B and were not compared. This comparison is exploratory. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget (Table~\ref{tab:calibration}).
-
-For the run-averaged magnetization curves, the difference at each temperature was divided by the combined standard error of both engines: the median fraction of temperature points beyond two combined standard errors ($k = 2$) was 0.06, and the squared normalized differences had a median of 1.09 per point (interquartile range 0.94--1.32, maximum 3.43). The root-mean-square difference between the two magnetization curves had a median of 0.001 and a maximum of 0.01 in units of the saturation magnetization. For the specific-heat peak temperature, the 95\,\% bootstrap interval of the difference between the engines contained zero at all 108 points, and the absolute difference had a median of 0.3~K and a maximum of 1.3~K. For the susceptibility peak temperature no reference uncertainty could be estimated, so the difference could not be compared with a combined uncertainty; its absolute difference had a median of 0.4~K and exceeded 2~K at eight points, all in series~B with $K_{\mathrm{DM}} \geq 0.33$, with a maximum of 6.2~K. All eight are points that Supplementary Table~S1 lists at 12,000 steps per temperature, averaged from step 6,001, so at each of them the engine and the reference were not run on the same schedule (Section~\ref{sec:m-engine}). For the relation between the two energy curves, the median slope was 0.116 (interquartile range 0.102--0.138). The ratio of the reference's specific heat to that of the engine had a median of 3.977 (interquartile range 3.792--3.999), consistent with the factor of about four that Section~\ref{sec:m-engine} traces to the double counting of each pair term in the Fortran code; neither quantity has a reference uncertainty, so neither is set against a combined uncertainty. For $M_0$ at 0.1~K the reference stores no uncertainty, so the difference was set against the engine's $U$ alone: it reached 0.025 at $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0.10$, $K_{\mathrm{An1}} = 0.40$ (0.932 for the engine against 0.957 for the reference), where $U = 0.019$ ($k = 1.984$, 95\,\%), and also exceeded $U$ at $K_{\mathrm{An1}} = 0.05$ on the same line (0.662 against 0.644, $U = 0.017$) and at further points of both series, for instance 0.197 against 0.206 at $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.60$, $K_{\mathrm{An1}} = 0.05$, where $U = 0.0065$. The $M_0$ comparison therefore does not show agreement within the engine's uncertainty. The maxima of $\chi(T)$ reported for the outcomes come from the new runs alone.
-
-\begin{table}[t]
-\centering
-\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points. For the last two rows the median is that of the quantity itself, with its interquartile range (IQR).}
-\label{tab:calibration}
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}@{}}
-\hline
-Check & Within combined uncertainty & Median & Maximum \\
-\hline
-$|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\
-$T$ of $C_v$ peak, $|\Delta T|$ (K) & 108 of 108 (95\,\% interval contains 0) & 0.3 & 1.3 \\
-$T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\
-$E(T)$, slope engine vs.\ reference & not assessed & 0.116 (IQR 0.102--0.138) & --- \\
-$C_v(T)$, ratio reference/engine & not assessed & 3.977 (IQR 3.792--3.999) & --- \\
-\hline
-\end{tabular}
-\end{table}
+%% paper-writing block results.r-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-calibration end
-\subsection{Campaign and outcomes of the protocol}\label{sec:r-model-verification}\label{sec:r-observables}
-%% paper-writing block results.r-model-verification begin sha256=253abe0a6d87ea95874f81c03eb603b8cf005f6bfa5dd15a1a76e128cf2319a9
-The campaign achieved the full grid of the protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1, with every run started from its own random state, 112 distinct seeds recorded over the 112 grid points, and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code is reported above (Table~\ref{tab:calibration}).
-
-Convergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\chi(T)$ and the class of $\Delta Q_k$ at every maximum of the full analysis (Supplementary Table~S2). These analyses are exploratory, and the statistics below are descriptive. For $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling. A subset maximum lay within 0.2~K of the eight resolved maxima in 153 of 160 comparisons with 25 runs and 159 with 50, and within 1~K of the unresolved ones in 1808 and 2062 of 2560. The 13 topological changes stayed topological at 179 and 193 of 260 comparisons with 25 and 50 runs, while texture rearrangements became topological at 324 and 133 of 2460.
+\subsection{Magnetization and susceptibility}\label{sec:r-model-verification}\label{sec:r-observables}
+%% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
 %% paper-writing block results.r-observables begin sha256=7ce891f22e783a934a1b5f727ff2412cdf5f4dede0c5b5fb71827384535992c2
 
@@ -285,49 +260,9 @@ The second secondary observable is the low-temperature magnetization $M_0 = |M|(
 \label{fig:m0-dmi}
 \end{figure}
 %% paper-writing block results.r-observables end
-\subsection{Uncertainty budgets and parameter sweeps}\label{sec:r-uncertainty-budgets}\label{sec:r-parameter-sweeps}
-%% paper-writing block results.r-uncertainty-budgets begin sha256=38c7f0fce7387b759c2ffad6ec9a2b165fb26d8b3f12152fc4f47f5bc558b948
-The primary observable, the change $\Delta Q_k$ of the interior topological charge, carries the 95\,\% bootstrap confidence interval over runs that the analysis plan prescribes and no GUM budget. The two secondary quantities with GUM budgets are the low-temperature magnetization $M_0$ and the temperature $T_k$ of each maximum of $\chi(T)$; Table~\ref{tab:budgets} gives the budget of each at the grid point $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$.
-
-At this point $M_0 = 0.997595 \pm 0.000010$ (expanded uncertainty, $k = 1.98$, 95\,\% level, dimensionless). Across the 112 grid points the expanded uncertainty of $M_0$ ranged from $7.4\times10^{-6}$ to 0.021, with a median of $7.5\times10^{-4}$, and the repeatability component dominated at every point. For $T_k$, $T_1 = 14.40 \pm 0.12$~K at this point (expanded uncertainty, $k = 1.97$, 95\,\% level). Over the 136 maxima the bootstrap component dominated at 134, and the expanded uncertainty had a median of 0.13~K (range 0.081--0.23~K) for the eight resolved maxima and 0.16~K (range 0.072--0.32~K) for the 128 unresolved ones, for which it is a lower bound because the bootstrap component counts only resamples that place the peak within 0.2~K of $T_k$.
-
-\begin{table}[t]
-\centering
-\caption{GUM budgets at $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$, with sensitivity coefficients equal to one: (\textbf{a}) $M_0$, dimensionless; (\textbf{b}) the temperature of the first maximum of $\chi(T)$, in K. The type A components come from $n = 100$ runs, and $U$ is the expanded uncertainty at the 95\,\% level.}
-\label{tab:budgets}
-\footnotesize
-\begin{tabular}{llcc}
-\hline
-Component & Type & Standard uncertainty & Degrees of freedom \\
-\hline
-\multicolumn{4}{l}{\textbf{a}~~$M_0$ (dimensionless)} \\
-Repeatability over 100 runs & A & $5.1\times10^{-6}$ & 99 \\
-Magnetization resolution & B & $3.5\times10^{-8}$ & $\infty$ \\
-Combined, $u_c$ & -- & $5.1\times10^{-6}$ & 99 \\
-Expanded, $U$ ($k = 1.98$) & -- & $1.0\times10^{-5}$ & -- \\
-\hline
-\multicolumn{4}{l}{\textbf{b}~~Temperature of the first maximum of $\chi(T)$ (K)} \\
-Bootstrap peak temperature & A & 0.051 & 99 \\
-Temperature step & B & 0.029 & $\infty$ \\
-Combined, $u_c$ & -- & 0.058 & 174 \\
-Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
-\hline
-\end{tabular}
-\end{table}
+%% paper-writing block results.r-uncertainty-budgets begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-uncertainty-budgets end
-%% paper-writing block results.r-parameter-sweeps begin sha256=61ab29eb3521194b515ae5fcdf7203152f48c9a7cf4efbe548e4aa4fcaf97b14
-The parameter sweep behind these budgets is the grid of the protocol: 49 points of series~A over $H_{\mathrm{ex}}$ and $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0.05$, and 63 points of series~B over $K_{\mathrm{An1}}$ and $K_{\mathrm{DM}}$ at $H_{\mathrm{ex}} = 0$. The confirmatory analyses ran over this grid, and their results are those reported above for the three observables. Two further analyses concern outcomes that the protocol pre-specifies, but neither is part of its analysis plan, so we report them as descriptive and draw no confirmatory claim from them.
-
-The first lists the maxima classified as texture rearrangements that lie close to the decision rule, with $|\Delta Q_k| \geq 0.3$ or a Holm-adjusted $p < 0.1$ (Supplementary Table~S4). Ten maxima met either condition, seven in series~A and three in series~B, and every one had a 95\,\% bootstrap interval that contained zero. Two of them lay above 19.5~K, where the window of the primary model was cut at 20~K.
-
-The second analysis splits the 100 run values of $M_0$ at each grid point into a high and a low branch when the best two-group split has an Ashman separation above 4 and a minority group of at least 5\,\% of the runs, a threshold calibrated by simulation. Fifteen grid points met this rule (Fig.~\ref{fig:m0-branches}). Six of them lay in series~B at $K_{\mathrm{DM}} = 0.10$, where the branch means of $M_0$ were 0.76 to 0.99 for the high branch and 0.57 to 0.79 for the low branch, the interior charge was zero within 0.006 in both branches, and the mean final energy of the low branch exceeded that of the high branch by 5.5 to 35.5 in units of the exchange coupling $J = 1$~meV. Four lay in series~A at $K_{\mathrm{DM}} = 0.45$ and 0.60, where the mean interior charge of the two branches differed by 1.00 to 1.19 and the energy difference had no common sign. At the remaining five, all with $K_{\mathrm{DM}} \geq 0.80$, the branch means of $M_0$ differed by at most 0.011. These statistics are descriptive, carry no uncertainty budget and are hypothesis generating.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{Figures/m0_branches.pdf}
-\caption{Run values of $M_0$ ($n = 100$ runs per grid point): histograms at three values of $K_{\mathrm{An1}}$ in series~B with $K_{\mathrm{DM}} = 0.10$ (\textbf{a}, left), and $M_0$ against the layer-mean interior charge $Q$ of each run at three series-A points (\textbf{b}, right); descriptive, with no uncertainty interval.}
-\label{fig:m0-branches}
-\end{figure}
+%% paper-writing block results.r-parameter-sweeps begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
@@ -902,7 +837,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=0cca02da99e3ff370d2f09955e008a1b797cbe98e73c853056d673d5c98242f1
+%% paper-writing provenance begin sha256=3478f230cd73c5a9f74f74026d6d17def4de79bc52e77ffd1c25ff7b97f42ed6
 %% {
 %%   "records": [
 %%     {
@@ -1228,13 +1163,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-22T23:44:01.964139+00:00"
 %%     },
 %%     {
-%%       "block": "methods.m-reference-database",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
-%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
-%%       "generation": 67,
-%%       "written": "2026-12-22T23:53:53.353368+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-model-definition",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1261,6 +1189,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-23T00:14:17.809206+00:00"
+%%     },
+%%     {
+%%       "block": "methods.m-reference-database",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
+%%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
+%%       "generation": 67,
+%%       "written": "2026-12-23T00:22:54.293833+00:00"
 %%     }
 %%   ]
 %% }

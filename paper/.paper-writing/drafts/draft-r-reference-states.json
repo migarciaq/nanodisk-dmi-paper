@@ -1,32 +1,20 @@
 {
- "latex": "The results of this block come from the reference database, the model's earlier set of simulated cooling runs, and are exploratory. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. A value read from a curve is therefore written as approximate ($\\approx$) and names its figure. Fig.~\\ref{fig:ref-states} shows twelve final states at 0.1 K, drawn as spin vectors coloured by the out-of-plane component $s_z$. Panels (a) to (f) are at $H_{\\mathrm{ex}}=0$ with $(K_{\\mathrm{An1}},K_{\\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. Panels (g) to (l) are at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$ and $(H_{\\mathrm{ex}},K_{\\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers.\n\n\\begin{figure}[!tbp]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_states.pdf}\n\\caption{Final states at 0.1 K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1). Panels (a) to (f) are at zero field, and panels (g) to (l) are at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$.}\n\\label{fig:ref-states}\n\\end{figure}\n\nPanel (a) is a predominantly ferromagnetic state in which the anisotropy selected the $z$ axis among three equally probable axes. At the contour, however, the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk. Panel (b) is a skyrmion state: the spins point up along $z$ at the centre and rotate with increasing distance from it through Bloch-type domain walls. At the contour the DMI favours a loss of symmetry, and the spins tend to point away from the direction at the centre. This state is obtained at low anisotropies. Panel (c) is transitional between a helical texture and a skyrmion at the contour, with Bloch-type domain walls. In its central band the exchange dominates and favours a helical texture, while the DMI produces a visible loss of symmetry at the edge. Helical states have been observed in confined FeGe lamellae~\\cite{birch2020}. They have also been obtained in simulations of a Heisenberg layer with DMI~\\cite{mohylna2023}.\n\nPanels (d) and (e) are transitional configurations in which a helical or stripe modulation in the interior coexists with skyrmion-like or vortex-like structures displaced towards the edges. The stripe width depends on the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this explains the different number of stripes in the two panels. The competition between exchange and anisotropy leaves partially ordered stripes at the centre, while the DMI and the loss of circular symmetry at the contour favour the curvature of the spins and the formation of localized cores near the edge, which deform the contour. Panel (f) shows a more clearly defined helical texture than panels (d) and (e), since the larger anisotropy prevents the formation of vortices at the edge of the disc.\n\nPanels (g) to (l) add an external field, which competes directly with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field. Panel (g) is a predominantly ferromagnetic state polarized by the field, which overcomes the DMI and the low anisotropy in most of the disc. At the contour the competition with the DMI persists, and a chiral rotation of the spins appears at the edge, as in panel (a). Panel (h) shows a single core at the centre of the disc whose spins point against the field, surrounded by spins that rotate through the plane to the field-aligned state, with a chiral rotation of the spins at the edge. Vorticity and helicity numbers characterize a skyrmion besides its topological charge $Q$~\\cite{zhang2020}. For the centred core of panel (h) the topological numbers are $(Q,\\text{vorticity},\\text{helicity})=(-1,+1,\\pm\\pi/2)$. Panel (i) shows two round cores off the centre in a field-aligned background. Panel (j) shows five round cores of similar size arranged around the centre. Panel (k) shows elongated reversed domains coexisting with round cores spread over the whole disc. Panel (l) shows round cores of nearly equal size filling the disc in a close-packed arrangement. In panels (h) to (l) the spins at the rim keep a chiral rotation.\n\nWe counted the reversed regions, defined by $s_z<-0.5$, in the first layer. They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). Confined geometries are known to host clusters containing multiple skyrmions~\\cite{wan2025}. The final states fall into six texture classes: ferromagnetic with an edge twist (a, g), isolated skyrmion (b, h), multi-core skyrmion clusters (i, j, l), helical or stripe (f), labyrinth in the transitional regions of the maps, and mixed stripe states with edge cores (d, e). Panel (k) mixes cores with elongated domains, and panel (c) is transitional between the isolated-skyrmion and the helical classes. These are texture classes, not thermodynamic phases.\n\nFig.~\\ref{fig:ref-maps} maps the final states at 0.1 K, through $s_z$ of the first layer, over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (81 runs) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$ (63 runs). Nanodots have been studied with a uniaxial anisotropy~\\cite{wan2025}. The cubic anisotropy used here favours the three cube axes. At low $K_{\\mathrm{DM}}$ the uniform states lie out of plane or in plane (Fig.~\\ref{fig:ref-maps}a).\n\n\\begin{figure}[p]\n\\centering\n\\includegraphics[width=0.90\\textwidth]{Figures/ref_maps.pdf}\n\\caption{Maps of the final states at 0.1 K, shown as $s_z$ of the first layer, over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (a) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (b). Each cell is the final state of one run.}\n\\label{fig:ref-maps}\n\\end{figure}\n\nAt $K_{\\mathrm{DM}}=0.05$ every disc of the zero-field map is uniform: out of plane, with both signs, at $K_{\\mathrm{An1}}=0.05$, 0.15 and 0.20, and in plane at $K_{\\mathrm{An1}}=0.10$, 0.25, 0.30, 0.35 and 0.40. At $K_{\\mathrm{An1}}=0$ the disc is out of plane with a colour intensity that fades towards the rim. At $K_{\\mathrm{DM}}=0.10$ the discs are uniform out of plane, uniform in plane, or split by one domain wall into two halves of opposite $s_z$. At $K_{\\mathrm{DM}}=0.15$ and 0.20 one or two straight stripes cross the disc, and at $K_{\\mathrm{DM}}=0.33$ three to five stripes appear, some joined by Y-shaped junctions. At $K_{\\mathrm{DM}}=0.45$ and 0.60 the stripes bend and branch into labyrinths. At $K_{\\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes, the same at every $K_{\\mathrm{An1}}$, and the stripes are narrower as $K_{\\mathrm{DM}}$ grows.\n\nIn the field map every disc up to $K_{\\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\\mathrm{ex}}$. At $K_{\\mathrm{DM}}=0.33$ a single central skyrmion appears at $H_{\\mathrm{ex}}=0.05$, and the disc is uniform from $H_{\\mathrm{ex}}=0.10$. At $K_{\\mathrm{DM}}=0.45$ the map shows two elongated cores at $H_{\\mathrm{ex}}=0.05$, two round cores at 0.10, and a uniform disc from 0.15. At $K_{\\mathrm{DM}}=0.60$ it shows labyrinth-like stripes at $H_{\\mathrm{ex}}=0.05$, five round cores at 0.10, four or five cores at 0.15 and 0.20, and a uniform disc from 0.30. At $K_{\\mathrm{DM}}=0.80$ it shows parallel stripes at $H_{\\mathrm{ex}}=0.05$, stripes mixed with cores at 0.10, clusters of cores at 0.15, 0.20, 0.30 and 0.40, with 12, 10, 8 and 7 regions of $s_z<-0.5$ in the first layer, and a uniform disc at 0.50. At $K_{\\mathrm{DM}}=1.00$ it shows parallel stripes at $H_{\\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30, 0.40 and 0.50. Biskyrmions can emerge from competing exchange and scalar chiral magnetic interactions~\\cite{kathyat2024}. No biskyrmion appears in either map.\n\nSupplementary Figure S1 shows $s_z$ of the first layer from 15~K down to 0.1~K. The stored snapshots carry no cooling-path label, so each column is built upward from a randomly drawn snapshot at 0.1~K, taking at each higher temperature the snapshot most correlated in $s_z$ with the one below; a column is therefore a chain of similar snapshots, not a recorded cooling path. Fig.~\\ref{fig:ref-curves-kan} plots $M$ and $\\chi$ against $T$ from 0.1 to 20 K at zero field, with one row per $K_{\\mathrm{DM}}$ and one curve per $K_{\\mathrm{An1}}$ from 0 to 0.45.\n\n\\begin{figure}[p]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_curves_kan.pdf}\n\\caption{Magnetization $M$ and susceptibility $\\chi$ against $T$ at $H_{\\mathrm{ex}}=0$, one row per $K_{\\mathrm{DM}}$ and one curve per $K_{\\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point, smoothed.}\n\\label{fig:ref-curves-kan}\n\\end{figure}\n\nAt $K_{\\mathrm{DM}}=0$ the susceptibility peaks at $\\approx 14.5$ K for every $K_{\\mathrm{An1}}$, with $\\chi_{\\max}\\approx 11$ to $\\approx 12$ and $M\\approx 1.00$ at 0.1 K (Fig.~\\ref{fig:ref-curves-kan}). No maximum appears below 8 K at $K_{\\mathrm{DM}}=0$ for any $K_{\\mathrm{An1}}$ (Fig.~\\ref{fig:ref-curves-kan}). At $K_{\\mathrm{DM}}=0.10$ the peak lies at $\\approx 12.5$ to $\\approx 13.5$ K, and $M$ at 0.1 K rises with $K_{\\mathrm{An1}}$ from $\\approx 0.64$ at 0.05 to $\\approx 0.97$ at 0.45 (Fig.~\\ref{fig:ref-curves-kan}). At $K_{\\mathrm{DM}}=0.33$ and 0.45 the maximum susceptibility is $\\chi_{\\max}\\approx 3.5$ to $\\approx 3.6$ and $\\approx 2.0$ to $\\approx 2.2$ (Fig.~\\ref{fig:ref-curves-kan}). For $K_{\\mathrm{DM}}\\geq 0.60$ the largest susceptibility moves to low temperature, at $\\approx 2.5$ to $\\approx 5.5$ K (Fig.~\\ref{fig:ref-curves-kan}). The exception is $K_{\\mathrm{DM}}=0.60$ with $K_{\\mathrm{An1}}\\geq 0.25$, where the largest susceptibility stays at $\\approx 11.5$ to $\\approx 13$ K (Fig.~\\ref{fig:ref-curves-kan}). At $K_{\\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\\chi_{\\max}\\approx 1.2$, $\\approx 0.73$ to $\\approx 0.78$ and $\\approx 0.54$ to $\\approx 0.55$, with $M\\approx 0.01$ to $\\approx 0.02$ at 0.1 K (Fig.~\\ref{fig:ref-curves-kan}).\n\nFig.~\\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\\mathrm{An1}}=0.05$, with one row per $K_{\\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\\mathrm{ex}}$ from 0.05 to 0.50.\n\n\\begin{figure}[p]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_curves_hex.pdf}\n\\caption{Magnetization $M$ and susceptibility $\\chi$ against $T$ at $K_{\\mathrm{An1}}=0.05$, one row per $K_{\\mathrm{DM}}$ and one curve per $H_{\\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed.}\n\\label{fig:ref-curves-hex}\n\\end{figure}\n\nAt $K_{\\mathrm{DM}}=0.05$ the susceptibility peak moves from $\\approx 16.5$ K at $H_{\\mathrm{ex}}=0.05$ to $\\approx 18$ K at 0.10 and to $\\approx 18.5$ to $\\approx 19$ K at 0.15 and 0.20 (Fig.~\\ref{fig:ref-curves-hex}). For $H_{\\mathrm{ex}}\\geq 0.30$ the peak lies at or beyond the upper edge of the simulated range (Fig.~\\ref{fig:ref-curves-hex}). In the same series $\\chi_{\\max}$ falls from $\\approx 2.6$ to $\\approx 1.5$, $\\approx 1.1$ and $\\approx 0.90$ for $H_{\\mathrm{ex}}=0.05$ to 0.20, and $M$ at 20 K rises from $\\approx 0.07$ at 0.05 to $\\approx 0.42$ at 0.50 (Fig.~\\ref{fig:ref-curves-hex}). At $H_{\\mathrm{ex}}=0.05$, $M$ at 0.1 K falls with $K_{\\mathrm{DM}}$ from $\\approx 1.00$ at 0.05 to $\\approx 0.66$, $\\approx 0.43$, $\\approx 0.21$ and $\\approx 0.05$ at 0.33, 0.45, 0.60 and 1.00 (Fig.~\\ref{fig:ref-curves-hex}). At $K_{\\mathrm{DM}}=1.00$ the field raises $M$ at 0.1 K from $\\approx 0.05$ at $H_{\\mathrm{ex}}=0.05$ to $\\approx 0.62$ at 0.50, while the susceptibility peak stays within the range at $\\approx 12$ to $\\approx 15.5$ K (Fig.~\\ref{fig:ref-curves-hex}).\n",
+ "latex": "\nEach texture reported here is a single final state at 0.1~K, one per grid point, so no uncertainty applies to it. Figure~\\ref{fig:ref-states} gathers twelve of these states, drawn as spin vectors coloured by the out-of-plane component $s_z$. Panels (a) to (f) are at zero field with $(K_{\\mathrm{An1}},K_{\\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. Panels (g) to (l) share $K_{\\mathrm{An1}}=0.05$ and a field along $+z$, with $(H_{\\mathrm{ex}},K_{\\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers. A texture class describes the final state and is not a thermodynamic phase.\n\n\\begin{figure}[tbp]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_states.pdf}\n\\caption{Final states at 0.1~K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1). Panels (\\textbf{a})--(\\textbf{f}) are at zero field, and panels (\\textbf{g})--(\\textbf{l}) are at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$; the settings of each panel are given in the text.}\n\\label{fig:ref-states}\n\\end{figure}\n\nPanel (a) is ferromagnetic, and the anisotropy selected the $z$ axis among its three equally probable axes. At the contour the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk. Panel (b) is a skyrmion state obtained at low anisotropy, in which the spins point up along $z$ at the centre and rotate with distance from it through Bloch-type domain walls. Near the rim the DMI breaks the circular symmetry, and the spins there tend to point away from the direction at the centre. Panels (c) to (f) are helical, because parallel stripes cover the larger part of their interior. In panel (c) a central band of stripes meets a skyrmion at the contour, with Bloch-type domain walls. In panels (d) and (e) the stripes of the interior coexist with skyrmion-like or vortex-like structures displaced towards the edges. The stripe width follows the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this sets the different number of stripes in the two panels. Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour. Panel (f) shows the most clearly defined stripes, since the larger anisotropy prevents the formation of vortices at the edge.\n\nThe field of panels (g) to (l) adds a term that competes with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field. In panel (g) the field overcomes the DMI and the anisotropy over most of the disc, which is ferromagnetic, while a chiral rotation of the spins persists along the edge, as in panel (a). Panel (h) is a skyrmion, with a single core at the centre whose spins point against the field and rotate through the plane to the field-aligned state around it. Panels (i) to (l) are multi-core: two round cores sit off the centre in panel (i), and five round cores of similar size surround the centre in panel (j). In panel (k) elongated reversed domains coexist with round cores over the whole disc, and in panel (l) round cores of nearly equal size fill the disc in a close-packed arrangement. In panels (h) to (l) the spins at the rim keep a chiral rotation. We counted the reversed regions of the first layer, where $s_z<-0.5$, in panels (h) to (l). They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). Of the twelve panels, (a) and (g) are ferromagnetic, (b) and (h) skyrmion, (c) to (f) helical and (i) to (l) multi-core, and the labyrinth class appears only in the maps.\n\nFigure~\\ref{fig:ref-maps} maps the final states over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (81 points) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (63 points), and every cell holds a run. At zero field the weakest DMI, $K_{\\mathrm{DM}}=0.05$, leaves every disc uniform. The magnetization lies out of the plane, with either sign, at $K_{\\mathrm{An1}}=0.05$, 0.15 and 0.20, and in the plane at $K_{\\mathrm{An1}}=0.10$ and from 0.25 to 0.40. At $K_{\\mathrm{An1}}=0$ it lies out of the plane, with a colour intensity that fades towards the rim. The cubic anisotropy favours the three cube axes, which is why the uniform discs settle either along $z$ or in the plane. With $K_{\\mathrm{DM}}=0.10$ the discs are uniform out of the plane, uniform in the plane, or split by one domain wall into two halves of opposite $s_z$. One or two straight stripes cross the disc at $K_{\\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear at $K_{\\mathrm{DM}}=0.33$. The stripes bend and branch into labyrinths at $K_{\\mathrm{DM}}=0.45$ and 0.60. At $K_{\\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes at every $K_{\\mathrm{An1}}$, and the stripes narrow as $K_{\\mathrm{DM}}$ grows. The stripes also lose curvature as $K_{\\mathrm{An1}}$ grows, most visibly at $K_{\\mathrm{DM}}=0.33$ and 0.45 for the largest anisotropy.\n\nUnder the field, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$. Every disc up to $K_{\\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\\mathrm{ex}}$. A single central skyrmion appears at $K_{\\mathrm{DM}}=0.33$ and $H_{\\mathrm{ex}}=0.05$, and that disc is uniform from $H_{\\mathrm{ex}}=0.10$. At $K_{\\mathrm{DM}}=0.45$ two elongated cores at $H_{\\mathrm{ex}}=0.05$ become two round cores at 0.10 and a uniform disc from 0.15. At $K_{\\mathrm{DM}}=0.60$ the disc passes from labyrinth-like stripes at $H_{\\mathrm{ex}}=0.05$ through five round cores at 0.10 and four or five cores at 0.15 and 0.20 to a uniform disc from 0.30. At $K_{\\mathrm{DM}}=0.80$ parallel stripes at $H_{\\mathrm{ex}}=0.05$ and stripes mixed with cores at 0.10 give way to clusters of 12, 10, 8 and 7 reversed regions at 0.15, 0.20, 0.30 and 0.40, and to a uniform disc at 0.50. The largest DMI, $K_{\\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50. No biskyrmion appears in either map.\n\n\\begin{figure}[tbp]\n\\centering\n\\includegraphics[width=0.90\\textwidth]{Figures/ref_maps.pdf}\n\\caption{Maps of the final states at 0.1~K, shown as $s_z$ of the first layer, over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (\\textbf{a}) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (\\textbf{b}). Each cell is the final state stored for its point.}\n\\label{fig:ref-maps}\n\\end{figure}\n",
  "bindings": [
   {
-   "sentence": "The results of this block come from the reference database, the model's earlier set of simulated cooling runs, and are exploratory.",
-   "binding": "evidence:E-db"
+   "sentence": "Each texture reported here is a single final state at 0.1~K, one per grid point, so no uncertainty applies to it.",
+   "binding": "evidence:E-db2"
   },
   {
-   "sentence": "Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point.",
-   "binding": "evidence:E-db"
-  },
-  {
-   "sentence": "No result of the database carries an uncertainty budget.",
-   "binding": "evidence:E-db"
-  },
-  {
-   "sentence": "A value read from a curve is therefore written as approximate ($\\approx$) and names its figure.",
-   "binding": "structural"
-  },
-  {
-   "sentence": "Fig.~\\ref{fig:ref-states} shows twelve final states at 0.1 K, drawn as spin vectors coloured by the out-of-plane component $s_z$.",
+   "sentence": "Figure~\\ref{fig:ref-states} gathers twelve of these states, drawn as spin vectors coloured by the out-of-plane component $s_z$.",
    "binding": "evidence:E-states-fig"
   },
   {
-   "sentence": "Panels (a) to (f) are at $H_{\\mathrm{ex}}=0$ with $(K_{\\mathrm{An1}},K_{\\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$.",
+   "sentence": "Panels (a) to (f) are at zero field with $(K_{\\mathrm{An1}},K_{\\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$.",
    "binding": "evidence:E-states-fig"
   },
   {
-   "sentence": "Panels (g) to (l) are at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$ and $(H_{\\mathrm{ex}},K_{\\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$.",
+   "sentence": "Panels (g) to (l) share $K_{\\mathrm{An1}}=0.05$ and a field along $+z$, with $(H_{\\mathrm{ex}},K_{\\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$.",
    "binding": "evidence:E-states-fig"
   },
   {
@@ -34,99 +22,71 @@
    "binding": "evidence:E-states-fig"
   },
   {
-   "sentence": "\\begin{figure}[!tbp]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_states.pdf}\n\\caption{Final states at 0.1 K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1).",
+   "sentence": "A texture class describes the final state and is not a thermodynamic phase.",
+   "binding": "structural"
+  },
+  {
+   "sentence": "\\begin{figure}[tbp]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_states.pdf}\n\\caption{Final states at 0.1~K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1).",
    "binding": "evidence:E-states-fig"
   },
   {
-   "sentence": "Panels (a) to (f) are at zero field, and panels (g) to (l) are at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$.}\n\\label{fig:ref-states}\n\\end{figure}\n\nPanel (a) is a predominantly ferromagnetic state in which the anisotropy selected the $z$ axis among three equally probable axes.",
+   "sentence": "Panels (\\textbf{a})--(\\textbf{f}) are at zero field, and panels (\\textbf{g})--(\\textbf{l}) are at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$; the settings of each panel are given in the text.}\n\\label{fig:ref-states}\n\\end{figure}\n\nPanel (a) is ferromagnetic, and the anisotropy selected the $z$ axis among its three equally probable axes.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "At the contour, however, the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk.",
+   "sentence": "At the contour the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "Panel (b) is a skyrmion state: the spins point up along $z$ at the centre and rotate with increasing distance from it through Bloch-type domain walls.",
+   "sentence": "Panel (b) is a skyrmion state obtained at low anisotropy, in which the spins point up along $z$ at the centre and rotate with distance from it through Bloch-type domain walls.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "At the contour the DMI favours a loss of symmetry, and the spins tend to point away from the direction at the centre.",
+   "sentence": "Near the rim the DMI breaks the circular symmetry, and the spins there tend to point away from the direction at the centre.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "This state is obtained at low anisotropies.",
+   "sentence": "Panels (c) to (f) are helical, because parallel stripes cover the larger part of their interior.",
+   "binding": "evidence:E-classes2"
+  },
+  {
+   "sentence": "In panel (c) a central band of stripes meets a skyrmion at the contour, with Bloch-type domain walls.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "Panel (c) is transitional between a helical texture and a skyrmion at the contour, with Bloch-type domain walls.",
+   "sentence": "In panels (d) and (e) the stripes of the interior coexist with skyrmion-like or vortex-like structures displaced towards the edges.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "In its central band the exchange dominates and favours a helical texture, while the DMI produces a visible loss of symmetry at the edge.",
+   "sentence": "The stripe width follows the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this sets the different number of stripes in the two panels.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "Helical states have been observed in confined FeGe lamellae~\\cite{birch2020}.",
-   "binding": "evidence:E-birch2020"
-  },
-  {
-   "sentence": "They have also been obtained in simulations of a Heisenberg layer with DMI~\\cite{mohylna2023}.",
-   "binding": "evidence:E-mohylna2023"
-  },
-  {
-   "sentence": "Panels (d) and (e) are transitional configurations in which a helical or stripe modulation in the interior coexists with skyrmion-like or vortex-like structures displaced towards the edges.",
+   "sentence": "Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "The stripe width depends on the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this explains the different number of stripes in the two panels.",
+   "sentence": "Panel (f) shows the most clearly defined stripes, since the larger anisotropy prevents the formation of vortices at the edge.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "The competition between exchange and anisotropy leaves partially ordered stripes at the centre, while the DMI and the loss of circular symmetry at the contour favour the curvature of the spins and the formation of localized cores near the edge, which deform the contour.",
+   "sentence": "The field of panels (g) to (l) adds a term that competes with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field.",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "Panel (f) shows a more clearly defined helical texture than panels (d) and (e), since the larger anisotropy prevents the formation of vortices at the edge of the disc.",
+   "sentence": "In panel (g) the field overcomes the DMI and the anisotropy over most of the disc, which is ferromagnetic, while a chiral rotation of the spins persists along the edge, as in panel (a).",
    "binding": "evidence:E-desc-ag"
   },
   {
-   "sentence": "Panels (g) to (l) add an external field, which competes directly with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field.",
-   "binding": "evidence:E-desc-ag"
-  },
-  {
-   "sentence": "Panel (g) is a predominantly ferromagnetic state polarized by the field, which overcomes the DMI and the low anisotropy in most of the disc.",
-   "binding": "evidence:E-desc-ag"
-  },
-  {
-   "sentence": "At the contour the competition with the DMI persists, and a chiral rotation of the spins appears at the edge, as in panel (a).",
-   "binding": "evidence:E-desc-ag"
-  },
-  {
-   "sentence": "Panel (h) shows a single core at the centre of the disc whose spins point against the field, surrounded by spins that rotate through the plane to the field-aligned state, with a chiral rotation of the spins at the edge.",
+   "sentence": "Panel (h) is a skyrmion, with a single core at the centre whose spins point against the field and rotate through the plane to the field-aligned state around it.",
    "binding": "evidence:E-desc-hl"
   },
   {
-   "sentence": "Vorticity and helicity numbers characterize a skyrmion besides its topological charge $Q$~\\cite{zhang2020}.",
-   "binding": "evidence:E-zhang2020"
-  },
-  {
-   "sentence": "For the centred core of panel (h) the topological numbers are $(Q,\\text{vorticity},\\text{helicity})=(-1,+1,\\pm\\pi/2)$.",
-   "binding": "evidence:E-zh-def"
-  },
-  {
-   "sentence": "Panel (i) shows two round cores off the centre in a field-aligned background.",
+   "sentence": "Panels (i) to (l) are multi-core: two round cores sit off the centre in panel (i), and five round cores of similar size surround the centre in panel (j).",
    "binding": "evidence:E-desc-hl"
   },
   {
-   "sentence": "Panel (j) shows five round cores of similar size arranged around the centre.",
-   "binding": "evidence:E-desc-hl"
-  },
-  {
-   "sentence": "Panel (k) shows elongated reversed domains coexisting with round cores spread over the whole disc.",
-   "binding": "evidence:E-desc-hl"
-  },
-  {
-   "sentence": "Panel (l) shows round cores of nearly equal size filling the disc in a close-packed arrangement.",
+   "sentence": "In panel (k) elongated reversed domains coexist with round cores over the whole disc, and in panel (l) round cores of nearly equal size fill the disc in a close-packed arrangement.",
    "binding": "evidence:E-desc-hl"
   },
   {
@@ -134,7 +94,7 @@
    "binding": "evidence:E-desc-hl"
   },
   {
-   "sentence": "We counted the reversed regions, defined by $s_z<-0.5$, in the first layer.",
+   "sentence": "We counted the reversed regions of the first layer, where $s_z<-0.5$, in panels (h) to (l).",
    "binding": "evidence:E-cores"
   },
   {
@@ -146,168 +106,88 @@
    "binding": "evidence:E-cores"
   },
   {
-   "sentence": "Confined geometries are known to host clusters containing multiple skyrmions~\\cite{wan2025}.",
-   "binding": "evidence:E-wan2025"
+   "sentence": "Of the twelve panels, (a) and (g) are ferromagnetic, (b) and (h) skyrmion, (c) to (f) helical and (i) to (l) multi-core, and the labyrinth class appears only in the maps.",
+   "binding": "evidence:E-classes2"
   },
   {
-   "sentence": "The final states fall into six texture classes: ferromagnetic with an edge twist (a, g), isolated skyrmion (b, h), multi-core skyrmion clusters (i, j, l), helical or stripe (f), labyrinth in the transitional regions of the maps, and mixed stripe states with edge cores (d, e).",
-   "binding": "evidence:E-classes"
-  },
-  {
-   "sentence": "Panel (k) mixes cores with elongated domains, and panel (c) is transitional between the isolated-skyrmion and the helical classes.",
-   "binding": "evidence:E-classes"
-  },
-  {
-   "sentence": "These are texture classes, not thermodynamic phases.",
-   "binding": "evidence:E-classes"
-  },
-  {
-   "sentence": "Fig.~\\ref{fig:ref-maps} maps the final states at 0.1 K, through $s_z$ of the first layer, over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (81 runs) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ with the field along $+z$ (63 runs).",
+   "sentence": "Figure~\\ref{fig:ref-maps} maps the final states over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (81 points) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (63 points), and every cell holds a run.",
    "binding": "evidence:E-maps-meta"
   },
   {
-   "sentence": "Nanodots have been studied with a uniaxial anisotropy~\\cite{wan2025}.",
-   "binding": "evidence:E-wan2025"
+   "sentence": "At zero field the weakest DMI, $K_{\\mathrm{DM}}=0.05$, leaves every disc uniform.",
+   "binding": "evidence:E-maps-a"
   },
   {
-   "sentence": "The cubic anisotropy used here favours the three cube axes.",
+   "sentence": "The magnetization lies out of the plane, with either sign, at $K_{\\mathrm{An1}}=0.05$, 0.15 and 0.20, and in the plane at $K_{\\mathrm{An1}}=0.10$ and from 0.25 to 0.40.",
+   "binding": "evidence:E-maps-a"
+  },
+  {
+   "sentence": "At $K_{\\mathrm{An1}}=0$ it lies out of the plane, with a colour intensity that fades towards the rim.",
+   "binding": "evidence:E-maps-a"
+  },
+  {
+   "sentence": "The cubic anisotropy favours the three cube axes, which is why the uniform discs settle either along $z$ or in the plane.",
    "binding": "evidence:E-cubic"
   },
   {
-   "sentence": "At low $K_{\\mathrm{DM}}$ the uniform states lie out of plane or in plane (Fig.~\\ref{fig:ref-maps}a).",
+   "sentence": "With $K_{\\mathrm{DM}}=0.10$ the discs are uniform out of the plane, uniform in the plane, or split by one domain wall into two halves of opposite $s_z$.",
    "binding": "evidence:E-maps-a"
   },
   {
-   "sentence": "\\begin{figure}[p]\n\\centering\n\\includegraphics[width=0.90\\textwidth]{Figures/ref_maps.pdf}\n\\caption{Maps of the final states at 0.1 K, shown as $s_z$ of the first layer, over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (a) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (b).",
-   "binding": "evidence:E-maps-meta"
-  },
-  {
-   "sentence": "Each cell is the final state of one run.}\n\\label{fig:ref-maps}\n\\end{figure}\n\nAt $K_{\\mathrm{DM}}=0.05$ every disc of the zero-field map is uniform: out of plane, with both signs, at $K_{\\mathrm{An1}}=0.05$, 0.15 and 0.20, and in plane at $K_{\\mathrm{An1}}=0.10$, 0.25, 0.30, 0.35 and 0.40.",
+   "sentence": "One or two straight stripes cross the disc at $K_{\\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear at $K_{\\mathrm{DM}}=0.33$.",
    "binding": "evidence:E-maps-a"
   },
   {
-   "sentence": "At $K_{\\mathrm{An1}}=0$ the disc is out of plane with a colour intensity that fades towards the rim.",
+   "sentence": "The stripes bend and branch into labyrinths at $K_{\\mathrm{DM}}=0.45$ and 0.60.",
    "binding": "evidence:E-maps-a"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.10$ the discs are uniform out of plane, uniform in plane, or split by one domain wall into two halves of opposite $s_z$.",
+   "sentence": "At $K_{\\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes at every $K_{\\mathrm{An1}}$, and the stripes narrow as $K_{\\mathrm{DM}}$ grows.",
    "binding": "evidence:E-maps-a"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.15$ and 0.20 one or two straight stripes cross the disc, and at $K_{\\mathrm{DM}}=0.33$ three to five stripes appear, some joined by Y-shaped junctions.",
-   "binding": "evidence:E-maps-a"
+   "sentence": "The stripes also lose curvature as $K_{\\mathrm{An1}}$ grows, most visibly at $K_{\\mathrm{DM}}=0.33$ and 0.45 for the largest anisotropy.",
+   "binding": "evidence:E-draft-maps"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.45$ and 0.60 the stripes bend and branch into labyrinths.",
-   "binding": "evidence:E-maps-a"
-  },
-  {
-   "sentence": "At $K_{\\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes, the same at every $K_{\\mathrm{An1}}$, and the stripes are narrower as $K_{\\mathrm{DM}}$ grows.",
-   "binding": "evidence:E-maps-a"
-  },
-  {
-   "sentence": "In the field map every disc up to $K_{\\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\\mathrm{ex}}$.",
+   "sentence": "Under the field, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.33$ a single central skyrmion appears at $H_{\\mathrm{ex}}=0.05$, and the disc is uniform from $H_{\\mathrm{ex}}=0.10$.",
+   "sentence": "Every disc up to $K_{\\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\\mathrm{ex}}$.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.45$ the map shows two elongated cores at $H_{\\mathrm{ex}}=0.05$, two round cores at 0.10, and a uniform disc from 0.15.",
+   "sentence": "A single central skyrmion appears at $K_{\\mathrm{DM}}=0.33$ and $H_{\\mathrm{ex}}=0.05$, and that disc is uniform from $H_{\\mathrm{ex}}=0.10$.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.60$ it shows labyrinth-like stripes at $H_{\\mathrm{ex}}=0.05$, five round cores at 0.10, four or five cores at 0.15 and 0.20, and a uniform disc from 0.30.",
+   "sentence": "At $K_{\\mathrm{DM}}=0.45$ two elongated cores at $H_{\\mathrm{ex}}=0.05$ become two round cores at 0.10 and a uniform disc from 0.15.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=0.80$ it shows parallel stripes at $H_{\\mathrm{ex}}=0.05$, stripes mixed with cores at 0.10, clusters of cores at 0.15, 0.20, 0.30 and 0.40, with 12, 10, 8 and 7 regions of $s_z<-0.5$ in the first layer, and a uniform disc at 0.50.",
+   "sentence": "At $K_{\\mathrm{DM}}=0.60$ the disc passes from labyrinth-like stripes at $H_{\\mathrm{ex}}=0.05$ through five round cores at 0.10 and four or five cores at 0.15 and 0.20 to a uniform disc from 0.30.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "At $K_{\\mathrm{DM}}=1.00$ it shows parallel stripes at $H_{\\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30, 0.40 and 0.50.",
+   "sentence": "At $K_{\\mathrm{DM}}=0.80$ parallel stripes at $H_{\\mathrm{ex}}=0.05$ and stripes mixed with cores at 0.10 give way to clusters of 12, 10, 8 and 7 reversed regions at 0.15, 0.20, 0.30 and 0.40, and to a uniform disc at 0.50.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "Biskyrmions can emerge from competing exchange and scalar chiral magnetic interactions~\\cite{kathyat2024}.",
-   "binding": "evidence:E-kathyat2024"
+   "sentence": "The largest DMI, $K_{\\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50.",
+   "binding": "evidence:E-maps-b"
   },
   {
    "sentence": "No biskyrmion appears in either map.",
    "binding": "evidence:E-maps-b"
   },
   {
-   "sentence": "Supplementary Figure S1 shows $s_z$ of the first layer from 15~K down to 0.1~K.",
-   "binding": "evidence:E-evo"
+   "sentence": "\\begin{figure}[tbp]\n\\centering\n\\includegraphics[width=0.90\\textwidth]{Figures/ref_maps.pdf}\n\\caption{Maps of the final states at 0.1~K, shown as $s_z$ of the first layer, over $K_{\\mathrm{DM}}$ and $K_{\\mathrm{An1}}$ at zero field (\\textbf{a}) and over $K_{\\mathrm{DM}}$ and $H_{\\mathrm{ex}}$ at $K_{\\mathrm{An1}}=0.05$ (\\textbf{b}).",
+   "binding": "evidence:E-maps-meta"
   },
   {
-   "sentence": "The stored snapshots carry no cooling-path label, so each column is built upward from a randomly drawn snapshot at 0.1~K, taking at each higher temperature the snapshot most correlated in $s_z$ with the one below; a column is therefore a chain of similar snapshots, not a recorded cooling path.",
-   "binding": "evidence:E-evo"
-  },
-  {
-   "sentence": "Fig.~\\ref{fig:ref-curves-kan} plots $M$ and $\\chi$ against $T$ from 0.1 to 20 K at zero field, with one row per $K_{\\mathrm{DM}}$ and one curve per $K_{\\mathrm{An1}}$ from 0 to 0.45.",
-   "binding": "evidence:E-curves-fig"
-  },
-  {
-   "sentence": "\\begin{figure}[p]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_curves_kan.pdf}\n\\caption{Magnetization $M$ and susceptibility $\\chi$ against $T$ at $H_{\\mathrm{ex}}=0$, one row per $K_{\\mathrm{DM}}$ and one curve per $K_{\\mathrm{An1}}$ from 0 to 0.45.",
-   "binding": "evidence:E-curves-fig"
-  },
-  {
-   "sentence": "Curves are means over the runs of each point, smoothed.}\n\\label{fig:ref-curves-kan}\n\\end{figure}\n\nAt $K_{\\mathrm{DM}}=0$ the susceptibility peaks at $\\approx 14.5$ K for every $K_{\\mathrm{An1}}$, with $\\chi_{\\max}\\approx 11$ to $\\approx 12$ and $M\\approx 1.00$ at 0.1 K (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "No maximum appears below 8 K at $K_{\\mathrm{DM}}=0$ for any $K_{\\mathrm{An1}}$ (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "At $K_{\\mathrm{DM}}=0.10$ the peak lies at $\\approx 12.5$ to $\\approx 13.5$ K, and $M$ at 0.1 K rises with $K_{\\mathrm{An1}}$ from $\\approx 0.64$ at 0.05 to $\\approx 0.97$ at 0.45 (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "At $K_{\\mathrm{DM}}=0.33$ and 0.45 the maximum susceptibility is $\\chi_{\\max}\\approx 3.5$ to $\\approx 3.6$ and $\\approx 2.0$ to $\\approx 2.2$ (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "For $K_{\\mathrm{DM}}\\geq 0.60$ the largest susceptibility moves to low temperature, at $\\approx 2.5$ to $\\approx 5.5$ K (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "The exception is $K_{\\mathrm{DM}}=0.60$ with $K_{\\mathrm{An1}}\\geq 0.25$, where the largest susceptibility stays at $\\approx 11.5$ to $\\approx 13$ K (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "At $K_{\\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\\chi_{\\max}\\approx 1.2$, $\\approx 0.73$ to $\\approx 0.78$ and $\\approx 0.54$ to $\\approx 0.55$, with $M\\approx 0.01$ to $\\approx 0.02$ at 0.1 K (Fig.~\\ref{fig:ref-curves-kan}).",
-   "binding": "evidence:E-curves-kan"
-  },
-  {
-   "sentence": "Fig.~\\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\\mathrm{An1}}=0.05$, with one row per $K_{\\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\\mathrm{ex}}$ from 0.05 to 0.50.",
-   "binding": "evidence:E-curves-fig"
-  },
-  {
-   "sentence": "\\begin{figure}[p]\n\\centering\n\\includegraphics[width=\\textwidth]{Figures/ref_curves_hex.pdf}\n\\caption{Magnetization $M$ and susceptibility $\\chi$ against $T$ at $K_{\\mathrm{An1}}=0.05$, one row per $K_{\\mathrm{DM}}$ and one curve per $H_{\\mathrm{ex}}$ from 0.05 to 0.50.",
-   "binding": "evidence:E-curves-fig"
-  },
-  {
-   "sentence": "Curves are means over the runs of each point, smoothed.}\n\\label{fig:ref-curves-hex}\n\\end{figure}\n\nAt $K_{\\mathrm{DM}}=0.05$ the susceptibility peak moves from $\\approx 16.5$ K at $H_{\\mathrm{ex}}=0.05$ to $\\approx 18$ K at 0.10 and to $\\approx 18.5$ to $\\approx 19$ K at 0.15 and 0.20 (Fig.~\\ref{fig:ref-curves-hex}).",
-   "binding": "evidence:E-curves-hex"
-  },
-  {
-   "sentence": "For $H_{\\mathrm{ex}}\\geq 0.30$ the peak lies at or beyond the upper edge of the simulated range (Fig.~\\ref{fig:ref-curves-hex}).",
-   "binding": "evidence:E-curves-hex"
-  },
-  {
-   "sentence": "In the same series $\\chi_{\\max}$ falls from $\\approx 2.6$ to $\\approx 1.5$, $\\approx 1.1$ and $\\approx 0.90$ for $H_{\\mathrm{ex}}=0.05$ to 0.20, and $M$ at 20 K rises from $\\approx 0.07$ at 0.05 to $\\approx 0.42$ at 0.50 (Fig.~\\ref{fig:ref-curves-hex}).",
-   "binding": "evidence:E-curves-hex"
-  },
-  {
-   "sentence": "At $H_{\\mathrm{ex}}=0.05$, $M$ at 0.1 K falls with $K_{\\mathrm{DM}}$ from $\\approx 1.00$ at 0.05 to $\\approx 0.66$, $\\approx 0.43$, $\\approx 0.21$ and $\\approx 0.05$ at 0.33, 0.45, 0.60 and 1.00 (Fig.~\\ref{fig:ref-curves-hex}).",
-   "binding": "evidence:E-curves-hex"
-  },
-  {
-   "sentence": "At $K_{\\mathrm{DM}}=1.00$ the field raises $M$ at 0.1 K from $\\approx 0.05$ at $H_{\\mathrm{ex}}=0.05$ to $\\approx 0.62$ at 0.50, while the susceptibility peak stays within the range at $\\approx 12$ to $\\approx 15.5$ K (Fig.~\\ref{fig:ref-curves-hex}).",
-   "binding": "evidence:E-curves-hex"
+   "sentence": "Each cell is the final state stored for its point.}\n\\label{fig:ref-maps}\n\\end{figure}",
+   "binding": "evidence:E-maps-meta"
   }
  ]
 }

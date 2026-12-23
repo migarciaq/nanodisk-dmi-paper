@@ -163,3 +163,4 @@
 {"timestamp": "2026-12-23T00:11:11.503796+00:00", "block_id": "methods.m-analysis", "status": "measured", "subjects": 1, "decided": 1, "undecidable": 0, "downgraded": 0}
 {"timestamp": "2026-12-23T00:14:17.812008+00:00", "block_id": "methods.m-uncertainty", "status": "unmeasured", "subjects": 0}
 {"timestamp": "2026-12-23T00:22:54.296529+00:00", "block_id": "methods.m-reference-database", "status": "unmeasured", "subjects": 0}
+{"timestamp": "2026-12-23T00:41:06.436493+00:00", "block_id": "results.r-reference-states", "status": "unmeasured", "subjects": 0}

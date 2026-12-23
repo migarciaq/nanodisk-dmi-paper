@@ -213,48 +213,37 @@ No uncertainty is computed for the curves, because the datasets store only avera
 
 
 \section{Results}\label{sec:results}
-\subsection{Exploratory reference database and comparison with the Fortran code}\label{sec:r-reference-states}\label{sec:r-calibration}
-%% paper-writing block results.r-reference-states begin sha256=b4e093119365b0bd35bbf33f1fb88dea8d33ef76940232f561fcc7b129a6510d
-The reference database is the model's earlier set of simulated cooling runs, and its results are exploratory. Each state is the final configuration of a single cooling run, each curve is the mean over the runs of its point, and no result carries an uncertainty budget, so a value read from a curve is written as approximate ($\approx$) and names its figure. The final states at 0.1~K fall into six texture classes: ferromagnetic with an edge twist, isolated skyrmion, multi-core skyrmion clusters, helical or stripe, labyrinth in the transitional regions of the maps, and mixed stripe states with edge cores. These are texture classes, not thermodynamic phases. Twelve of the states are in Supplementary Fig.~S2, which the Supplementary Note reads panel by panel, with the curves of Supplementary Figs.~S3 and~S4.
+\subsection{Final textures at 0.1~K}\label{sec:r-reference-states}\label{sec:r-calibration}
+%% paper-writing block results.r-reference-states begin sha256=3334c8048a34ae68bd533518048528bf73742c8efcae9a2c6a5ddfbb2a6c9bc5
 
-Fig.~\ref{fig:ref-maps} maps the final states at 0.1~K, through $s_z$ of the first layer, over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (81 runs) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ with the field along $+z$ (63 runs). At zero field, stripes appear and multiply as $K_{\mathrm{DM}}$ grows, branch into labyrinths, and finally straighten into narrow parallel bands. Under the field, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$, and stripes give way to clusters of round cores. No biskyrmion appears in either map.
+Each texture reported here is a single final state at 0.1~K, one per grid point, so no uncertainty applies to it. Figure~\ref{fig:ref-states} gathers twelve of these states, drawn as spin vectors coloured by the out-of-plane component $s_z$. Panels (a) to (f) are at zero field with $(K_{\mathrm{An1}},K_{\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. Panels (g) to (l) share $K_{\mathrm{An1}}=0.05$ and a field along $+z$, with $(H_{\mathrm{ex}},K_{\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers. A texture class describes the final state and is not a thermodynamic phase.
 
-\begin{figure}[p]
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/ref_states.pdf}
+\caption{Final states at 0.1~K drawn as spin vectors coloured by the out-of-plane component $s_z$ (colour bar from $-1$ to 1). Panels (\textbf{a})--(\textbf{f}) are at zero field, and panels (\textbf{g})--(\textbf{l}) are at $K_{\mathrm{An1}}=0.05$ with the field along $+z$; the settings of each panel are given in the text.}
+\label{fig:ref-states}
+\end{figure}
+
+Panel (a) is ferromagnetic, and the anisotropy selected the $z$ axis among its three equally probable axes. At the contour the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk. Panel (b) is a skyrmion state obtained at low anisotropy, in which the spins point up along $z$ at the centre and rotate with distance from it through Bloch-type domain walls. Near the rim the DMI breaks the circular symmetry, and the spins there tend to point away from the direction at the centre. Panels (c) to (f) are helical, because parallel stripes cover the larger part of their interior. In panel (c) a central band of stripes meets a skyrmion at the contour, with Bloch-type domain walls. In panels (d) and (e) the stripes of the interior coexist with skyrmion-like or vortex-like structures displaced towards the edges. The stripe width follows the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this sets the different number of stripes in the two panels. Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour. Panel (f) shows the most clearly defined stripes, since the larger anisotropy prevents the formation of vortices at the edge.
+
+The field of panels (g) to (l) adds a term that competes with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field. In panel (g) the field overcomes the DMI and the anisotropy over most of the disc, which is ferromagnetic, while a chiral rotation of the spins persists along the edge, as in panel (a). Panel (h) is a skyrmion, with a single core at the centre whose spins point against the field and rotate through the plane to the field-aligned state around it. Panels (i) to (l) are multi-core: two round cores sit off the centre in panel (i), and five round cores of similar size surround the centre in panel (j). In panel (k) elongated reversed domains coexist with round cores over the whole disc, and in panel (l) round cores of nearly equal size fill the disc in a close-packed arrangement. In panels (h) to (l) the spins at the rim keep a chiral rotation. We counted the reversed regions of the first layer, where $s_z<-0.5$, in panels (h) to (l). They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). Of the twelve panels, (a) and (g) are ferromagnetic, (b) and (h) skyrmion, (c) to (f) helical and (i) to (l) multi-core, and the labyrinth class appears only in the maps.
+
+Figure~\ref{fig:ref-maps} maps the final states over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (81 points) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ (63 points), and every cell holds a run. At zero field the weakest DMI, $K_{\mathrm{DM}}=0.05$, leaves every disc uniform. The magnetization lies out of the plane, with either sign, at $K_{\mathrm{An1}}=0.05$, 0.15 and 0.20, and in the plane at $K_{\mathrm{An1}}=0.10$ and from 0.25 to 0.40. At $K_{\mathrm{An1}}=0$ it lies out of the plane, with a colour intensity that fades towards the rim. The cubic anisotropy favours the three cube axes, which is why the uniform discs settle either along $z$ or in the plane. With $K_{\mathrm{DM}}=0.10$ the discs are uniform out of the plane, uniform in the plane, or split by one domain wall into two halves of opposite $s_z$. One or two straight stripes cross the disc at $K_{\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear at $K_{\mathrm{DM}}=0.33$. The stripes bend and branch into labyrinths at $K_{\mathrm{DM}}=0.45$ and 0.60. At $K_{\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes at every $K_{\mathrm{An1}}$, and the stripes narrow as $K_{\mathrm{DM}}$ grows. The stripes also lose curvature as $K_{\mathrm{An1}}$ grows, most visibly at $K_{\mathrm{DM}}=0.33$ and 0.45 for the largest anisotropy.
+
+Under the field, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. Every disc up to $K_{\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\mathrm{ex}}$. A single central skyrmion appears at $K_{\mathrm{DM}}=0.33$ and $H_{\mathrm{ex}}=0.05$, and that disc is uniform from $H_{\mathrm{ex}}=0.10$. At $K_{\mathrm{DM}}=0.45$ two elongated cores at $H_{\mathrm{ex}}=0.05$ become two round cores at 0.10 and a uniform disc from 0.15. At $K_{\mathrm{DM}}=0.60$ the disc passes from labyrinth-like stripes at $H_{\mathrm{ex}}=0.05$ through five round cores at 0.10 and four or five cores at 0.15 and 0.20 to a uniform disc from 0.30. At $K_{\mathrm{DM}}=0.80$ parallel stripes at $H_{\mathrm{ex}}=0.05$ and stripes mixed with cores at 0.10 give way to clusters of 12, 10, 8 and 7 reversed regions at 0.15, 0.20, 0.30 and 0.40, and to a uniform disc at 0.50. The largest DMI, $K_{\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50. No biskyrmion appears in either map.
+
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.90\textwidth]{Figures/ref_maps.pdf}
-\caption{Maps of the final states at 0.1~K, shown as $s_z$ of the first layer, over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (\textbf{a}) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ (\textbf{b}). Each cell is the final state of one run; no uncertainty applies to a single run.}
+\caption{Maps of the final states at 0.1~K, shown as $s_z$ of the first layer, over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (\textbf{a}) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ (\textbf{b}). Each cell is the final state stored for its point.}
 \label{fig:ref-maps}
 \end{figure}
 %% paper-writing block results.r-reference-states end
-%% paper-writing block results.r-calibration begin sha256=38d90343b8bed7da8c3098b10bfe0996fd26d1100ac0baefc6ff65e4bcf0dc3a
-
-We compared the simulation engine with the run-averaged reference curves of the Fortran code at the 108 grid points that the reference database holds, out of the 112 points of the campaign; the four points without a reference curve all belong to series~B and were not compared. This comparison is exploratory. For each check we state whether the difference between the engines lies within their combined uncertainty, and then give the median and maximum of the difference over the compared points as descriptive statistics of its distribution, not as estimates with an uncertainty budget (Table~\ref{tab:calibration}).
-
-For the run-averaged magnetization curves, the difference at each temperature was divided by the combined standard error of both engines: the median fraction of temperature points beyond two combined standard errors ($k = 2$) was 0.06, and the squared normalized differences had a median of 1.09 per point (interquartile range 0.94--1.32, maximum 3.43). The root-mean-square difference between the two magnetization curves had a median of 0.001 and a maximum of 0.01 in units of the saturation magnetization. For the specific-heat peak temperature, the 95\,\% bootstrap interval of the difference between the engines contained zero at all 108 points, and the absolute difference had a median of 0.3~K and a maximum of 1.3~K. For the susceptibility peak temperature no reference uncertainty could be estimated, so the difference could not be compared with a combined uncertainty; its absolute difference had a median of 0.4~K and exceeded 2~K at eight points, all in series~B with $K_{\mathrm{DM}} \geq 0.33$, with a maximum of 6.2~K. All eight are points that Supplementary Table~S1 lists at 12,000 steps per temperature, averaged from step 6,001, so at each of them the engine and the reference were not run on the same schedule (Section~\ref{sec:m-engine}). For the relation between the two energy curves, the median slope was 0.116 (interquartile range 0.102--0.138). The ratio of the reference's specific heat to that of the engine had a median of 3.977 (interquartile range 3.792--3.999), consistent with the factor of about four that Section~\ref{sec:m-engine} traces to the double counting of each pair term in the Fortran code; neither quantity has a reference uncertainty, so neither is set against a combined uncertainty. For $M_0$ at 0.1~K the reference stores no uncertainty, so the difference was set against the engine's $U$ alone: it reached 0.025 at $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0.10$, $K_{\mathrm{An1}} = 0.40$ (0.932 for the engine against 0.957 for the reference), where $U = 0.019$ ($k = 1.984$, 95\,\%), and also exceeded $U$ at $K_{\mathrm{An1}} = 0.05$ on the same line (0.662 against 0.644, $U = 0.017$) and at further points of both series, for instance 0.197 against 0.206 at $H_{\mathrm{ex}} = 0.05$, $K_{\mathrm{DM}} = 0.60$, $K_{\mathrm{An1}} = 0.05$, where $U = 0.0065$. The $M_0$ comparison therefore does not show agreement within the engine's uncertainty. The maxima of $\chi(T)$ reported for the outcomes come from the new runs alone.
-
-\begin{table}[t]
-\centering
-\caption{Comparison of the simulation engine with the Fortran reference curves at 108 grid points; median and maximum describe the distribution of the difference over the points. For the last two rows the median is that of the quantity itself, with its interquartile range (IQR).}
-\label{tab:calibration}
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}@{}}
-\hline
-Check & Within combined uncertainty & Median & Maximum \\
-\hline
-$|M|(T)$ RMS difference & 0.06 of points beyond $k = 2$ (median) & 0.001 & 0.01 \\
-$T$ of $C_v$ peak, $|\Delta T|$ (K) & 108 of 108 (95\,\% interval contains 0) & 0.3 & 1.3 \\
-$T$ of $\chi$ peak, $|\Delta T|$ (K) & not assessable (no reference uncertainty) & 0.4 & 6.2 \\
-$E(T)$, slope engine vs.\ reference & not assessed & 0.116 (IQR 0.102--0.138) & --- \\
-$C_v(T)$, ratio reference/engine & not assessed & 3.977 (IQR 3.792--3.999) & --- \\
-\hline
-\end{tabular}
-\end{table}
+%% paper-writing block results.r-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-calibration end
-\subsection{Campaign and outcomes of the protocol}\label{sec:r-model-verification}\label{sec:r-observables}
-%% paper-writing block results.r-model-verification begin sha256=253abe0a6d87ea95874f81c03eb603b8cf005f6bfa5dd15a1a76e128cf2319a9
-The campaign achieved the full grid of the protocol: all 112 grid points, 49 in series~A and 63 in series~B, each with 100 runs over 200 temperatures. Every run is complete in the stored results, with finite magnetization, energy and per-layer charge at every temperature, so no run is missing or failed. All points ran on the same engine release, spin-colour-kernel 1.5.1, with every run started from its own random state, 112 distinct seeds recorded over the 112 grid points, and the sweep schedule of the protocol, 3380 lattice sweeps per temperature averaged over the last 1690. No comparison with an analytical solution or a benchmark case was made; the comparison with the reference curves of the Fortran code is reported above (Table~\ref{tab:calibration}).
-
-Convergence was examined in the number of runs only, not in the number of sweeps per temperature. At every grid point we drew 20 random subsets of 25 and 20 of 50 of the 100 existing runs, without new simulation, and recomputed $M_0$, the maxima of $\chi(T)$ and the class of $\Delta Q_k$ at every maximum of the full analysis (Supplementary Table~S2). These analyses are exploratory, and the statistics below are descriptive. For $M_0$, the root-mean-square deviation of the subset mean from the 100-run mean was 0.0046 with 25 runs and 0.0026 with 50, against 0.0047 and 0.0027 predicted by sampling. A subset maximum lay within 0.2~K of the eight resolved maxima in 153 of 160 comparisons with 25 runs and 159 with 50, and within 1~K of the unresolved ones in 1808 and 2062 of 2560. The 13 topological changes stayed topological at 179 and 193 of 260 comparisons with 25 and 50 runs, while texture rearrangements became topological at 324 and 133 of 2460.
+\subsection{Magnetization and susceptibility}\label{sec:r-model-verification}\label{sec:r-observables}
+%% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
 %% paper-writing block results.r-observables begin sha256=7ce891f22e783a934a1b5f727ff2412cdf5f4dede0c5b5fb71827384535992c2
 
@@ -285,49 +274,9 @@ The second secondary observable is the low-temperature magnetization $M_0 = |M|(
 \label{fig:m0-dmi}
 \end{figure}
 %% paper-writing block results.r-observables end
-\subsection{Uncertainty budgets and parameter sweeps}\label{sec:r-uncertainty-budgets}\label{sec:r-parameter-sweeps}
-%% paper-writing block results.r-uncertainty-budgets begin sha256=38c7f0fce7387b759c2ffad6ec9a2b165fb26d8b3f12152fc4f47f5bc558b948
-The primary observable, the change $\Delta Q_k$ of the interior topological charge, carries the 95\,\% bootstrap confidence interval over runs that the analysis plan prescribes and no GUM budget. The two secondary quantities with GUM budgets are the low-temperature magnetization $M_0$ and the temperature $T_k$ of each maximum of $\chi(T)$; Table~\ref{tab:budgets} gives the budget of each at the grid point $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$.
-
-At this point $M_0 = 0.997595 \pm 0.000010$ (expanded uncertainty, $k = 1.98$, 95\,\% level, dimensionless). Across the 112 grid points the expanded uncertainty of $M_0$ ranged from $7.4\times10^{-6}$ to 0.021, with a median of $7.5\times10^{-4}$, and the repeatability component dominated at every point. For $T_k$, $T_1 = 14.40 \pm 0.12$~K at this point (expanded uncertainty, $k = 1.97$, 95\,\% level). Over the 136 maxima the bootstrap component dominated at 134, and the expanded uncertainty had a median of 0.13~K (range 0.081--0.23~K) for the eight resolved maxima and 0.16~K (range 0.072--0.32~K) for the 128 unresolved ones, for which it is a lower bound because the bootstrap component counts only resamples that place the peak within 0.2~K of $T_k$.
-
-\begin{table}[t]
-\centering
-\caption{GUM budgets at $H_{\mathrm{ex}} = 0$, $K_{\mathrm{DM}} = 0$, $K_{\mathrm{An1}} = 0.30$, with sensitivity coefficients equal to one: (\textbf{a}) $M_0$, dimensionless; (\textbf{b}) the temperature of the first maximum of $\chi(T)$, in K. The type A components come from $n = 100$ runs, and $U$ is the expanded uncertainty at the 95\,\% level.}
-\label{tab:budgets}
-\footnotesize
-\begin{tabular}{llcc}
-\hline
-Component & Type & Standard uncertainty & Degrees of freedom \\
-\hline
-\multicolumn{4}{l}{\textbf{a}~~$M_0$ (dimensionless)} \\
-Repeatability over 100 runs & A & $5.1\times10^{-6}$ & 99 \\
-Magnetization resolution & B & $3.5\times10^{-8}$ & $\infty$ \\
-Combined, $u_c$ & -- & $5.1\times10^{-6}$ & 99 \\
-Expanded, $U$ ($k = 1.98$) & -- & $1.0\times10^{-5}$ & -- \\
-\hline
-\multicolumn{4}{l}{\textbf{b}~~Temperature of the first maximum of $\chi(T)$ (K)} \\
-Bootstrap peak temperature & A & 0.051 & 99 \\
-Temperature step & B & 0.029 & $\infty$ \\
-Combined, $u_c$ & -- & 0.058 & 174 \\
-Expanded, $U$ ($k = 1.97$) & -- & 0.12 & -- \\
-\hline
-\end{tabular}
-\end{table}
+%% paper-writing block results.r-uncertainty-budgets begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-uncertainty-budgets end
-%% paper-writing block results.r-parameter-sweeps begin sha256=61ab29eb3521194b515ae5fcdf7203152f48c9a7cf4efbe548e4aa4fcaf97b14
-The parameter sweep behind these budgets is the grid of the protocol: 49 points of series~A over $H_{\mathrm{ex}}$ and $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0.05$, and 63 points of series~B over $K_{\mathrm{An1}}$ and $K_{\mathrm{DM}}$ at $H_{\mathrm{ex}} = 0$. The confirmatory analyses ran over this grid, and their results are those reported above for the three observables. Two further analyses concern outcomes that the protocol pre-specifies, but neither is part of its analysis plan, so we report them as descriptive and draw no confirmatory claim from them.
-
-The first lists the maxima classified as texture rearrangements that lie close to the decision rule, with $|\Delta Q_k| \geq 0.3$ or a Holm-adjusted $p < 0.1$ (Supplementary Table~S4). Ten maxima met either condition, seven in series~A and three in series~B, and every one had a 95\,\% bootstrap interval that contained zero. Two of them lay above 19.5~K, where the window of the primary model was cut at 20~K.
-
-The second analysis splits the 100 run values of $M_0$ at each grid point into a high and a low branch when the best two-group split has an Ashman separation above 4 and a minority group of at least 5\,\% of the runs, a threshold calibrated by simulation. Fifteen grid points met this rule (Fig.~\ref{fig:m0-branches}). Six of them lay in series~B at $K_{\mathrm{DM}} = 0.10$, where the branch means of $M_0$ were 0.76 to 0.99 for the high branch and 0.57 to 0.79 for the low branch, the interior charge was zero within 0.006 in both branches, and the mean final energy of the low branch exceeded that of the high branch by 5.5 to 35.5 in units of the exchange coupling $J = 1$~meV. Four lay in series~A at $K_{\mathrm{DM}} = 0.45$ and 0.60, where the mean interior charge of the two branches differed by 1.00 to 1.19 and the energy difference had no common sign. At the remaining five, all with $K_{\mathrm{DM}} \geq 0.80$, the branch means of $M_0$ differed by at most 0.011. These statistics are descriptive, carry no uncertainty budget and are hypothesis generating.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{Figures/m0_branches.pdf}
-\caption{Run values of $M_0$ ($n = 100$ runs per grid point): histograms at three values of $K_{\mathrm{An1}}$ in series~B with $K_{\mathrm{DM}} = 0.10$ (\textbf{a}, left), and $M_0$ against the layer-mean interior charge $Q$ of each run at three series-A points (\textbf{b}, right); descriptive, with no uncertainty interval.}
-\label{fig:m0-branches}
-\end{figure}
+%% paper-writing block results.r-parameter-sweeps begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
@@ -902,7 +851,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=3478f230cd73c5a9f74f74026d6d17def4de79bc52e77ffd1c25ff7b97f42ed6
+%% paper-writing provenance begin sha256=1d677e27de3c00dfa0a190d7a0ab05710a26b4a200a4b9f3e3b65ddc6b01d092
 %% {
 %%   "records": [
 %%     {
@@ -1193,13 +1142,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-17T21:07:27.419030+00:00"
 %%     },
 %%     {
-%%       "block": "results.r-reference-states",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
-%%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
-%%       "generation": 34,
-%%       "written": "2026-12-17T22:04:40.652066+00:00"
-%%     },
-%%     {
 %%       "block": "methods.m-calibration",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/04-methods.md",
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
@@ -1261,6 +1203,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "45cb61a66f741bf3fdca317a9b8df169e027eaff10b233f7c91069d57a2709e5",
 %%       "generation": 67,
 %%       "written": "2026-12-23T00:22:54.293833+00:00"
+%%     },
+%%     {
+%%       "block": "results.r-reference-states",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/05-results.md",
+%%       "contract_sha256": "1d65559dc26b4a8434f7ce592b76f8268a11ee11a56fe79222cef2af808cec37",
+%%       "generation": 67,
+%%       "written": "2026-12-23T00:41:06.433685+00:00"
 %%     }
 %%   ]
 %% }
