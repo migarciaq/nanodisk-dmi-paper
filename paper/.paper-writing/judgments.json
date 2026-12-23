@@ -182,11 +182,11 @@
   "judged_at": "2026-12-18T21:08:45.004045+00:00"
  },
  "results.r-observables": {
-  "digest": "9caaa774716faeea0ca0b0a4a693b6641b739cb7e75471fef97a454d1ab1fe2c",
+  "digest": "6258e0e84fe48b9aa8ae2aa36199271398ba0b4521cab589419bec253d9d4321",
   "contract": "8349a5e1f5ce1737f95792b62690b5bcafb06c603f93dc8bfb3d415736390100",
   "via": "write",
   "fired": [],
-  "judged_at": "2026-12-23T01:19:36.102437+00:00"
+  "judged_at": "2026-12-23T21:19:57.221840+00:00"
  },
  "results.r-uncertainty-budgets": {
   "digest": "38c7f0fce7387b759c2ffad6ec9a2b165fb26d8b3f12152fc4f47f5bc558b948",
@@ -336,11 +336,11 @@
   "judged_at": "2026-12-23T00:22:54.296703+00:00"
  },
  "results.r-reference-states": {
-  "digest": "3334c8048a34ae68bd533518048528bf73742c8efcae9a2c6a5ddfbb2a6c9bc5",
+  "digest": "03d60f89488eeacbfc18b0902a5c09422ede71e010fc23471a8e3774a22214d8",
   "contract": "8349a5e1f5ce1737f95792b62690b5bcafb06c603f93dc8bfb3d415736390100",
   "via": "write",
   "fired": [],
-  "judged_at": "2026-12-23T00:41:06.436655+00:00"
+  "judged_at": "2026-12-23T21:19:48.707769+00:00"
  },
  "limitations.lim-reported": {
   "digest": "02a1564bc22a3b7c3459c2d213e825c7f74ebb80e4bbc62b6ce8a595b130c4ad",
