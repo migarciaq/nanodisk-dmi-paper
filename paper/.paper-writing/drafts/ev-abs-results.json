@@ -1,8 +1,20 @@
 [
  {
-  "id": "E-o1",
+  "id": "E-maps",
   "regime": "none",
-  "source": "paper/main.tex block results.r-observables; analysis/o1-o2/o1_delta_q.csv (confirmatory)",
-  "quote": "136 maxima found at 101 of the 112 grid points; 123 texture rearrangements and 13 topological changes; values from dQ = -1.34 (95 % interval -1.67 to -0.99) to +0.56 (0.21 to 0.91); eight maxima resolved (within +-0.2 K in at least 95 % of resamples); none of the 13 topological changes at a resolved maximum; Q is dimensionless"
+  "source": "paper/main.tex (Discussion; Conclusions)",
+  "quote": "show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes ... The parallel stripes that fill the disc at large DMI and zero field agree with the helical state"
+ },
+ {
+  "id": "E-cores",
+  "regime": "none",
+  "source": "paper/main.tex (Discussion)",
+  "quote": "Under the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\\mathrm{DM}}=1.00$ to a dense lattice of cores."
+ },
+ {
+  "id": "E-chi",
+  "regime": "none",
+  "source": "paper/main.tex (Conclusions)",
+  "quote": "At zero field, the global maximum of $\\chi$ moved to lower temperatures for $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies. ... For the disc at $K_{\\mathrm{An1}}=0$ and $K_{\\mathrm{DM}}=0.60$, this maximum fell after the stripe pattern had formed"
  }
 ]

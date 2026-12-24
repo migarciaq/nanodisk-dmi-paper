@@ -1,20 +1,50 @@
 [
  {
-  "id": "E-o1",
+  "id": "E-aims",
   "regime": "none",
-  "source": "analysis/o1-o2/o1_delta_q.csv (log A0009-A0010, confirmatory), results.r-observables",
-  "quote": "136 maxima; texture rearrangement 123, topological change 13; dQ = -1.34 (95 % interval -1.67 to -0.99) at H_ex = 0.40, K_DM = 1; range -1.34 to +0.56"
+  "source": "paper/main.tex (Discussion; Introduction block-4b)",
+  "quote": "The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria. ... a five-layer disk with open boundaries is swept over the DMI against the cubic anisotropy and over the DMI against the field, cooled from 20~K to 0.1~K"
  },
  {
-  "id": "E-o2",
+  "id": "E-maps",
   "regime": "none",
-  "source": "analysis/o1-o2 and analysis/o2-tk/tk_budget.csv (log A0007-A0008, A0015-A0016, confirmatory), results.r-observables and r-uncertainty-budgets",
-  "quote": "up to four maxima per point (one point with four); 136 maxima between 2.7 K and 19.8 K; eight resolved; at H_ex = 0, K_DM = 0, K_An1 = 0.30: T_1 = 14.40 +- 0.12 K (k = 1.97, 95 %)"
+  "source": "paper/main.tex (Discussion)",
+  "quote": "the zero-field maps of Fig.~\\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes. At $K_{\\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\\mathrm{DM}}$."
  },
  {
-  "id": "E-o3",
+  "id": "E-chi",
   "regime": "none",
-  "source": "study/uncertainty/M0.json (log A0005-A0006, confirmatory), results.r-observables",
-  "quote": "series B: at most 0.071 for K_DM >= 0.33 against 0.992-0.998 at K_DM = 0; series A: M0 decreased with K_DM; at K_DM = 1: 0.05237 +- 0.00077 at H_ex = 0.05 to 0.6189 +- 0.0012 at H_ex = 0.50 (k = 1.98, 95 %)"
+  "source": "paper/main.tex (Discussion)",
+  "quote": "at zero field the global maximum of $\\chi$ lies at $\\approx 14.5$~K without DMI and moves to $\\approx 2.5$ to $\\approx 5.5$~K for $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies ... For that disc the maximum is therefore read, tentatively, as a rearrangement of an existing texture that then freezes, not as a transition between states."
+ },
+ {
+  "id": "E-class",
+  "regime": "none",
+  "source": "paper/main.tex (Discussion)",
+  "quote": "For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical and multi-core classes, and the labyrinth class to cells of the maps."
+ },
+ {
+  "id": "E-range",
+  "regime": "none",
+  "source": "paper/main.tex (Discussion)",
+  "quote": "The results hold for a disc of input radius 20.3 lattice units and five layers ... They describe the final states reached by cooling from 20~K to 0.1~K in steps of 0.1~K with 10,000 or 12,000 Monte Carlo steps per temperature."
+ },
+ {
+  "id": "E-edge",
+  "regime": "none",
+  "source": "paper/main.tex (Discussion)",
+  "quote": "The edge cores and the twist along the rim show that the boundary shapes the textures of the disc."
+ },
+ {
+  "id": "E-helical",
+  "regime": "none",
+  "source": "paper/main.tex (Discussion)",
+  "quote": "The parallel stripes that fill the disc at large DMI and zero field agree with the helical state, which has been observed at equilibrium at low field in confined FeGe lamellae"
+ },
+ {
+  "id": "E-cores",
+  "regime": "none",
+  "source": "paper/main.tex (Discussion)",
+  "quote": "Under the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\\mathrm{DM}}=1.00$ to a dense lattice of cores. In noncentrosymmetric magnets, an applied field likewise turns a helical spiral into a crystal of skyrmions"
  }
 ]

@@ -18,8 +18,8 @@
 \author{}
 \date{}
 \begin{document}
-%% paper-writing block title-and-keywords.title begin sha256=43afa228a8c5fb640c8cd484ad49a485f6620eb3cbd5b86858d169c0138c5196
-\title{Topological charge across susceptibility maxima of a Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation}
+%% paper-writing block title-and-keywords.title begin sha256=eb53d7b7edc3962194f2e2e495e1eb817d312f4514c28c39768d20f5527f8682
+\title{Magnetic textures and thermal response of a Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation}
 \author{%
 \begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
 \centering
@@ -36,27 +36,27 @@ $^{*}$Corresponding author: \texttt{migarciaq@unal.edu.co}
 %% paper-writing block title-and-keywords.title end
 \maketitle
 \begin{abstract}
-%% paper-writing block abstract.abs-background-objectives begin sha256=83027e731fb84e329cbb1ab0fd36d8c6a476cd46cab873f906aa955ca6ab3330
-Magnetic skyrmions in multilayers are studied for memory and computing, but whether a susceptibility maximum during cooling marks a change of topology in a confined element is unknown. We asked whether a nanodisk's interior topological charge changes across each maximum (a topological change) or stays constant (a texture rearrangement).
+%% paper-writing block abstract.abs-background-objectives begin sha256=6d6dd1ac769be228ba8fec616c09128b8d03e509351b02ef9e59d60f42610e6d
+Confined chiral magnets host skyrmions and stripes, but how the Dzyaloshinskii--Moriya interaction (DMI), a cubic anisotropy and a field jointly shape a layered disk during cooling remains unmapped. We mapped the final textures of a five-layer nanodisk and read its magnetization and susceptibility.
 %% paper-writing block abstract.abs-background-objectives end
-%% paper-writing block abstract.abs-methods begin sha256=c6305065cc1c43328ca19e3ad7cafa70de2a98b1aaac4cf33dd869617801b7f8
-We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by GPU Metropolis Monte Carlo, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points. The engine was compared with an earlier CPU code, and uncertainties followed the GUM with bootstrap resampling.
+%% paper-writing block abstract.abs-methods begin sha256=1a88a5f967cbbaada423b44981ff876b4705c21694b04e010c23af6311516f3f
+We analysed Metropolis Monte Carlo runs cooling a classical Heisenberg disk of 6,525 sites with open boundaries from 20~K to 0.1~K. Two series, DMI against anisotropy and DMI against an axial field, covered 177 grid points and 19,400 runs. Written visual criteria defined five texture classes, applied to twelve reference states.
 %% paper-writing block abstract.abs-methods end
-%% paper-writing block abstract.abs-results begin sha256=fe31574d10342d6715d99fd53a31856e1441bc4dcadb84150493fa108683d72b
-Of 136 susceptibility maxima at 101 grid points, 123 were classified as texture rearrangements and 13 as topological changes, with charge changes from $-1.34$ (95\,\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91). None of the 13 occurred at the eight maxima located within $\pm 0.2$~K in 95\,\% of resamples.
+%% paper-writing block abstract.abs-results begin sha256=dcd64913b140cb1f1e1219eb0d23a3a4c5179c4c595eff979a9163274d7bf5af
+At zero field, a larger DMI turned uniform states into stripes, then labyrinths and, at the largest DMI, parallel stripes agreeing with a helical state. Under a field, the large-DMI stripes gave way to round cores and a dense core lattice. At zero field, the global susceptibility maximum moved to $\approx 2.5$ to $\approx 5.5$~K at $K_{\mathrm{DM}}=0.80$ and 1.00~meV for every anisotropy.
 %% paper-writing block abstract.abs-results end
-%% paper-writing block abstract.abs-conclusions begin sha256=c00803cf1fca5a383ef85ef2eec84915c0f0640eaed296063aa1452ba6a53cdc
-Most maxima showed no interior-charge change detectable under the decision rule, so here a susceptibility maximum alone was not a reliable sign of a topological change. With only one disk size and one cooling schedule simulated, incomplete equilibration is not excluded.
+%% paper-writing block abstract.abs-conclusions begin sha256=1b30efaadfea226336816ea47b9ab194daddb76daee9190c1b696f029705c717
+The curves carry no uncertainty, and each class rests on one final state per point. Edge cores and the rim twist show that the open boundary shapes the textures of the disc, for the radius and cooling schedule studied.
 %% paper-writing block abstract.abs-conclusions end
 \end{abstract}
-%% paper-writing block title-and-keywords.keywords begin sha256=9659c2658b8f8a5e20f34f24acf301e805ead0f8c9c4476a76478d9dde6bfbd1
+%% paper-writing block title-and-keywords.keywords begin sha256=c2de280aa03c331501c3edb009a6a98d0b7e5a4d6314f60b1d9ec0adc536d2c8
 
-\noindent\textbf{Keywords:} skyrmions; chiral magnetic textures; Metropolis algorithm; texture rearrangement; bootstrap resampling; GUM uncertainty evaluation.
+\noindent\textbf{Keywords:} skyrmions; helical state; susceptibility maxima; cubic anisotropy; confinement; Metropolis algorithm.
 %% paper-writing block title-and-keywords.keywords end
 
 \section{Introduction}\label{sec:introduction}
-%% paper-writing block introduction.block-1 begin sha256=e2dcd864c045ad8582925597897ed512d837b0b392546e9339120050ef70a9c6
-A 2020 review described magnetic skyrmions as spatially inhomogeneous spin textures localized in nanoscale cylindrical regions~\cite{bogdanov2020}. By the same year, the systems that host skyrmions and related topological spin solitons ranged from bulk compounds and thin films to heterostructures, nanowires and nanodots~\cite{back2020}. The topology of a skyrmion can give it metastability through topological protection and motion driven by low electric currents~\cite{tokura2021}. Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing~\cite{toh2024}, and the electrical control of magnetization, which has brought magnetic random-access memories into consumer electronics, points to skyrmion-based devices and components for neuromorphic computing as further device concepts~\cite{fert2024}. In confined geometries, the confinement effect decreases the magnetic field necessary for skyrmion formation~\cite{confinement2023}, and at the nanoscale, surface anisotropy also strongly affects the magnetic properties of nanoparticles~\cite{batlle2022}. At finite temperature, thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii--Moriya interaction (DMI) and the anisotropy that define skyrmion stability~\cite{charalampidis2023}. Whether such textures stay stable at finite temperature in a confined, layered element is therefore a question for a thermodynamic characterization across temperature.
+%% paper-writing block introduction.block-1 begin sha256=f15e5cfb7a07db2f50d80966899b57a3224501d844b64a177fbee1b49a5d8608
+A 2020 review defined magnetic skyrmions as non-uniform spin textures confined to cylindrical regions on the nanoscale~\cite{bogdanov2020}. By the same year, the systems that host skyrmions and related topological spin solitons ranged from bulk compounds and thin films to heterostructures, nanowires and nanodots~\cite{back2020}. The topology of a skyrmion can give it metastability through topological protection and motion driven by low electric currents~\cite{tokura2021}. Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing~\cite{toh2024}. The electrical control of magnetization has brought magnetic random-access memories into consumer electronics~\cite{fert2024}. The same field points to skyrmion-based devices and components for neuromorphic computing as further device concepts~\cite{fert2024}. In Monte Carlo simulations of small thin plates, geometric confinement lowered the magnetic field needed to form skyrmions~\cite{confinement2023}. At the nanoscale, surface anisotropy also strongly affects the magnetic properties of nanoparticles~\cite{batlle2022}. At finite temperature, thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii--Moriya interaction (DMI) and the anisotropy that define skyrmion stability~\cite{charalampidis2023}. Whether such textures stay stable at finite temperature in a confined, layered element is therefore a question for a thermodynamic characterization across temperature.
 %% paper-writing block introduction.block-1 end
 %% paper-writing block introduction.block-2 begin sha256=5728b7ed2d49c3f5113044a44c9d1ea71d7cef48363cdb764c940a66ec4c0633
 
@@ -70,19 +70,19 @@ Following a disk through a cooling turns the question to its thermal response, w
 
 Even where a texture forms, naming it is a further problem, which topological diagnostics address. Critical temperatures have been evaluated from the topological susceptibility~\cite{bottcher2018}. Besides the topological charge, the vorticity and helicity numbers characterize a skyrmion texture~\cite{zhang2020}. In micromagnetic simulations of FeGe nanocylinders, the topological charge is near unity below a critical field angle and vanishes above it~\cite{saavedra2026}. In the two-dimensional Heisenberg model, the fluctuation of the skyrmion number inside a loop scales with the perimeter at low temperature and with the area at high temperature~\cite{tang2025}. Metadynamics maps the free energy of a magnetic thin film as a function of its topological charge and magnetization~\cite{charalampidis2023}. These diagnostics rest on a charge that is an integer only away from an open edge, so the textures of a confined disk still lack explicit criteria. Each family thus resolves at most one of the three problems, and none jointly sweeps the interactions of a confined, layered disk, reads its thermal response without taking each maximum as a transition and classifies its final states by explicit criteria.
 %% paper-writing block introduction.block-3 end
-%% paper-writing block introduction.block-4a begin sha256=0f9b6af6f78fa633d7396b4e63d9f4068b4d8f81e2760637f9b12fc0a4d05478
+%% paper-writing block introduction.block-4a begin sha256=de9e739cf96ed2768dced1a170fadb3bcd2dddfe27d8066e48c0c3fb1448ed55
 
-To address these limitations, this work presents a Monte Carlo study of a five-layer nanodisk with open boundaries that maps its edge and confinement effects, reads its finite-size thermodynamic signatures without taking each maximum as a transition, and identifies its textures by explicit criteria. Its core idea is to read the final textures, the magnetization and susceptibility curves and the thermal evolution of the patterns together. It makes three contributions:
+To address these limitations, this work presents a Monte Carlo study of a five-layer nanodisk with open boundaries that maps its edge and confinement effects, reads its finite-size thermodynamic signatures without taking each maximum as a transition, and identifies its textures by explicit criteria. Its core idea is to read the final textures and the magnetization and susceptibility curves together, with temperature snapshots of the patterns as illustration. It makes three contributions:
 %% paper-writing block introduction.block-4a end
-%% paper-writing block introduction.block-4b begin sha256=2e080c03d0168a62612d8f3b001b4c1a1c79bca8f37c5a769280fc03a7e8c779
+%% paper-writing block introduction.block-4b begin sha256=bb46260a8628bad13e3c9f2985ad5dcf325b550ba6945a38aaae937c36f35b71
 
 \begin{itemize}
-\item Model and study design: a five-layer disk with open boundaries is swept over the DMI against the cubic anisotropy and over the DMI against the field, cooled from 20~K to 0.1~K, which maps the edge and confinement effects across the joint parameter space. \item Observables: the global and below-8~K maxima of the susceptibility and the magnetization against temperature read the finite-size thermodynamic signatures without taking each maximum as a transition. \item Texture classification and analysis: written visual criteria assign each final state to one of five classes, which resolves texture identification without an integer topological charge.
+\item Model and study design: a five-layer disk with open boundaries is swept over the DMI against the cubic anisotropy and over the DMI against the field, cooled from 20~K to 0.1~K, which maps the edge and confinement effects across the joint parameter space. \item Observables: the global and below-8~K maxima of the susceptibility and the magnetization against temperature read the finite-size thermodynamic signatures without taking each maximum as a transition. \item Texture classification and analysis: written visual criteria define five texture classes and apply them to twelve reference states, which resolves texture identification without an integer topological charge.
 \end{itemize}
 %% paper-writing block introduction.block-4b end
-%% paper-writing block introduction.block-5 begin sha256=c60fb86a255fd019ef4d6dcb243238990376d15dfe6104a887f83cc8e500d7c8
+%% paper-writing block introduction.block-5 begin sha256=8b177df3a49d250203b85142eea061a8c661edcacfe58f0ca51c942ab00dda5b
 
-The study simulates a confined, layered nanodisk with open boundaries over two parameter grids, with many cooling runs at every point. The comparisons run along the DMI, the anisotropy and the field. The criteria are the maps of the final textures over the two grids, the magnetization and susceptibility curves with the thermal evolution of the patterns, and the class assigned to each final state. Counts of reversed cores in the field series complement them. The DMI sets the stripe width and carries the disk from uniform to helical, labyrinth and multi-core states, the field needed to make it uniform rises with the DMI, and the patterns form well above the lowest temperature. The maps and the classification criteria can guide the choice of interactions for chiral textures in confined, layered nanodots.
+The study simulates a confined, layered nanodisk with open boundaries over two parameter grids, with many cooling runs at every point. The comparisons run along the DMI, the anisotropy and the field. The criteria are the maps of the final textures over the two grids, the magnetization and susceptibility curves, illustrated by temperature snapshots of the patterns, and the classes assigned to the reference states. Counts of reversed cores in the field series complement them. The DMI sets the stripe width and carries the disk from uniform to helical, labyrinth and multi-core states, and the field needed to make it uniform rises with the DMI. The maps and the classification criteria can guide the choice of interactions for chiral textures in confined, layered nanodots.
 %% paper-writing block introduction.block-5 end
 %% paper-writing block introduction.block-6 begin sha256=de5b1b4917e1c30ecb9c25e212c9920e555a66d4615d96da032ba22701ebccf4
 
@@ -109,11 +109,11 @@ The remainder of this paper is organized as follows: Section~\ref{sec:methods} d
 \section{Methods}\label{sec:methods}
 
 \subsection{Model and study design}\label{sec:m-design}
-%% paper-writing block methods.m-design begin sha256=8627398f4f5599f7989583539d5f7fa98fa6bd6b7f586ee5322d9a1369c0037d
+%% paper-writing block methods.m-design begin sha256=1c1210b1700dd8f84de08e1dc4a6e2142d5693d38b5bb56dbb47ac9fb2d642eb
 
-The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The field direction along $+z$, normal to the layers, and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with a Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.
+The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The field direction along $+z$, normal to the layers, and the cooling schedule were the same in every run. The first run of each point started from a random spin state, and each later run continued from the final spins of the run before it, with the temperature reset to 20~K; every run was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. The code performs the updates of each Monte Carlo step in parallel over eight OpenMP threads, which share the update attempts without a spatial domain decomposition, so neighbouring sites can be updated at the same time; the compile options of the executable that produced the datasets are not documented. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. One Monte Carlo step comprised 2,205 such attempts on the 6,525 sites of the disk, about one third of a sweep, and each site was drawn by truncating uniform random numbers to lattice coordinates, which picks the rows at $x=0$ and $y=0$ twice as often as the others. From the step at which averaging starts, the energy and magnetization were measured once per Monte Carlo step over all sites. The simulations were run with a Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.
 %% paper-writing block methods.m-design end
-%% paper-writing block methods.m-model-definition begin sha256=086d9d53894129d022f61fcaecd761646150a712e9613dbdd989905d904b6649
+%% paper-writing block methods.m-model-definition begin sha256=c456fe16561b092159b734b2834ce0992e5a3391c1e80e3839406fb5e9d4999a
 
 The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit length on a simple cubic lattice, cut to a disk of input radius 20.3 lattice units over five layers. The disk holds 6,525 sites, and no boundary is periodic, so the lateral edge and the top and bottom layers are free surfaces. The Hamiltonian is
 \begin{equation}
@@ -125,20 +125,20 @@ The model is a lattice of classical Heisenberg spins $\mathbf{S}_i$ of unit leng
 \end{split}
 \label{eq:hamiltonian}
 \end{equation}
-where the exchange sum runs over the six nearest neighbours within and between layers. The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge. The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model. The settings $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ take, in meV, the values of Table~\ref{tab:settings}; they are generic model parameters, not values measured on or fitted to a material. The Fortran source code is distributed with the datasets, and it draws its random numbers without a fixed seed. The lattice itself is the spatial discretization. No convergence study was run, because the datasets store only averages over runs.
+where the exchange sum runs over the six nearest neighbours within and between layers. The DMI sum runs over the in-plane nearest-neighbour bonds of every layer, with the Dzyaloshinskii--Moriya vector along the bond vector $\mathbf{r}_{ij}$. The cubic anisotropy acts only on bulk sites, off the top and bottom layers and the lateral edge. The exchange coupling $J = 1$~meV was set as the reference that fixes the transition temperature of the model. The settings $K_{\mathrm{DM}}$, $K_{\mathrm{An1}}$ and $H_{\mathrm{ex}}$ take, in meV, the values of Table~\ref{tab:settings}; they are generic model parameters, not values measured on or fitted to a material. The Fortran source code, \texttt{Nanodisk14DM.f95}, sets no random seed, so its random numbers follow the default initialization of the compiler. The lattice itself is the spatial discretization. The code converts temperature to energy with $k_{\mathrm{B}}=0.086173404$~meV/K. No convergence study was run, because the datasets store only averages over runs, and the code was not checked against a known value or a benchmark case. A related study by authors of the present work, in the same line of research, applied an extended Heisenberg Hamiltonian to magnetic nanodots~\cite{hamiltonian2026}; the two studies share no data.
 %% paper-writing block methods.m-model-definition end
-%% paper-writing block methods.m-replicates-grid begin sha256=48e435f6347c541e92eebf93c55115cab34d8c8b5701ff5c3eccba102b4321bb
+%% paper-writing block methods.m-replicates-grid begin sha256=85648b180aa5b6ce439527469e3eae48582299da7cc358999ac7edfb175d4c09
 
-The two series add up to 177 grid points: 114 at zero field and 63 in the field series. Table~\ref{tab:settings} lists every grid point, including the extra values of $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0$. Each point holds 100 runs, 200 at $K_{\mathrm{DM}} = 0$, and eight points at $K_{\mathrm{An1}} = 0$ hold a second set of 100 runs with the longer schedule, for 19,400 runs in total. Since each run has its own random initial state, the runs of a point are independent realizations of the cooling. The texture class of a point rests on one final state, whereas $M(T)$ and $\chi(T)$ are means over all its runs.
+The two series add up to 177 grid points: 114 at zero field and 63 in the field series. Table~\ref{tab:settings} lists every grid point, including the extra values of $K_{\mathrm{DM}}$ at $K_{\mathrm{An1}} = 0$. Each point holds 100 runs, 200 at $K_{\mathrm{DM}} = 0$, and eight points at $K_{\mathrm{An1}} = 0$ hold a second set of 100 runs with the longer schedule, for 19,400 runs in total. Because each run continues from the final spins of the run before it, with the temperature reset to 20~K, the runs of a point are not strictly independent; that the reset erases the memory of the earlier run is assumed, not tested. The texture class of a point rests on one final state, whereas $M(T)$ and $\chi(T)$ are means over all its runs.
 %% paper-writing block methods.m-replicates-grid end
 
 %% paper-writing block methods.m-protocol begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block methods.m-protocol end
 %% paper-writing block methods.m-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block methods.m-calibration end
-%% paper-writing block methods.m-reference-database begin sha256=7ba12e405b46718ed3d01e92146bd0fde79eee8a7b442631bb8565dd9e58c7b5
+%% paper-writing block methods.m-reference-database begin sha256=cbfc4e2e5e9632e91c8202ae3bc25ad0cb2e1c7161edbba030f5f0312573fea2
 
-Each point folder of the datasets holds the run-mean curves of energy, magnetization, specific heat and susceptibility against temperature, one final spin configuration at 0.1~K and sampled spin snapshots. Table~\ref{tab:settings} lists the Monte Carlo steps per temperature of every point, 10,000 or 12,000, the step from which the averages were taken and the number of runs. Every cell of the maps in Fig.~\ref{fig:ref-maps} and every final-state panel shows the first layer of the final configuration stored for its point. Where a point holds runs of two settings, the longer one is shown, and runs with the field in the layer plane, which the model does not include, were left out. The thermal-evolution panels read the temperature snapshots of the Kaggle dataset sgarizado/datasets-unidos. Each of their columns starts from a snapshot at 0.1~K drawn with a fixed seed and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below. A column is thus a chain of similar snapshots, not a recorded cooling path.
+Each point folder of the datasets holds the run-mean curves of energy, magnetization, specific heat and susceptibility against temperature, one final spin configuration at 0.1~K and sampled spin snapshots. Table~\ref{tab:settings} lists the Monte Carlo steps per temperature of every point, 10,000 or 12,000, the step from which the averages were taken and the number of runs. Every cell of the maps in Fig.~\ref{fig:ref-maps} and every final-state panel shows the first layer of the final configuration stored for its point. Where a point holds runs of two settings, the longer one is shown, and runs with the field in the layer plane, which the model does not include, were left out. The temperature-snapshot panels read the temperature snapshots of the Kaggle dataset sgarizado/datasets-unidos. Each of their columns starts from a snapshot at 0.1~K drawn with a fixed seed and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below. A column is thus a chain of similar snapshots, not a recorded cooling path.
 %% paper-writing block methods.m-reference-database end
 
 \begin{table}[tbp]
@@ -191,17 +191,17 @@ $K_{\mathrm{An1}}$ & $H_{\mathrm{ex}}$ & $K_{\mathrm{DM}}$ values & MC steps per
 \end{table}
 
 \subsection{Observables}\label{sec:m-observables}
-%% paper-writing block methods.m-observables begin sha256=e0e35b2ad887b5cea40962dc093a415857b95134a195a02f0a5d774ebe8a2ae8
+%% paper-writing block methods.m-observables begin sha256=0069021d39e63a961e078085a8492f2438192451c2fc0a9ac4c77c580b9c6101
 
-The primary observable is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior.
+The primary observable is the texture class of the final state at 0.1~K at each grid point: ferromagnetic, skyrmion, multi-core, labyrinth or helical. In this study the class was assigned to the twelve reference states of Fig.~\ref{fig:ref-states}, not to every grid point. The class is assigned from the out-of-plane spin component $s_z$ of the first layer, read over the interior of the disk. The chiral twist of the outermost ring of sites appears in every class and does not decide it. A ferromagnetic state has $s_z$ of one sign over the interior with no closed domain wall, and a skyrmion state has a single core of opposite $s_z$ enclosed by a closed wall. A multi-core state has two or more such cores, each enclosed by its own wall. A labyrinth state has elongated, curved or branched domains of both signs with no common direction, and a helical state has parallel stripes of alternating sign with a common direction. When one state combines two patterns, it is assigned to whichever pattern fills most of the interior.
 
-The first secondary observable is the global maximum of the run-mean susceptibility $\chi(T)$, its temperature in kelvin and its value, together with the largest value of $\chi(T)$ below 8~K and its temperature. That low-temperature value is taken as a maximum only when it falls inside the window rather than at its 8~K edge. The maxima are not counted, since the residual noise of the run means leaves tens of small local maxima on most curves. Before the maxima are read, $\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs; it is shown in arbitrary units. The second secondary observable is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.
+The first secondary observable is the global maximum of the run-mean susceptibility $\chi(T)$, its temperature in kelvin and its value, together with the largest value of $\chi(T)$ below 8~K and its temperature. That low-temperature value is taken as a maximum only when it falls inside the window rather than at its 8~K edge. The maxima are not counted, since the residual noise of the run means leaves tens of small local maxima on most curves. Before the maxima are read, $\chi(T)$ is smoothed with a Savitzky--Golay filter with a window of 11 temperatures and order 3. The Fortran code computed $\chi$ for each run from the fluctuation of $|M|$ over the measurement steps and averaged it over the runs, as $\chi=(\langle|\mathbf{M}|^2\rangle-\langle|\mathbf{M}|\rangle^2)/(N k_{\mathrm{B}}T)$, where $\mathbf{M}$ is the sum of the spin vectors over the $N=6{,}525$ sites of the disk, so $\chi$ carries units of meV$^{-1}$ times the squared spin length. The second secondary observable is the run-mean magnetization $M(T)$ and its value $M_0$ at 0.1~K, per spin and normalized to saturation, hence dimensionless. The value $M_0$ refers to the state reached by the cooling schedule and not to an equilibrium ground state.
 %% paper-writing block methods.m-observables end
 
 \subsection{Texture classification and analysis}\label{sec:m-classification}
-%% paper-writing block methods.m-analysis begin sha256=00492e8e5781f8cb47ed0bc3d838ce31f7410f8d651829d7873e01c39d57c8ed
+%% paper-writing block methods.m-analysis begin sha256=9e458fd453ce483bb7ee6e52190d6ae0eeafdf5b26edf79b509346489bae6535
 
-The analysis of the figures is descriptive. The five classes were assigned by visual inspection of the final states under the criteria above, and the authors made the classification by comparing the states with the textures reported in the literature. The curves of $\chi(T)$ and $M(T)$ are shown against temperature, one row per value of $K_{\mathrm{DM}}$ in each series. The figures and Table~\ref{tab:settings} were generated with Python scripts that are deposited with the code. All the analyses reported here are part of the planned analysis, and none is exploratory.
+The analysis of the figures is descriptive. The five classes were assigned by visual inspection of the twelve reference states of Fig.~\ref{fig:ref-states} under the criteria above, and the authors made the classification by comparing the states with the textures reported in the literature. The curves of $\chi(T)$ and $M(T)$ are shown against temperature for seven values of $K_{\mathrm{DM}}$ in each series, and both are smoothed for display with the filter used to read the maxima; in the zero-field series the curves for $K_{\mathrm{An1}}=0.35$ are not shown. The zero-field map of Fig.~\ref{fig:ref-maps} holds the points whose $K_{\mathrm{DM}}$ is sampled at every mapped $K_{\mathrm{An1}}$, which leaves out $K_{\mathrm{DM}}=0$ and $K_{\mathrm{An1}}=0.45$, and the other points of that series are listed only in Table~\ref{tab:settings}. The simulations were run before this analysis was planned, so the analysis is retrospective. The figures and Table~\ref{tab:settings} were generated with Python scripts that are available in the repository named under Code availability.
 %% paper-writing block methods.m-analysis end
 
 %% paper-writing block methods.m-uncertainty begin sha256=03db7c5b1a612cc66e3e352cb79577403c507885ec656178f1e5c49cfcb08fc4
@@ -212,7 +212,7 @@ No uncertainty is computed for the curves, because the datasets store only avera
 
 \section{Results}\label{sec:results}
 \subsection{Final textures at 0.1~K}\label{sec:r-reference-states}\label{sec:r-calibration}
-%% paper-writing block results.r-reference-states begin sha256=03d60f89488eeacbfc18b0902a5c09422ede71e010fc23471a8e3774a22214d8
+%% paper-writing block results.r-reference-states begin sha256=41a29b96e63f6f4e2747a0b7cdd35a42f1a8bf45257aacc87be522db8414f270
 
 Each texture reported here is a single final state at 0.1~K, one per grid point. Figure~\ref{fig:ref-states} gathers twelve of these states, drawn as spin vectors coloured by the out-of-plane component $s_z$. Panels (a) to (f) are at zero field with $(K_{\mathrm{An1}},K_{\mathrm{DM}})$ equal to $(0.05,0.05)$, $(0,0.10)$, $(0.05,0.20)$, $(0.20,0.33)$, $(0.05,0.45)$ and $(0.25,1.00)$. Panels (g) to (l) share $K_{\mathrm{An1}}=0.05$ and a field along $+z$, with $(H_{\mathrm{ex}},K_{\mathrm{DM}})$ equal to $(0.10,0.10)$, $(0.05,0.33)$, $(0.10,0.45)$, $(0.20,0.60)$, $(0.20,1.00)$ and $(0.40,1.00)$. The spin configurations are similar in all five layers. A texture class describes the final state and is not a thermodynamic phase.
 
@@ -223,13 +223,13 @@ Each texture reported here is a single final state at 0.1~K, one per grid point.
 \label{fig:ref-states}
 \end{figure}
 
-Panel (a) is ferromagnetic, and the anisotropy selected the $z$ axis among its three equally probable axes. At the contour the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk. Panel (b) is a skyrmion state obtained at low anisotropy, in which the spins point up along $z$ at the centre and rotate with distance from it through Bloch-type domain walls. Near the rim the DMI breaks the circular symmetry, and the spins there tend to point away from the direction at the centre. Panels (c) to (f) are helical, because parallel stripes cover the larger part of their interior. In panel (c) a central band of stripes meets a skyrmion at the contour, with Bloch-type domain walls. In panels (d) and (e) the stripes of the interior coexist with skyrmion-like or vortex-like structures displaced towards the edges. The stripe width follows the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this sets the different number of stripes in the two panels. Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour. Panel (f) shows the most clearly defined stripes, since the larger anisotropy prevents the formation of vortices at the edge.
+Panel (a) is ferromagnetic, and the anisotropy selected the $z$ axis among its three equally probable axes. At the contour the DMI favours in-plane alignment in a single counter-clockwise sense, and the spins there tend to point opposite to the bulk. Panel (b), obtained without anisotropy, has no closed core of opposite $s_z$ in its interior and is therefore ferromagnetic under the criteria. Panels (c), (d) and (f) are helical, because parallel stripes cover the larger part of their interior. In panel (c) a central band of stripes crosses the disc, with Bloch-type domain walls. In panel (d) the stripes of the interior coexist with skyrmion-like or vortex-like structures displaced towards the edges. Panel (e) is a labyrinth, because its curved domains branch in Y-shaped junctions with no common direction. The stripe width follows the competition between the exchange, which favours collinear spins, and the DMI, which does not, and this sets the different number of stripes in the two panels. Near the edge the DMI and the loss of circular symmetry curve the spins and form localized cores that deform the contour. Panel (f) shows the most clearly defined stripes, since the larger anisotropy prevents the formation of vortices at the edge.
 
-The field of panels (g) to (l) adds a term that competes with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field. In panel (g) the field overcomes the DMI and the anisotropy over most of the disc, which is ferromagnetic, while a chiral rotation of the spins persists along the edge, as in panel (a). Panel (h) is a skyrmion, with a single core at the centre whose spins point against the field and rotate through the plane to the field-aligned state around it. Panels (i) to (l) are multi-core: two round cores sit off the centre in panel (i), and five round cores of similar size surround the centre in panel (j). In panel (k) elongated reversed domains coexist with round cores over the whole disc, and in panel (l) round cores of nearly equal size fill the disc in a close-packed arrangement. In panels (h) to (l) the spins at the rim keep a chiral rotation. We counted the reversed regions of the first layer, where $s_z<-0.5$, in panels (h) to (l). They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). Of the twelve panels, (a) and (g) are ferromagnetic, (b) and (h) skyrmion, (c) to (f) helical and (i) to (l) multi-core, and the labyrinth class appears only in the maps.
+The field of panels (g) to (l) adds a term that competes with the exchange, the DMI and the low anisotropy and favours alignment of the spins along the field. In panel (g) the field overcomes the DMI and the anisotropy over most of the disc, which is ferromagnetic, while a chiral rotation of the spins persists along the edge, as in panel (a). Panel (h) is a skyrmion, with a single core at the centre whose spins point against the field and rotate through the plane to the field-aligned state around it. Panels (i) to (l) are multi-core: two round cores sit off the centre in panel (i), and five round cores of similar size surround the centre in panel (j). In panel (k) elongated reversed domains coexist with round cores over the whole disc, and in panel (l) round cores of nearly equal size fill the disc in a close-packed arrangement. In panels (h) to (l) the spins at the rim keep a chiral rotation. We counted the reversed regions of the first layer, where $s_z<-0.5$, in panels (h) to (l). They number one in panel (h), two in panel (i), five in panel (j) and 14 in each of panels (k) and (l). Their sizes are 68 sites in panel (h), 29 and 35 sites in panel (i), 12 to 15 sites in panel (j), 5 to 49 sites in panel (k) and 7 to 10 sites in panel (l). Of the twelve panels, (a), (b) and (g) are ferromagnetic, (h) is a skyrmion, (c), (d) and (f) are helical, (e) is a labyrinth and (i) to (l) are multi-core.
 
 Figure~\ref{fig:ref-maps} maps the final states over $K_{\mathrm{DM}}$ and $K_{\mathrm{An1}}$ at zero field (81 points) and over $K_{\mathrm{DM}}$ and $H_{\mathrm{ex}}$ at $K_{\mathrm{An1}}=0.05$ (63 points), and every cell holds a run. At zero field the weakest DMI, $K_{\mathrm{DM}}=0.05$, leaves every disc uniform. The magnetization lies out of the plane, with either sign, at $K_{\mathrm{An1}}=0.05$, 0.15 and 0.20, and in the plane at $K_{\mathrm{An1}}=0.10$ and from 0.25 to 0.40. At $K_{\mathrm{An1}}=0$ it lies out of the plane, with a colour intensity that fades towards the rim. The cubic anisotropy favours the three cube axes, which is why the uniform discs settle either along $z$ or in the plane. With $K_{\mathrm{DM}}=0.10$ the discs are uniform out of the plane, uniform in the plane, or split by one domain wall into two halves of opposite $s_z$. One or two straight stripes cross the disc at $K_{\mathrm{DM}}=0.15$ and 0.20, and three to five stripes, some joined by Y-shaped junctions, appear at $K_{\mathrm{DM}}=0.33$. The stripes bend and branch into labyrinths at $K_{\mathrm{DM}}=0.45$ and 0.60. At $K_{\mathrm{DM}}=0.80$ and 1.00 every disc holds straight, parallel, narrow stripes at every $K_{\mathrm{An1}}$, and the stripes narrow as $K_{\mathrm{DM}}$ grows. The stripes also lose curvature as $K_{\mathrm{An1}}$ grows, most visibly at $K_{\mathrm{DM}}=0.33$ and 0.45 for the largest anisotropy.
 
-Under the field, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. Every disc up to $K_{\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\mathrm{ex}}$. A single central skyrmion appears at $K_{\mathrm{DM}}=0.33$ and $H_{\mathrm{ex}}=0.05$, and that disc is uniform from $H_{\mathrm{ex}}=0.10$. At $K_{\mathrm{DM}}=0.45$ two elongated cores at $H_{\mathrm{ex}}=0.05$ become two round cores at 0.10 and a uniform disc from 0.15. At $K_{\mathrm{DM}}=0.60$ the disc passes from labyrinth-like stripes at $H_{\mathrm{ex}}=0.05$ through five round cores at 0.10 and four or five cores at 0.15 and 0.20 to a uniform disc from 0.30. At $K_{\mathrm{DM}}=0.80$ parallel stripes at $H_{\mathrm{ex}}=0.05$ and stripes mixed with cores at 0.10 give way to clusters of 12, 10, 8 and 7 reversed regions at 0.15, 0.20, 0.30 and 0.40, and to a uniform disc at 0.50. The largest DMI, $K_{\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50.
+Under the field, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. Every disc up to $K_{\mathrm{DM}}=0.20$ is uniform and aligned with the field at every $H_{\mathrm{ex}}$. A single central skyrmion appears at $K_{\mathrm{DM}}=0.33$ and $H_{\mathrm{ex}}=0.05$, and that disc is uniform from $H_{\mathrm{ex}}=0.10$. At $K_{\mathrm{DM}}=0.45$ two elongated cores at $H_{\mathrm{ex}}=0.05$ become two round cores at 0.10 and a uniform disc from 0.15. At $K_{\mathrm{DM}}=0.60$ the disc passes from labyrinth-like stripes at $H_{\mathrm{ex}}=0.05$ through six round cores at 0.10 and five at 0.15 and 0.20 to a uniform disc from 0.30. At $K_{\mathrm{DM}}=0.80$ parallel stripes at $H_{\mathrm{ex}}=0.05$ and stripes mixed with cores at 0.10 give way to clusters of 12, 10, 8 and 7 reversed regions at 0.15, 0.20, 0.30 and 0.40, and to a uniform disc at 0.50. The largest DMI, $K_{\mathrm{DM}}=1.00$, gives parallel stripes from $H_{\mathrm{ex}}=0.05$ to 0.15, stripes mixed with cores at 0.20 and a dense lattice of round cores from 0.30 to 0.50.
 
 \begin{figure}[tbp]
 \centering
@@ -243,40 +243,40 @@ Under the field, the field needed to make the disc uniform rises with $K_{\mathr
 \subsection{Magnetization and susceptibility}\label{sec:r-model-verification}\label{sec:r-observables}
 %% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
-%% paper-writing block results.r-observables begin sha256=6258e0e84fe48b9aa8ae2aa36199271398ba0b4521cab589419bec253d9d4321
+%% paper-writing block results.r-observables begin sha256=960d5bfd2c7bb9a2c34ceac56bbacf4f0d70d1e61ddade6548d69577a9bcfcd0
 
-The curves of $M(T)$ and $\chi(T)$ are means over the runs of each point, and the datasets hold no values of single runs. Every value in this subsection is therefore read from a figure, written as approximate ($\approx$), and named with the figure it comes from. Figure~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
+The curves of $M(T)$ and $\chi(T)$ are means over the runs of each point, and the datasets hold no values of single runs. Every value in this subsection is therefore read from a figure, written as approximate ($\approx$), and named with the figure it comes from. Figure~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ at zero field, with one row for each of seven values of $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45, except 0.35.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_kan.pdf}
-\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point.}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45, except 0.35. Curves are means over the runs of each point, smoothed with a Savitzky--Golay filter.}
 \label{fig:ref-curves-kan}
 \end{figure}
 
-All values in this paragraph are read from Fig.~\ref{fig:ref-curves-kan}. Without DMI the global maximum of $\chi$ lies at $\approx 14.5$~K for every $K_{\mathrm{An1}}$, with $\chi_{\max}\approx 11$ to $\approx 12$ and $M\approx 1.00$ at 0.1~K, and no maximum appears below 8~K. A DMI of $K_{\mathrm{DM}}=0.10$ places the maximum at $\approx 12.5$ to $\approx 13.5$~K, and $M$ at 0.1~K then rises with $K_{\mathrm{An1}}$ from $\approx 0.64$ at 0.05 to $\approx 0.97$ at 0.45. A larger anisotropy thus keeps the magnetization higher at a fixed temperature, because it holds the spins against the twist of the DMI and leaves a nearly saturated ferromagnet. The global maximum weakens as $K_{\mathrm{DM}}$ grows, to $\chi_{\max}\approx 3.5$ to $\approx 3.6$ at $K_{\mathrm{DM}}=0.33$ and $\approx 2.0$ to $\approx 2.2$ at 0.45. The largest value of $\chi$ below 8~K lies at the window edge at $K_{\mathrm{DM}}=0.10$ for every $K_{\mathrm{An1}}$ except 0.20, whereas at $K_{\mathrm{DM}}=0.33$ and 0.45 it is a maximum at $\approx 6.5$ to $\approx 7.5$~K and $\approx 5.5$ to $\approx 7.5$~K, with $\chi\approx 3.3$ to $\approx 3.5$ and $\approx 1.9$ to $\approx 2.2$, close to the global maximum. For $K_{\mathrm{DM}}\geq 0.60$ the global maximum moves to the low-temperature window, at $\approx 2.5$ to $\approx 5.5$~K, except at $K_{\mathrm{DM}}=0.60$ with $K_{\mathrm{An1}}\geq 0.25$, where it stays at $\approx 11.5$ to $\approx 13$~K. Over $K_{\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\chi_{\max}\approx 1.2$, $\approx 0.73$ to $\approx 0.78$ and $\approx 0.54$ to $\approx 0.55$, with $M\approx 0.01$ to $\approx 0.02$ at 0.1~K. From $K_{\mathrm{DM}}=0.60$ on, the curves no longer order by $K_{\mathrm{An1}}$, so the DMI dominates the anisotropy.
+All values in this paragraph are read from Fig.~\ref{fig:ref-curves-kan}. Without DMI the global maximum of $\chi$ lies at $\approx 14.5$~K for every $K_{\mathrm{An1}}$, with $\chi_{\max}\approx 11$ to $\approx 12$ and $M\approx 1.00$ at 0.1~K, and no maximum appears below 8~K. A DMI of $K_{\mathrm{DM}}=0.10$ places the maximum at $\approx 12.5$ to $\approx 13.5$~K, and $M$ at 0.1~K then rises with $K_{\mathrm{An1}}$ from $\approx 0.64$ at 0.05 to $\approx 0.97$ at 0.45. A larger anisotropy thus keeps the magnetization higher at a fixed temperature, because it holds the spins against the twist of the DMI and leaves a nearly saturated ferromagnet. The global maximum weakens as $K_{\mathrm{DM}}$ grows, to $\chi_{\max}\approx 3.5$ to $\approx 3.6$ at $K_{\mathrm{DM}}=0.33$ and $\approx 2.0$ to $\approx 2.2$ at 0.45. The largest value of $\chi$ below 8~K lies at the window edge at $K_{\mathrm{DM}}=0.10$ for every $K_{\mathrm{An1}}$ except 0.20, whereas at $K_{\mathrm{DM}}=0.33$ and 0.45 it is a maximum at $\approx 6.5$ to $\approx 7.5$~K and $\approx 5.5$ to $\approx 7.5$~K, with $\chi\approx 3.3$ to $\approx 3.5$ and $\approx 1.9$ to $\approx 2.2$, close to the global maximum. For $K_{\mathrm{DM}}\geq 0.60$ the global maximum moves to the low-temperature window, at $\approx 2.5$ to $\approx 5.5$~K, except at $K_{\mathrm{DM}}=0.60$ with $K_{\mathrm{An1}}\geq 0.25$, where it stays at $\approx 11.5$ to $\approx 13$~K. Over $K_{\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\chi_{\max}\approx 1.2$, $\approx 0.73$ to $\approx 0.78$ and $\approx 0.54$ to $\approx 0.55$, with $M\approx 0.01$ to $\approx 0.02$ at 0.1~K. At $K_{\mathrm{DM}}=0.80$ and 1.00 the global maximum lies at $\approx 2.5$ to $\approx 5.5$~K for every $K_{\mathrm{An1}}$. At 0.60, $\chi(T)$ is a broad plateau: its global maximum lies at $\approx 3.5$ to $\approx 5$~K for $K_{\mathrm{An1}}\leq 0.20$ and at $\approx 11$ to $\approx 13$~K above, where the largest value below 8~K is within 5\% of it. From $K_{\mathrm{DM}}=0.60$ on, the curves no longer order by $K_{\mathrm{An1}}$, so the DMI dominates the anisotropy.
 
-Figure~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row per $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
+Figure~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row for each of seven values of $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_hex.pdf}
-\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point.}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed with a Savitzky--Golay filter.}
 \label{fig:ref-curves-hex}
 \end{figure}
 
 All values in this paragraph are read from Fig.~\ref{fig:ref-curves-hex}. For $K_{\mathrm{DM}}=0.05$ the field shifts the global maximum of $\chi$ upward, from $\approx 16.5$~K at $H_{\mathrm{ex}}=0.05$ to $\approx 18$~K at 0.10 and $\approx 18.5$ to $\approx 19$~K at 0.15 and 0.20, and for $H_{\mathrm{ex}}\geq 0.30$ it lies at or beyond the upper edge of the simulated range. In the same series $\chi_{\max}$ falls from $\approx 2.6$ to $\approx 1.5$, $\approx 1.1$ and $\approx 0.90$ for $H_{\mathrm{ex}}=0.05$ to 0.20, and $M$ at 20~K rises from $\approx 0.07$ at 0.05 to $\approx 0.42$ at 0.50. Below 8~K no maximum of $\chi$ appears for $K_{\mathrm{DM}}\leq 0.20$ at any field, nor for $K_{\mathrm{DM}}=0.33$ and 0.45 from $H_{\mathrm{ex}}=0.15$ on, where the largest value stays at the window edge. The Zeeman term aligns the spins with the field against thermal agitation, which is why the field magnetizes the disc already at 20~K. The DMI lowers the final magnetization: at $H_{\mathrm{ex}}=0.05$, $M$ at 0.1~K falls with $K_{\mathrm{DM}}$ from $\approx 1.00$ at 0.05 to $\approx 0.66$, $\approx 0.43$, $\approx 0.21$ and $\approx 0.05$ at 0.33, 0.45, 0.60 and 1.00. Even for $K_{\mathrm{DM}}=1.00$ the field raises $M$ at 0.1~K from $\approx 0.05$ at $H_{\mathrm{ex}}=0.05$ to $\approx 0.62$ at 0.50, while the global maximum of $\chi$ stays within the range at $\approx 12$ to $\approx 15.5$~K.
 
-Figure~\ref{fig:ref-evolution} follows $s_z$ of the first layer from 15~K down to 0.1~K for chosen settings of both series.
+Figure~\ref{fig:ref-evolution} shows snapshots of $s_z$ of the first layer from 15~K down to 0.1~K for chosen settings of both series.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.90\textwidth]{Figures/ref_evolution.pdf}
-\caption{Out-of-plane spin component $s_z$ of the first layer at the temperatures on the left, for $H_{\mathrm{ex}}=0$ and three values of $K_{\mathrm{An1}}$ (\textbf{a}) and for $K_{\mathrm{An1}}=0.05$ and several $H_{\mathrm{ex}}$ (\textbf{b}), at the $K_{\mathrm{DM}}$ below each column.}
+\caption{Out-of-plane spin component $s_z$ of the first layer at the temperatures on the left, for $H_{\mathrm{ex}}=0$ and three values of $K_{\mathrm{An1}}$ (\textbf{a}) and for $K_{\mathrm{An1}}=0.05$ and several $H_{\mathrm{ex}}$ (\textbf{b}), at the $K_{\mathrm{DM}}$ below each column. Each column is a chain of similar snapshots, not a recorded cooling path.}
 \label{fig:ref-evolution}
 \end{figure}
 
-At 15 and 13~K every disc shows a disordered $s_z$ of both signs. Between 11 and 8~K the pattern of the lowest temperatures first appears: stripes at zero field for $K_{\mathrm{DM}}\geq 0.19$, a uniform disc for $K_{\mathrm{DM}}=0.05$ and 0.10, and round reversed cores under the field. Below about 5~K each column keeps its pattern down to 0.1~K while the contrast sharpens. The number of cores at $K_{\mathrm{DM}}=0.60$ with $H_{\mathrm{ex}}=0.10$, 0.15 and 0.20 stays the same from 5~K to 0.1~K, and the dense lattice of cores at $K_{\mathrm{DM}}=1.00$ and $H_{\mathrm{ex}}=0.30$ is visible from 8~K.
+At 15 and 13~K every disc shows a disordered $s_z$ of both signs. In the snapshots at 8~K and below, the zero-field discs with $K_{\mathrm{DM}}\geq 0.19$ show stripes; at $K_{\mathrm{DM}}=0.05$ and 0.10 the disc is uniform without anisotropy, while at $K_{\mathrm{DM}}=0.10$ with $K_{\mathrm{An1}}=0.10$ and 0.15 it is split into two domains at 0.1~K. Under the field, round reversed cores appear at $K_{\mathrm{DM}}=0.60$ for $H_{\mathrm{ex}}=0.10$ to 0.20; at $H_{\mathrm{ex}}=0.05$ the disc stays uniform at $K_{\mathrm{DM}}=0.20$ and shows stripes at 0.60 and 1.00, and at $H_{\mathrm{ex}}=0.20$ and $K_{\mathrm{DM}}=1.00$ stripes coexist with cores. The dense lattice of cores at $K_{\mathrm{DM}}=1.00$ and $H_{\mathrm{ex}}=0.30$ is visible in the snapshots from 8~K.
 %% paper-writing block results.r-observables end
 %% paper-writing block results.r-uncertainty-budgets begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-uncertainty-budgets end
@@ -284,39 +284,40 @@ At 15 and 13~K every disc shows a disordered $s_z$ of both signs. Between 11 and
 %% paper-writing block results.r-parameter-sweeps end
 
 \section{Discussion}\label{sec:discussion}
-%% paper-writing block discussion.d-key-results begin sha256=9afd25a12625532c56823ace7341f607a2838d7875c171c4b6ee0a8bb6063a9a
+%% paper-writing block discussion.d-key-results begin sha256=a8b1d2bbaab6e16ba3064682ad2279e15b3c69332e7524f548056233efed48c3
 
-The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria. For the first aim, the zero-field maps of Fig.~\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes. At $K_{\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. For the second aim, at zero field the global maximum of $\chi$ lies at $\approx 14.5$~K without DMI and moves to $\approx 2.5$ to $\approx 5.5$~K for $K_{\mathrm{DM}}\geq 0.60$ at most anisotropies, while $M$ at 0.1~K falls from $\approx 1.00$ to $\approx 0.01$ to $\approx 0.02$ (Fig.~\ref{fig:ref-curves-kan}). These values are read from curves of run means and are therefore approximate, without an uncertainty. For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical and multi-core classes, and the labyrinth class to cells of the maps. All of these readings are confirmatory analyses of the locked protocol.
+The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria. For the first aim, the zero-field maps of Fig.~\ref{fig:ref-maps} show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths, and at $K_{\mathrm{DM}}=0.80$ and 1.00 to straight, narrow, parallel stripes. At $K_{\mathrm{An1}}=0.05$, the field needed to make the disc uniform rises with $K_{\mathrm{DM}}$. For the second aim, at zero field the global maximum of $\chi$ lies at $\approx 14.5$~K without DMI and moves to $\approx 2.5$ to $\approx 5.5$~K at $K_{\mathrm{DM}}=0.80$ and 1.00 for every anisotropy, while at 0.60 the curve is a broad plateau whose global maximum lies at low temperature only for $K_{\mathrm{An1}}\leq 0.20$, while $M$ at 0.1~K falls from $\approx 1.00$ to $\approx 0.01$ to $\approx 0.02$ (Fig.~\ref{fig:ref-curves-kan}). For the third aim, the written criteria assign the twelve reference states to the ferromagnetic, skyrmion, helical, labyrinth and multi-core classes.
 %% paper-writing block discussion.d-key-results end
-%% paper-writing block discussion.d-interpretation begin sha256=c566c6a466372437233c0b8ce5eae4c7ec9bd5dc15981b8370087b1621f7cbbc
+%% paper-writing block discussion.d-interpretation begin sha256=489dbff3ff4db7187d7cccaa6def45101255e8264e1cc0b643816d37a458156c
 
-No study named in the introduction reports a value that can be set against ours through both uncertainties, so the comparisons are qualitative. In the XY ferromagnet with Dzyaloshinskii--Moriya interaction, that interaction reshapes a double-peaked specific heat~\cite{banerjee2026}; our disk also showed more than one maximum of $\chi(T)$ at some grid points, but in a three-dimensional confined model whose maxima were mostly unresolved, so the two observations share a pattern, not a value. In FeGe nanocylinders the topological charge falls from near unity to zero across a critical field angle~\cite{saavedra2026}; across the temperature maxima of our disk such a change of charge was the exception, so the two studies cross different control parameters and do not contradict each other. Monte Carlo simulations of small thin plates trace the confinement of skyrmions at low field to a coupling that vanishes on the boundary surfaces~\cite{confinement2023}, whereas in our model that coupling acts on the in-plane bonds of every layer and only the anisotropy vanishes on the surface, so our textures are confined without that mechanism.
+Against the gap stated in the Introduction, the joint sweep and the explicit criteria answer the first and third problems for this disc, while the susceptibility curves describe the second without resolving it. The Bloch-type walls of panel (c) of Fig.~\ref{fig:ref-states} follow from the form of the DMI, whose vector lies along the bond. In a frustrated antiferromagnetic layer, a Dzyaloshinskii--Moriya vector along the vector between neighbouring sites likewise results in Bloch-type skyrmions~\cite{mohylna2023}. Across a range of chiral ferromagnets, bulk DMI gives rise to skyrmions of Bloch type~\cite{birch2020}. The parallel stripes that fill the disc at large DMI and zero field agree with the helical state, which has been observed at equilibrium at low field in confined FeGe lamellae~\cite{birch2020}. A frustrated antiferromagnetic Heisenberg layer with moderate DMI also shows a helical phase of chiral stripes rotating in the plane~\cite{mohylna2023}. One earlier nanodot study varied a uniaxial anisotropy~\cite{wan2025}. Here the cubic anisotropy favours the three cube axes, which is why the uniform discs at weak DMI settle either along $z$ or in the plane. These and the following comparisons are of textures only and are qualitative.
 
-The textures of the exploratory reference database come from single runs, so their comparison is qualitative. At zero field the stripes multiply and narrow as $K_{\mathrm{DM}}$ grows and pass through labyrinths, as helical textures do in confined FeGe lamellae~\cite{birch2020} and in a Heisenberg layer with this interaction~\cite{mohylna2023}; under the field they give way to clusters of round cores, as clusters of several skyrmions are reported in confined geometries~\cite{wan2025}.
+Under the field, the stripes of the large-DMI disc give way to round cores, and at $K_{\mathrm{DM}}=1.00$ to a dense lattice of cores. In noncentrosymmetric magnets, an applied field likewise turns a helical spiral into a crystal of skyrmions~\cite{yu2012}. In films governed by dipolar interactions, a field breaks stripe domains into a regular array of bubbles or skyrmions~\cite{yu2012}. The edge cores and the twist along the rim show that the boundary shapes the textures of the disc. In confined FeGe, skyrmion tubes forming at the edge of the sample point to the same importance of confinement and edge effects~\cite{birch2020}. Monte Carlo of small thin plates attributes confinement to the absence of DMI on the boundary surfaces~\cite{confinement2023}. In the present model, by contrast, the DMI acts on the in-plane bonds of every layer, the top and bottom layers included. Since, in Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear~\cite{nanodots2024}, the edge cores reported here may depend on the radius, which this study kept fixed.
 
-Alternatives to a genuinely constant charge remain. The window of $\pm 0.5$~K fixed by the protocol could miss a change spread over a wider range, and at four maxima above 19.5~K it was cut at 20~K. Sampling noise could hide topological changes, since 133 of 2460 texture classifications turned topological with 50 of the 100 runs. Incomplete equilibration could freeze a charge early in the cooling and keep it constant across later maxima, and without a study of the sweeps per temperature this explanation is not excluded.
+Of the zero-field columns of Fig.~\ref{fig:ref-evolution}, only the one at $K_{\mathrm{An1}}=0$ and $K_{\mathrm{DM}}=0.60$ lies where the global maximum of $\chi$ is at low temperature. The snapshot columns are chains of similar snapshots rather than recorded cooling paths, and the curves carry no uncertainty, so this study does not attribute that maximum to a change of texture or to a transition between states.
 %% paper-writing block discussion.d-interpretation end
-%% paper-writing block discussion.d-validity-range begin sha256=8db7ec7b06f2e872b1e91de3d3bfa77c262389602408c2dcfa372295b5d11b44
+%% paper-writing block discussion.d-validity-range begin sha256=89e32fb499aa0b37633d40a71db39899403441b85c109b139cbed0a5d14d3efc
 
-The results hold for a disc of input radius 20.3 lattice units and five layers, with 6,525 sites and open boundaries, and for $J=1$~meV. They cover $K_{\mathrm{DM}}$ from 0 to 1.00~meV and $K_{\mathrm{An1}}$ from 0 to 0.45~meV at zero field, and $H_{\mathrm{ex}}$ from 0.05 to 0.50~meV along $+z$ with $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}}=0.05$~meV. At $K_{\mathrm{An1}}=0.45$ the zero-field grid stops at $K_{\mathrm{DM}}=0.60$ and starts at 0.05, so those corners of the range were not simulated. They describe the final states reached by cooling from 20~K to 0.1~K in steps of 0.1~K with 10,000 or 12,000 Monte Carlo steps per temperature. The Hamiltonian holds exchange, a DMI along the bond, a cubic anisotropy on bulk sites and a Zeeman field, with no dipolar term. Textures for other radii, other numbers of layers, in-plane fields, a dipolar interaction or settings outside these ranges would be extrapolations.
+The results hold for a disc of input radius 20.3 lattice units and five layers, with 6,525 sites and open boundaries, and for $J=1$~meV. They cover $K_{\mathrm{DM}}$ from 0 to 1.00~meV and $K_{\mathrm{An1}}$ from 0 to 0.45~meV at zero field, and $H_{\mathrm{ex}}$ from 0.05 to 0.50~meV along $+z$ with $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}}=0.05$~meV. At $K_{\mathrm{An1}}=0.45$ the zero-field grid stops at $K_{\mathrm{DM}}=0.60$ and starts at 0.05, so those corners of the range were not simulated. They describe the final states reached by cooling from 20~K to 0.1~K in steps of 0.1~K with 10,000 or 12,000 Monte Carlo steps per temperature. The Hamiltonian holds exchange, a DMI along the bond, a cubic anisotropy on bulk sites and a Zeeman field. Textures for other radii, other numbers of layers, in-plane fields, a dipolar interaction or settings outside these ranges would be extrapolations.
 %% paper-writing block discussion.d-validity-range end
-%% paper-writing block discussion.d-implications begin sha256=5927f1c2bfb88cc1ab3021757f1fbc47fc5cdab31742c721168160e00eb5faed
+%% paper-writing block discussion.d-implications begin sha256=372ffee2a637fefc2469f6c25e0d864b3106c15ca10abca81c4fec94efde6eea
 
-For confined, layered nanodots of this size, the zero-field maps indicate which combinations of DMI and cubic anisotropy gave uniform, striped or labyrinth final states, and the field map at $K_{\mathrm{An1}}=0.05$ indicates the fields at which the final states were isolated cores or uniform. Since each cell holds one final state, these maps locate the textures without giving how often a cooling selects them. For the disc at $K_{\mathrm{An1}}=0$ and $K_{\mathrm{DM}}=0.60$, the low-temperature maximum of $\chi$ falls where the pattern of Fig.~\ref{fig:ref-evolution} is already formed, so reading that maximum as a transition would need a change of texture that the column does not show. Because the radius was fixed, maps for other radii would show how far the edge cores depend on the size of the disc.
+For confined, layered nanodots of this size, the zero-field maps indicate which combinations of DMI and cubic anisotropy gave uniform, striped or labyrinth final states, and the field map at $K_{\mathrm{An1}}=0.05$ indicates the fields at which the final states were isolated cores or uniform. Since each cell holds one final state, these maps locate the textures without giving how often a cooling selects them. Because the radius was fixed, maps for other radii would show how far the edge cores depend on the size of the disc.
 %% paper-writing block discussion.d-implications end
 
-%% paper-writing block limitations.lim-reported begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-reported begin sha256=2fd2508352784a7507f2ee232b6ef1cd0c96d3aed445afa455531b2b2ea3fadc
+
+The curves of $\chi(T)$ and $M(T)$ are means over runs and carry no uncertainty, so the scatter between the runs of a point at each temperature is unknown. The threshold $s_z<-0.5$ used to count cores, the 8~K window of the low-temperature maximum and the settings of the Savitzky--Golay filter are conventions of this analysis, chosen without a quantitative criterion and not varied, so the core counts and the positions of the maxima may depend on them. At zero field, the global maximum of $\chi$ lies at $\approx 2.5$ to $\approx 5.5$~K for $K_{\mathrm{DM}}=0.80$ and 1.00, but without the scatter between runs the order of these maxima within that window is not resolved, and at $K_{\mathrm{DM}}=0.60$ the plateau of $\chi(T)$ leaves the position of its global maximum undetermined. Each cell of Fig.~\ref{fig:ref-maps} shows one final state of its 100 or 200 runs, so a cell may show a texture that other runs of the same point did not reach. The maps are shown without a class assigned to each grid point, so they draw no boundary between classes. The criteria also do not cover the uniform discs whose spins lie in the plane, nor the discs split into two domains by a single wall; these states appear in the maps and are described, but not classified. The classes come from a single consensus reading by the authors, who compared the final states with the textures reported in the literature; no agreement between independent readers was measured. We assigned the classes by visual inspection of $s_z$ in the first layer, so a state near a class boundary, such as a few joined stripes against a labyrinth, depends on the reader. This mainly affects striped and branched states at intermediate $K_{\mathrm{DM}}$, and not the uniform states at low DMI. With 10,000 or 12,000 Monte Carlo steps per temperature and cooling in steps of 0.1~K, the low-temperature states may be metastable rather than the textures of lowest energy. Such a bias would favour multi-domain stripes and labyrinths over uniform states, so the values of $M$ at 0.1~K of $\approx 0.01$ to $\approx 0.02$ at large DMI may underestimate the equilibrium magnetization.
 %% paper-writing block limitations.lim-reported end
 %% paper-writing block limitations.lim-protocol-deviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block limitations.lim-protocol-deviations end
 
 \section{Conclusions}\label{sec:conclusions}
-%% paper-writing block conclusions.concl-answers begin sha256=7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6
-We asked whether a maximum of the susceptibility of a confined, layered Dzyaloshinskii--Moriya nanodisk marks a change of its interior topological charge. The GPU-accelerated Monte Carlo engine supplied 100 independent runs at each of the 112 grid points of the protocol. The prespecified classification of the interior charge labelled 123 of the 136 maxima of $\chi(T)$ as texture rearrangements and 13 as topological changes, with charge changes from $\Delta Q_k = -1.34$ (95\,\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), and none of the 13 fell at the eight resolved maxima. The GUM budgets gave each maximum temperature its expanded uncertainty, and the bootstrap component dominated at 134 of the 136 maxima. Within the disk size, the grid and the cooling schedule of the protocol, a susceptibility maximum alone was therefore not a reliable sign of a topological change.
-%% paper-writing block conclusions.concl-answers end
-%% paper-writing block conclusions.concl-future begin sha256=52b18938290f117b97dabc0b907df0039ff5d21e24ae4abeb4eb1eac79198b53
+%% paper-writing block conclusions.concl-answers begin sha256=c5cd641b1d68bb0484872e3ea640c795dd007e707c57ab6c2ff1f6c417d23551
 
-Three directions would extend this work. Repeating the classification on disks of other radii and layer numbers would test whether it holds beyond one disk size, since in small nanodots a surface effect of the confinement already stabilizes skyrmions under a low field~\cite{nanodots2024}. A convergence study in the sweeps per temperature and in the cooling step would test whether incomplete equilibration keeps the charge constant across later maxima, and several GPUs, which shorten atomistic spin simulations~\cite{lepadatu2023}, would keep it affordable. Histogram reweighting, combined with Metropolis sampling of the Heisenberg model with this interaction~\cite{albuquerque2024}, could locate the unresolved maxima and reduce the bootstrap component that dominates their budgets.
+We simulated a five-layer nanodisk with open boundaries, cooled from 20~K to 0.1~K over two parameter series, to map its edge and confinement effects, read its finite-size thermodynamic signatures and identify its textures. At zero field, a larger DMI took the final states from uniform through straight stripes to labyrinths and, at $K_{\mathrm{DM}}=0.80$ and 1.00, to narrow parallel stripes. At large DMI and zero field, the parallel stripes that fill the disc agree with the helical state observed in confined FeGe lamellae. The edge cores and the twist along the rim showed that the open boundary shapes the textures of the disc. At $K_{\mathrm{An1}}=0.05$, the field needed to make the disc uniform rose with $K_{\mathrm{DM}}$. Under the field, the stripes of the large-DMI disc gave way to round cores and, at $K_{\mathrm{DM}}=1.00$, to a dense lattice of cores, as reported for noncentrosymmetric magnets where a field turns a helical spiral into a skyrmion crystal. At zero field, the global maximum of $\chi$ moved to $\approx 2.5$ to $\approx 5.5$~K at $K_{\mathrm{DM}}=0.80$ and 1.00 for every anisotropy, while at 0.60 $\chi(T)$ was a broad plateau. Written visual criteria assigned the reference states to all five classes: ferromagnetic, skyrmion, helical, labyrinth and multi-core. These conclusions hold for one disc of input radius 20.3 lattice units, for the two series of settings and for the cooling schedule studied.
+%% paper-writing block conclusions.concl-answers end
+%% paper-writing block conclusions.concl-future begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block conclusions.concl-future end
 
 \section*{Back matter}
@@ -331,35 +332,33 @@ Conceptualization: M.I.G.-Q., S.M.-G., J.D.A.-G. and A.M.Á.-M.; Methodology: M.
 This research was funded by Universidad Nacional de Colombia, Sede Manizales, project Hermes 62642. The project is titled \foreignlanguage{spanish}{\textit{Aprendizaje automático aplicado a la predicción eficiente de propiedades magnéticas de nanopartículas como soporte a la generación de dispositivos electrónicos}}.
 %% paper-writing block back-matter.bm-funding end
 \subsection*{Data availability}
-%% paper-writing block back-matter.bm-data-availability begin sha256=181e9982a3bd0bddd6929cf9c4290b05400b7810987ace7c4d8a1d1904efcf1d
+%% paper-writing block back-matter.bm-data-availability begin sha256=c42f99ea1002508aa8f0beca66b2187506fa10375eb951c8bbaed2ca86c8d8f9
 
-The raw campaign output, the Fortran reference data and the study records are available at \url{https://doi.org/10.5281/zenodo.25098904} (Zenodo record, published and open; checked 2026-12-11).
+The simulation outputs analysed in this study are publicly available as three Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series (version 8, CC BY-SA 4.0), \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series (version 2, MIT licence) and \url{https://www.kaggle.com/datasets/sgarizado/datasets-unidos} for the temperature snapshots (version 3, CC0 1.0).
 %% paper-writing block back-matter.bm-data-availability end
 \subsection*{Code availability}
-%% paper-writing block back-matter.bm-code-availability begin sha256=b5d7f8e40223fb3d92d23cd24473e6f691f8b89c3089df5776f3b37fb16cda0f
+%% paper-writing block back-matter.bm-code-availability begin sha256=0f8385525d0573072fe16df907d7d0a6961b123884cea1534fffad14cff2be27
 
-The code that produced the reported numbers, the Nanodiscos repository at commit b1c6e3d, is in the same record, \url{https://doi.org/10.5281/zenodo.25098904}, checked 2026-12-11.
+The Fortran code that ran the simulations (\texttt{Nanodisk14DM.f95}) and the Python scripts that produced the figures, Table~\ref{tab:settings} and the values read from the figures (\texttt{paper\_reference\_figures.py}, \texttt{paper\_reference\_table.py} and \texttt{paper\_reference\_readings.py}) are available in the Nanodiscos repository, \url{https://github.com/smindiol/Nanodiscos}, under the MIT licence.
 %% paper-writing block back-matter.bm-code-availability end
 \subsection*{Competing interests}
 %% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=0303a5cb9d6a2b81afbd41b6f78d0736128a269573354d935ea44dd437f00bed
 
 The authors declare no competing interests.
 %% paper-writing block back-matter.bm-conflicts-of-interest end
-\subsection*{Supplementary information}
-%% paper-writing block back-matter.bm-supplementary-materials begin sha256=934cacfc5e6530e532579272da3a04d66fe361b1074fdc6ef54c6d604ccd6944
-Supplementary Figs.~S1--S4, Supplementary Tables~S1--S4 and a Supplementary Note are in the Supplementary Information file that accompanies the online version of the article.
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block back-matter.bm-supplementary-materials end
 \subsection*{Use of AI tools}
-%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=63445697f3f0c6f02b22e2a159550b6fabe42f95610e50d9b07ee038e3ffad7c
-During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework~\cite{perezrosero2026papersmith} (version 0.91.1, \url{https://github.com/LIAUNAL/papersmith-ai}) and run in Claude Code with Claude Opus and in Antigravity with Gemini to enhance the writing style, draft sections of the manuscript and write and run the simulation and analysis code, as stated in Methods. After using papersmith, the authors reviewed and edited all generated content at its approval gates and take full responsibility for the content of this publication.
+%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=d514b5be1d380dd1ce79b1834fc293801a1952bff09c67c85ca72f2d80a7c327
+During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework~\cite{perezrosero2026papersmith} (version 0.92.12, \url{https://github.com/LIAUNAL/papersmith-ai}) and run in Claude Code with Claude Opus and in Antigravity with Gemini to enhance the writing style, draft sections of the manuscript and write and run the analysis and figure code. After using papersmith, the authors reviewed and edited all generated content at its approval gates and take full responsibility for the content of this publication.
 %% paper-writing block back-matter.bm-ai-use-declaration end
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
-%% paper-writing declarations begin sha256=0ddd59ed880627920e09f1c3bbcf7bbd9941f6f2e8d8a424cac4ea50a3a10f2a
+%% paper-writing declarations begin sha256=e85df0708c4809c5d9d3b3d8dc9b6723fb5959f313650d069406ae31b7ac3e36
 %% {
-%%   "generation": 67,
+%%   "generation": 73,
 %%   "records": [
 %%     {
 %%       "assignments": [
@@ -576,39 +575,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "kind": "declaration",
 %%       "recorded": "2026-12-18T23:59:23.673795+00:00",
 %%       "value": "Authors: María Isabel García-Quimbayo (M.I.G.-Q., corresponding author); Sebastian Mindiola-Garizado (S.M.-G.); Jorge Iván Montes-Monsalve (J.I.M.-M.); Jose Darío Agudelo-Giraldo (J.D.A.-G.); Andrés Marino Álvarez-Meza (A.M.Á.-M.). Roles: Conceptualization: M.I.G.-Q., S.M.-G., J.D.A.-G. and A.M.Á.-M.; Methodology: M.I.G.-Q., S.M.-G., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Software: M.I.G.-Q., J.D.A.-G. and A.M.Á.-M.; Formal analysis: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Investigation: M.I.G.-Q., S.M.-G., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Data curation: S.M.-G.; Visualization: S.M.-G.; Writing - original draft: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Writing - review and editing: M.I.G.-Q., J.I.M.-M., J.D.A.-G. and A.M.Á.-M.; Supervision: J.D.A.-G. and A.M.Á.-M."
-%%     },
-%%     {
-%%       "basis": {
-%%         "protocol": "d8a9495dca07147f3a6cd4b778a2fb06e0b6b60e5acdd8dc45d9b4ecee34d3ac"
-%%       },
-%%       "fixed": true,
-%%       "generation": 43,
-%%       "id": "protocol",
-%%       "kind": "fact",
-%%       "recorded": "2026-12-22T22:57:13.230385+00:00",
-%%       "resolution": "protocol v03 (locked, amendment 2)"
-%%     },
-%%     {
-%%       "basis": {
-%%         "protocol": "d8a9495dca07147f3a6cd4b778a2fb06e0b6b60e5acdd8dc45d9b4ecee34d3ac"
-%%       },
-%%       "fixed": true,
-%%       "generation": 44,
-%%       "id": "sample",
-%%       "kind": "fact",
-%%       "recorded": "2026-12-22T22:57:13.595854+00:00",
-%%       "resolution": "177 grid points, 100 runs each (200 at K_DM = 0), 19,400 runs (protocol v03)"
-%%     },
-%%     {
-%%       "basis": {
-%%         "protocol": "d8a9495dca07147f3a6cd4b778a2fb06e0b6b60e5acdd8dc45d9b4ecee34d3ac"
-%%       },
-%%       "fixed": true,
-%%       "generation": 45,
-%%       "id": "analysis-plan",
-%%       "kind": "fact",
-%%       "recorded": "2026-12-22T22:57:13.939064+00:00",
-%%       "resolution": "visual texture classification of the 0.1 K s_z map, five classes, written criteria (protocol v03)"
 %%     },
 %%     {
 %%       "basis": {
@@ -848,11 +814,44 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "sections": [
 %%         "Study protocol: final textures and thermal response of the Fortran reference runs"
 %%       ]
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "580920c1464bfbedc4be08d14547c11d2b15101dd60c88d7d1a705de53002c3d"
+%%       },
+%%       "fixed": true,
+%%       "generation": 69,
+%%       "id": "protocol",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-24T00:35:21.788337+00:00",
+%%       "resolution": "protocol v04 (locked, amendment 3)"
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "580920c1464bfbedc4be08d14547c11d2b15101dd60c88d7d1a705de53002c3d"
+%%       },
+%%       "fixed": true,
+%%       "generation": 71,
+%%       "id": "sample",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-24T00:35:22.425873+00:00",
+%%       "resolution": "177 grid points, 100 runs each (200 at K_DM = 0), 19,400 runs (protocol v04)"
+%%     },
+%%     {
+%%       "basis": {
+%%         "protocol": "580920c1464bfbedc4be08d14547c11d2b15101dd60c88d7d1a705de53002c3d"
+%%       },
+%%       "fixed": true,
+%%       "generation": 73,
+%%       "id": "analysis-plan",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-24T00:35:23.039114+00:00",
+%%       "resolution": "visual texture classification of the 0.1 K s_z map, five classes, written criteria (protocol v04)"
 %%     }
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=fd5a8096573bde012b23687e3515de17f969c157bc3d9acf68119ae84c05ba2a
+%% paper-writing provenance begin sha256=41bf0473c88c453d3b2bb358fb4043775c83cd2b72113ee1581c4353d9d2dfe6
 %% {
 %%   "records": [
 %%     {
@@ -861,20 +860,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
 %%       "generation": 22,
 %%       "written": "2026-12-14T16:56:13.390384+00:00"
-%%     },
-%%     {
-%%       "block": "limitations.lim-reported",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
-%%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
-%%       "generation": 22,
-%%       "written": "2026-12-15T20:45:15.046552+00:00"
-%%     },
-%%     {
-%%       "block": "introduction.block-1",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
-%%       "contract_sha256": "2167f93e67fdccfc1cd0dc79d70da1b4c93fa5b4e314705cd2f5e6bf41f3de70",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:05:52.485945+00:00"
 %%     },
 %%     {
 %%       "block": "related-work.rw-preamble",
@@ -954,34 +939,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "written": "2026-12-17T16:59:42.464747+00:00"
 %%     },
 %%     {
-%%       "block": "abstract.abs-background-objectives",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:43.173611+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-methods",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:43.546342+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-results",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:43.913246+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-conclusions",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:44.303185+00:00"
-%%     },
-%%     {
 %%       "block": "title-and-keywords.title",
 %%       "contract": "/home/gcpds/Documents/Paper/sections/01-title-and-keywords.md",
 %%       "contract_sha256": "1867def41a71082f7ac954cd3f87c91ee04228ed4da05c7c29553d0f491537b2",
@@ -1001,27 +958,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:45.498074+00:00"
-%%     },
-%%     {
-%%       "block": "discussion.d-interpretation",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
-%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:55.811939+00:00"
-%%     },
-%%     {
-%%       "block": "conclusions.concl-future",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
-%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:57.028672+00:00"
-%%     },
-%%     {
-%%       "block": "conclusions.concl-answers",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
-%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
-%%       "generation": 32,
-%%       "written": "2026-12-17T17:02:06.122601+00:00"
 %%     },
 %%     {
 %%       "block": "results.r-model-verification",
@@ -1211,6 +1147,69 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
 %%       "generation": 67,
 %%       "written": "2026-12-23T22:19:38.966288+00:00"
+%%     },
+%%     {
+%%       "block": "discussion.d-interpretation",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/06-discussion.md",
+%%       "contract_sha256": "a8238bdc5840086948135cf4e8dfb1b6884089cef2f9ffc833166d0847a1fe2c",
+%%       "generation": 67,
+%%       "written": "2026-12-23T22:23:16.215154+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-reported",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/07-limitations.md",
+%%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:02:14.869117+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-future",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:13:12.338066+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-answers",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:20:04.230667+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-background-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:29:42.310849+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-methods",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:29:42.918005+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:30:25.969684+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/03-introduction.md",
+%%       "contract_sha256": "d961e6e73467a75d608405fcfcdade9a104c22545e525c142113df98e812b44c",
+%%       "generation": 73,
+%%       "written": "2026-12-24T01:11:02.711249+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-conclusions",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 73,
+%%       "written": "2026-12-24T01:53:05.555685+00:00"
 %%     }
 %%   ]
 %% }

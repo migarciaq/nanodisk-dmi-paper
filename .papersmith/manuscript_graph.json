@@ -120,10 +120,10 @@
     ".papersmith/model_spec.json": "6eb65948fb68119b10a4aabecbb65f5943aea9b83ae8a17681637dcb2987da7c",
     "experiments/experiments-finite-temperature-chiral-crossovers-in-a-five-layer-dmi-nan-v05.md": "3d664e88693ec8dd9ce52187f0f5536066a02dacd6a930b42eb6e707ad601d3b",
     "implementations/Nanodiscos/Chiral-Crossovers/Results/discussion.json": "f31732ea2ddd7f6b3d2a4fada8ce65fed07f6d98afc9832b562a959a0b0025b9",
-    "paper/.paper-writing/evidence": "a25b089d0be52a78b19575cc2cfe9b7d5567d55fa91ff2e7f6568424236a47f0",
-    "paper/couplings.json": "67c3d40fe8a2fab5e5a51e71d01898bd97fdd4c28d4e318a69bf4d7fbe75b29c",
-    "paper/main.tex": "eb282f6d4991545c2605457e67d7d78ff9079360304fa0a2e6bbc6fd2ef165e1",
-    "paper/refs.bib": "6256d3d109a1d1ae4bc06a1d5542c8e2a34c84d4831040b53aa92477b2a63c26",
+    "paper/.paper-writing/evidence": "fb0a4b67479fb5ccbbfba8a39b99b73a5ffd1bd57e594eded845d018948cf101",
+    "paper/couplings.json": "d1f8a259ac8688faebe5bf0f982d5861f5d913012ba5c3ca61910fe8e4538e93",
+    "paper/main.tex": "eea911c652fba0cd518614dd37d8acee2da9e4f8afd16272dc68cdcaef43241b",
+    "paper/refs.bib": "4750e14a4ed1594c763790902a3c3ddc0dc09db14e7fea8b74a905ed28ee4d0d",
     "papersmith.yaml": "3cb173b44665ad4fb5f22996db522c73f6d0b819f5aafa98e02397c55e7a648e",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.md": "4f690d50f565b34e9755b61ce5e3e3626f11f3f3ced84dde4040660d6b9ac7e0",
     "proposals/research-concept-finite-temperature-chiral-crossovers-in-exchange-coupled-mul-r14.sky.json": "32958422fc37bf1502240b3266d6c4925a6608de243416a30bcd0ef0314acfcc",
@@ -384,28 +384,6 @@
     },
     {
       "cite_keys": [
-        "banerjee2026"
-      ],
-      "detail": "In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; In an XY ferromagnet the DMI changes the double-peaked specific-heat profile.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.; A Monte Carlo study of the XY ferromagnet with DMI on a square lattice shows how the DMI changes the double-peaked specific heat.",
-      "id": "sota:s04",
-      "label": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet",
-      "paper_blocks": [
-        "discussion.d-interpretation",
-        "introduction.intro-context",
-        "introduction.intro-evidence-gap",
-        "related-work.rw-finite-temperature"
-      ],
-      "source": {
-        "locator": "systems[s04]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "bottcher2018"
       ],
       "detail": "Critical temperatures of skyrmion phases have been evaluated from the topological susceptibility.; Critical temperatures were evaluated from the topological susceptibility.; Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.; Parallel tempering Monte Carlo of an atomistic model of Pd/Fe/Ir(111) gives a field-temperature phase diagram with five phases.; Critical temperatures were evaluated from the topological susceptibility.",
@@ -449,30 +427,9 @@
     },
     {
       "cite_keys": [
-        "lepadatu2023"
-      ],
-      "detail": "Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.; Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.; Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
-      "id": "sota:s12",
-      "label": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
-      "paper_blocks": [
-        "conclusions.concl-future",
-        "introduction.block-3",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "systems[s12]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "mohylna2023"
       ],
-      "detail": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; The finiteness of a spin system tends to destabilize its ordering.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins.; The finiteness of the system tends to destabilize ordering.; GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
+      "detail": "Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; In a frustrated antiferromagnetic Heisenberg layer, a DM vector along the vector between neighbouring sites results in Bloch-type skyrmions.; The phase diagram of an isotropic model with moderate DMI includes a helical phase with chiral stripes rotating in the x-y plane.; The finiteness of a spin system tends to destabilize its ordering.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.; Hybrid Monte Carlo shows that the skyrmion lattice of a frustrated antiferromagnetic layer survives in finite clusters down to tens of spins.; The finiteness of the system tends to destabilize ordering.; GPU-implemented hybrid Monte Carlo has been used to study the skyrmion lattice of a frustrated antiferromagnetic layer.; Helical phases have been obtained in simulations of a Heisenberg layer with DMI.",
       "id": "sota:s13",
       "label": "Robustness of the Skyrmion Phase in a Frustrated Heisenberg Antiferromagnetic Layer against Lattice Imperfections and Nanometric Domain Sizes",
       "paper_blocks": [
@@ -494,44 +451,6 @@
     },
     {
       "cite_keys": [
-        "lepadatu2021large"
-      ],
-      "detail": "Parallel atomistic Monte Carlo algorithms on a GPU are typically over 200 times faster than the serial ones.; The parallel algorithms were tested in large-scale systems, where finite-size effects are reduced.",
-      "id": "sota:s20",
-      "label": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms",
-      "paper_blocks": [
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "systems[s20]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
-        "muller2019spirit"
-      ],
-      "detail": "The Spirit framework for atomistic spin simulations offers CPU and GPU parallelizations of Monte Carlo and spin dynamics.",
-      "id": "sota:s21",
-      "label": "Spirit: Multifunctional Framework for Atomistic Spin Simulations",
-      "paper_blocks": [
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "systems[s21]",
-        "path": "sota-pool/atlas.manuscript.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "garanin2024"
       ],
       "detail": "Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a 2D skyrmion lattice shows a sharp one-step solid-liquid transition in temperature and field.; Monte Carlo of a two-dimensional skyrmion lattice of more than a million spins shows a sharp one-step solid-liquid transition in temperature and field.",
@@ -543,6 +462,25 @@
       ],
       "source": {
         "locator": "systems[s22]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "okigami2025"
+      ],
+      "detail": "Monte Carlo simulations of a frustrated triangular-lattice Heisenberg model show that a larger sixfold anisotropy enlarges the skyrmion-crystal region in the temperature-field diagram.",
+      "id": "sota:s24",
+      "label": "Finite-temperature stability of skyrmion crystals in frustrated magnets: Role of sixfold anisotropy and uniform spin mode in momentum space",
+      "paper_blocks": [
+        "related-work.rw-finite-temperature"
+      ],
+      "source": {
+        "locator": "systems[s24]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -592,26 +530,6 @@
     },
     {
       "cite_keys": [
-        "aickin1996"
-      ],
-      "detail": "Holm's step-down procedure orders the P values and compares the i-th smallest with alpha/(n - i + 1); its adjusted P value is q_i = min(1, max over j <= i of (n - j + 1) P_j).",
-      "id": "sota:cite:aickin1996",
-      "label": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
-      "outside_pool": true,
-      "paper_blocks": [
-        "methods.m-analysis"
-      ],
-      "source": {
-        "locator": "aickin1996",
-        "path": "paper/refs.bib"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "back2020"
       ],
       "detail": "Systems hosting skyrmions and related topological spin solitons range from bulk compounds to thin films, heterostructures, nanowires and nanodots.; Skyrmions were first identified in non-centrosymmetric bulk materials, and the systems hosting them now include thin films, heterostructures, nanowires and nanodots.",
@@ -637,7 +555,7 @@
       ],
       "detail": "Surface anisotropy plays a key role in the magnetic properties of nanoparticles.",
       "id": "sota:cite:batlle2022",
-      "label": "Magnetic Nanoparticles: from the Nanostructure to the Physical Properties",
+      "label": "Magnetic nanoparticles: From the nanostructure to the physical properties",
       "outside_pool": true,
       "paper_blocks": [
         "introduction.block-1"
@@ -655,7 +573,7 @@
       "cite_keys": [
         "birch2020"
       ],
-      "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
+      "detail": "Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Bulk DMI is responsible for the formation of Bloch-type skyrmions in a range of chiral ferromagnets.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; The formation of skyrmion tubes at the edge of a confined FeGe sample highlights the importance of confinement and edge effects.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.; Helical states have been observed at equilibrium at low field in confined FeGe lamellae.",
       "id": "sota:cite:birch2020",
       "label": "Real-space imaging of confined magnetic skyrmion tubes",
       "outside_pool": true,
@@ -743,29 +661,6 @@
     },
     {
       "cite_keys": [
-        "efron1979"
-      ],
-      "detail": "The bootstrap estimates the sampling distribution of a statistic from the observed data.; The bootstrap estimates the sampling distribution of a statistic from the observed data.; The bootstrap estimates the sampling distribution of a statistic from the observed data.; The bootstrap estimates the sampling distribution of a statistic from the observed data.",
-      "id": "sota:cite:efron1979",
-      "label": "Bootstrap Methods: Another Look at the Jackknife",
-      "outside_pool": true,
-      "paper_blocks": [
-        "introduction.block-2",
-        "introduction.block-3",
-        "methods.m-analysis",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "efron1979",
-        "path": "paper/refs.bib"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "fert2024"
       ],
       "detail": "Device concepts built on the electrical control of magnetism include skyrmion-based devices and components for neuromorphic computing.; Electrical control of magnetization has brought magnetic random-access memories into consumer electronics.",
@@ -827,29 +722,6 @@
     },
     {
       "cite_keys": [
-        "jcgm2008"
-      ],
-      "detail": "The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.; The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.; The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor k.; The GUM obtains the expanded uncertainty by multiplying the combined standard uncertainty by a coverage factor.",
-      "id": "sota:cite:jcgm2008",
-      "label": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
-      "outside_pool": true,
-      "paper_blocks": [
-        "introduction.block-2",
-        "introduction.block-3",
-        "methods.m-uncertainty",
-        "related-work.rw-gpu-uncertainty"
-      ],
-      "source": {
-        "locator": "jcgm2008",
-        "path": "paper/refs.bib"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "sota"
-    },
-    {
-      "cite_keys": [
         "metropolis1953"
       ],
       "detail": "The Metropolis algorithm accepts a trial move that raises the energy by Delta E with probability exp(-Delta E/kT), and always accepts one that lowers it.",
@@ -872,7 +744,7 @@
       "cite_keys": [
         "nanodots2024"
       ],
-      "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
+      "detail": "In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; In Monte Carlo simulations of nanodots, the size of the dot changes which confined textures appear.; The Finsler-geometry Monte Carlo of nanodots fixes the temperature at a single low value.",
       "id": "sota:cite:nanodots2024",
       "label": "Monte Carlo studies on geometrically confined skyrmions in nanodots: Stability and morphology under radial stresses",
       "outside_pool": true,
@@ -982,6 +854,49 @@
       "type": "sota"
     },
     {
+      "cite_keys": [
+        "yu2012"
+      ],
+      "detail": "An applied magnetic field turns the stripe domain state into a periodic array of magnetic bubbles or skyrmions.; In noncentrosymmetric magnets a field transforms the helical spiral into the skyrmion crystal.; The helicity of spirals and skyrmions in noncentrosymmetric magnets is fixed by the sign of the DM interaction.",
+      "id": "sota:cite:yu2012",
+      "label": "Magnetic stripes and skyrmions with helicity reversals",
+      "outside_pool": true,
+      "paper_blocks": [
+        "discussion.d-interpretation"
+      ],
+      "source": {
+        "locator": "yu2012",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "zhang2020"
+      ],
+      "detail": "Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.; Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+      "id": "sota:cite:zhang2020",
+      "label": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+      "outside_pool": true,
+      "paper_blocks": [
+        "conclusions.concl-future",
+        "introduction.block-3",
+        "related-work.rw-topological-charge",
+        "results.r-reference-states"
+      ],
+      "source": {
+        "locator": "zhang2020",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
       "detail": "",
       "id": "base_concept:missing",
       "label": "",
@@ -1030,8 +945,8 @@
     {
       "concept_kind": "contribution",
       "detail": "",
-      "id": "novelty_concept:contribution:GPU-accelerated Monte Carlo engine",
-      "label": "GPU-accelerated Monte Carlo engine",
+      "id": "novelty_concept:contribution:edge and confinement effects",
+      "label": "edge and confinement effects",
       "paper_blocks": [],
       "source": {
         "locator": "facts.contributions",
@@ -1045,8 +960,8 @@
     {
       "concept_kind": "contribution",
       "detail": "",
-      "id": "novelty_concept:contribution:interior topological charge",
-      "label": "interior topological charge",
+      "id": "novelty_concept:contribution:finite-size thermodynamic signatures",
+      "label": "finite-size thermodynamic signatures",
       "paper_blocks": [],
       "source": {
         "locator": "facts.contributions",
@@ -1060,23 +975,8 @@
     {
       "concept_kind": "contribution",
       "detail": "",
-      "id": "novelty_concept:contribution:prespecified classification of the susceptibility maxima",
-      "label": "prespecified classification of the susceptibility maxima",
-      "paper_blocks": [],
-      "source": {
-        "locator": "facts.contributions",
-        "path": "paper/couplings.json"
-      },
-      "status": {
-        "state": "present"
-      },
-      "type": "novelty_concept"
-    },
-    {
-      "concept_kind": "contribution",
-      "detail": "",
-      "id": "novelty_concept:contribution:GUM uncertainty budget with bootstrap resampling",
-      "label": "GUM uncertainty budget with bootstrap resampling",
+      "id": "novelty_concept:contribution:its textures",
+      "label": "its textures",
       "paper_blocks": [],
       "source": {
         "locator": "facts.contributions",
@@ -1332,10 +1232,10 @@
       "experiment": 5,
       "finding": 6,
       "hypothesis": 9,
-      "novelty_concept": 6,
+      "novelty_concept": 5,
       "pillar": 3,
       "problem": 1,
-      "sota": 30,
+      "sota": 26,
       "topic": 1
     },
     "edges": 22,

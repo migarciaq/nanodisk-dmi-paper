@@ -1,0 +1,21 @@
+{
+  "identifier": "10.1103/RevModPhys.96.015005",
+  "resolver": "openalex",
+  "metadata_digest": "e7060e4c478bb0be2ecc21a69c4bf218e952215c83c5c617afbe3b315f4647ff",
+  "title": "Electrical control of magnetism by electric field and current-induced torques",
+  "doi": "https://doi.org/10.1103/revmodphys.96.015005",
+  "year": 2024,
+  "full_text_url": "https://arxiv.org/pdf/2311.11724",
+  "authors": [
+    "Albert Fert",
+    "R. Ramesh",
+    "Vincent Garcia",
+    "F\u00e8lix Casanova",
+    "Manuel Bib\u00e8s"
+  ],
+  "venue": "Reviews of Modern Physics",
+  "abstract": "Electronic devices that incorporate magnetism, called spintronic devices, can increase the functionality of electronic circuits and lead to increases in efficiency. Such devices are useful if the magnetization can be manipulated electrically rather than by magnetic fields. This review covers the materials, underlying physics, and applications involved in such manipulation, focusing on two control mechanisms. The first is control by manipulating the magnetization through its coupling to ferroelectric order and the second is control by spin-polarized currents manipulating the magnetization through the angular momentum flowing into it.",
+  "volume": "96",
+  "issue": "1",
+  "pages": "015005"
+}

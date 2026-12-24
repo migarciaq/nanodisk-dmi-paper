@@ -1,14 +1,14 @@
 [
  {
-  "id": "E-protocol",
+  "id": "E-gap",
   "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
-  "quote": "Research question: In a confined five-layer cylindrical nanodisk ... does the interior topological charge Q change across the maxima of χ(T) during cooling from 20 K to 0.1 K, as a phase transition would require, or does it stay constant, as a texture rearrangement predicts? Sample size: 100 independent runs per grid point over 112 grid points; Design: sequential-cooling Metropolis Monte Carlo; GPU engine spin-colour-kernel 1.5.1; field along +z; DMI; cubic anisotropy"
+  "source": "paper/main.tex (Introduction; Discussion)",
+  "quote": "the joint effect of the DMI, a cubic anisotropy and the field on a confined, layered disk followed through a cooling remains unmapped ... show that the DMI carries the disc from uniform states through one or two straight stripes and three to five stripes, some joined by Y-shaped junctions, to labyrinths ... Under the field, the stripes of the large-DMI disc give way to round cores"
  },
  {
-  "id": "E-intro",
+  "id": "E-aims",
   "regime": "none",
-  "source": "paper/main.tex blocks introduction.intro-context and intro-evidence-gap (written, cited)",
-  "quote": "Magnetic skyrmions stabilized in multilayer nanostructures are studied for magnetic tunnel junction devices in memory and unconventional computing; these studies leave a question open for a confined, layered disk: whether a maximum of a thermodynamic response met during cooling marks a change of the topological charge"
+  "source": "paper/main.tex (Discussion)",
+  "quote": "The study set out to map the edge and confinement effects of a five-layer nanodisk across the joint parameter space, to read its finite-size thermodynamic signatures without taking each maximum as a transition, and to identify its textures by explicit criteria."
  }
 ]

@@ -1,56 +1,26 @@
 [
  {
-  "id": "E-nano",
-  "regime": "resolution",
-  "source": "guidance/discussion/2404.14711/2404.14711.md (cite key nanodots2024)",
-  "quote": "we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots with a small external magnetic field"
+  "id": "E-lim",
+  "regime": "none",
+  "source": "paper/main.tex (Limitations)",
+  "quote": "no agreement between independent readers was measured ... the low-temperature states may be metastable rather than the textures of lowest energy"
  },
  {
-  "id": "E-gpu",
+  "id": "C-lepadatu",
   "regime": "resolution",
-  "source": "guidance/introduction/2308.08447/2308.08447.md (cite key lepadatu2023)",
+  "source": "cite key lepadatu2023; claim: Atomistic spin simulations can use multiple GPUs to reduce computation time and to reach larger simulation sizes.",
   "quote": "can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU"
  },
  {
-  "id": "E-alb",
+  "id": "C-albuquerque",
   "regime": "resolution",
-  "source": "guidance/discussion/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC/PRE-109-064113-Albuquerque-Silva-3D-Heisenberg-DMI-MC.md (cite key albuquerque2024)",
+  "source": "cite key albuquerque2024; claim: Single histogram reweighting with finite-size scaling was used with Metropolis Monte Carlo to obtain the thermodynamic behaviour of the Heisenberg model with DMI.",
   "quote": "The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit"
  },
  {
-  "id": "E-lim",
-  "regime": "none",
-  "source": "limitations.lim-reported (written)",
-  "quote": "every run used one disk size; no study of the sweeps per temperature or of the 0.1 K cooling step; 128 of the 136 maxima unresolved, type A dominates the T_k budget in 134 of 136; sixth: the reference database rests on single earlier Fortran runs, textures classified by inspection, no uncertainty budget (six limitations in all)"
- },
- {
-  "id": "E-refdb",
-  "regime": "none",
-  "source": "paper/main.tex blocks methods.m-reference-database and results.r-reference-states (written); analysis log A0074, A0076, A0078 (exploratory)",
-  "quote": "The reference database is the model's earlier set of cooling runs, produced with a Fortran code; it is not part of the protocol and its analyses are exploratory. At least 10,000 Monte Carlo steps per temperature, averages over at least the second half, at least 100 runs per point. Each state panel and each map cell is the final state of a single cooling run, whereas each curve is the mean over the runs of its point. No result of the database carries an uncertainty budget. Supplementary Figure S1: each column is a chain of similar snapshots, not a recorded cooling path. The textures were classified by inspection into six texture classes; reversed cores counted in the first layer only."
- },
- {
-  "id": "E-refstates",
-  "regime": "none",
-  "source": "results.r-reference-states (written), Figs. ref-states and ref-maps",
-  "quote": "Zero-field map: at K_DM = 0.15 and 0.20 one or two straight stripes cross the disc; at 0.33 three to five stripes; at 0.45 and 0.60 the stripes bend and branch into labyrinths; at 0.80 and 1.00 straight, parallel, narrow stripes at every K_An1, narrower as K_DM grows. Field map (K_An1 = 0.05): uniform up to K_DM = 0.20; at K_DM = 0.60 labyrinth-like stripes at H_ex = 0.05, five round cores at 0.10; at K_DM = 1.00 parallel stripes at H_ex = 0.05 to 0.15, stripes mixed with cores at 0.20, and a dense lattice of round cores at 0.30 to 0.50. No biskyrmion appears in either map. Curves: for K_DM >= 0.60 the largest susceptibility moves to low temperature, at approx. 2.5 to 5.5 K (Fig. ref-curves-kan). These are texture classes, not thermodynamic phases; the results are exploratory."
- },
- {
-  "id": "E-birch",
+  "id": "C-zhang",
   "regime": "resolution",
-  "source": "guidance/results/birch2020/birch2020.md (cite key birch2020)",
-  "quote": "At low applied magnetic fields the helical state is at equilibrium, consisting of a continuous rotation of spins orthogonal to a propagation vector"
- },
- {
-  "id": "E-mohylna",
-  "regime": "resolution",
-  "source": "guidance/results/mohylna2023/mohylna2023.md (cite key mohylna2023)",
-  "quote": "the helical (HL) phase with chiral stripes rotating in the x-y plane"
- },
- {
-  "id": "E-wan",
-  "regime": "resolution",
-  "source": "guidance/results/wan2025/wan2025.md (cite key wan2025)",
-  "quote": "In confined geometries, however, more complex configurations can emerge, such as multi-\u03c0 skyrmions6,20 and clusters containing multiple skyrmions21"
+  "source": "cite key zhang2020; claim: Besides the topological charge Q, the vorticity and helicity numbers characterize a skyrmion texture.",
+  "quote": "one could calculate the vorticity number Qv and the helicity number Qh, which completely characterize the topological spin texture accompanying the topological charge Q"
  }
 ]

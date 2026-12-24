@@ -1,14 +1,20 @@
 [
  {
-  "id": "E-protocol",
+  "id": "E-model",
   "regime": "none",
-  "source": "protocol/study-protocol-nanodisk-chiral-crossovers-simulation-protocol-for-confined-v02.md",
-  "quote": "Research question: In a confined five-layer cylindrical nanodisk ... does the interior topological charge Q change across the maxima of χ(T) during cooling from 20 K to 0.1 K, as a phase transition would require, or does it stay constant, as a texture rearrangement predicts? Sample size: 100 independent runs per grid point over 112 grid points; Design: sequential-cooling Metropolis Monte Carlo; GPU engine spin-colour-kernel 1.5.1; field along +z; DMI; cubic anisotropy"
+  "source": "paper/main.tex (Methods; Discussion)",
+  "quote": "1~K with Metropolis updates ... The disk holds 6,525 sites, and no boundary is periodic ... The Hamiltonian holds exchange, a DMI along the bond, a cubic anisotropy on bulk sites and a Zeeman field. ... cooled from 20~K to 0.1~K"
  },
  {
-  "id": "E-methods",
+  "id": "E-grid",
   "regime": "none",
-  "source": "paper/main.tex blocks methods.m-calibration, m-uncertainty and m-analysis",
-  "quote": "the known values against which the engine was checked are the run-mean curves of the Fortran code Nanodisk14DM; the uncertainties follow the GUM; the 95 % confidence interval is obtained by bootstrap over the runs"
+  "source": "paper/main.tex (Methods)",
+  "quote": "The two series add up to 177 grid points: 114 at zero field and 63 in the field series. ... Each point holds 100 runs, 200 at $K_{\\mathrm{DM}} = 0$, and eight points at $K_{\\mathrm{An1}} = 0$ hold a second set of 100 runs with the longer schedule, for 19,400 runs in total."
+ },
+ {
+  "id": "E-class",
+  "regime": "none",
+  "source": "paper/main.tex (Introduction)",
+  "quote": "written visual criteria assign each final state to one of five classes"
  }
 ]

@@ -1,0 +1,23 @@
+{
+  "identifier": "10.1016/j.jmmm.2023.170819",
+  "resolver": "openalex",
+  "metadata_digest": "a93998d0b5ad99903a43f5e2169d8c6ff5ff50e8956003a47cfdd741c08c9b40",
+  "title": "Monte Carlo studies of skyrmion stabilization under geometric confinement and uniaxial strain",
+  "doi": "https://doi.org/10.1016/j.jmmm.2023.170819",
+  "year": 2023,
+  "full_text_url": "https://arxiv.org/pdf/2208.07527",
+  "authors": [
+    "Gildas Diguet",
+    "Benjamin Ducharne",
+    "Sahbi El Hog",
+    "Fumitake Kato",
+    "Hiroshi Koibuchi",
+    "Tetsuya Uchimoto",
+    "Hung The Diep"
+  ],
+  "venue": "Journal of Magnetism and Magnetic Materials",
+  "abstract": null,
+  "volume": "579",
+  "issue": null,
+  "pages": "170819"
+}

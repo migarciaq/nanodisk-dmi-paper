@@ -1,49 +1,41 @@
 {
- "latex": "The restrictions below bound what we report. First, every run used one disk size, so the classification of the maxima and the textures hold for that size only. Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found. Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured. Third, 128 of the 136 maxima of $\\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter. With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K. Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count. Fifth, the engine was checked only against the Fortran curves; its $\\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge. Sixth, the reference database comes from the earlier Fortran code, with settings that vary from point to point, at least 10,000 steps and 100 runs. Each state panel and map cell is one run classified by inspection, the columns of Supplementary Figure S1 are chains of similar snapshots, and no result has an uncertainty budget. The texture shown for a point may differ from its most frequent one, and map boundaries carry no uncertainty; these exploratory textures stay outside the classification of the maxima.\n",
+ "latex": "\\subsection{Limitations}\\label{sec:limitations}\n\nThe curves of $\\chi(T)$ and $M(T)$ are means over runs and carry no uncertainty, so the scatter between the runs of a point at each temperature is unknown. At zero field, the shift of the global maximum of $\\chi$ from $\\approx 14.5$~K to $\\approx 2.5$ to $\\approx 5.5$~K for $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies is large against the 0.1~K step, but the order of these maxima within that window is not resolved. Each cell of Fig.~\\ref{fig:ref-maps} shows one final state of its 100 or 200 runs, so a cell may show a texture that other runs of the same point did not reach. The boundaries between classes in the maps are therefore likely uncertain by about one grid step of Table~\\ref{tab:settings} in $K_{\\mathrm{DM}}$, $K_{\\mathrm{An1}}$ or $H_{\\mathrm{ex}}$, in either direction. The classes come from a single consensus reading by the authors, who compared the final states with the textures reported in the literature; no agreement between independent readers was measured. We assigned the classes by visual inspection of $s_z$ in the first layer, so a state near a class boundary, such as a few joined stripes against a labyrinth, depends on the reader. This mainly affects the striped and labyrinth cells of the zero-field maps at intermediate $K_{\\mathrm{DM}}$, and not the uniform cells at low DMI. With 10,000 or 12,000 Monte Carlo steps per temperature and cooling in steps of 0.1~K, the low-temperature states may be metastable rather than the textures of lowest energy. Such a bias would favour multi-domain stripes and labyrinths over uniform states, so the values of $M$ at 0.1~K of $\\approx 0.01$ to $\\approx 0.02$ at large DMI may underestimate the equilibrium magnetization.\n",
  "bindings": [
   {
-   "sentence": "The restrictions below bound what we report.",
-   "binding": "structural"
+   "sentence": "\\subsection{Limitations}\\label{sec:limitations}\n\nThe curves of $\\chi(T)$ and $M(T)$ are means over runs and carry no uncertainty, so the scatter between the runs of a point at each temperature is unknown.",
+   "binding": "evidence:E-curves"
   },
   {
-   "sentence": "First, every run used one disk size, so the classification of the maxima and the textures hold for that size only.",
-   "binding": "evidence:E-protocol"
+   "sentence": "At zero field, the shift of the global maximum of $\\chi$ from $\\approx 14.5$~K to $\\approx 2.5$ to $\\approx 5.5$~K for $K_{\\mathrm{DM}}\\geq 0.60$ at most anisotropies is large against the 0.1~K step, but the order of these maxima within that window is not resolved.",
+   "binding": "evidence:E-curves"
   },
   {
-   "sentence": "Monte Carlo studies of nanodots show that the size of the dot changes which confined textures appear~\\cite{nanodots2024}, so another disk can move the field and DMI values at which each texture is found.",
-   "binding": "evidence:E-nanodots"
+   "sentence": "Each cell of Fig.~\\ref{fig:ref-maps} shows one final state of its 100 or 200 runs, so a cell may show a texture that other runs of the same point did not reach.",
+   "binding": "evidence:E-onestate"
   },
   {
-   "sentence": "Second, no study of the sweeps per temperature or of the 0.1~K cooling step was run, so incomplete equilibration at low temperature, which would freeze textures formed earlier, is not excluded, and its effect on $M_0$ is not measured.",
-   "binding": "evidence:E-protocol"
+   "sentence": "The boundaries between classes in the maps are therefore likely uncertain by about one grid step of Table~\\ref{tab:settings} in $K_{\\mathrm{DM}}$, $K_{\\mathrm{An1}}$ or $H_{\\mathrm{ex}}$, in either direction.",
+   "binding": "evidence:E-onestate"
   },
   {
-   "sentence": "Third, 128 of the 136 maxima of $\\chi(T)$ are unresolved, and for them the type A component, which dominates the $T_k$ budget in 134 of the 136 cases, underestimates the scatter.",
-   "binding": "evidence:E-tk"
+   "sentence": "The classes come from a single consensus reading by the authors, who compared the final states with the textures reported in the literature; no agreement between independent readers was measured.",
+   "binding": "evidence:E-consensus"
   },
   {
-   "sentence": "With 50 of the 100 runs, 159 of 160 resolved maxima stayed within 0.2~K but only 2062 of 2560 unresolved ones within 1~K.",
-   "binding": "evidence:E-conv"
+   "sentence": "We assigned the classes by visual inspection of $s_z$ in the first layer, so a state near a class boundary, such as a few joined stripes against a labyrinth, depends on the reader.",
+   "binding": "evidence:E-class"
   },
   {
-   "sentence": "Fourth, with 50 runs, 193 of 260 topological changes stayed topological and 133 of 2460 texture rearrangements turned topological, so the 13 topological changes are the classifications most exposed to the run count.",
-   "binding": "evidence:E-conv"
+   "sentence": "This mainly affects the striped and labyrinth cells of the zero-field maps at intermediate $K_{\\mathrm{DM}}$, and not the uniform cells at low DMI.",
+   "binding": "evidence:E-maps"
   },
   {
-   "sentence": "Fifth, the engine was checked only against the Fortran curves; its $\\chi(T)$ peak temperatures differ from them by up to 6.2~K, a difference the reference, which stores run means only, cannot judge.",
-   "binding": "evidence:E-cal"
+   "sentence": "With 10,000 or 12,000 Monte Carlo steps per temperature and cooling in steps of 0.1~K, the low-temperature states may be metastable rather than the textures of lowest energy.",
+   "binding": "evidence:E-cooling"
   },
   {
-   "sentence": "Sixth, the reference database comes from the earlier Fortran code, with settings that vary from point to point, at least 10,000 steps and 100 runs.",
-   "binding": "evidence:E-refdb"
-  },
-  {
-   "sentence": "Each state panel and map cell is one run classified by inspection, the columns of Supplementary Figure S1 are chains of similar snapshots, and no result has an uncertainty budget.",
-   "binding": "evidence:E-refdb"
-  },
-  {
-   "sentence": "The texture shown for a point may differ from its most frequent one, and map boundaries carry no uncertainty; these exploratory textures stay outside the classification of the maxima.",
-   "binding": "evidence:E-refdb"
+   "sentence": "Such a bias would favour multi-domain stripes and labyrinths over uniform states, so the values of $M$ at 0.1~K of $\\approx 0.01$ to $\\approx 0.02$ at large DMI may underestimate the equilibrium magnetization.",
+   "binding": "evidence:E-curves"
   }
  ]
 }

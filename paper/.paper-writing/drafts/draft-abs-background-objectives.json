@@ -1,13 +1,13 @@
 {
- "latex": "Magnetic skyrmions in multilayers are studied for memory and computing devices, but it is unknown whether a maximum of the susceptibility during cooling marks a change of topology. We asked whether the interior topological charge of a five-layer nanodisk changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.\n",
+ "latex": "Confined chiral magnets host skyrmions and stripes, but how the Dzyaloshinskii--Moriya interaction (DMI), a cubic anisotropy and a field jointly shape a layered disk during cooling remains unmapped. We mapped the final textures of a five-layer nanodisk and read its magnetization and susceptibility.\n",
  "bindings": [
   {
-   "sentence": "Magnetic skyrmions in multilayers are studied for memory and computing devices, but it is unknown whether a maximum of the susceptibility during cooling marks a change of topology.",
-   "binding": "evidence:E-intro"
+   "sentence": "Confined chiral magnets host skyrmions and stripes, but how the Dzyaloshinskii--Moriya interaction (DMI), a cubic anisotropy and a field jointly shape a layered disk during cooling remains unmapped.",
+   "binding": "evidence:E-gap"
   },
   {
-   "sentence": "We asked whether the interior topological charge of a five-layer nanodisk changes across each maximum, as a phase transition requires, or stays constant, as a texture rearrangement predicts.",
-   "binding": "evidence:E-protocol"
+   "sentence": "We mapped the final textures of a five-layer nanodisk and read its magnetization and susceptibility.",
+   "binding": "evidence:E-aims"
   }
  ]
 }

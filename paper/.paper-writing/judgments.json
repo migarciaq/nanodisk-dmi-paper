@@ -1,10 +1,10 @@
 {
  "introduction.block-1": {
-  "digest": "e2dcd864c045ad8582925597897ed512d837b0b392546e9339120050ef70a9c6",
-  "contract": "78857b8b86f4b7e843542af9d916961b7f56a2c9a222bf6f974e9edf1400dc58",
-  "via": "recheck",
+  "digest": "f15e5cfb7a07db2f50d80966899b57a3224501d844b64a177fbee1b49a5d8608",
+  "contract": "43a10d7030a2a3b5991ac8f042a82b0a302fafa4de7099bfb0db4fea8046f5dd",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T00:09:15.671726+00:00"
+  "judged_at": "2026-12-24T01:11:02.713830+00:00"
  },
  "introduction.block-2": {
   "digest": "5728b7ed2d49c3f5113044a44c9d1ea71d7cef48363cdb764c940a66ec4c0633",
@@ -203,32 +203,32 @@
   "judged_at": "2026-12-19T02:30:59.270605+00:00"
  },
  "abstract.abs-background-objectives": {
-  "digest": "83027e731fb84e329cbb1ab0fd36d8c6a476cd46cab873f906aa955ca6ab3330",
+  "digest": "6d6dd1ac769be228ba8fec616c09128b8d03e509351b02ef9e59d60f42610e6d",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-18T22:29:06.619071+00:00"
+  "judged_at": "2026-12-24T00:29:42.313585+00:00"
  },
  "abstract.abs-methods": {
-  "digest": "c6305065cc1c43328ca19e3ad7cafa70de2a98b1aaac4cf33dd869617801b7f8",
+  "digest": "c7a798df13fc801f38a909e63d852939ed669c2a22bf404d52de83864d16084c",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-18T22:28:29.922832+00:00"
+  "judged_at": "2026-12-24T00:29:42.920751+00:00"
  },
  "abstract.abs-results": {
-  "digest": "fe31574d10342d6715d99fd53a31856e1441bc4dcadb84150493fa108683d72b",
+  "digest": "cf6318c7efd3cd0e6ea3c659062d416c46e208f9b5491d514f32c575e3c98655",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-18T21:08:42.562964+00:00"
+  "judged_at": "2026-12-24T00:30:25.973465+00:00"
  },
  "abstract.abs-conclusions": {
-  "digest": "c00803cf1fca5a383ef85ef2eec84915c0f0640eaed296063aa1452ba6a53cdc",
+  "digest": "c121e3a3c426f7be651d98b1f4debb5666b5dfea718b78830e1d4a1789a6a99f",
   "contract": "c2745bfbc9ab2888ac49b7265364839b85a55633e614f1d5890a738dd31a5c56",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-18T22:28:30.144282+00:00"
+  "judged_at": "2026-12-24T01:53:05.558609+00:00"
  },
  "title-and-keywords.title": {
   "digest": "43afa228a8c5fb640c8cd484ad49a485f6620eb3cbd5b86858d169c0138c5196",
@@ -273,18 +273,18 @@
   "judged_at": "2026-12-23T22:19:38.969343+00:00"
  },
  "conclusions.concl-future": {
-  "digest": "52b18938290f117b97dabc0b907df0039ff5d21e24ae4abeb4eb1eac79198b53",
+  "digest": "bddcb65299dd2ed6ed37f9e67cfb0265f3569737ecd94ecffb683478acc8b6ce",
   "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T13:21:16.815742+00:00"
+  "judged_at": "2026-12-24T00:13:12.340700+00:00"
  },
  "conclusions.concl-answers": {
-  "digest": "7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6",
+  "digest": "5a31a5e970f1011e47090374f70437be0b7ca8bc7e1b8b71e5c2855a4e302cc0",
   "contract": "cbc1a07637e752c9005e44368b6f0b8ee41f8b4663c1956d647d5e872b402e80",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-19T00:50:34.709804+00:00"
+  "judged_at": "2026-12-24T00:20:04.233399+00:00"
  },
  "back-matter.bm-conflicts-of-interest": {
   "digest": "0303a5cb9d6a2b81afbd41b6f78d0736128a269573354d935ea44dd437f00bed",
@@ -343,11 +343,11 @@
   "judged_at": "2026-12-23T21:19:48.707769+00:00"
  },
  "limitations.lim-reported": {
-  "digest": "02a1564bc22a3b7c3459c2d213e825c7f74ebb80e4bbc62b6ce8a595b130c4ad",
+  "digest": "c0e7645afac5878f1b051adc32b975b0a75b4c075c0b2f639c8733bb2fa3932c",
   "contract": "d4a9aeb9741bf138a1d8c2f55bd9341485e2a1f8b285ef433bbc7bb8e0925c0b",
-  "via": "recheck",
+  "via": "write",
   "fired": [],
-  "judged_at": "2026-12-18T20:04:31.131738+00:00"
+  "judged_at": "2026-12-24T00:02:14.871755+00:00"
  },
  "limitations.lim-protocol-deviations": {
   "digest": "cecc1bb143df790de0a93012a5eb40f0ab048e75ad93ab0e9eaf9484d29e4ae5",

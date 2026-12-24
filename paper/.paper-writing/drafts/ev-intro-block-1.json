@@ -6,12 +6,6 @@
   "quote": "A classical Heisenberg model of a cylindrical nanodisk on a simple cubic lattice, input radius 20.3 lattice units over five layers (6,525 sites), open boundaries in every direction, with exchange J = 1 meV, Dzyaloshinskii-Moriya interaction on the in-plane bonds, a cubic anisotropy on interior (bulk) sites only and a Zeeman field along +z; cooled from 20 K to 0.1 K by sequential-cooling Metropolis Monte Carlo."
  },
  {
-  "id": "E-chain",
-  "regime": "none",
-  "source": "sections/03-introduction.md, Settled chain for this paper (operator-approved)",
-  "quote": "P1 finite-size thermodynamic signatures: in a confined element a maximum of the susceptibility does not by itself establish a phase transition. P2 topological charge under open boundaries: near the edge of a confined element the charge is not an integer. P3 uncertainty quantification of Monte Carlo estimates. General problem: the finite-temperature thermodynamic characterization of chiral textures in confined, layered nanomagnets by atomistic Monte Carlo simulation. Requirements: a topological criterion for each maximum, a charge defined away from the open boundary, and a quantified uncertainty from enough replicates. Contributions in methods order: GPU-accelerated Monte Carlo engine (answers P3 by making the replicate campaign affordable); Interior topological charge (answers P2); Prespecified classification of the susceptibility maxima (answers P1); GUM uncertainty budget with bootstrap resampling (answers P3)."
- },
- {
   "id": "E-fert2024",
   "regime": "discovery",
   "source": "cite key fert2024; claim: Electrical control of magnetization has brought magnetic random-access memories into consumer electronics.",
@@ -64,5 +58,11 @@
   "regime": "discovery",
   "source": "cite key charalampidis2023; claim: Thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii-Moriya interaction and the anisotropy that define skyrmion stability.",
   "quote": "thermal spin fluctuations modify the magnetic properties (exchange stiffness, Dzyaloshinskii-Moriya interaction (DMI) and anisotropy) that define skyrmion stability"
+ },
+ {
+  "id": "E-chain-v2",
+  "regime": "none",
+  "source": "sections/03-introduction.md, Settled chain for this paper (operator-approved)",
+  "quote": "| P1 \u2014 edge and confinement effects across the joint parameter space: how the Dzyaloshinskii\u2013Moriya interaction (DMI), the cubic anisotropy and the field together set the textures of a confined, layered disk | F1 \u2014 chiral textures in confined nanodots, by micromagnetic or Monte Carlo simulation, mostly at a fixed temperature and with uniaxial anisotropy | C1 \u2014 Model and study design: a five-layer disk with open boundaries swept over two grids, DMI against cubic anisotropy at zero field and DMI against field, each point cooled from 20 K to 0.1 K | maps of the final textures over the two grids | | P2 \u2014 finite-size thermodynamic signatures: in a finite system a maximum of the susceptibility does not by itself establish a phase transition | F2 \u2014 finite-temperature Monte Carlo of spin models with DMI, in bulk or planar lattices with periodic boundaries | C2 \u2014 Observables: the global maximum of the susceptibility and its largest value below 8 K, the magnetization against temperature and its final value | the magnetization and susceptibility curves and the thermal evolution of the patterns |"
  }
 ]

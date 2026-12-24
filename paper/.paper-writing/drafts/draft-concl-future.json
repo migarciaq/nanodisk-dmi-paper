@@ -1,29 +1,21 @@
 {
- "latex": "Four of the six limitations point to a next step. Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}. Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\\cite{lepadatu2023}, would make it affordable. Because most maxima of $\\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget. Because the reference database rests on single earlier runs without an uncertainty budget, its exploratory states only suggest that the stripes multiply and narrow as $K_{\\mathrm{DM}}$ grows and give way to clusters of round cores under the field. Repeating that survey with the protocol's engine, many runs per point and the interior charge would turn these texture classes into a tested result, in the confined geometries where clusters of multiple skyrmions are reported~\\cite{wan2025}.\n",
+ "latex": "\nEach of the following directions answers one of the limitations above. Repeating the cooling with the value of every run stored would give the curves an uncertainty and each map cell the frequency of its class, and longer schedules per temperature would show whether the low-temperature states are metastable; several GPUs, which cut the time of atomistic spin simulations, would keep both affordable~\\cite{lepadatu2023}. Single histogram reweighting, used with Metropolis sampling of a Heisenberg model with this interaction~\\cite{albuquerque2024}, could resolve the order of the low-temperature maxima of $\\chi$ across anisotropies. For the skyrmion-like cores, the topological charge together with the vorticity and helicity numbers~\\cite{zhang2020} would give a class that does not rest on a single reading.\n",
  "bindings": [
   {
-   "sentence": "Four of the six limitations point to a next step.",
+   "sentence": "Each of the following directions answers one of the limitations above.",
    "binding": "evidence:E-lim"
   },
   {
-   "sentence": "Because every run used one disk, the same analysis should be repeated on disks of other radii and layer numbers, since the size of a nanodot changes which confined textures appear~\\cite{nanodots2024}.",
-   "binding": "evidence:E-nano"
+   "sentence": "Repeating the cooling with the value of every run stored would give the curves an uncertainty and each map cell the frequency of its class, and longer schedules per temperature would show whether the low-temperature states are metastable; several GPUs, which cut the time of atomistic spin simulations, would keep both affordable~\\cite{lepadatu2023}.",
+   "binding": "evidence:C-lepadatu"
   },
   {
-   "sentence": "Because the number of sweeps per temperature and the cooling step were not varied, a convergence study in both is needed to exclude textures frozen by incomplete equilibration, and spreading such longer runs over several GPUs, which shortens atomistic spin simulations and admits larger systems~\\cite{lepadatu2023}, would make it affordable.",
-   "binding": "evidence:E-gpu"
+   "sentence": "Single histogram reweighting, used with Metropolis sampling of a Heisenberg model with this interaction~\\cite{albuquerque2024}, could resolve the order of the low-temperature maxima of $\\chi$ across anisotropies.",
+   "binding": "evidence:C-albuquerque"
   },
   {
-   "sentence": "Because most maxima of $\\chi(T)$ were unresolved and the bootstrap term dominates the budget of their temperatures, histogram reweighting between the simulated temperatures, used with Metropolis sampling of the Heisenberg model with Dzyaloshinskii--Moriya interaction~\\cite{albuquerque2024}, could locate the maxima between the simulated temperatures and so address the component that dominates that budget.",
-   "binding": "evidence:E-alb"
-  },
-  {
-   "sentence": "Because the reference database rests on single earlier runs without an uncertainty budget, its exploratory states only suggest that the stripes multiply and narrow as $K_{\\mathrm{DM}}$ grows and give way to clusters of round cores under the field.",
-   "binding": "evidence:E-refstates"
-  },
-  {
-   "sentence": "Repeating that survey with the protocol's engine, many runs per point and the interior charge would turn these texture classes into a tested result, in the confined geometries where clusters of multiple skyrmions are reported~\\cite{wan2025}.",
-   "binding": "evidence:E-wan"
+   "sentence": "For the skyrmion-like cores, the topological charge together with the vorticity and helicity numbers~\\cite{zhang2020} would give a class that does not rest on a single reading.",
+   "binding": "evidence:C-zhang"
   }
  ]
 }

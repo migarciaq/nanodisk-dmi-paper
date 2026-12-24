@@ -1,12 +1,12 @@
 {
- "latex": "Chiral magnetic textures such as skyrmions are non-uniform spin structures confined to cylindrical regions a few nanometres across~\\cite{bogdanov2020}. The systems that host skyrmions and related topological spin solitons range from bulk compounds and thin films to heterostructures, nanowires and nanodots~\\cite{back2020}. The topology of a skyrmion can give it metastability through topological protection and motion driven by low electric currents~\\cite{tokura2021}. Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing~\\cite{toh2024}. More broadly, the electrical control of magnetization has brought magnetic random-access memories into consumer electronics~\\cite{fert2024}. The same field points to skyrmion-based devices and components for neuromorphic computing as further device concepts~\\cite{fert2024}. In confined geometries, the confinement effect decreases the magnetic field necessary for skyrmion formation~\\cite{confinement2023}. At the nanoscale, surface anisotropy also plays a key role in the magnetic properties of nanoparticles~\\cite{batlle2022}. At finite temperature, thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii--Moriya interaction (DMI) and the anisotropy that define skyrmion stability~\\cite{charalampidis2023}. The stability of such textures at finite temperature in a confined, layered element is therefore the general need that motivates a thermodynamic characterization.\n",
+ "latex": "A 2020 review defined magnetic skyrmions as non-uniform spin textures confined to cylindrical regions on the nanoscale~\\cite{bogdanov2020}. By the same year, the systems that host skyrmions and related topological spin solitons ranged from bulk compounds and thin films to heterostructures, nanowires and nanodots~\\cite{back2020}. The topology of a skyrmion can give it metastability through topological protection and motion driven by low electric currents~\\cite{tokura2021}. Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices for memory and unconventional computing~\\cite{toh2024}. The electrical control of magnetization has brought magnetic random-access memories into consumer electronics~\\cite{fert2024}. The same field points to skyrmion-based devices and components for neuromorphic computing as further device concepts~\\cite{fert2024}. In Monte Carlo simulations of small thin plates, geometric confinement lowered the magnetic field needed to form skyrmions~\\cite{confinement2023}. At the nanoscale, surface anisotropy also strongly affects the magnetic properties of nanoparticles~\\cite{batlle2022}. At finite temperature, thermal spin fluctuations modify the exchange stiffness, the Dzyaloshinskii--Moriya interaction (DMI) and the anisotropy that define skyrmion stability~\\cite{charalampidis2023}. Whether such textures stay stable at finite temperature in a confined, layered element is therefore a question for a thermodynamic characterization across temperature.\n",
  "bindings": [
   {
-   "sentence": "Chiral magnetic textures such as skyrmions are non-uniform spin structures confined to cylindrical regions a few nanometres across~\\cite{bogdanov2020}.",
+   "sentence": "A 2020 review defined magnetic skyrmions as non-uniform spin textures confined to cylindrical regions on the nanoscale~\\cite{bogdanov2020}.",
    "binding": "evidence:E-bogdanov2020"
   },
   {
-   "sentence": "The systems that host skyrmions and related topological spin solitons range from bulk compounds and thin films to heterostructures, nanowires and nanodots~\\cite{back2020}.",
+   "sentence": "By the same year, the systems that host skyrmions and related topological spin solitons ranged from bulk compounds and thin films to heterostructures, nanowires and nanodots~\\cite{back2020}.",
    "binding": "evidence:E-back2020"
   },
   {
@@ -18,7 +18,7 @@
    "binding": "evidence:E-toh2024"
   },
   {
-   "sentence": "More broadly, the electrical control of magnetization has brought magnetic random-access memories into consumer electronics~\\cite{fert2024}.",
+   "sentence": "The electrical control of magnetization has brought magnetic random-access memories into consumer electronics~\\cite{fert2024}.",
    "binding": "evidence:E-fert2024"
   },
   {
@@ -26,11 +26,11 @@
    "binding": "evidence:E-fert2024-b"
   },
   {
-   "sentence": "In confined geometries, the confinement effect decreases the magnetic field necessary for skyrmion formation~\\cite{confinement2023}.",
+   "sentence": "In Monte Carlo simulations of small thin plates, geometric confinement lowered the magnetic field needed to form skyrmions~\\cite{confinement2023}.",
    "binding": "evidence:E-confinement2023"
   },
   {
-   "sentence": "At the nanoscale, surface anisotropy also plays a key role in the magnetic properties of nanoparticles~\\cite{batlle2022}.",
+   "sentence": "At the nanoscale, surface anisotropy also strongly affects the magnetic properties of nanoparticles~\\cite{batlle2022}.",
    "binding": "evidence:E-batlle2022"
   },
   {
@@ -38,8 +38,8 @@
    "binding": "evidence:E-charalampidis2023"
   },
   {
-   "sentence": "The stability of such textures at finite temperature in a confined, layered element is therefore the general need that motivates a thermodynamic characterization.",
-   "binding": "evidence:E-chain"
+   "sentence": "Whether such textures stay stable at finite temperature in a confined, layered element is therefore a question for a thermodynamic characterization across temperature.",
+   "binding": "evidence:E-chain-v2"
   }
  ]
 }

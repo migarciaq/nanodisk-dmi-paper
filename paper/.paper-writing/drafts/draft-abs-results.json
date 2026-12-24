@@ -1,13 +1,17 @@
 {
- "latex": "Of 136 susceptibility maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, with dimensionless charge changes from $-1.34$ (95\\,\\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91). None of the 13 occurred at the eight maxima located within $\\pm 0.2$~K in 95\\,\\% of resamples.\n",
+ "latex": "At zero field, a larger DMI turned uniform states into stripes, then labyrinths and, at the largest DMI, parallel stripes agreeing with a helical state. Under a field, the stripes of the large-DMI disc gave way to round cores and a dense lattice of cores. At zero field, the global susceptibility maximum moved to lower temperatures for $K_{\\mathrm{DM}}\\geq 0.60$~meV at most anisotropies, and for the disc at $K_{\\mathrm{An1}}=0$ and $K_{\\mathrm{DM}}=0.60$ it fell after the stripe pattern had formed.\n",
  "bindings": [
   {
-   "sentence": "Of 136 susceptibility maxima at 101 grid points, 123 were texture rearrangements and 13 were topological changes, with dimensionless charge changes from $-1.34$ (95\\,\\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91).",
-   "binding": "evidence:E-o1"
+   "sentence": "At zero field, a larger DMI turned uniform states into stripes, then labyrinths and, at the largest DMI, parallel stripes agreeing with a helical state.",
+   "binding": "evidence:E-maps"
   },
   {
-   "sentence": "None of the 13 occurred at the eight maxima located within $\\pm 0.2$~K in 95\\,\\% of resamples.",
-   "binding": "evidence:E-o1"
+   "sentence": "Under a field, the stripes of the large-DMI disc gave way to round cores and a dense lattice of cores.",
+   "binding": "evidence:E-cores"
+  },
+  {
+   "sentence": "At zero field, the global susceptibility maximum moved to lower temperatures for $K_{\\mathrm{DM}}\\geq 0.60$~meV at most anisotropies, and for the disc at $K_{\\mathrm{An1}}=0$ and $K_{\\mathrm{DM}}=0.60$ it fell after the stripe pattern had formed.",
+   "binding": "evidence:E-chi"
   }
  ]
 }

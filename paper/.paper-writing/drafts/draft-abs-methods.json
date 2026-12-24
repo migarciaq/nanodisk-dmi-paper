@@ -1,13 +1,17 @@
 {
- "latex": "We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a fixed protocol. The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.\n",
+ "latex": "We analysed Metropolis Monte Carlo runs cooling a classical Heisenberg disk of 6,525 sites with open boundaries from 20~K to 0.1~K. Two series, DMI against anisotropy and DMI against an axial field, covered 177 grid points and 19,400 runs. Written visual criteria assigned each final state to one of five classes.\n",
  "bindings": [
   {
-   "sentence": "We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by Metropolis Monte Carlo on a GPU, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points of a fixed protocol.",
-   "binding": "evidence:E-protocol"
+   "sentence": "We analysed Metropolis Monte Carlo runs cooling a classical Heisenberg disk of 6,525 sites with open boundaries from 20~K to 0.1~K.",
+   "binding": "evidence:E-model"
   },
   {
-   "sentence": "The engine was checked against an earlier CPU code, and uncertainties followed the GUM and a bootstrap over runs.",
-   "binding": "evidence:E-methods"
+   "sentence": "Two series, DMI against anisotropy and DMI against an axial field, covered 177 grid points and 19,400 runs.",
+   "binding": "evidence:E-grid"
+  },
+  {
+   "sentence": "Written visual criteria assigned each final state to one of five classes.",
+   "binding": "evidence:E-class"
   }
  ]
 }

@@ -1,20 +1,5 @@
 {
   "references": {
-    "aickin1996": {
-      "abstract": "Public health researchers are sometimes required to make adjustments for multiple testing in reporting their results, which reduces the apparent significance of effects and thus reduces statistical power. The Bonferroni procedure is the most widely recommended way of doing this, but another procedure, that of Holm, is uniformly better. Researchers may have neglected Holm's procedure because it has been framed in terms of hypothesis test rejection rather than in terms of P values. An adjustment to P values based on Holm's method is presented in order to promote the method's use in public health research.",
-      "digest": "7ae4e2c0261dd13efbc8a228a6211cf3916a50e3b52eca08ffc7e582f38c6e81",
-      "identifier": "10.2105/ajph.86.5.726",
-      "issue": "5",
-      "link": "https://doi.org/10.2105/ajph.86.5.726",
-      "pages": "726--728",
-      "resolver": "openalex",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Adjusting for multiple testing when reporting research results: the Bonferroni vs Holm methods.",
-      "venue": "American Journal of Public Health",
-      "volume": "86",
-      "year": 1996
-    },
     "albuquerque2024": {
       "abstract": "The three-dimensional classical Heisenberg model on a simple cubic lattice with Dzyaloshinskii-Moriya (DM) interactions between nearest-neighbors in all directions has been studied using Monte Carlo simulations. The Metropolis algorithm, combined with single histogram reweighting techniques and finite-size scaling analyses, has been used to obtain the thermodynamic behavior of the system in the thermodynamic limit. Simulations were performed with the same set of interaction parameters for both shifted boundary conditions (SBC) and fluctuating boundary conditions (FBC). Because of an incommensurability caused by the DM interaction, the SBC incorporated a fixed shift angle at the boundary which varies as a function of the DM interaction and lattice size. This SBC method decreases the simulation time significantly, but the distribution of states is somewhat different than that obtained with FBC. The ground state for nonzero DM interaction is a spiral configuration where the spins are restricted to lie in planes perpendicular to the DM vector. We found that this spiral configuration undergoes a conventional second-order phase transition into a disordered, paramagnetic state with the transition temperature being a function of the magnitude of the DM interaction. The limiting case with only DM interaction in the model has also been considered. The critical exponent ν, the critical exponent ratios α/ν, β/ν, γ/ν, as well as the critical temperature T_{c} and fourth-order cumulant of the order parameter U_{4}^{*} at T_{c} have been estimated for different magnitudes of DM interaction. The critical exponents and cumulants at the transition are different from those for the three-dimensional Heisenberg model, but the ratios α/ν, β/ν, γ/ν, U_{4}^{*}/ν are the same, implying that weak universality is valid for all values of DM interaction. Structure factor calculations for particular cases have been performed considering SBC and FBC in the simulations with different lattice sizes at the critical temperatures.",
       "digest": "3198fa401c4990d12b1f5baa7e6a8585ac40d593187f085d0d1babf7ceca9321",
@@ -41,19 +26,6 @@
       "venue": "Journal of Physics D: Applied Physics",
       "volume": "53",
       "year": 2019
-    },
-    "banerjee2026": {
-      "abstract": "A two dimensional classical ferromagnetic XY model with its bound vortex–antivortex dominated quasi long range ordered phase at low temperatures is a long standing as well as well studied problem of interest in the field of condensed matter. We conduct a detailed Monte Carlo study of such model in a square lattice with rather unexplored extensions where additional anisotropic exchange coupling and Dzyaloshinskii–Moriya interactions (DMI) together affect the Kosterlitz–Thouless transition in presence/absence of symmetry breaking fields. Without DMI, the exchange term promotes collinear (ferromagnetic) order, whereas the DMI term induces spin cantings. By tuning anisotropy upto Ising limit, we document energy, specific-heat, magnetizations as well as helicity modulus and vortex densities for different temperatures and DMI strength. We also compute the 2nd moment of correlation lengths in order to probe the spatial correlation of the spins. Furthermore, the effect of U(1) symmetry breaking 4-fold and 8-fold symmetric h4 and h8 fields are explored which shows how the double-peaked specific heat profiles changes in presence of DMI. Overall, our findings append many important updates in the low temperature phases of a topological XY ferromagnet when additional DMI and isotropy-breaking exchange and/or field terms are considered thereby providing a few practical blueprints for suitably engineering topological spin systems.",
-      "digest": "0b8fd65502e80a38bdf85166bb9bd528c1a3982537feaaf43b16513472c78257",
-      "identifier": "10.1088/1361-648x/ae8496",
-      "link": "https://doi.org/10.1088/1361-648x/ae8496",
-      "resolver": "asta",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Interplay of anisotropy, Dzyaloshinskii Moriya interaction and symmetry breaking fields in a 2D XY ferromagnet",
-      "venue": "Journal of Physics: Condensed Matter",
-      "volume": "38",
-      "year": 2026
     },
     "batlle2022": {
       "abstract": "Some of the synthesis methods and physical properties of iron oxide-based magnetic nanoparticles such as Fe3- xO4 and CoxFe3-xO4 are reviewed because of their interest in health, environmental applications, and ultra-high density magnetic recording. Unlike high crystalline quality nanoparticles larger than a few nanometers that show bulk-like magnetic and electronic properties, nanostructures with increasing structural defects yield a progressive worsening of their general performance due to frozen magnetic disorder and local breaking of their crystalline symmetry. Thus, it is shown that single-crystal, monophasic nanoparticles do not exhibit significant surface or finite-size effects, such as spin canting, reduced saturation magnetization, high closure magnetic fields, hysteresis loop shift, or dead magnetic layer, features which are mostly associated with crystallographic-defective systems. Besides, the key role of the nanoparticle coating, surface anisotropy, and inter-particle interactions are discussed. Finally, the results of some single particle techniques -magnetic force microscopy, X-ray photoemission electron microscopy, and electron magnetic chiral dichroism- that allow studying individual nanoparticles down to sub-nanometer resolution with element, valence, and magnetic selectivity, are presented. All in all, the intimate, fundamental correlation of the nanostructure (crystalline, chemical, magnetic…) to the physical properties of the nanoparticles is ascertained.",
@@ -135,21 +107,6 @@
       "volume": "579",
       "year": 2022
     },
-    "efron1979": {
-      "abstract": "We discuss the following problem: given a random sample $\\mathbf{X} = (X_1, X_2, \\cdots, X_n)$ from an unknown probability distribution $F$, estimate the sampling distribution of some prespecified random variable $R(\\mathbf{X}, F)$, on the basis of the observed data $\\mathbf{x}$. (Standard jackknife theory gives an approximate mean and variance in the case $R(\\mathbf{X}, F) = \\theta(\\hat{F}) - \\theta(F), \\theta$ some parameter of interest.) A general method, called the \"bootstrap,\" is introduced, and shown to work satisfactorily on a variety of estimation problems. The jackknife is shown to be a linear approximation method for the bootstrap. The exposition proceeds by a series of examples: variance of the sample median, error rates in a linear discriminant analysis, ratio estimation, estimating regression parameters, etc.",
-      "digest": "ee92350cea5e7590973c8db01480661c73b3d8d79fcc0a1b9313b376e2a2ae5b",
-      "identifier": "10.1214/aos/1176344552",
-      "issue": "1",
-      "link": "https://doi.org/10.1214/aos/1176344552",
-      "pages": "1--26",
-      "resolver": "openalex",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Bootstrap Methods: Another Look at the Jackknife",
-      "venue": "The Annals of Statistics",
-      "volume": "7",
-      "year": 1979
-    },
     "fert2024": {
       "abstract": "While early magnetic memory designs relied on magnetization switching by locally generated magnetic fields, key insights in condensed matter physics later suggested the possibility to do it electrically. In the 1990s, Slonczewzki and Berger formulated the concept of current-induced spin torques in magnetic multilayers through which a spin-polarized current may switch the magnetization of a ferromagnet. This discovery drove the development of spin-transfer-torque magnetic random-access memories (STT-MRAMs). More recent research unveiled spin-orbit-torques (SOTs) and will lead to a new generation of devices including SOT-MRAMs. Parallel to these advances, multiferroics and their magnetoelectric coupling experienced a renaissance, leading to novel device concepts for information and communication technology such as the MESO transistor. The story of the electrical control of magnetization is that of a dance between fundamental research (in spintronics, condensed matter physics, and materials science) and technology (MRAMs, MESO, microwave emitters, spin-diodes, skyrmion-based devices, components for neuromorphics, etc). This pas de deux led to major breakthroughs over the last decades (pure spin currents, magnetic skyrmions, spin-charge interconversion, etc). As a result, this field has propelled MRAMs into consumer electronics products but also fueled discoveries in adjacent research areas such as ferroelectrics or magnonics. Here, we cover recent advances in the control of magnetism by electric fields and by current-induced torques. We first review fundamental concepts in these two directions, then discuss their combination, and finally present various families of devices harnessing the electrical control of magnetic properties for various application fields. We conclude by giving perspectives in terms of both emerging fundamental physics concepts and new directions in materials science.",
       "digest": "0e75ef16c596cda8264abc5632b87b6e68a587baf5fc30c95c0996da0ac07cb7",
@@ -209,18 +166,6 @@
       "volume": "270",
       "year": 2026
     },
-    "jcgm2008": {
-      "abstract": "This Guide establishes general rules for evaluating and expressing uncertainty in measurement that are intended to be applicable to a broad spectrum of measurements.",
-      "digest": "89c77c677ea9eacde97505be91d062b5550e8c71f76c50651784c06e9fe55e40",
-      "identifier": "10.59161/jcgm100-2008e",
-      "link": "https://doi.org/10.59161/jcgm100-2008e",
-      "resolver": "openalex",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
-      "venue": null,
-      "year": 2008
-    },
     "leonov2026": {
       "abstract": "We revisit the phenomenological Dzyaloshinskii framework, a central theoretical approach for describing magnetization processes in bulk chiral magnets, and demonstrate how magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases. We show that, for magnetic field directions along the easy anisotropy axes, the phase diagrams feature stable skyrmion pockets for both signs of the anisotropy constant. We further analyze the nature of the transitions at the critical field H c 1, associated with the reorientation of stable and metastable spirals along the field. We also examine the transition at H c 2, where the conical state closes into the homogeneous state accompanied by a deviation of the wave vector from the field direction. By mapping characteristic anisotropy-dependent parameters in the theoretical phase diagrams, we provide guidelines for connecting theory with experiment and for estimating the cubic anisotropy constant in Fe 1 − x Co x Si and MnSi. Our results indicate that samples Fe 1 − x Co x Si with small x ∼ 0.1 possess sufficiently strong cubic anisotropy to stabilize a low-temperature skyrmion phase. Overall, these theoretical findings establish a quantitative framework for predicting and interpreting skyrmion stability in other cubic helimagnets as well.",
       "digest": "7daa0924143232c9c79fc7f8ad318aa5ca84049a40e3a7b9276abe13df04cf54",
@@ -235,36 +180,6 @@
       "venue": "Physical Review Research",
       "volume": "8",
       "year": 2026
-    },
-    "lepadatu2021large": {
-      "abstract": "Monte Carlo algorithms are frequently used in atomistic simulations, including for computation of magnetic parameter temperature dependences in multiscale simulations. Even though parallelization strategies for Monte Carlo simulations of lattice spin models are known, its application to computation of magnetic parameter temperature dependences is lacking in the literature. Here we show how, not only the unconstrained algorithm, but also the constrained atomistic Monte Carlo algorithm, can be parallelized. Compared to the serial algorithms, the parallel Monte Carlo algorithms are typically over 200 times faster, allowing computations in systems with over 10 million atomistic spins on a single GPU with relative ease. Implementation and testing of the algorithms was carried out in large-scale systems, where finite-size effects are reduced, by accurately computing temperature dependences of magnetization, uniaxial and cubic anisotropies, exchange stiffness, and susceptibilities. In particular for the exchange stiffness the Bloch domain wall method was used with a large crosssectional area, which allows accurate computation of the domain wall width up to the Curie temperature. The exchange stiffness for a simple cubic lattice closely follows an m scaling at low temperatures, with k < 2 dependent on the anisotropy strength. However, close to the Curie temperature the scaling exponent tends to k = 2. Furthermore, the implemented algorithms are applied to the computation of magnetization temperature dependence in granular thin films with over 15 million spins, as a function of average grain size and film thickness. We show the average Curie temperature in such systems may be obtained from a weighted Bloch series fit, which is useful for analysis of experimental results in granular thin films. * SLepadatu@uclan.ac.uk",
-      "digest": "1e7fa03afb17c106202bc26dbe5ed4237d7c1a0d02fb42ce58d77baff107a599",
-      "identifier": "10.1016/j.jmmm.2021.168460",
-      "link": "https://doi.org/10.1016/j.jmmm.2021.168460",
-      "locators_resolver": "crossref",
-      "pages": "168460",
-      "resolver": "asta",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Computation of magnetization, exchange stiffness, anisotropy, and susceptibilities in large-scale systems using GPU-accelerated atomistic parallel Monte Carlo algorithms",
-      "venue": null,
-      "volume": "540",
-      "year": 2021
-    },
-    "lepadatu2023": {
-      "abstract": "It is shown that micromagnetic and atomistic spin dynamics simulations can use multiple graphical processing units (GPUs) not only to reduce computation time but also to allow for a larger simulation size than is possible on a single GPU. While interactions that depend on neighboring spins, such as exchange interactions, may be implemented efficiently by transferring data between GPUs using halo regions or direct memory accesses, implementing the long-range demagnetizing interaction is the main difficulty in achieving good performance scaling, where the data transfer rate between GPUs is a significant bottleneck. A multi-GPU convolution algorithm is developed here, which relies on single-GPU FFTs executed in parallel. It is shown that even for micromagnetic simulations where the demagnetizing interaction computation time dominates, good performance scaling may be achieved, with speedup factors up to 1.8, 2.5, and 3.1, for two, three, and four GPUs, respectively. The code developed here can be used for any number of GPUs in parallel, with performance scaling strongly dependent on the inter-GPU data transfer rate and connection topology. This is further improved in micromagnetic simulations, which include a spin transport solver, obtaining speedup factors up to 1.96, 2.8, and 3.7, for two, three, and four GPUs, respectively. The best case scenario is obtained for atomistic simulations, where the demagnetizing interaction is implemented with spin-averaged cells. Using a single workstation with four GPUs, it is shown that atomistic spin dynamics simulations with up to 1 × 109 spins and atomistic Monte Carlo simulations with up to 2 × 109 spins are possible, with near-ideal performance scaling.",
-      "digest": "6a9567d0f4260b1281bdcad6822c4b6c1384e871569a39ac89e0cf22c5c4d54f",
-      "identifier": "10.1063/5.0172657",
-      "issue": "16",
-      "link": "https://doi.org/10.1063/5.0172657",
-      "locators_resolver": "crossref",
-      "resolver": "asta",
-      "retrieved": "2026-12-18T23:05:40Z",
-      "status": "resolved",
-      "title": "Accelerating micromagnetic and atomistic simulations using multiple GPUs",
-      "venue": "Journal of Applied Physics",
-      "volume": "134",
-      "year": 2023
     },
     "metropolis1953": {
       "abstract": "A general method, suitable for fast computing machines, for investigating such properties as equations of state for substances consisting of interacting individual molecules is described. The method consists of a modified Monte Carlo integration over configuration space. Results for the two-dimensional rigid-sphere system have been obtained on the Los Alamos MANIAC and are presented here. These results are compared to the free volume equation of state and to a four-term virial coefficient expansion.",
@@ -297,21 +212,6 @@
       "volume": "9",
       "year": 2023
     },
-    "muller2019spirit": {
-      "abstract": "The \\textit{Spirit} framework is designed for atomic scale spin simulations of magnetic systems of arbitrary geometry and magnetic structure, providing a graphical user interface with powerful visualizations and an easy to use scripting interface. An extended Heisenberg type spin-lattice Hamiltonian including competing exchange interactions between neighbors at arbitrary distance, higher-order exchange, Dzyaloshinskii-Moriya and dipole-dipole interactions is used to describe the energetics of a system of classical spins localised at atom positions. A variety of common simulations methods are implemented including Monte Carlo and various time evolution algorithms based on the Landau-Lifshitz-Gilbert equation of motion, which can be used to determine static ground state and metastable spin configurations, sample equilibrium and finite temperature thermodynamical properties of magnetic materials and nanostructures or calculate dynamical trajectories including spin torques induced by stochastic temperature or electric current. Methods for finding the mechanism and rate of thermally assisted transitions include the geodesic nudged elastic band method, which can be applied when both initial and final states are specified, and the minimum mode following method when only the initial state is given. The lifetime of magnetic states and rate of transitions can be evaluated within the harmonic approximation of transition-state theory. The framework offers performant CPU and GPU parallelizations. All methods are verified and applications to several systems, such as vortices, domain walls, skyrmions and bobbers are described.",
-      "digest": "028ec266dc32cc8a5e41a7c78c994b42df6239d6c94d9c1d9f709042dcddf5c5",
-      "identifier": "10.1103/physrevb.99.224414",
-      "issue": "22",
-      "link": "https://doi.org/10.1103/physrevb.99.224414",
-      "locators_resolver": "crossref",
-      "resolver": "asta",
-      "retrieved": "2026-12-19T00:03:39Z",
-      "status": "resolved",
-      "title": "Spirit\n: Multifunctional framework for atomistic spin simulations",
-      "venue": "Physical Review B",
-      "volume": "99",
-      "year": 2019
-    },
     "nanodots2024": {
       "abstract": "We numerically study the stability and morphology of geometrically confined skyrmions in nanodots using Finsler geometry (FG) modeling technique. The FG model dynamically implements anisotropies in ferromagnetic interaction, Dzyaloshinskii-Moriya interaction, and magneto-elastic coupling in response to mechanical stresses. Without the stresses, there exists a geometrically confined effect originating from the surface effect of small nanodots, in which skyrmions are stabilized under a low external magnetic field. This surface effect is enhanced by radial stresses, which significantly reduce the surface DMI compared to the bulk DMI. The radial stresses also alter the interactions to be anisotropic. Owing to these position- and direction-dependent interactions, incomplete skyrmions emerge at the center of the nanodots under the tensile stress. In addition to the incomplete skyrmions, target skyrmions are observed under the compressive stress. Our numerical results indicate that the strain-enhanced surface effect and the strain-induced interaction anisotropies suitably explain the skyrmion stability in nanodots with zero magnetic field.",
       "digest": "e4a683091fdfaf919db9662718c02b7b1c36b6d90162ed2665934edef52427d1",
@@ -326,6 +226,21 @@
       "venue": "Computational Materials Science",
       "volume": "243",
       "year": 2024
+    },
+    "okigami2025": {
+      "abstract": "We study the finite-temperature stability of skyrmion crystals in frustrated magnets by analyzing the momentum-space exchange interaction of a classical Heisenberg model on a triangular lattice. Our analysis identifies two key momentum-space features that play a crucial role in stabilizing the skyrmion crystal phase. The first is the sixfold anisotropy in the momentum-space exchange interaction, which acts as a locking potential favoring triple-$Q$ skyrmion crystals. Monte Carlo simulations reveal that a larger anisotropy tends to enhance the stability region of the skyrmion crystal in the temperature--magnetic-field phase diagram. The second factor is the momentum-space energy related to the uniform spin mode, which correlates with the emergence of the skyrmion crystal phase at finite temperatures. These results provide a further understanding of the stabilization mechanism of the skyrmion crystal phase in frustrated magnets and will be useful for the design of skyrmion-hosting materials.",
+      "digest": "21a17ae58ebfb866fe1a9e72b5074bf52551d967b7b652be9cfb86bdb1a2ed81",
+      "identifier": "10.7566/jpsj.95.044702",
+      "issue": "4",
+      "link": "https://doi.org/10.7566/jpsj.95.044702",
+      "locators_resolver": "crossref",
+      "resolver": "asta",
+      "retrieved": "2026-12-24T01:06:16Z",
+      "status": "resolved",
+      "title": "Finite-Temperature Stability of Skyrmion Crystals in Frustrated Magnets: Role of Sixfold Anisotropy and Uniform Spin Mode in Momentum Space",
+      "venue": "Journal of the Physical Society of Japan",
+      "volume": "95",
+      "year": 2025
     },
     "perezrosero2026papersmith": {
       "abstract": null,
@@ -425,6 +340,34 @@
       "venue": "Communications Physics",
       "volume": "8",
       "year": 2025
+    },
+    "yu2012": {
+      "abstract": "It was recently realized that topological spin textures do not merely have mathematical beauty but can also give rise to unique functionalities of magnetic materials. An example is the skyrmion--a nano-sized bundle of noncoplanar spins--that by virtue of its nontrivial topology acts as a flux of magnetic field on spin-polarized electrons. Lorentz transmission electron microscopy recently emerged as a powerful tool for direct visualization of skyrmions in noncentrosymmetric helimagnets. Topologically, skyrmions are equivalent to magnetic bubbles (cylindrical domains) in ferromagnetic thin films, which were extensively explored in the 1970s for data storage applications. In this study we use Lorentz microscopy to image magnetic domain patterns in the prototypical magnetic oxide-M-type hexaferrite with a hint of scandium. Surprisingly, we find that the magnetic bubbles and stripes in the hexaferrite have a much more complex structure than the skyrmions and spirals in helimagnets, which we associate with the new degree of freedom--helicity (or vector spin chirality) describing the direction of spin rotation across the domain walls. We observe numerous random reversals of helicity in the stripe domain state. Random helicity of cylindrical domain walls coexists with the positional order of magnetic bubbles in a triangular lattice. Most unexpectedly, we observe regular helicity reversals inside skyrmions with an unusual multiple-ring structure.",
+      "digest": "01c6ec7523b23ff491896eafbfe2dbf08fc321ac5471f38f75cd6b553497d13b",
+      "identifier": "10.1073/pnas.1118496109",
+      "issue": "23",
+      "link": "https://doi.org/10.1073/pnas.1118496109",
+      "pages": "8856--8860",
+      "resolver": "openalex",
+      "retrieved": "2026-12-24T01:06:16Z",
+      "status": "resolved",
+      "title": "Magnetic stripes and skyrmions with helicity reversals",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "volume": "109",
+      "year": 2012
+    },
+    "zhang2020": {
+      "abstract": "The field of magnetic skyrmions has been actively investigated across a wide range of topics during the last decades. In this topical review, we mainly review and discuss key results and findings in skyrmion research since the first experimental observation of magnetic skyrmions in 2009. We particularly focus on the theoretical, computational and experimental findings and advances that are directly relevant to the spintronic applications based on magnetic skyrmions, i.e. their writing, deleting, reading and processing driven by magnetic field, electric current and thermal energy. We then review several potential applications including information storage, logic computing gates and non-conventional devices such as neuromorphic computing devices. Finally, we discuss possible future research directions on magnetic skyrmions, which also cover rich topics on other topological textures such as antiskyrmions and bimerons in antiferromagnets and frustrated magnets.",
+      "digest": "6f00c9cc05af53d60dfeffbcb92d846c8a7479409b11be16862bce5f70370953",
+      "identifier": "10.1088/1361-648x/ab5488",
+      "link": "https://doi.org/10.1088/1361-648x/ab5488",
+      "resolver": "asta",
+      "retrieved": "2026-12-24T01:06:16Z",
+      "status": "resolved",
+      "title": "Skyrmion-electronics: writing, deleting, reading and processing magnetic skyrmions toward spintronic applications",
+      "venue": "Journal of Physics: Condensed Matter",
+      "volume": "32",
+      "year": 2019
     }
   },
   "schema": "papersmith.references/v1"
