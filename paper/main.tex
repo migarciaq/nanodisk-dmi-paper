@@ -109,9 +109,9 @@ The remainder of this paper is organized as follows: Section~\ref{sec:methods} d
 \section{Methods}\label{sec:methods}
 
 \subsection{Model and study design}\label{sec:m-design}
-%% paper-writing block methods.m-design begin sha256=8c406918a64ef1ad42872f08d08a377df1f84c9764dd786248e59efe3e96df80
+%% paper-writing block methods.m-design begin sha256=8627398f4f5599f7989583539d5f7fa98fa6bd6b7f586ee5322d9a1369c0037d
 
-The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The field direction along $+z$, normal to the layers, and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with a Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiskshexvskdm} for the field series.
+The study analyses sequential-cooling Monte Carlo simulations of a classical Heisenberg model of the nanodisk over two parameter series. In the zero-field series the cubic anisotropy $K_{\mathrm{An1}}$ was varied from 0 to 0.45~meV and the DMI constant $K_{\mathrm{DM}}$ from 0 to 1.00~meV. In the field series the field $H_{\mathrm{ex}}$ was varied from 0.05 to 0.50~meV and $K_{\mathrm{DM}}$ from 0.05 to 1.00~meV at $K_{\mathrm{An1}} = 0.05$~meV. The field direction along $+z$, normal to the layers, and the cooling schedule were the same in every run. Each run started from its own random spin state and was cooled from 20~K to 0.1~K in steps of 0.1~K with Metropolis updates~\cite{metropolis1953}. In each update a site was chosen at random and a new direction for its spin was drawn uniformly on the unit sphere. The simulations were run with a Fortran code, and their outputs are publicly available as two Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series and \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series.
 %% paper-writing block methods.m-design end
 %% paper-writing block methods.m-model-definition begin sha256=086d9d53894129d022f61fcaecd761646150a712e9613dbdd989905d904b6649
 
@@ -136,9 +136,9 @@ The two series add up to 177 grid points: 114 at zero field and 63 in the field 
 %% paper-writing block methods.m-protocol end
 %% paper-writing block methods.m-calibration begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block methods.m-calibration end
-%% paper-writing block methods.m-reference-database begin sha256=85f6611c8607b5c72b0c67b3eaf0e487fa35f78164ae6095834f365b61faac1a
+%% paper-writing block methods.m-reference-database begin sha256=7ba12e405b46718ed3d01e92146bd0fde79eee8a7b442631bb8565dd9e58c7b5
 
-Each point folder of the datasets holds the run-mean curves of energy, magnetization, specific heat and susceptibility against temperature, one final spin configuration at 0.1~K and sampled spin snapshots. Table~\ref{tab:settings} lists the Monte Carlo steps per temperature of every point, 10,000 or 12,000, the step from which the averages were taken and the number of runs. Every cell of the maps in Fig.~\ref{fig:ref-maps} and every final-state panel shows the first layer of the final configuration stored for its point. Where a point holds runs of two settings, the longer one is shown, and runs with the field in the layer plane, which the model does not include, were left out. The thermal-evolution panels read the temperature snapshots of the Kaggle dataset sgarizado/datasets\_complete. Each of their columns starts from a snapshot at 0.1~K drawn with a fixed seed and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below. A column is thus a chain of similar snapshots, not a recorded cooling path.
+Each point folder of the datasets holds the run-mean curves of energy, magnetization, specific heat and susceptibility against temperature, one final spin configuration at 0.1~K and sampled spin snapshots. Table~\ref{tab:settings} lists the Monte Carlo steps per temperature of every point, 10,000 or 12,000, the step from which the averages were taken and the number of runs. Every cell of the maps in Fig.~\ref{fig:ref-maps} and every final-state panel shows the first layer of the final configuration stored for its point. Where a point holds runs of two settings, the longer one is shown, and runs with the field in the layer plane, which the model does not include, were left out. The thermal-evolution panels read the temperature snapshots of the Kaggle dataset sgarizado/datasets-unidos. Each of their columns starts from a snapshot at 0.1~K drawn with a fixed seed and takes, at each higher temperature, the snapshot most correlated in $s_z$ with the one below. A column is thus a chain of similar snapshots, not a recorded cooling path.
 %% paper-writing block methods.m-reference-database end
 
 \begin{table}[tbp]
@@ -332,14 +332,14 @@ Conceptualization: M.I.G.-Q., S.M.-G., J.D.A.-G. and A.M.Á.-M.; Methodology: M.
 This research was funded by Universidad Nacional de Colombia, Sede Manizales, project Hermes 62642. The project is titled \foreignlanguage{spanish}{\textit{Aprendizaje automático aplicado a la predicción eficiente de propiedades magnéticas de nanopartículas como soporte a la generación de dispositivos electrónicos}}.
 %% paper-writing block back-matter.bm-funding end
 \subsection*{Data availability}
-%% paper-writing block back-matter.bm-data-availability begin sha256=97b8da186d968d935a113aafd42468a480437d7a3c863ed86ab2393124c63528
+%% paper-writing block back-matter.bm-data-availability begin sha256=caf5ae0c2a971983349791956fecea43b74bd64f8ea5d960c79bf7a62ef14bf4
 
-The simulation outputs analysed in this study are publicly available as three Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series, \url{https://www.kaggle.com/datasets/migarciaq/nanodiskshexvskdm} for the field series and \url{https://www.kaggle.com/datasets/sgarizado/datasets_complete} for the temperature snapshots of the thermal evolution.
+The simulation outputs analysed in this study are publicly available as three Kaggle datasets: \url{https://www.kaggle.com/datasets/jdarioagudelog/nanodiskrandomstatestemp} for the zero-field series, \url{https://www.kaggle.com/datasets/migarciaq/nanodiscoshexvskdm} for the field series and \url{https://www.kaggle.com/datasets/sgarizado/datasets-unidos} for the temperature snapshots of the thermal evolution.
 %% paper-writing block back-matter.bm-data-availability end
 \subsection*{Code availability}
-%% paper-writing block back-matter.bm-code-availability begin sha256=483d0910adc1df80f0a7ee49605f1637e84a5e869c39068fa1d9395acad483b0
+%% paper-writing block back-matter.bm-code-availability begin sha256=6b7f5eba9ad69d696ff03228f7d1b43ba1e34439ea0d58c96781e6d6416e2f45
 
-The Python scripts that produced the figures, Table~\ref{tab:settings} and the values read from the figures (\texttt{paper\_reference\_figures.py}, \texttt{paper\_reference\_table.py} and \texttt{paper\_reference\_readings.py}) are available in the Nanodiscos repository, \url{https://github.com/smindiol/Nanodiscos}, at commit 5f2d0ae.
+The Fortran code that ran the simulations (\texttt{nanodisk\_tier2.f95}) and the Python scripts that produced the figures, Table~\ref{tab:settings} and the values read from the figures (\texttt{paper\_reference\_figures.py}, \texttt{paper\_reference\_table.py} and \texttt{paper\_reference\_readings.py}) are available in the Nanodiscos repository, \url{https://github.com/smindiol/Nanodiscos}, at commit 5f2d0ae.
 %% paper-writing block back-matter.bm-code-availability end
 \subsection*{Competing interests}
 %% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=0303a5cb9d6a2b81afbd41b6f78d0736128a269573354d935ea44dd437f00bed
