@@ -1068,6 +1068,434 @@
         "Figures were not re-rendered or re-judged; this pass changed no figure file."
       ],
       "report": "ROUND 6 - measurement-science rubric (lab-simulation, modelling-simulation), checklist gum-reporting.\nRead: skills/paper-writing/references/paper-review.md; .papersmith/config.json (paper_kind lab-simulation); round 5 in .papersmith/paper_review.json; Spec S5 in odd/tasks/srep-venue-adaptation.md; git diff master -- paper/main.tex paper/supplementary/supplementary.tex (branch revise/srep-text-pass) and git diff master --stat for paper/, study/, protocol/, analysis/ and paper/refs.bib (only paper/ changed); paper/venues/scientific-reports/main.pdf (21 pages; pdftotext, plus a render of page 6) and main.tex; paper/main.pdf (20 pages; pdftotext, plus a render of page 11); paper/supplementary/supplementary.tex (there is still no compiled supplement); analysis/g-calibration/compare_fortran.txt (header, all 108 rows and the summary lines 112-116; slope and ratio statistics recomputed); protocol v02 (seed, schedule and ground-state lines); env/cpu.conda-lock.yml (numpy entry); the sota-pool/candidates.json abstracts of leonov2026, tang2025, nanodots2024 and confinement2023; paper/refs.bib entries; a guidance_index search (only one paper is indexed, the CPU cooling database); and checklist_cli check --guideline gum-reporting (18 items, all needs-judgment; it notes that the paper_cli phases failed).\n\nSUMMARY\nThe paper simulates a five-layer classical Heisenberg nanodisk (6,525 sites) with in-plane DMI, cubic anisotropy and an axial field. It uses a GPU Metropolis engine, 100 independent cooling runs from 20 to 0.1 K at each of 112 grid points, and a prespecified protocol, and it asks whether the interior topological charge changes across each maximum of chi(T). Of 136 maxima at 101 points, 123 are classified as texture rearrangements and 13 as topological changes. None of the 13 falls at one of the eight resolved maxima. M0 and T_k carry GUM budgets. The engine is compared, as an exploratory check, with the earlier Fortran code at 108 points. This round judges a text-only pass. No data, analysis, simulation or bibliography entry changed, which I confirmed: git diff master shows no change under study/, protocol/, analysis/ or paper/refs.bib.\n\nWHAT THIS PASS CHANGED, AND WHETHER IT BROKE ANYTHING\nCalibration rows. Table 1 and Results 2.2 now give the energy-curve slope as 'median slope was 0.116 (interquartile range 0.102-0.138)' and the specific-heat ratio as 'median of 3.977 (interquartile range 3.792-3.999)'. compare_fortran.txt lines 115-116 read 'E slope median/IQR [0.102 0.116 0.138]' and 'Cv ratio median/IQR [3.792 3.977 3.999]'. My recount over the 108 rows gives medians of 0.116 and 3.977, with ranges 0.078-0.168 and 3.469-4.020; the Er column is 1.0000 at every point. The rows match the record.\nNew numbers. Apart from these four values, the added lines carry no number that is absent from round 5's text. No unsupported number was found.\nCoherence fixes verified. (1) The Discussion now reads 'which it exceeded at the points reported in Section 2', consistent with the Results. (2) The engine summary now reads 'for M0 at 0.1 K and for the peak temperatures of chi(T) no such agreement was shown', consistent with 'The M0 comparison therefore does not show agreement within the engine's uncertainty'. (3) The duplicated Introduction sentences are gone: albuquerque2024, mohylna2023 and confinement2023 are each cited once before the Results. (4) tang2025 and leonov2026 are restored, and each sentence matches its pool abstract ('using the fluctuation of skyrmion number inside a loop to characterize the nature of binding versus unbinding of defects'; 'magnetocrystalline cubic anisotropy reshapes the phase diagrams of states and provides the key mechanism stabilizing low-temperature skyrmion phases'). (5) The uncited claim 'a maximum of the susceptibility does not by itself establish a phase transition' is now posed as an open question ('It is open whether ... a maximum of the susceptibility marks a change of the texture that the topological charge can detect'). (6) 'Each family addresses at most one of the three problems' now agrees with 'Four families'. (7) M0 'refers to the state reached by the cooling schedule of the protocol, not to an equilibrium ground state', which matches protocol v02 ('Low-temperature states are those selected by the cooling protocol, not equilibrium ground states'). (8) NumPy 2.5.5 matches env/cpu.conda-lock.yml. (9) The Supplementary Note cites 'Fig. 1a' and 'Fig. 1b'. (10) The venue abstract now begins 'Magnetic skyrmions'. The Results have subheadings 2.1-2.6, and the Declarations have labelled headings, including 'Code availability', which Methods points to.\nDefects introduced by this pass. (A) Layout: the two long row labels widen Table 1 past the text block in both builds. On venue page 6 and on main.pdf page 11, the 'Maximum' column and the ends of both caption lines ('median and maximum des...', 'with its interquart...') are clipped at the page edge. (B) Meaning: the energy-slope row is a record-backed number that a reader cannot interpret. The paper says 'the engine evaluates the same Hamiltonian' and that the Fortran Cv is about four times larger because of double counting, which implies an energy scale ratio of about 2 or 0.5. It does not say which curve is regressed on which, in what units, or why the slope is about 0.116 and falls from 0.167 at K_DM = 0 to 0.084 at K_DM = 1. As it stands, the row neither supports nor undermines agreement; define it or move it to the supplement. (C) Citation scope: the Introduction now describes nanodots2024, correctly, as a study of 'radial mechanical stresses'. The Discussion still cites it for 'the size of a nanodot is known to change which confined textures appear [15]'. Its abstract supports only a surface effect 'of small nanodots', not a comparison across sizes. It is not ingested under guidance/, so I could not check the full text.\n\nCRITERIA (overall derived: minor concerns; recommendation Major revision, because three of the remaining revisions need new analysis or simulation)\nDesign validity - limited. Calibration and traceability - limited. Uncertainty - limited. Reproducibility - limited (the Code availability pointer now resolves; there is still no licence). Agreement - limited (the Cv-ratio row supports the double-counting account; the energy slope is undefined; the 17-of-108 M0 count is missing). Justifications are in the criteria fields. The pass improved coherence and the measurand definition, but it closed no measurement-science gap that needs analysis, so no rating moves.\n\nADJUSTED NOVELTY CONCORDANCE\nTitle: 'Topological charge across susceptibility maxima of a confined Dzyaloshinskii-Moriya nanodisk by Monte Carlo simulation of a classical Heisenberg model'. It claims no advantage and holds.\nProblem: the Introduction now frames the question as open ('It is open whether, in a confined element, a maximum of the susceptibility marks a change of the texture that the topological charge can detect'). This no longer presupposes the answer, which is an improvement on round 5.\nAbstract: it leads with the calibrated, largely negative finding ('Most maxima came with no interior-charge change detectable under the decision rule, so here a susceptibility maximum alone was not a reliable sign of a topological change') and with the schedule caveat. These match o1_delta_q.csv (123/13). '13 as topological changes' remains the protocol's label, and the revision-1 measurand concern still applies to it.\nContributions: the four Introduction contributions are method components, and none claims more than the Results deliver.\nManuscript-wide: the calibrated framing is now consistent across Results 2.2, Methods 4.5 and the Discussion. The engine endorsement is limited to 'the magnetization curves and the specific-heat peak'. The round-5 two-versus-three-points mismatch is gone.\nOver-hedging: none found. The equilibration caveat appears in the Abstract, once among the Discussion alternatives and once in the limitations, which is proportionate.\n\nNOVELTY (pool: sota-pool/candidates.json, 28 abstracts)\nC1 GPU engine. Closest is Lepadatu et al. 2021: 'the parallel Monte Carlo algorithms are typically over 200 times faster'. That work claims speed; this paper uses the engine to supply replicates for a budget. The engine itself is not new.\nC2 interior charge. Closest is tang2025: 'using the fluctuation of skyrmion number inside a loop'. That is a 2D bulk model without an open boundary, and it is now correctly placed in the Introduction.\nC3 classification of maxima. Closest is Bottcher et al. 2018: 'We evaluate the critical temperatures using the topological susceptibility'. That is a periodic film with no test per maximum, so C3 is novel as far as the pool reaches.\nC4 GUM budget with bootstrap for Monte Carlo spin estimates. No pool entry does this, so it is novel as far as the pool reaches. The pool has no metrology family, which limits how far that judgement reaches.\n\nADVERSARIAL CITATION AND HALLUCINATION CHECKS\nNo HALLUCINATION finding. Every new or restored number traces to compare_fortran.txt, and every restored citation matches its pool abstract. Weak attributions remain:\n- nanodots2024 is cited for a size effect it does not test, per its abstract (finding C above).\n- Holm's procedure is cited through a secondary source (Aickin and Gensler 1996).\n- The Berg-Luscher charge has no source.\n- goerzen2022 prints 'Physical review. B./Physical review. B'.\n- back2020 prints 2019.\n- confinement2023 is dated 2022 but carries the 2023 DOI 10.1016/j.jmmm.2023.170819.\n- batlle2022 is an INTERMAG entry carrying a JMMM DOI.\nNo hidden instructions were found in main.tex or supplementary.tex.\n\nQUESTIONS FOR THE OPERATOR\n1. Can <Q>(T) per run be read from the stored per-layer charges, so that revision 1 needs no new simulation? If Delta Q at the series-A K_DM = 1 points matches the background slope, will you reclassify those points or report them as slope-dominated?\n2. What is the energy-slope statistic of compare_fortran.txt (which curve on which axis, per spin or total)? What value would identical Hamiltonians give, and why does it fall with K_DM?\n3. Is one known-value case (the K_DM = 0 ferromagnet, or the T -> 0 energy) affordable on the existing engine budget? That alone would move calibration and agreement.\n4. Under which licence will the Zenodo record and the code be released?\n\nSCIENTIFIC REPORTS FIT\nScientific Reports asks referees to judge technical soundness, not significance: whether the conclusions follow from the data, whether the methods allow reproduction, and whether data and code are available. The topic fits the journal.\nFormat, after this pass: the abstract's dropped letter is fixed; the Results have subheadings; the Declarations have labelled Author contributions, Funding, Data availability, Code availability and Competing interests; the LLM statement is in Methods. There are 8 display items, and the main text is about 4,500 words.\nFormat issues still open: the abstract is about 203 words against 200; references print no volume, pages or DOI; Table 1 is now clipped at the right margin.\nTechnical soundness: not yet met, for the same three reasons as round 5. Only new data or analysis can fix them.\n(i) The 13 'topological changes' and the 123/13 split rest on Delta Q. Nothing yet shows that Delta Q is more than the thermal slope of a charge of about -10 at the series-A K_DM = 1 points (revision 1: analysis of stored data, no new runs).\n(ii) The new engine is validated only against another code. Its chi peaks are 'not assessable', and its M0 differs beyond U at 17 of 108 points. There is no known-value case (revision 2; a small simulation).\n(iii) The conclusion is honestly conditioned on one cooling schedule, but no equilibration evidence is given. A computational-magnetism referee will very likely ask for a sweep-doubling or heating check, at least at the 13 topological maxima (revision 3; new simulation).\nWhat text and records alone can fix: the Table 1 overflow and the undefined energy slope (revision 5); the M0 row and count; the reference locators and the Berg-Luscher, Holm and JCGM citations; the instruments.json wording; the licences, the seed derivation and the budgets in the supplement; the peak rule and the sources of the constants; the abstract length; the Results order; the protocol schedule note; the papersmith version; the panel letters; and the compiled supplement (revisions 4 text part, 5, 6, 7, 8).\nWith (i) and (ii) done, and (iii) either done or kept as an explicit bound, the paper would plausibly pass a Scientific Reports technical-soundness review."
+    },
+    {
+      "round": 7,
+      "date": "2026-12-23",
+      "rubric": "measurement-science",
+      "recommendation": "Major revision",
+      "design_validity": {
+        "rating": "inadequate",
+        "justification": "The primary outcome, a class at each grid point, is never reported per point, and the written criteria do not cover states the maps show (in-plane uniform discs with s_z near 0, single-wall two-domain discs). The headline reading rests on 'Below about 5 K each column keeps its pattern down to 0.1 K', which the paper's own Fig. 5 contradicts, and on columns that are 'a chain of similar snapshots, not a recorded cooling path'. 'No convergence study was run'."
+      },
+      "calibration_traceability": {
+        "rating": "inadequate",
+        "justification": "The paper reports no known-value case, analytical limit or benchmark, and no longer says that none was made. study/instruments.json holds only the unused GPU engine (sck151), with 'calibration_certificate': 'analysis/log.jsonl A0002+A0004 (vs Fortran Nanodisk14DM)', and nothing for the Fortran code that produced every reported number."
+      },
+      "uncertainty": {
+        "rating": "inadequate",
+        "justification": "'No uncertainty is computed for the curves' and each class 'rests on one final state per point'. No type A or type B budget, coverage factor or interval exists for chi maxima, M0 or core counts, although maxima are compared across settings."
+      },
+      "reproducibility": {
+        "rating": "limited",
+        "justification": "Data and code links are given, but no licence is stated. 'Monte Carlo steps per temperature' is never defined (the code makes 2,205 attempts per step on 6,525 sites). The named code, nanodisk_tier2.f95, takes an explicit seed and writes per-run files, against 'draws its random numbers without a fixed seed' and 'datasets store only averages over runs'."
+      },
+      "agreement": {
+        "rating": "inadequate",
+        "justification": "For this line the criterion is calibration against known values, and none is reported. The only comparisons are qualitative texture analogies: 'These and the following comparisons are of textures only and are qualitative'."
+      },
+      "overall_rating": "major concerns",
+      "checklist": "gum-reporting",
+      "checklist_gaps": [
+        {
+          "item": "2",
+          "gap": "How values are computed is incomplete: the chi normalisation and units (the code computes beta*var(|M|)/N, shown as 'arbitrary units'), the Monte Carlo step, and the fact that M(T) is also smoothed. Methods 2.1-2.2."
+        },
+        {
+          "item": "3",
+          "gap": "No uncertainty components are listed or evaluated (run scatter, equilibration, smoothing, single-state classification). Methods, uncertainty paragraph."
+        },
+        {
+          "item": "4",
+          "gap": "Which curves are plotted, which are omitted (K_An1 = 0.35) and how the figure values were obtained (paper_reference_readings.py, not reading by eye) cannot be followed from the text. Methods 2.3."
+        },
+        {
+          "item": "5",
+          "gap": "k_B (0.086173404 meV/K in the code) is not stated or sourced. No rationale for the s_z < -0.5 core threshold, the 8 K window or the 11-point, order-3 filter."
+        },
+        {
+          "item": "6",
+          "gap": "The measurand 'texture class' is incompletely defined for in-plane and two-domain states; 'global maximum of chi' is not robust on flat plateaus."
+        },
+        {
+          "item": "7",
+          "gap": "No estimate carries a standard or expanded uncertainty. Results 3.2 and Fig. 1 counts."
+        },
+        {
+          "item": "15",
+          "gap": "No budget for any quantity."
+        },
+        {
+          "item": "18",
+          "gap": "The producing program is ambiguous (Nanodisk14DM.f95 in protocol v04, nanodisk_tier2.f95 in the paper). Code availability."
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "item": "[New analysis of stored data, no new simulation] Show that Delta Q measures a topological event and not the thermal slope of a non-integer averaged charge. Plot <Q>(T) with its bootstrap band at the 13 topological changes and at a sample of rearrangements. Tabulate Q_below/Q_above (o1_delta_q.csv: -10.42/-9.08 at H_ex = 0.40, K_DM = 1). Compare each Delta Q with |d<Q>/dT| x 1 K measured away from any maximum. Give the reason for |Delta Q| < 0.5 and for +/-0.5 K. If Delta Q does not exceed the background slope at the series-A K_DM = 1 points, say so in the Abstract and the Discussion. This is still the main barrier to technical soundness.",
+          "verdict": "resolved",
+          "evidence": "Moot: the paper no longer contains Delta Q or any topological-change count. The concern that a chi maximum is over-interpreted returns in a new form (revision 1)."
+        },
+        {
+          "rank": 2,
+          "item": "[New analysis; small simulation] Close the engine-validation gap. Compare the chi maxima peak by peak at the eight 12000/6001 points, or restrict the chi agreement statistic to schedule-matched points. Add one known-value case, for example the K_DM = 0 Heisenberg ferromagnet against a published value or an exact low-temperature limit.",
+          "verdict": "partly",
+          "evidence": "The GPU-versus-Fortran comparison is gone, so the engine gap is moot. The known-value case was not added, and the paper now makes no validation statement at all."
+        },
+        {
+          "rank": 3,
+          "item": "[New simulation] Run a convergence check in sweeps per temperature and in the cooling step at the 13 topological and 8 resolved maxima, for example with twice the sweeps, or run a heating sweep from the 0.1 K states. This is the only route to an adequate design validity. Until it is done, keep the schedule-conditioned wording.",
+          "verdict": "not resolved",
+          "evidence": "'No convergence study was run, because the datasets store only averages over runs.' Stored averages do not prevent a new convergence run."
+        },
+        {
+          "rank": 4,
+          "item": "[Small analysis plus text] Make the chi analysis repeatable and its uncertainty defensible. Analysis: justify the 99 degrees of freedom or use a percentile interval, and run a coverage check of the 95 % T_k interval from the existing 25- and 50-run subsets. Text: state the peak-detection rule and the smoothing of Supplementary Figs. S3-S4, or cite the deposited script and its log entry. Give sources for kB (CODATA), R - 3, 17 lattice units, and Ashman > 4 with 5 % (name the calibrating simulation).",
+          "verdict": "partly",
+          "evidence": "The filter is now stated ('a window of 11 temperatures and order 3') and the maxima rule is global plus below 8 K; bootstrap, 99 degrees of freedom and Ashman test are gone. No uncertainty replaces them."
+        },
+        {
+          "rank": 5,
+          "item": "[Text and layout only; new in this pass] Repair Table 1 and explain its new rows. (a) In both builds the table and its caption run past the right margin, so the 'Maximum' column and the end of the caption ('median and maximum des...', 'with its interquart...') are clipped; see venue PDF page 6 and paper/main.pdf page 11. Shorten the row labels (e.g. 'E(T), slope engine vs reference') or use a p-column. (b) Define the energy-slope statistic: which curve is regressed on which, per spin or total, and what value two codes evaluating the same Hamiltonian should give. Say why it is about 0.116 and why it falls from 0.167 to 0.084 as K_DM rises (compare_fortran.txt), and report that the correlation is 1.000 at all 108 points. If no expected value can be stated, move the row to the supplement. (c) Add the M0 row with the median and maximum |Delta M0| and the count beyond U (17 of 108 at the 0.001 rounding of compare_fortran.txt, at least 4 beyond it).",
+          "verdict": "resolved",
+          "evidence": "Moot: the engine-agreement table was replaced by the run-settings table (Table 1)."
+        },
+        {
+          "rank": 6,
+          "item": "[Records and references] In study/instruments.json, call the entry a comparison with a reference code, not a calibration certificate, and call 0.1 K a grid step. Cite Berg and Luscher (1981) and Holm (1979) directly. Print JCGM 100:2008 in the GUM reference and cite JCGM 101. Name the developer of spin-colour-kernel. Add volume, pages and DOI to every refs.bib entry. Fix the doubled journal of goerzen2022, the back2020 year, confinement2023 (year 2022 with a 2023 DOI) and batlle2022 (INTERMAG entry with a JMMM DOI). In the Discussion, 'the size of a nanodot is known to change which confined textures appear [nanodots2024]' cites a study the Introduction now describes, correctly, as one of 'radial mechanical stresses'. Its abstract speaks of a surface effect of small nanodots, not of varying the size. Cite a source that varies the dot size, or narrow the sentence.",
+          "verdict": "partly",
+          "evidence": "The nanodot size claim is supported by the ingested full text ('we demonstrate a size effect that enables skyrmions to emerge on smaller nanodots'). Berg-Luscher, Holm and spin-colour-kernel are moot. Still open: instruments.json still says 'calibration_certificate'; 'Physical review. B./Physical review. B'; [2] printed 2019; [6] 2022 with a 2023 DOI; [7] an INTERMAG entry with a JMMM DOI."
+        },
+        {
+          "rank": 7,
+          "item": "[Deposit and text] Give licences for the deposited data and code under the new Data availability and Code availability headings. Put the 112 M0 budgets (with relative U) and the 136 T_k budgets in the supplement, citing their files. State how the 100 run states of a grid point derive from its single recorded seed, and declare the difference from protocol v02 ('its own seed').",
+          "verdict": "partly",
+          "evidence": "Budgets and per-point seeds are moot. No licence is stated under Data availability or Code availability."
+        },
+        {
+          "rank": 8,
+          "item": "[Text only, remaining venue and coherence items] (a) Bring the abstract to at most 200 words; it is 203 by a whitespace count of the rendered text. (b) Open the Results with '2.4 Outcomes of the protocol' and move the exploratory database after it, if the contracts allow. (c) Reconcile protocol v02 ('12,000 sweeps averaged from sweep 6001 (89 points)') with the paper's 'averaged from step 5,001 or 6,001', by an amendment or a declared deviation. (d) Align 'version 0.91.1' with the papersmith release used for the final text. (e) Add panel letters to Figs. 2-5 to match their captions, and compile the supplement PDF.",
+          "verdict": "partly",
+          "evidence": "Resolved: Results open on the primary outcome, protocol v04 replaces v02, version 0.92.12 matches the workspace, the supplement is removed and Figs. 2 and 5 have panel letters. Not resolved: the rendered abstract is about 217 words by a whitespace count, against 200."
+        }
+      ],
+      "revisions": [
+        {
+          "rank": 1,
+          "text": "[Blocking; text now, or new runs] Withdraw or support the low-temperature reading. (a) 'Below about 5 K each column keeps its pattern down to 0.1 K while the contrast sharpens' and 'kept below about 5 K, where only its contrast sharpens' are false for Fig. 5: the K_An1 = 0, K_DM = 0.60 column shows wavy stripes at 5 K, branched patterns at 4, 2 and 1 K and straight diagonal stripes at 0.1 K. Other columns also change orientation or topology. (b) The chains pick the most correlated snapshot from unlabelled runs, so they cannot show persistence. (c) At K_DM = 0.60 chi is a flat plateau: for K_An1 = 0 the smoothed maxima are 1.267 (4.9 K), 1.22 (9.1 K) and 1.20 (13.2 K); for K_An1 = 0.05 they are 1.217 and 1.202. 'Global maximum moved' is then decided by noise. (d) Remove the rearrangement-and-freezing sentence from Abstract, Discussion and Conclusions, or run recorded cooling paths with per-run chi and Cv.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 2,
+          "text": "[Blocking; analysis of stored states] Report the primary outcome. Add a class label to every cell of Fig. 2 (or a table) with counts per class. Add criteria for in-plane uniform states (s_z near 0, five of nine K_DM = 0.05 cells) and single-wall two-domain states. Correct panel (b): at (K_An1, K_DM) = (0, 0.10) s_z has no opposite core (interior mean 0.64, minimum -0.06), so by the paper's criteria it is ferromagnetic, as the maps text and the Fig. 5 text already say ('a uniform disc for K_DM = 0.05 and 0.10'), not 'a skyrmion state'. Re-check panels (d) and (e), called helical although (e) is branched and the text says stripes 'branch into labyrinths at K_DM = 0.45'. Have a second reader classify independently and report kappa (protocol v04), or declare the deviation.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 3,
+          "text": "[Blocking; text and records] Fix the simulation description. (a) Code provenance: nanodisk_tier2.f95 is headed 'tier-2 re-run: one thread, explicit seed', writes PerRun.dat and first appears in commit 88ea901 (2026-11-13), after the datasets were measured (2026-11-12). Protocol v04 names Nanodisk14DM.f95, 'shipped in every point folder'. Confirm with whoever ran the datasets and name the original code, citing tier2 only as a re-run version. (b) Define the Monte Carlo step: L2*L2*L = 2,205 attempts on 6,525 sites, so 10,000 steps are about 3,380 sweeps, averaged over about 1,690. (c) Site choice is not uniform: int() truncation samples the i = 0 and j = 0 rows twice as often.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 4,
+          "text": "[New small runs] Add one known-value check, for example K_DM = K_An1 = H_ex = 0 against the 3D Heisenberg critical temperature (about 1.443 J/k_B, near 16.7 K in bulk, lower for a finite disc) or an exact low-temperature limit, and a sweeps and temperature-step convergence check at a few points.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 5,
+          "text": "[New runs at selected points] Give uncertainty where the text compares values: per-run output (the tier2 code already writes it) for the K_DM = 0.33-1.00 maxima and M0, with error bands on Figs. 3 and 4, and the frequency of each texture class over runs at boundary points. Delete 'likely uncertain by about one grid step', which no record supports.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 6,
+          "text": "[Text] Disclose selections: curves for K_An1 = 0.35 are dropped by the figure script while the text says 'for every K_An1'; only 7 K_DM rows are plotted while Methods says 'one row per value of K_DM'; Fig. 2(a) omits K_An1 = 0.45 and K_DM = 0 (81 of 114 points); M(T) is smoothed too, so say so in the Fig. 3 and 4 captions. State that the analysis is retrospective and list deviations from protocol v04.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 7,
+          "text": "[Venue and back matter] Cut the abstract to at most 200 words. The AI declaration says the use is 'as stated in Methods', but Methods says nothing about AI: add it. State data and code licences and dataset versions. Say how this study relates to [10], by overlapping authors on Monte Carlo nanodot images, and whether data are shared. Repair the reference entries listed under round-6 rank 6.",
+          "status": "pending",
+          "note": ""
+        }
+      ],
+      "excluded": [
+        "The Kaggle pages were not opened: public access, licences, contents and versions were not checked.",
+        "The venue build under paper/venues was not reviewed; paper/main.tex and paper/main.pdf text were.",
+        "Fig. 5 core counts were judged from the image only, not recomputed.",
+        "Cited sources were checked for a handful of claims, not all 26."
+      ],
+      "report": "SUMMARY. A descriptive Metropolis Monte Carlo study of a five-layer, 6,525-site Heisenberg disc with in-plane bond DMI, bulk cubic anisotropy and axial field, over 177 points and 19,400 cooling runs. It shows final-state maps, run-mean M(T) and chi(T), and snapshot chains, and reads a low-temperature chi maximum as rearrangement followed by freezing.\n\nSTRENGTHS. Broad two-plane sweep; full run-settings table; candid statements that curves lack uncertainty and classes rest on one state; the DMI-to-stripe and field-to-core trends are clearly visible; final-state panels (a)-(f) match the stored EstFinal.dat files; the grid and run counts (177, 19,400) add up.\n\nPERTINENCE. Adequate: 'Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices'. The parameters are generic ('not values measured on or fitted to a material'), so the guidance for design is limited.\n\nNOVELTY (as far as the 28-candidate SOTA pool and references reach). Contribution 1 (joint sweep): closest are wan2025 ('nanodots under varying magnetic fields and uniaxial anisotropies') and confinement2023 ('GC on skyrmion stabilization'); neither sweeps cubic anisotropy with DMI in a layered disc through cooling. [10] (hamiltonian2026) uses the same Hamiltonian terms on nanodots ('GPU-accelerated Metropolis-Hastings Monte Carlo with simulated annealing') and its relation should be stated. Contribution 2 (chi and M maxima): standard thermodynamic reading, as in bottcher2018 ('to reliably compute thermodynamical quantities'). Contribution 3 (visual criteria): no close reference found, but the criteria are incomplete and not applied point by point.\n\nCOHERENCE. Abstract trends on DMI and field are supported by Fig. 2. The low-temperature reading is contradicted by Fig. 5. Contribution 2 says the maxima are read 'without taking each maximum as a transition', but no test separates the two. The title's 'thermal evolution' rests on reconstructed chains. 'The patterns form well above the lowest temperature' is also chain-based.\n\nADVERSARIAL CHECKS. HALLUCINATION: 'each column keeps its pattern down to 0.1 K' - fails against Fig. 5. HALLUCINATION: 'Panel (b) is a skyrmion state' - no opposite core in EstFinal.dat. HALLUCINATION: AI use 'as stated in Methods' - Methods has no such statement. Unsupported: 'boundaries ... likely uncertain by about one grid step'. Code attribution to nanodisk_tier2.f95 conflicts with its own header, history and protocol v04. The nanodots2024 size claim and the yu2012 field claims are supported by quotes in the evidence records; yu2012 is a second-hand source for the noncentrosymmetric case and a primary one would be better.\n\nQUESTIONS. (1) Which source file and binary produced the Kaggle folders, and does Input6.inp plus that file reproduce one curve? (2) Do the Fig. 5 columns mix snapshots from different runs? (3) How often does each boundary point give the same class over its 100 runs? (4) Does Cv, already stored in the datasets, show a feature at the low-temperature window? (5) Why is K_An1 = 0.35 left out of the curves? The rating improves if revisions 1-3 are resolved; it stays at major concerns while the persistence claim stands."
+    },
+    {
+      "round": 8,
+      "date": "2026-12-23",
+      "rubric": "measurement-science",
+      "recommendation": "Major revision",
+      "design_validity": {
+        "rating": "limited",
+        "justification": "The low-temperature reading is withdrawn and the claims are now descriptive: 'this study does not attribute that maximum to a change of texture or to a transition between states'. The primary outcome is still defined 'at each grid point' but assigned to twelve states only ('The maps are shown without a class assigned to each grid point'), each point rests on one final state, and 'No convergence study was run'."
+      },
+      "calibration_traceability": {
+        "rating": "inadequate",
+        "justification": "No known-value case, analytical limit or benchmark is reported for the producing code, and the paper does not say that none was made. study/instruments.json records only spin-colour-kernel, which the paper does not use, with an analysis-log comparison as its 'calibration_certificate'."
+      },
+      "uncertainty": {
+        "rating": "inadequate",
+        "justification": "'No uncertainty is computed for the curves' and 'The texture class rests on one final state per point'. No type A or type B component, coverage factor or interval exists for any reported value."
+      },
+      "reproducibility": {
+        "rating": "limited",
+        "justification": "Code, scripts and three datasets are named with licences, and the Monte Carlo step and site draw are now defined. But 'Each run started from its own random spin state' is contradicted by the named Nanodisk14DM.f95, which initialises the spins once, before 'do Run=1,NRun'. Dataset versions and compile settings are not stated."
+      },
+      "agreement": {
+        "rating": "inadequate",
+        "justification": "For this line the criterion is calibration against known values, and none is reported. The literature comparisons 'are of textures only and are qualitative'."
+      },
+      "overall_rating": "major concerns",
+      "checklist": "gum-reporting",
+      "checklist_gaps": [
+        {
+          "item": "2",
+          "gap": "Methods 2.1-2.2: the initial state of runs 2 onward is misstated; the parallel (OpenMP, 8 threads) spin update in the source is not described; chi is in 'arbitrary units' with no normalisation given."
+        },
+        {
+          "item": "3",
+          "gap": "No uncertainty components are listed or evaluated (run scatter, equilibration, smoothing, single-state classification)."
+        },
+        {
+          "item": "5",
+          "gap": "k_B (0.086173404 meV/K in the code) is not stated or sourced; no rationale for the s_z < -0.5 core threshold, the 8 K window or the 11-point, order-3 filter."
+        },
+        {
+          "item": "6",
+          "gap": "The measurand 'texture class' is not defined for in-plane uniform and single-wall two-domain states (acknowledged, not closed)."
+        },
+        {
+          "item": "7",
+          "gap": "No estimate carries a standard or expanded uncertainty."
+        },
+        {
+          "item": "15",
+          "gap": "No uncertainty budget for any quantity."
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "item": "[Blocking; text now, or new runs] Withdraw or support the low-temperature reading. (a) 'Below about 5 K each column keeps its pattern down to 0.1 K while the contrast sharpens' and 'kept below about 5 K, where only its contrast sharpens' are false for Fig. 5: the K_An1 = 0, K_DM = 0.60 column shows wavy stripes at 5 K, branched patterns at 4, 2 and 1 K and straight diagonal stripes at 0.1 K. Other columns also change orientation or topology. (b) The chains pick the most correlated snapshot from unlabelled runs, so they cannot show persistence. (c) At K_DM = 0.60 chi is a flat plateau: for K_An1 = 0 the smoothed maxima are 1.267 (4.9 K), 1.22 (9.1 K) and 1.20 (13.2 K); for K_An1 = 0.05 they are 1.217 and 1.202. 'Global maximum moved' is then decided by noise. (d) Remove the rearrangement-and-freezing sentence from Abstract, Discussion and Conclusions, or run recorded cooling paths with per-run chi and Cv.",
+          "verdict": "partly",
+          "evidence": "Withdrawn from Abstract, Discussion and Conclusions: 'this study does not attribute that maximum to a change of texture'. Residues: the Introduction keeps 'the patterns form well above the lowest temperature' (chain-based). Results says the core count 'stays the same from 5 K to 0.1 K', which is false for two of its three columns. The Discussion says a transition 'would need a change of texture that the column does not show', but that column (K_DM = 0.60, K_An1 = 0) shows stripes at 5 K, branched junctions at 4, 2 and 1 K and diagonal stripes at 0.1 K."
+        },
+        {
+          "rank": 2,
+          "item": "[Blocking; analysis of stored states] Report the primary outcome. Add a class label to every cell of Fig. 2 (or a table) with counts per class. Add criteria for in-plane uniform states (s_z near 0, five of nine K_DM = 0.05 cells) and single-wall two-domain states. Correct panel (b): at (K_An1, K_DM) = (0, 0.10) s_z has no opposite core (interior mean 0.64, minimum -0.06), so by the paper's criteria it is ferromagnetic, as the maps text and the Fig. 5 text already say ('a uniform disc for K_DM = 0.05 and 0.10'), not 'a skyrmion state'. Re-check panels (d) and (e), called helical although (e) is branched and the text says stripes 'branch into labyrinths at K_DM = 0.45'. Have a second reader classify independently and report kappa (protocol v04), or declare the deviation.",
+          "verdict": "partly",
+          "evidence": "Scope is now honest ('classes assigned to twelve reference states'; in-plane and two-domain states 'described, but not classified') and Panel (b) 'is therefore ferromagnetic'. The same Results section still ends '(b) and (h) skyrmion'. No per-point classes and no second reader ('no agreement between independent readers was measured'), by author decision. Panel (e) is still called helical."
+        },
+        {
+          "rank": 3,
+          "item": "[Blocking; text and records] Fix the simulation description. (a) Code provenance: nanodisk_tier2.f95 is headed 'tier-2 re-run: one thread, explicit seed', writes PerRun.dat and first appears in commit 88ea901 (2026-11-13), after the datasets were measured (2026-11-12). Protocol v04 names Nanodisk14DM.f95, 'shipped in every point folder'. Confirm with whoever ran the datasets and name the original code, citing tier2 only as a re-run version. (b) Define the Monte Carlo step: L2*L2*L = 2,205 attempts on 6,525 sites, so 10,000 steps are about 3,380 sweeps, averaged over about 1,690. (c) Site choice is not uniform: int() truncation samples the i = 0 and j = 0 rows twice as often.",
+          "verdict": "resolved",
+          "evidence": "'The Fortran source code, Nanodisk14DM.f95' is named and is in origin/main; 'One Monte Carlo step comprised 2,205 such attempts on the 6,525 sites'; the draw 'picks the rows at x = 0 and y = 0 twice as often'."
+        },
+        {
+          "rank": 4,
+          "item": "[New small runs] Add one known-value check, for example K_DM = K_An1 = H_ex = 0 against the 3D Heisenberg critical temperature (about 1.443 J/k_B, near 16.7 K in bulk, lower for a finite disc) or an exact low-temperature limit, and a sweeps and temperature-step convergence check at a few points.",
+          "verdict": "not resolved",
+          "evidence": "No known-value or convergence run ('No convergence study was run'). Declined by the authors."
+        },
+        {
+          "rank": 5,
+          "item": "[New runs at selected points] Give uncertainty where the text compares values: per-run output (the tier2 code already writes it) for the K_DM = 0.33-1.00 maxima and M0, with error bands on Figs. 3 and 4, and the frequency of each texture class over runs at boundary points. Delete 'likely uncertain by about one grid step', which no record supports.",
+          "verdict": "not resolved",
+          "evidence": "'The curves carry no uncertainty' and there are no class frequencies over runs; declined by the authors. The unsupported 'one grid step' sentence is gone."
+        },
+        {
+          "rank": 6,
+          "item": "[Text] Disclose selections: curves for K_An1 = 0.35 are dropped by the figure script while the text says 'for every K_An1'; only 7 K_DM rows are plotted while Methods says 'one row per value of K_DM'; Fig. 2(a) omits K_An1 = 0.45 and K_DM = 0 (81 of 114 points); M(T) is smoothed too, so say so in the Fig. 3 and 4 captions. State that the analysis is retrospective and list deviations from protocol v04.",
+          "verdict": "partly",
+          "evidence": "Disclosed: 'the curves for K_An1 = 0.35 are not shown', 'seven values of K_DM', smoothing in both captions, 'the analysis is retrospective'. The map omissions (K_DM = 0 and K_An1 = 0.45) are only implicit in 'points whose K_DM is sampled at every mapped K_An1', and deviations from protocol v04 are not listed."
+        },
+        {
+          "rank": 7,
+          "item": "[Venue and back matter] Cut the abstract to at most 200 words. The AI declaration says the use is 'as stated in Methods', but Methods says nothing about AI: add it. State data and code licences and dataset versions. Say how this study relates to [10], by overlapping authors on Monte Carlo nanodot images, and whether data are shared. Repair the reference entries listed under round-6 rank 6.",
+          "verdict": "partly",
+          "evidence": "Abstract is under 200 words (192 by a whitespace count of the source); the AI declaration no longer points to Methods; data and code licences are stated; 'the two studies share no data'. Dataset versions are absent. Reference [6] is dated 2022 with volume 579 and a 2023 DOI."
+        }
+      ],
+      "revisions": [
+        {
+          "rank": 1,
+          "text": "[Blocking, text only] Correct the statement on initial states in Methods 2.1. Nanodisk14DM.f95 draws the random spins once, before the run loop; each later run starts from the previous run's 0.1 K state, reset to 20 K. Replace 'Each run started from its own random spin state' and 'Since each run has its own random initial state, the runs of a point are independent realizations'. If 20 K is argued to erase the memory, say it is an argument, not a test. Protocol v04 carries the same error.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 2,
+          "text": "[Blocking, text only] Fix three statements the paper's own data contradict. (a) 'five round cores at 0.10 and four or five cores at 0.15 and 0.20': reference_readings.json gives 6, 5 and 5 (H_ex = 0.10, 0.15, 0.20). (b) 'The number of cores ... stays the same from 5 K to 0.1 K': by eye in Fig. 5 it varies in the 0.10 and 0.15 columns (about 5 to 7 and 6 to 7) and holds only at 0.20; delete it. (c) '(b) and (h) skyrmion' must read: (a), (b) and (g) ferromagnetic, (h) skyrmion.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 3,
+          "text": "[Text] Remove the remaining chain-based readings: 'a change of texture that the column does not show' (Discussion), 'the patterns form well above the lowest temperature' (Introduction) and 'the thermal evolution narrows the second' (Discussion). Make the Methods sentence on the primary observable ('at each grid point') match what was done.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 4,
+          "text": "[Text] State that no known-value case or benchmark was run; that the source parallelises the Metropolis update over 8 threads without a domain decomposition (confirm the compile flags); the value of k_B; and the dataset versions (8, 2 and 3 in protocol v04).",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 5,
+          "text": "[Text and references] Set the year of each journal reference to its volume (Diguet [6]; check Fert [5] and Tokura [3]); repair the author 'GODECKE Gilles Seraph' in [11]; give [8] its preprint identifier and [26] a URL or venue. Check the 'skyrmion at the contour' described for Fig. 1(c), which I could not see in the panel. Name K_DM = 0 and K_An1 = 0.45 as omitted from Fig. 2(a).",
+          "status": "pending",
+          "note": ""
+        }
+      ],
+      "excluded": [
+        "The Kaggle pages and input files were not opened: access, versions, contents and licences were not checked.",
+        "Whether the datasets' binary was built from the repository source, and with which flags, cannot be verified from the records.",
+        "The venue build under paper/venues was not reviewed.",
+        "Fig. 5 core counts were judged by eye from the rendered figure; Fig. 2 counts were checked against reference_readings.json.",
+        "Curve values in Figs. 3 and 4 and most cited sources were not re-checked."
+      ],
+      "report": "SUMMARY. A retrospective, descriptive Metropolis Monte Carlo study of a five-layer, 6,525-site Heisenberg disc with in-plane bond DMI, bulk cubic anisotropy and axial field, over 177 points and 19,400 cooling runs. It shows final-state maps, run-mean M(T) and chi(T), and snapshot chains, and classifies twelve reference states by written visual criteria.\n\nSTRENGTHS. Broad two-plane sweep; complete run-settings table; claims narrowed to what one state per point supports; limitations state the missing uncertainty, reader dependence, unclassified states and possible metastability; code and data are public with licences; DMI-to-stripe and field-to-core trends are clear in Fig. 2.\n\nPERTINENCE. Adequate: 'Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices'. Parameters are 'not values measured on or fitted to a material', so design guidance is limited.\n\nNOVELTY (as far as the 28-candidate SOTA pool and the references reach). Contribution 1, joint sweep: closest are wan2025 ('under varying magnetic fields and uniaxial anisotropies') and Diguet et al. ('zero Dzyaloshinskii-Moriya interaction (DMI) coupling constants imposed on the boundary surfaces'); neither sweeps cubic anisotropy with DMI in a layered disc through cooling. The related study [10] is now acknowledged. Contribution 2, chi and M maxima: standard thermodynamic reading, as in Boettcher et al. ('to reliably compute thermodynamical quantities'). Contribution 3, visual criteria: no close reference found; the criteria are applied to twelve states only.\n\nCOHERENCE. Abstract trends are supported by Figs. 2-4. Failures: the core counts in Results against the figure data; panel (b) called both ferromagnetic and skyrmion; the column said to show no change of texture; the primary observable defined per grid point and reported for twelve states.\n\nADVERSARIAL CHECKS. HALLUCINATION: 'Each run started from its own random spin state' - the named source initialises once, outside the run loop. HALLUCINATION: 'five round cores at 0.10 and four or five cores at 0.15 and 0.20' - the recorded counts are 6, 5, 5. HALLUCINATION: 'the number of cores ... stays the same from 5 K to 0.1 K' - varies in Fig. 5 at H_ex = 0.10 and 0.15. HALLUCINATION: '(b) and (h) skyrmion' - contradicts 'Panel (b) ... is therefore ferromagnetic'.\n\nQUESTIONS. (1) Was the binary that produced the datasets built from this source, with OpenMP? (2) Are the Fig. 5 columns drawn from different runs, given that they differ from the Fig. 2 cell in core number? (3) At K_DM = 0.60, is the global chi maximum distinguishable from the other values on a flat plateau? (4) Why is panel (e), with branched domains, helical rather than labyrinth? The rating of reproducibility improves once revisions 1 and 4 are done; calibration, uncertainty and agreement stay inadequate without the runs the authors declined."
+    },
+    {
+      "round": 9,
+      "date": "2026-12-23",
+      "rubric": "measurement-science",
+      "recommendation": "Major revision",
+      "design_validity": {
+        "rating": "limited",
+        "justification": "The claims are mostly descriptive, but the class is assigned to twelve states only ('In this study the class was assigned to the twelve reference states of Fig. 1, not to every grid point'), each rests on one final state, later runs are not independent ('that the reset erases the memory of the earlier run is assumed, not tested') and 'No convergence study was run'. Panel (e), one of the twelve, is classed helical although it matches the paper's own labyrinth definition."
+      },
+      "calibration_traceability": {
+        "rating": "inadequate",
+        "justification": "The paper now says so: 'the code was not checked against a known value or a benchmark case'. study/instruments.json records only spin-colour-kernel, which the paper does not use."
+      },
+      "uncertainty": {
+        "rating": "inadequate",
+        "justification": "'No uncertainty is computed for the curves' and 'The texture class rests on one final state per point'. No reported value has a type A or type B component, a coverage factor or an interval."
+      },
+      "reproducibility": {
+        "rating": "limited",
+        "justification": "The code is named with its MIT licence, three datasets carry versions and licences, and the run initialisation now matches Nanodisk14DM.f95. The repository is cited without a commit, release or DOI, compile flags are not stated, and the text does not say that the eight-thread update has no domain decomposition."
+      },
+      "agreement": {
+        "rating": "inadequate",
+        "justification": "For this line the criterion is calibration against known values, and none is reported. The literature comparisons 'are of textures only and are qualitative'."
+      },
+      "overall_rating": "major concerns",
+      "checklist": "gum-reporting",
+      "checklist_gaps": [
+        {
+          "item": "2",
+          "gap": "Methods 2.1-2.2: the eight-thread update is not said to lack a domain decomposition and compile flags are absent; chi is called 'arbitrary units' although the code computes beta times the variance of |M| divided by the site count."
+        },
+        {
+          "item": "3",
+          "gap": "No uncertainty components are listed or evaluated (run scatter, equilibration, smoothing, single-state classification)."
+        },
+        {
+          "item": "5",
+          "gap": "k_B is stated without a source; the s_z < -0.5 core threshold, the 8 K window and the 11-point, order-3 filter have no reason."
+        },
+        {
+          "item": "6",
+          "gap": "The texture class is not defined for in-plane uniform and single-wall two-domain states (acknowledged, not closed)."
+        },
+        {
+          "item": "7",
+          "gap": "No estimate carries a standard or expanded uncertainty."
+        },
+        {
+          "item": "15",
+          "gap": "No uncertainty budget for any quantity."
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "item": "[Blocking, text only] Correct the statement on initial states in Methods 2.1. Nanodisk14DM.f95 draws the random spins once, before the run loop; each later run starts from the previous run's 0.1 K state, reset to 20 K. Replace 'Each run started from its own random spin state' and 'Since each run has its own random initial state, the runs of a point are independent realizations'. If 20 K is argued to erase the memory, say it is an argument, not a test. Protocol v04 carries the same error.",
+          "verdict": "resolved",
+          "evidence": "Methods: 'The first run of each point started from a random spin state, and each later run continued from the final spins of the run before it, with the temperature reset to 20 K' and 'the runs of a point are not strictly independent; that the reset erases the memory of the earlier run is assumed, not tested'. This matches Nanodisk14DM.f95, where the spins are drawn before 'do Run=1,NRun', and protocol v05."
+        },
+        {
+          "rank": 2,
+          "item": "[Blocking, text only] Fix three statements the paper's own data contradict. (a) 'five round cores at 0.10 and four or five cores at 0.15 and 0.20': reference_readings.json gives 6, 5 and 5 (H_ex = 0.10, 0.15, 0.20). (b) 'The number of cores ... stays the same from 5 K to 0.1 K': by eye in Fig. 5 it varies in the 0.10 and 0.15 columns (about 5 to 7 and 6 to 7) and holds only at 0.20; delete it. (c) '(b) and (h) skyrmion' must read: (a), (b) and (g) ferromagnetic, (h) skyrmion.",
+          "verdict": "resolved",
+          "evidence": "'six round cores at 0.10 and five at 0.15 and 0.20' matches reference_readings.json (6, 5, 5). The core-count persistence sentence is gone. 'Of the twelve panels, (a), (b) and (g) are ferromagnetic, (h) is a skyrmion'."
+        },
+        {
+          "rank": 3,
+          "item": "[Text] Remove the remaining chain-based readings: 'a change of texture that the column does not show' (Discussion), 'the patterns form well above the lowest temperature' (Introduction) and 'the thermal evolution narrows the second' (Discussion). Make the Methods sentence on the primary observable ('at each grid point') match what was done.",
+          "verdict": "partly",
+          "evidence": "The three quoted readings are gone, and the primary observable now says 'not to every grid point'. Chain-based readings remain in Results ('Between 11 and 8 K the pattern of the lowest temperatures first appears', 'is visible from 8 K'), in the title ('and their thermal evolution') and in the Introduction ('the thermal evolution of the patterns together')."
+        },
+        {
+          "rank": 4,
+          "item": "[Text] State that no known-value case or benchmark was run; that the source parallelises the Metropolis update over 8 threads without a domain decomposition (confirm the compile flags); the value of k_B; and the dataset versions (8, 2 and 3 in protocol v04).",
+          "verdict": "partly",
+          "evidence": "Stated: 'not checked against a known value or a benchmark case', 'k_B = 0.086173404 meV/K', 'eight OpenMP threads', and 'version 8', 'version 2', 'version 3'. Not stated: that the parallel update has no domain decomposition, or the compile flags."
+        },
+        {
+          "rank": 5,
+          "item": "[Text and references] Set the year of each journal reference to its volume (Diguet [6]; check Fert [5] and Tokura [3]); repair the author 'GODECKE Gilles Seraph' in [11]; give [8] its preprint identifier and [26] a URL or venue. Check the 'skyrmion at the contour' described for Fig. 1(c), which I could not see in the panel. Name K_DM = 0 and K_An1 = 0.45 as omitted from Fig. 2(a).",
+          "verdict": "partly",
+          "evidence": "Fixed: Fert is 2024, the author 'G. Godecke' is repaired, the contour skyrmion of panel (c) is removed and the map text 'leaves out K_DM = 0 and K_An1 = 0.45'. Open: Diguet [6] is printed as 2022 (Crossref: August 2023), Tokura [3] as 2020 (print issue 2021), and [8] ('arXiv, 2023') and [26] print no identifier."
+        }
+      ],
+      "revisions": [
+        {
+          "rank": 1,
+          "text": "[Blocking, text only] Correct the Fig. 5 sentence 'Between 11 and 8 K the pattern of the lowest temperatures first appears: stripes at zero field for K_DM >= 0.19, a uniform disc for K_DM = 0.05 and 0.10, and round reversed cores under the field'. The figure contradicts it. At K_DM = 0.10 the discs are uniform only for K_An1 = 0; the K_An1 = 0.10 and 0.15 columns are split or partly in-plane at 0.1 K. Under the field, the columns (H_ex, K_DM) = (0.05, 0.20), (0.05, 0.60), (0.05, 1.00) and (0.20, 1.00) show a uniform disc, stripes, stripes and stripes mixed with cores, not round cores. State in the caption that each column is a chain of similar snapshots, not a cooling path.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 2,
+          "text": "[Blocking, text only] Reconsider panel (e), (K_An1, K_DM) = (0.05, 0.45). Its domains are curved and branched with no common direction, which is the paper's labyrinth definition, and the maps text says stripes 'branch into labyrinths at K_DM = 0.45'. Either class it labyrinth and update 'Panels (c) to (f) are helical', 'the labyrinth class appears only in the maps', the Discussion and the Conclusions, or show why parallel stripes cover most of its interior.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 3,
+          "text": "[Text] Remove the remaining readings of the chains as a thermal history: retitle without 'thermal evolution' (for example 'Magnetic textures and thermal response of ...'), rewrite 'Between 11 and 8 K ... first appears' and 'visible from 8 K' as descriptions of the chosen snapshots, and drop the thermal evolution from the Introduction's core idea and criteria, or mark it there as illustrative.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 4,
+          "text": "[Text] Say that at K_DM = 0.60 chi(T) is a broad plateau, so the position of its global maximum is not a sharp feature: the two window values differ by under 2% from the global one at K_An1 = 0.25 (1.167 against 1.185) and by about 2% at 0.30 (1.178 against 1.203). Rest the shift claim on K_DM = 0.80 and 1.00, where two broad humps differ visibly, and delete 'is large against the 0.1 K step', since the step is a resolution and not the scatter. Adjust the Abstract and Conclusions to match, and give chi its actual normalisation.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 5,
+          "text": "[Text and references] State that the OpenMP update uses no domain decomposition and give the compile flags, or say they are unknown. Cite a commit, release or DOI for the code. Give a reason for s_z < -0.5, the 8 K window and the filter settings. Date Diguet [6] 2023 and Tokura [3] 2021, and print identifiers for [8] and [26] (arXiv:2612.04686). State the uncertainty caveat once in full in Limitations and shorten the repeats.",
+          "status": "pending",
+          "note": ""
+        }
+      ],
+      "excluded": [
+        "The Kaggle pages and input files were not opened: access, versions, contents and licences were not checked.",
+        "Whether the datasets' binary was built from the repository source, and with which flags, cannot be verified from the records.",
+        "The venue build under paper/venues was not reviewed.",
+        "Fig. 5 and panel (e) of Fig. 1 were judged by eye from the rendered PDF.",
+        "Run counts in Table 1 and most cited sources were not re-checked; curve values were compared with reference_readings.json only in part.",
+        "The reference passage embedded in protocol v05 still says the runs start 'from independent random initial states', against its own Design field; this is a record inconsistency, not a manuscript one."
+      ],
+      "report": "SUMMARY. A retrospective, descriptive Metropolis Monte Carlo study of a five-layer, 6,525-site Heisenberg disc with in-plane bond DMI, bulk cubic anisotropy and axial field, over 177 points and 19,400 cooling runs. It shows final-state maps, run-mean M(T) and chi(T), and chains of snapshots, and classifies twelve reference states by written visual criteria.\n\nSTRENGTHS. Broad two-plane sweep; complete run-settings table; the run initialisation, the sampling bias of the site draw and the absence of a benchmark are now stated openly; code and versioned, licensed datasets are named; the DMI-to-stripe and field-to-core trends are clear in Fig. 2.\n\nWEAKNESSES. No known-value check and no uncertainty (not to be closed by new runs, by operator decision; they keep calibration, uncertainty and agreement inadequate). One sentence on Fig. 5 is contradicted by the figure. Panel (e) is classed against the paper's own criteria. The title and parts of the text still read snapshot chains as thermal evolution.\n\nPERTINENCE. Adequate: 'Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices'. The parameters are 'not values measured on or fitted to a material', so design guidance is limited.\n\nNOVELTY (as far as the 28-candidate SOTA pool and the references reach). Contribution 1, the joint sweep: closest are wan2025 and Diguet et al.; neither sweeps cubic anisotropy with DMI in a layered disc. Contribution 2, chi and M maxima: a standard thermodynamic reading. Contribution 3, the visual criteria: no close reference found; applied to twelve states only.\n\nCOHERENCE AND CONCORDANCE. The Abstract trends are supported by Figs. 2 to 4, except that the shift of the chi maximum at K_DM = 0.60 rests on a flat plateau. The title promises a thermal evolution that the Discussion says the chains cannot show. Protocol v05 planned two independent readers and a class at every grid point; the paper reports neither and says no agreement was measured (operator decision, noted as a limitation).\n\nADVERSARIAL CHECKS. HALLUCINATION: 'a uniform disc for K_DM = 0.05 and 0.10' - false in the K_An1 = 0.10 and 0.15 columns of Fig. 5. HALLUCINATION: 'and round reversed cores under the field' - four of the nine field columns show a uniform disc, stripes or mixed states. The arXiv entry for [26] exists (2612.04686), and the Saavedra critical-angle claim is supported by the ingested text.\n\nQUESTIONS. (1) On what ground is panel (e) helical rather than labyrinth? (2) Was the producing binary built from this source with OpenMP enabled? (3) At K_DM = 0.60, is the global chi maximum distinguishable from the other values on the plateau? Reproducibility would rise to adequate with revision 5; calibration, uncertainty and agreement stay inadequate without the runs the authors declined.\n\nREAD. paper/main.tex, paper/main.pdf, protocol v05 and its lock, study/instruments.json, study/measurements.json (in part), analysis/reference-figures/reference_readings.json, Nanodisk14DM.f95, sota-pool/candidates.json, paper/refs.bib entries, the previous round; Crossref for [3] and [6], arXiv for [26]."
     }
   ]
 }
