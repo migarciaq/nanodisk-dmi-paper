@@ -115,55 +115,31 @@
   "chain": {
     "links": [
       {
+        "word": "edge and confinement effects"
+      },
+      {
         "word": "finite-size thermodynamic signatures"
       },
       {
-        "word": "topological charge under open boundaries"
-      },
-      {
-        "word": "uncertainty quantification of Monte Carlo estimates"
+        "word": "texture classification"
       }
     ]
   },
   "facts": {
     "contributions": [
-      "GPU-accelerated Monte Carlo engine",
-      "interior topological charge",
-      "prespecified classification of the susceptibility maxima",
-      "GUM uncertainty budget with bootstrap resampling"
+      "edge and confinement effects",
+      "finite-size thermodynamic signatures",
+      "its textures"
     ],
     "limitations": [
-      "one disk size",
-      "no convergence study in sweeps per temperature or cooling step",
-      "unresolved maxima of chi(T)",
-      "topological changes exposed to the run count",
-      "engine checked only against the Fortran curves",
-      "reference database without an uncertainty budget"
+      "curves without an uncertainty",
+      "one final state per point",
+      "single consensus reading of the classes",
+      "possibly metastable low-temperature states"
     ]
   },
   "future_work": {
-    "directions": [
-      {
-        "cite_key": "nanodots2024",
-        "id": "other-disk-sizes",
-        "limitation": "one disk size"
-      },
-      {
-        "cite_key": "lepadatu2023",
-        "id": "equilibration-convergence",
-        "limitation": "no convergence study in sweeps per temperature or cooling step"
-      },
-      {
-        "cite_key": "albuquerque2024",
-        "id": "histogram-reweighting",
-        "limitation": "unresolved maxima of chi(T)"
-      },
-      {
-        "cite_key": "wan2025",
-        "id": "repeat-reference-survey",
-        "limitation": "reference database without an uncertainty budget"
-      }
-    ]
+    "directions": []
   },
-  "spelling": "american"
+  "spelling": "british"
 }
