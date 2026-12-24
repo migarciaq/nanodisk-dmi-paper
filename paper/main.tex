@@ -36,17 +36,17 @@ $^{*}$Corresponding author: \texttt{migarciaq@unal.edu.co}
 %% paper-writing block title-and-keywords.title end
 \maketitle
 \begin{abstract}
-%% paper-writing block abstract.abs-background-objectives begin sha256=83027e731fb84e329cbb1ab0fd36d8c6a476cd46cab873f906aa955ca6ab3330
-Magnetic skyrmions in multilayers are studied for memory and computing, but whether a susceptibility maximum during cooling marks a change of topology in a confined element is unknown. We asked whether a nanodisk's interior topological charge changes across each maximum (a topological change) or stays constant (a texture rearrangement).
+%% paper-writing block abstract.abs-background-objectives begin sha256=6d6dd1ac769be228ba8fec616c09128b8d03e509351b02ef9e59d60f42610e6d
+Confined chiral magnets host skyrmions and stripes, but how the Dzyaloshinskii--Moriya interaction (DMI), a cubic anisotropy and a field jointly shape a layered disk during cooling remains unmapped. We mapped the final textures of a five-layer nanodisk and read its magnetization and susceptibility.
 %% paper-writing block abstract.abs-background-objectives end
-%% paper-writing block abstract.abs-methods begin sha256=c6305065cc1c43328ca19e3ad7cafa70de2a98b1aaac4cf33dd869617801b7f8
-We simulated a classical Heisenberg disk with Dzyaloshinskii--Moriya interaction, cubic anisotropy and an axial field by GPU Metropolis Monte Carlo, cooling 100 independent runs from 20~K to 0.1~K at each of 112 grid points. The engine was compared with an earlier CPU code, and uncertainties followed the GUM with bootstrap resampling.
+%% paper-writing block abstract.abs-methods begin sha256=c7a798df13fc801f38a909e63d852939ed669c2a22bf404d52de83864d16084c
+We analysed Metropolis Monte Carlo runs cooling a classical Heisenberg disk of 6,525 sites with open boundaries from 20~K to 0.1~K. Two series, DMI against anisotropy and DMI against an axial field, covered 177 grid points and 19,400 runs. Written visual criteria assigned each final state to one of five classes.
 %% paper-writing block abstract.abs-methods end
-%% paper-writing block abstract.abs-results begin sha256=fe31574d10342d6715d99fd53a31856e1441bc4dcadb84150493fa108683d72b
-Of 136 susceptibility maxima at 101 grid points, 123 were classified as texture rearrangements and 13 as topological changes, with charge changes from $-1.34$ (95\,\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91). None of the 13 occurred at the eight maxima located within $\pm 0.2$~K in 95\,\% of resamples.
+%% paper-writing block abstract.abs-results begin sha256=cf6318c7efd3cd0e6ea3c659062d416c46e208f9b5491d514f32c575e3c98655
+At zero field, a larger DMI turned uniform states into stripes, then labyrinths and, at the largest DMI, parallel stripes agreeing with a helical state. Under a field, the stripes of the large-DMI disc gave way to round cores and a dense lattice of cores. At zero field, the global susceptibility maximum moved to lower temperatures for $K_{\mathrm{DM}}\geq 0.60$~meV at most anisotropies, and for the disc at $K_{\mathrm{An1}}=0$ and $K_{\mathrm{DM}}=0.60$ it fell after the stripe pattern had formed.
 %% paper-writing block abstract.abs-results end
-%% paper-writing block abstract.abs-conclusions begin sha256=c00803cf1fca5a383ef85ef2eec84915c0f0640eaed296063aa1452ba6a53cdc
-Most maxima showed no interior-charge change detectable under the decision rule, so here a susceptibility maximum alone was not a reliable sign of a topological change. With only one disk size and one cooling schedule simulated, incomplete equilibration is not excluded.
+%% paper-writing block abstract.abs-conclusions begin sha256=e0dcd5156a51314fd266f75da885eaa9594508f30b004a74d03652439d5a137f
+The curves carry no uncertainty, and each class rests on one final state per point. We read that low-temperature maximum, tentatively, as a rearrangement of an existing texture that then freezes, not as a transition between states.
 %% paper-writing block abstract.abs-conclusions end
 \end{abstract}
 %% paper-writing block title-and-keywords.keywords begin sha256=c2de280aa03c331501c3edb009a6a98d0b7e5a4d6314f60b1d9ec0adc536d2c8
@@ -853,7 +853,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=8d348adb0a44d91d8166cd0d61068e3eb588e0afa4128fc4bf8c5d64fd18b3c2
+%% paper-writing provenance begin sha256=34ed46c035393d368302e046c24c9da8dc63644f0916b02600d7013459a5faa5
 %% {
 %%   "records": [
 %%     {
@@ -946,34 +946,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "7a89c5a1dc071218c49a297706b9b371a80c6235cb436211a4c7bbdafd4c725d",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:42.464747+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-background-objectives",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:43.173611+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-methods",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:43.546342+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-results",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:43.913246+00:00"
-%%     },
-%%     {
-%%       "block": "abstract.abs-conclusions",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
-%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:44.303185+00:00"
 %%     },
 %%     {
 %%       "block": "title-and-keywords.title",
@@ -1212,6 +1184,34 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
 %%       "generation": 67,
 %%       "written": "2026-12-24T00:20:04.230667+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-background-objectives",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:29:42.310849+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-methods",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:29:42.918005+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-conclusions",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:29:43.526970+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.abs-results",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/02-abstract.md",
+%%       "contract_sha256": "6d310a5845822789339e4c519bfcce6169882d8bdce9142aed21d89dd99bac7b",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:30:25.969684+00:00"
 %%     }
 %%   ]
 %% }
