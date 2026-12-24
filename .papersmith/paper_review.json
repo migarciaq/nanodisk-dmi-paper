@@ -1496,6 +1496,129 @@
         "The reference passage embedded in protocol v05 still says the runs start 'from independent random initial states', against its own Design field; this is a record inconsistency, not a manuscript one."
       ],
       "report": "SUMMARY. A retrospective, descriptive Metropolis Monte Carlo study of a five-layer, 6,525-site Heisenberg disc with in-plane bond DMI, bulk cubic anisotropy and axial field, over 177 points and 19,400 cooling runs. It shows final-state maps, run-mean M(T) and chi(T), and chains of snapshots, and classifies twelve reference states by written visual criteria.\n\nSTRENGTHS. Broad two-plane sweep; complete run-settings table; the run initialisation, the sampling bias of the site draw and the absence of a benchmark are now stated openly; code and versioned, licensed datasets are named; the DMI-to-stripe and field-to-core trends are clear in Fig. 2.\n\nWEAKNESSES. No known-value check and no uncertainty (not to be closed by new runs, by operator decision; they keep calibration, uncertainty and agreement inadequate). One sentence on Fig. 5 is contradicted by the figure. Panel (e) is classed against the paper's own criteria. The title and parts of the text still read snapshot chains as thermal evolution.\n\nPERTINENCE. Adequate: 'Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices'. The parameters are 'not values measured on or fitted to a material', so design guidance is limited.\n\nNOVELTY (as far as the 28-candidate SOTA pool and the references reach). Contribution 1, the joint sweep: closest are wan2025 and Diguet et al.; neither sweeps cubic anisotropy with DMI in a layered disc. Contribution 2, chi and M maxima: a standard thermodynamic reading. Contribution 3, the visual criteria: no close reference found; applied to twelve states only.\n\nCOHERENCE AND CONCORDANCE. The Abstract trends are supported by Figs. 2 to 4, except that the shift of the chi maximum at K_DM = 0.60 rests on a flat plateau. The title promises a thermal evolution that the Discussion says the chains cannot show. Protocol v05 planned two independent readers and a class at every grid point; the paper reports neither and says no agreement was measured (operator decision, noted as a limitation).\n\nADVERSARIAL CHECKS. HALLUCINATION: 'a uniform disc for K_DM = 0.05 and 0.10' - false in the K_An1 = 0.10 and 0.15 columns of Fig. 5. HALLUCINATION: 'and round reversed cores under the field' - four of the nine field columns show a uniform disc, stripes or mixed states. The arXiv entry for [26] exists (2612.04686), and the Saavedra critical-angle claim is supported by the ingested text.\n\nQUESTIONS. (1) On what ground is panel (e) helical rather than labyrinth? (2) Was the producing binary built from this source with OpenMP enabled? (3) At K_DM = 0.60, is the global chi maximum distinguishable from the other values on the plateau? Reproducibility would rise to adequate with revision 5; calibration, uncertainty and agreement stay inadequate without the runs the authors declined.\n\nREAD. paper/main.tex, paper/main.pdf, protocol v05 and its lock, study/instruments.json, study/measurements.json (in part), analysis/reference-figures/reference_readings.json, Nanodisk14DM.f95, sota-pool/candidates.json, paper/refs.bib entries, the previous round; Crossref for [3] and [6], arXiv for [26]."
+    },
+    {
+      "round": 10,
+      "date": "2026-12-23",
+      "rubric": "measurement-science",
+      "recommendation": "Major revision",
+      "design_validity": {
+        "rating": "limited",
+        "justification": "The claims are mostly descriptive, but the class covers twelve states only ('not to every grid point'), each rests on one final state, the runs 'are not strictly independent' and 'No convergence study was run'. Also, panels (a), (b) and (g) of Fig. 1 are colour-scaled to their own data range under a shared -1 to 1 bar, and one Results sentence about panel (a) follows that artefact ('the spins there tend to point opposite to the bulk'; every site of its stored state has s_z <= -0.90)."
+      },
+      "calibration_traceability": {
+        "rating": "inadequate",
+        "justification": "'the code was not checked against a known value or a benchmark case'. study/instruments.json records only spin-colour-kernel, which the paper does not use."
+      },
+      "uncertainty": {
+        "rating": "inadequate",
+        "justification": "'No uncertainty is computed for the curves' and 'The texture class rests on one final state per point'. No reported value has a type A or type B component, a coverage factor or an interval."
+      },
+      "reproducibility": {
+        "rating": "limited",
+        "justification": "The code is named with its MIT licence, three datasets carry versions and licences, and the text now states the eight-thread update 'without a spatial domain decomposition' and that compile options 'are not documented'. The repository is cited without a commit, release or DOI (operator decision), and the Fig. 1 rendering sets no colour range, so its shared colour bar is not reproduced by the code."
+      },
+      "agreement": {
+        "rating": "inadequate",
+        "justification": "For this line the criterion is calibration against known values, and none is reported. The literature comparisons 'are of textures only and are qualitative'."
+      },
+      "overall_rating": "major concerns",
+      "checklist": "gum-reporting",
+      "checklist_gaps": [
+        {
+          "item": "3",
+          "gap": "Methods 2.3 and Limitations: no uncertainty components are listed or evaluated (scatter between runs, equilibration, smoothing, single-state classification)."
+        },
+        {
+          "item": "5",
+          "gap": "Methods: k_B is given without a source; the s_z < -0.5 threshold, the 8 K window and the filter settings are stated to be unjustified conventions, and their effect is not tested."
+        },
+        {
+          "item": "6",
+          "gap": "Methods 2.2: the texture class is not defined for in-plane uniform, single-wall two-domain or in-plane circulating states (partly acknowledged in Limitations)."
+        },
+        {
+          "item": "7",
+          "gap": "Abstract and Results: no estimate carries a standard or expanded uncertainty."
+        },
+        {
+          "item": "15",
+          "gap": "Methods: no uncertainty budget for any quantity."
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "item": "[Blocking, text only] Correct the Fig. 5 sentence 'Between 11 and 8 K the pattern of the lowest temperatures first appears: stripes at zero field for K_DM >= 0.19, a uniform disc for K_DM = 0.05 and 0.10, and round reversed cores under the field'. The figure contradicts it. At K_DM = 0.10 the discs are uniform only for K_An1 = 0; the K_An1 = 0.10 and 0.15 columns are split or partly in-plane at 0.1 K. Under the field, the columns (H_ex, K_DM) = (0.05, 0.20), (0.05, 0.60), (0.05, 1.00) and (0.20, 1.00) show a uniform disc, stripes, stripes and stripes mixed with cores, not round cores. State in the caption that each column is a chain of similar snapshots, not a cooling path.",
+          "verdict": "resolved",
+          "evidence": "The Fig. 5 paragraph now reads 'the disc is uniform without anisotropy, while at K_DM=0.10 with K_An1=0.10 and 0.15 it is split into two domains at 0.1 K' and 'at H_ex=0.05 the disc stays uniform at K_DM=0.20 and shows stripes at 0.60 and 1.00, and at H_ex=0.20 and K_DM=1.00 stripes coexist with cores'; the caption adds 'Each column is a chain of similar snapshots, not a recorded cooling path.' Checked column by column against the rendered figure."
+        },
+        {
+          "rank": 2,
+          "item": "[Blocking, text only] Reconsider panel (e), (K_An1, K_DM) = (0.05, 0.45). Its domains are curved and branched with no common direction, which is the paper's labyrinth definition, and the maps text says stripes 'branch into labyrinths at K_DM = 0.45'. Either class it labyrinth and update 'Panels (c) to (f) are helical', 'the labyrinth class appears only in the maps', the Discussion and the Conclusions, or show why parallel stripes cover most of its interior.",
+          "verdict": "resolved",
+          "evidence": "'Panel (e) is a labyrinth, because its curved domains branch in Y-shaped junctions with no common direction'; Discussion 'ferromagnetic, skyrmion, helical, labyrinth and multi-core classes'; Conclusions 'all five classes'. The move left 'this sets the different number of stripes in the two panels' without an antecedent (new revision 5)."
+        },
+        {
+          "rank": 3,
+          "item": "[Text] Remove the remaining readings of the chains as a thermal history: retitle without 'thermal evolution' (for example 'Magnetic textures and thermal response of ...'), rewrite 'Between 11 and 8 K ... first appears' and 'visible from 8 K' as descriptions of the chosen snapshots, and drop the thermal evolution from the Introduction's core idea and criteria, or mark it there as illustrative.",
+          "verdict": "resolved",
+          "evidence": "Title: 'Magnetic textures and thermal response of a Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation'. Introduction: 'with temperature snapshots of the patterns as illustration'. Results: 'In the snapshots at 8 K and below' and 'visible in the snapshots from 8 K'."
+        },
+        {
+          "rank": 4,
+          "item": "[Text] Say that at K_DM = 0.60 chi(T) is a broad plateau, so the position of its global maximum is not a sharp feature: the two window values differ by under 2% from the global one at K_An1 = 0.25 (1.167 against 1.185) and by about 2% at 0.30 (1.178 against 1.203). Rest the shift claim on K_DM = 0.80 and 1.00, where two broad humps differ visibly, and delete 'is large against the 0.1 K step', since the step is a resolution and not the scatter. Adjust the Abstract and Conclusions to match, and give chi its actual normalisation.",
+          "verdict": "resolved",
+          "evidence": "'At 0.60, chi(T) is a broad plateau'; Abstract 'moved to ... at K_DM=0.80 and 1.00 meV'; Conclusions 'while at 0.60 chi(T) was a broad plateau'; 'large against the 0.1 K step' is gone; chi=(<|M|^2>-<|M|>^2)/(N k_B T) matches sus=beta*(Mprom2-Mprom**2)/Ntot2 in Nanodisk14DM.f95."
+        },
+        {
+          "rank": 5,
+          "item": "[Text and references] State that the OpenMP update uses no domain decomposition and give the compile flags, or say they are unknown. Cite a commit, release or DOI for the code. Give a reason for s_z < -0.5, the 8 K window and the filter settings. Date Diguet [6] 2023 and Tokura [3] 2021, and print identifiers for [8] and [26] (arXiv:2612.04686). State the uncertainty caveat once in full in Limitations and shorten the repeats.",
+          "verdict": "partly",
+          "evidence": "Done: 'without a spatial domain decomposition', 'the compile options of the executable that produced the datasets are not documented', 'conventions of this analysis, chosen without a quantitative criterion and not varied', Diguet 2023. Not done: the code is still cited by link only (operator decision); Tokura prints 2020 and Charalampidis no identifier (recorded as unfixable with the kit, not blocking); the papersmith reference still ends 'production, 2026.' with no identifier in paper/main.pdf, although refs.bib holds eprint 2612.04686."
+        }
+      ],
+      "revisions": [
+        {
+          "rank": 1,
+          "text": "[Blocking, figure and text, no new runs] Re-render Fig. 1 with a fixed colour range (vmin=-1, vmax=1 in the quiver3d call that paper_reference_figures.py takes from Visualizar_hex_kdm.ipynb). Today each panel is scaled to its own data: first-layer s_z runs from -1.00 to -0.90 in (a), from -0.05 to 1.00 in (b) and from 0.96 to 1.00 in (g), yet the panels show the full red-to-blue range under one -1 to 1 bar. Then delete or correct 'and the spins there tend to point opposite to the bulk' (false for panel (a)), and re-read the rim descriptions of (a) and (g), where the twist is a small tilt.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 2,
+          "text": "[Blocking for submission] Rebuild paper/venues/scientific-reports from the current paper/main.tex. Its main.tex still carries the title 'Topological charge across susceptibility maxima of a Dzyaloshinskii--Moriya nanodisk by Monte Carlo simulation' and earlier block contents, and its PDF dates from the same older build. The rebuild should also print the identifier of the papersmith reference (sn-nature prints eprint fields); check it.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 3,
+          "text": "[Text] Correct 'With K_DM=0.10 the discs are uniform out of the plane, uniform in the plane, or split by one domain wall into two halves of opposite s_z'. In Fig. 2(a) the split discs of that column join an out-of-plane half to an in-plane half (s_z near 0), not two halves of opposite sign.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 4,
+          "text": "[Text] Bound 'for every anisotropy' in the Abstract, Results, Discussion and Conclusions: at K_DM=0.80 and 1.00 the maxima were read for K_An1 from 0 to 0.40 without 0.35, and K_An1=0.45 was not simulated there. Give one range for the K_DM=0.60 high-temperature maxima (the same paragraph says '11.5 to 13 K' and '11 to 13 K'; the readings are 11.3 to 13.2 K) and delete the repeated 0.80 and 1.00 sentence.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "rank": 5,
+          "text": "[Text] Name the panels in 'the different number of stripes in the two panels'. Reconcile 'The maxima are not counted' with 'counting ... the peaks visible in each susceptibility curve' by saying that no peak count is reported. Split the Discussion sentence with two 'while' clauses.",
+          "status": "pending",
+          "note": ""
+        }
+      ],
+      "excluded": [
+        "The Kaggle pages were not opened: access, versions, contents and licences were not checked.",
+        "Whether the binary that produced the datasets was built from the repository source cannot be verified from the records.",
+        "The venue build under paper/venues was checked only for staleness (title and block digests in its main.tex and build.json, file dates), not reviewed.",
+        "Panels (a) to (g) of Fig. 1 were checked against bd_nanodiscos_3d.pkl for s_z only; the raw EstFinal files of the points of (a) to (f) are not on disk, so whether they are the same configurations as the map cells was not verified.",
+        "Run counts per point were re-added to the totals by hand only from Table 1; most cited sources were not re-checked.",
+        "No web search was run this round."
+      ],
+      "report": "SUMMARY. A retrospective, descriptive Metropolis Monte Carlo study of a five-layer, 6,525-site Heisenberg disc with in-plane bond DMI, bulk cubic anisotropy and axial field, over 177 points and 19,400 cooling runs. It shows final-state maps, run-mean M(T) and chi(T) and chains of snapshots, and classifies twelve reference states by written visual criteria.\n\nSTRENGTHS. Broad two-plane sweep; complete run-settings table; initialisation, parallel update, sampling bias and missing benchmark stated openly; chi definition matches the code; the Fig. 5 description, the panel (e) class, the title and the plateau caveat now agree with the evidence. Core counts in the text match reference_readings.json, and the curve values checked match it.\n\nWEAKNESSES. No known-value check and no uncertainty (not to be closed by new runs, by operator decision; they keep calibration, uncertainty and agreement inadequate). Three panels of Fig. 1 carry colours that do not mean what the colour bar says, and a Results sentence reports the artefact as physics. The venue build for the target journal is an old version of the paper. One map sentence and the 'every anisotropy' wording exceed the data.\n\nPERTINENCE. Adequate: 'Skyrmions stabilized in multilayer nanostructures are of interest for magnetic tunnel junction devices'. The parameters are 'not values measured on or fitted to a material', so design guidance is limited.\n\nNOVELTY (carried from the previous round's reading of the SOTA pool and references; not re-searched). The joint sweep of cubic anisotropy, DMI and field in a layered disc has its closest matches in wan2025 and Diguet et al., neither of which sweeps cubic anisotropy with DMI. The chi and M readings are standard. The visual criteria apply to twelve states only.\n\nCOHERENCE AND CONCORDANCE. Title, abstract, introduction and conclusions claim no more than Figs. 2 to 5 show, except 'for every anisotropy'. Protocol v05 planned two independent readers and a class at every grid point; the paper reports neither and states that no agreement was measured (operator decision, noted as a limitation).\n\nADVERSARIAL CHECKS. HALLUCINATION: 'the spins there tend to point opposite to the bulk' - all first-layer sites of the panel (a) state have s_z between -1.00 and -0.90. HALLUCINATION: 'split by one domain wall into two halves of opposite s_z' - the K_DM=0.10 column of Fig. 2(a) shows no such disc.\n\nQUESTIONS. (1) With a fixed colour range, do you still read panel (b), whose centre is out of the plane and whose outer region lies near the plane, as ferromagnetic? (2) Are panels (a) to (g), taken from bd_nanodiscos_3d.pkl, the final configurations stored for their points, as Methods states? (3) Which file is submitted to Scientific Reports? Revisions 1 and 2 are needed before submission; calibration, uncertainty and agreement stay inadequate without the runs the authors declined.\n\nREAD. paper-review.md, paper/main.tex, paper/main.pdf (references), Figures ref_states, ref_maps and ref_evolution, the diff since round 9, round 9, protocol lock and protocol v05 (in part), study/instruments.json, study/ethics.json, reference_readings.json, Nanodisk14DM.f95, paper_reference_figures.py, Visualizar_hex_kdm.ipynb (state rendering), bd_nanodiscos_3d.pkl, paper/refs.bib (entries), the venue main.tex and build.json, the gum-reporting guideline."
     }
   ]
 }
