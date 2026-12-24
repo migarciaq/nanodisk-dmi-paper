@@ -317,9 +317,9 @@ The curves of $\chi(T)$ and $M(T)$ are means over runs and carry no uncertainty,
 %% paper-writing block conclusions.concl-answers begin sha256=7c3fb8c12152d8eafcdc39c5ee2f8c4e78b83de6fe77cc21c0a92a12094661e6
 We asked whether a maximum of the susceptibility of a confined, layered Dzyaloshinskii--Moriya nanodisk marks a change of its interior topological charge. The GPU-accelerated Monte Carlo engine supplied 100 independent runs at each of the 112 grid points of the protocol. The prespecified classification of the interior charge labelled 123 of the 136 maxima of $\chi(T)$ as texture rearrangements and 13 as topological changes, with charge changes from $\Delta Q_k = -1.34$ (95\,\% bootstrap interval $-1.67$ to $-0.99$) to $+0.56$ (0.21 to 0.91), and none of the 13 fell at the eight resolved maxima. The GUM budgets gave each maximum temperature its expanded uncertainty, and the bootstrap component dominated at 134 of the 136 maxima. Within the disk size, the grid and the cooling schedule of the protocol, a susceptibility maximum alone was therefore not a reliable sign of a topological change.
 %% paper-writing block conclusions.concl-answers end
-%% paper-writing block conclusions.concl-future begin sha256=52b18938290f117b97dabc0b907df0039ff5d21e24ae4abeb4eb1eac79198b53
+%% paper-writing block conclusions.concl-future begin sha256=bddcb65299dd2ed6ed37f9e67cfb0265f3569737ecd94ecffb683478acc8b6ce
 
-Three directions would extend this work. Repeating the classification on disks of other radii and layer numbers would test whether it holds beyond one disk size, since in small nanodots a surface effect of the confinement already stabilizes skyrmions under a low field~\cite{nanodots2024}. A convergence study in the sweeps per temperature and in the cooling step would test whether incomplete equilibration keeps the charge constant across later maxima, and several GPUs, which shorten atomistic spin simulations~\cite{lepadatu2023}, would keep it affordable. Histogram reweighting, combined with Metropolis sampling of the Heisenberg model with this interaction~\cite{albuquerque2024}, could locate the unresolved maxima and reduce the bootstrap component that dominates their budgets.
+Each of the following directions answers one of the limitations above. Repeating the cooling with the value of every run stored would give the curves an uncertainty and each map cell the frequency of its class, and longer schedules per temperature would show whether the low-temperature states are metastable; several GPUs, which cut the time of atomistic spin simulations, would keep both affordable~\cite{lepadatu2023}. Single histogram reweighting, used with Metropolis sampling of a Heisenberg model with this interaction~\cite{albuquerque2024}, could resolve the order of the low-temperature maxima of $\chi$ across anisotropies. For the skyrmion-like cores, the topological charge together with the vorticity and helicity numbers~\cite{zhang2020} would give a class that does not rest on a single reading.
 %% paper-writing block conclusions.concl-future end
 
 \section*{Back matter}
@@ -855,7 +855,7 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%   ]
 %% }
 %% paper-writing declarations end
-%% paper-writing provenance begin sha256=179ec21212eb7460f450c3a868d2d0ed376d6bc4e86c2b8dea326eadefc619d2
+%% paper-writing provenance begin sha256=fcda46a614c257a0c95e42f106bc5ef0fb9380d06b12acec1432104969905a1c
 %% {
 %%   "records": [
 %%     {
@@ -997,13 +997,6 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "4e577013b279920502c9d971452f25150e619878462d8cf3de96745c483da5bd",
 %%       "generation": 32,
 %%       "written": "2026-12-17T16:59:45.498074+00:00"
-%%     },
-%%     {
-%%       "block": "conclusions.concl-future",
-%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
-%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
-%%       "generation": 32,
-%%       "written": "2026-12-17T16:59:57.028672+00:00"
 %%     },
 %%     {
 %%       "block": "conclusions.concl-answers",
@@ -1214,6 +1207,13 @@ During the preparation of this work, the authors used AI agents orchestrated by 
 %%       "contract_sha256": "4b567c8339611b1f05a2b8affe64c4fda4762d6f4b5a82ecb2111bb0c53085bf",
 %%       "generation": 67,
 %%       "written": "2026-12-24T00:02:14.869117+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-future",
+%%       "contract": "/home/gcpds/Documents/Paper/sections/08-conclusions.md",
+%%       "contract_sha256": "15e5b412d47c90f5ecdda045e925b492a57fda49571f8bbc3efaed95dcf0d8fc",
+%%       "generation": 67,
+%%       "written": "2026-12-24T00:13:12.338066+00:00"
 %%     }
 %%   ]
 %% }
