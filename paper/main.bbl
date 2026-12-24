@@ -1,0 +1,232 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bogdanov and Panagopoulos(2020)]{bogdanov2020}
+A.~N. Bogdanov and C.~Panagopoulos.
+\newblock Physical foundations and basic properties of magnetic skyrmions.
+\newblock \emph{Nature Reviews Physics}, 2:\penalty0 492--498, 2020.
+\newblock \doi{10.1038/s42254-020-0203-7}.
+
+\bibitem[Back et~al.(2020)Back, Cros, Ebert, Everschor-Sitte, Fert, Garst, Ma,
+  Mankovsky, Monchesky, Mostovoy, Nagaosa, Parkin, Pfleiderer, Reyren, Rosch,
+  Taguchi, Tokura, von Bergmann, and Zang]{back2020}
+C~Back, V~Cros, H~Ebert, K~Everschor-Sitte, A~Fert, M~Garst, Tianping Ma,
+  S~Mankovsky, T~L Monchesky, M~Mostovoy, N~Nagaosa, S~S~P Parkin,
+  C~Pfleiderer, N~Reyren, A~Rosch, Y~Taguchi, Y~Tokura, K~von Bergmann, and
+  Jiadong Zang.
+\newblock The 2020 skyrmionics roadmap.
+\newblock \emph{Journal of Physics D: Applied Physics}, 53\penalty0
+  (36):\penalty0 363001, 2020.
+\newblock \doi{10.1088/1361-6463/ab8418}.
+
+\bibitem[Tokura and Kanazawa(2020)]{tokura2021}
+Y.~Tokura and N.~Kanazawa.
+\newblock Magnetic skyrmion materials.
+\newblock \emph{Chemical reviews}, 121\penalty0 (5):\penalty0 2857--2897, 2020.
+\newblock \doi{10.1021/acs.chemrev.0c00297}.
+
+\bibitem[Toh et~al.(2024)Toh, Lim, Suraj, Chen, Tan, Lim, Cheng, Lim, Yap,
+  Kumar, Piramanayagam, Ho, and Soumyanarayanan]{toh2024}
+Alexander Kang-Jun Toh, McCoy~W. Lim, T.S. Suraj, Xiaoye Chen, Hang~Khume Tan,
+  Royston Lim, Xuan~Min Cheng, Nelson Lim, Sherry Yap, Durgesh Kumar, S.N.
+  Piramanayagam, Pin Ho, and Anjan Soumyanarayanan.
+\newblock Evolution of zero-field skyrmionic states in exchange-coupled
+  composite multilayer nanodots.
+\newblock \emph{Physical Review Applied}, 22\penalty0 (2), 2024.
+\newblock \doi{10.1103/physrevapplied.22.024036}.
+
+\bibitem[Fert et~al.(2024)Fert, Ramesh, Garcia, Casanova, and Bibes]{fert2024}
+Albert Fert, Ramamoorthy Ramesh, Vincent Garcia, Fèlix Casanova, and Manuel
+  Bibes.
+\newblock Electrical control of magnetism by electric field and current-induced
+  torques.
+\newblock \emph{Reviews of Modern Physics}, 96\penalty0 (1), 2024.
+\newblock \doi{10.1103/revmodphys.96.015005}.
+
+\bibitem[Diguet et~al.(2023)Diguet, Ducharne, Hog, Kato, Koibuchi, Uchimoto,
+  and Diep]{confinement2023}
+G.~Diguet, B.~Ducharne, S.~El Hog, F.~Kato, H.~Koibuchi, T.~Uchimoto, and H.T.
+  Diep.
+\newblock Monte carlo studies of skyrmion stabilization under geometric
+  confinement and uniaxial strain.
+\newblock \emph{Journal of Magnetism and Magnetic Materials}, 579:\penalty0
+  170819, 2023.
+\newblock \doi{10.1016/j.jmmm.2023.170819}.
+
+\bibitem[Batlle et~al.(2022)Batlle, Moya, Escoda-Torroella, Iglesias,
+  Rodríguez, and Labarta]{batlle2022}
+Xavier Batlle, Carlos Moya, Mariona Escoda-Torroella, {\relax Ò}scar Iglesias,
+  Arantxa~Fraile Rodríguez, and Amílcar Labarta.
+\newblock Magnetic nanoparticles: From the nanostructure to the physical
+  properties.
+\newblock \emph{Journal of Magnetism and Magnetic Materials}, 543:\penalty0
+  168594, 2022.
+\newblock \doi{10.1016/j.jmmm.2021.168594}.
+
+\bibitem[Charalampidis and Barker(2023)]{charalampidis2023}
+Ioannis Charalampidis and Joseph Barker.
+\newblock Metadynamics calculations of the effect of thermal spin fluctuations
+  on skyrmion stability.
+\newblock \emph{arXiv}, 2023.
+
+\bibitem[Goerzen et~al.(2022)Goerzen, von Malottki, Kwiatkowski, Bessarab, and
+  Heinze]{goerzen2022}
+Moritz~A. Goerzen, Stephan von Malottki, Grzegorz~J. Kwiatkowski, Pavel~F.
+  Bessarab, and Stefan Heinze.
+\newblock Atomistic spin simulations of electric-field-assisted nucleation and
+  annihilation of magnetic skyrmions in pd/fe/ir(111).
+\newblock \emph{Physical Review B}, 105\penalty0 (21), 2022.
+\newblock \doi{10.1103/physrevb.105.214435}.
+
+\bibitem[Méndez-Rondón et~al.(2026)Méndez-Rondón, García-Quimbayo, {\relax
+  Á}lvarez-Meza, Montes-Monsalve, and Agudelo-Giraldo]{hamiltonian2026}
+Juan~Sebastián Méndez-Rondón, María~Isabel García-Quimbayo, Andrés~Marino
+  {\relax Á}lvarez-Meza, Jorge Montes-Monsalve, and J.D. Agudelo-Giraldo.
+\newblock Regression-based explainable deep learning for estimating hamiltonian
+  parameters from magnetic nanodot images.
+\newblock \emph{Materials \& Design}, 270:\penalty0 116816, 2026.
+\newblock \doi{https://doi.org/10.1016/j.matdes.2026.116816}.
+
+\bibitem[Leonov et~al.(2026)Leonov, Gödecke, Grefe, Süllow, and
+  Menzel]{leonov2026}
+A.~O. Leonov, G.~Gödecke, J.~Grefe, S.~Süllow, and D.~Menzel.
+\newblock Low-temperature skyrmions and spiral reorientation processes in
+  chiral magnets with cubic anisotropy: Guidelines for bridging theory and
+  experiment.
+\newblock \emph{Physical Review Research}, 8\penalty0 (1), 2026.
+\newblock \doi{10.1103/645q-nz7t}.
+
+\bibitem[Wan et~al.(2025)Wan, Hu, and Wang]{wan2025}
+Xue-Jin Wan, Yang-Fan Hu, and Biao Wang.
+\newblock Multistability and skyrmion annihilation mechanisms in nanodots near
+  ordering temperature.
+\newblock \emph{Communications Physics}, 8, 2025.
+\newblock \doi{10.1038/s42005-025-02173-3}.
+
+\bibitem[Birch et~al.(2020)Birch, Cortés‐Ortuño, Turnbull, Wilson, Groß,
+  Träger, Laurenson, Bukin, Moody, Weigand, Schütz, Popescu, Fan, Steadman,
+  Verezhak, Balakrishnan, Loudon, Twitchett-Harrison, Hovorka, Fangohr, Ogrin,
+  Gräfe, and Hatton]{birch2020}
+Max~T. Birch, David Cortés‐Ortuño, Luke Turnbull, M.~N. Wilson, Felix
+  Groß, Nick Träger, Angus Laurenson, N.~Bukin, S.~H. Moody, Markus~Alexander
+  Weigand, Gisela Schütz, Horia Popescu, R.~Fan, P.~Steadman, J.~A.~T.
+  Verezhak, G.~Balakrishnan, James~C. Loudon, Alison~C. Twitchett-Harrison,
+  Ondřej Hovorka, Hans Fangohr, Feodor~Yu. Ogrin, Joachim Gräfe, and P.~D.
+  Hatton.
+\newblock Real-space imaging of confined magnetic skyrmion tubes.
+\newblock \emph{Nature Communications}, 11, 2020.
+\newblock \doi{https://doi.org/10.1038/s41467-020-15474-8}.
+
+\bibitem[Diguet et~al.(2024)Diguet, Ducharne, Hog, Kato, Koibuchi, Uchimoto,
+  and Diep]{nanodots2024}
+G.~Diguet, B.~Ducharne, S.~El Hog, F.~Kato, H.~Koibuchi, T.~Uchimoto, and
+  H.~Diep.
+\newblock Monte carlo studies on geometrically confined skyrmions in nanodots:
+  Stability and morphology under radial stresses.
+\newblock \emph{Computational Materials Science}, 243:\penalty0 113137, 2024.
+\newblock \doi{10.1016/j.commatsci.2024.113137}.
+
+\bibitem[Silva et~al.(2024)Silva, Bergeron, Plascak, and
+  Landau]{albuquerque2024}
+G.~Albuquerque Silva, A.~Bergeron, J.~A. Plascak, and D.~Landau.
+\newblock Three-dimensional heisenberg model with dzyaloshinskii-moriya
+  interaction: A monte carlo study.
+\newblock \emph{Physical review. E}, 109 6-1:\penalty0 064113, 2024.
+\newblock \doi{10.1103/physreve.109.064113}.
+
+\bibitem[Böttcher et~al.(2018)Böttcher, Heinze, Egorov, Sinova, and
+  Dupé]{bottcher2018}
+Martin Böttcher, Stefan~G. Heinze, Sergey~V. Egorov, Jairo Sinova, and
+  Bertrand Dupé.
+\newblock B–t phase diagram of pd/fe/ir(111) computed with parallel tempering
+  monte carlo.
+\newblock \emph{New Journal of Physics}, 20, 2018.
+\newblock \doi{https://doi.org/10.1088/1367-2630/aae282}.
+
+\bibitem[Garanin and Chudnovsky(2024)]{garanin2024}
+Dmitry~A. Garanin and Eugene~M. Chudnovsky.
+\newblock Solid-liquid transition in a skyrmion matter.
+\newblock \emph{Journal of Magnetism and Magnetic Materials}, 606:\penalty0
+  172395, 2024.
+\newblock \doi{10.1016/j.jmmm.2024.172395}.
+
+\bibitem[Saikia and Mohanta(2024)]{saikia2024}
+Ahmed~R. Saikia and Narayan Mohanta.
+\newblock Anomalous magnetoentropic response of skrymion crystals.
+\newblock \emph{Physical Review B}, 110\penalty0 (13), 2024.
+\newblock \doi{10.1103/physrevb.110.134430}.
+
+\bibitem[Okigami and Hayami(2025)]{okigami2025}
+Kazuki Okigami and Satoru Hayami.
+\newblock Finite-temperature stability of skyrmion crystals in frustrated
+  magnets: Role of sixfold anisotropy and uniform spin mode in momentum space.
+\newblock \emph{Journal of the Physical Society of Japan}, 95\penalty0 (4),
+  2025.
+\newblock \doi{10.7566/jpsj.95.044702}.
+
+\bibitem[Mohylna and Zukovič(2023)]{mohylna2023}
+M.~Mohylna and M.~Zukovič.
+\newblock Robustness of the skyrmion phase in a frustrated heisenberg
+  antiferromagnetic layer against lattice imperfections and nanometric domain
+  sizes.
+\newblock \emph{Magnetochemistry}, 9\penalty0 (4):\penalty0 101, 2023.
+\newblock \doi{10.3390/magnetochemistry9040101}.
+
+\bibitem[Zhang et~al.(2020)Zhang, Zhou, Song, Park, Xia, Ezawa, Liu, Zhao,
+  Zhao, and Woo]{zhang2020}
+Xichao Zhang, Yan Zhou, Kyung~Mee Song, Tae‐Eon Park, Jing Xia, Motohiko
+  Ezawa, Xiaoxi Liu, Weisheng~S. Zhao, Guoping Zhao, and Seonghoon Woo.
+\newblock Skyrmion-electronics: writing, deleting, reading and processing
+  magnetic skyrmions toward spintronic applications.
+\newblock \emph{Journal of Physics Condensed Matter}, 32, 2020.
+\newblock \doi{https://doi.org/10.1088/1361-648x/ab5488}.
+
+\bibitem[Saavedra et~al.(2026)Saavedra, Valdez, Díaz, Bajales, and
+  Escrig]{saavedra2026}
+E.~Saavedra, L.~Valdez, P.~Díaz, N.~Bajales, and J.~Escrig.
+\newblock Engineering skyrmion and helical states in fege nanocylinders through
+  angular field control.
+\newblock \emph{Journal of Magnetism and Magnetic Materials}, 642:\penalty0
+  173916, 2026.
+\newblock \doi{10.1016/j.jmmm.2026.173916}.
+
+\bibitem[Tang and Shi(2025)]{tang2025}
+Shan-Chang Tang and Yu~Shi.
+\newblock Fluctuations of topological charges in two-dimensional classical
+  heisenberg model.
+\newblock \emph{Europhysics Letters}, 149, 2025.
+\newblock \doi{10.1209/0295-5075/adb6cf}.
+
+\bibitem[Metropolis et~al.(1953)Metropolis, Rosenbluth, Rosenbluth, Teller, and
+  Teller]{metropolis1953}
+N.~Metropolis, Arianna~W. Rosenbluth, M.~N. Rosenbluth, Augusta~H. Teller, and
+  Edward Teller.
+\newblock Equation of state calculations by fast computing machines.
+\newblock \emph{The Journal of Chemical Physics}, 21\penalty0 (6):\penalty0
+  1087--1092, 1953.
+\newblock \doi{https://doi.org/10.1063/1.1699114}.
+
+\bibitem[Yu et~al.(2012)Yu, Mostovoy, Tokunaga, Zhang, Kimoto, Matsui, Kaneko,
+  Nagaosa, and Tokura]{yu2012}
+Xiuzhen Yu, Maxim~V. Mostovoy, Yusuke Tokunaga, Weizhu Zhang, Koji Kimoto,
+  Yoshio Matsui, Yoshio Kaneko, Naoto Nagaosa, and Y.~Tokura.
+\newblock Magnetic stripes and skyrmions with helicity reversals.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 109\penalty0
+  (23):\penalty0 8856--8860, 2012.
+\newblock \doi{https://doi.org/10.1073/pnas.1118496109}.
+
+\bibitem[Pérez-Rosero et~al.(2026)Pérez-Rosero, Pérez-Aguirre,
+  Iturriago-Salas, Méndez-Rondón, Canamejoy-Alegría, Caicedo-Ultengo,
+  Montes-Monsalve, Castellanos-Domínguez, and {\relax
+  Á}lvarez-Meza]{perezrosero2026papersmith}
+D.~A. Pérez-Rosero, C.~A. Pérez-Aguirre, L.~M. Iturriago-Salas, J.~S.
+  Méndez-Rondón, C.~A. Canamejoy-Alegría, A.~F. Caicedo-Ultengo, J.~I.
+  Montes-Monsalve, G.~Castellanos-Domínguez, and A.~M. {\relax Á}lvarez-Meza.
+\newblock Papersmith: Agent tutors and workspace orchestration for
+  researcher-led scientific paper production, 2026.
+
+\end{thebibliography}
