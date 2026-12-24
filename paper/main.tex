@@ -199,9 +199,9 @@ The first secondary observable is the global maximum of the run-mean susceptibil
 %% paper-writing block methods.m-observables end
 
 \subsection{Texture classification and analysis}\label{sec:m-classification}
-%% paper-writing block methods.m-analysis begin sha256=358102a0aa2ae98b096a01f41bac09946abf20b02df7b9bc5aa9547d0010002c
+%% paper-writing block methods.m-analysis begin sha256=d20e4c95153623625d7fa89905573718692c16ff4b14142390e469d36c6e81c3
 
-The analysis of the figures is descriptive. The five classes were assigned by visual inspection of the twelve reference states of Fig.~\ref{fig:ref-states} under the criteria above, and the authors made the classification by comparing the states with the textures reported in the literature. The curves of $\chi(T)$ and $M(T)$ are shown against temperature, one row per value of $K_{\mathrm{DM}}$ in each series. The figures and Table~\ref{tab:settings} were generated with Python scripts that are deposited with the code.
+The analysis of the figures is descriptive. The five classes were assigned by visual inspection of the twelve reference states of Fig.~\ref{fig:ref-states} under the criteria above, and the authors made the classification by comparing the states with the textures reported in the literature. The curves of $\chi(T)$ and $M(T)$ are shown against temperature for seven values of $K_{\mathrm{DM}}$ in each series, and both are smoothed for display with the filter used to read the maxima; in the zero-field series the curves for $K_{\mathrm{An1}}=0.35$ are not shown. The zero-field map of Fig.~\ref{fig:ref-maps} holds the points whose $K_{\mathrm{DM}}$ is sampled at every mapped $K_{\mathrm{An1}}$, and the other points of that series are listed only in Table~\ref{tab:settings}. The simulations were run before this analysis was planned, so the analysis is retrospective. The figures and Table~\ref{tab:settings} were generated with Python scripts that are available in the repository named under Code availability.
 %% paper-writing block methods.m-analysis end
 
 %% paper-writing block methods.m-uncertainty begin sha256=03db7c5b1a612cc66e3e352cb79577403c507885ec656178f1e5c49cfcb08fc4
@@ -243,25 +243,25 @@ Under the field, the field needed to make the disc uniform rises with $K_{\mathr
 \subsection{Magnetization and susceptibility}\label{sec:r-model-verification}\label{sec:r-observables}
 %% paper-writing block results.r-model-verification begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results.r-model-verification end
-%% paper-writing block results.r-observables begin sha256=f0834a27acdb12a7dcb9e8704b9265cd60cd01d557da3a41a93750bd865f674c
+%% paper-writing block results.r-observables begin sha256=28fa02442452ffa4778dbd47290c8c6c03eaaead66df68ba290b430b4a994f82
 
-The curves of $M(T)$ and $\chi(T)$ are means over the runs of each point, and the datasets hold no values of single runs. Every value in this subsection is therefore read from a figure, written as approximate ($\approx$), and named with the figure it comes from. Figure~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ at zero field, with one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45.
+The curves of $M(T)$ and $\chi(T)$ are means over the runs of each point, and the datasets hold no values of single runs. Every value in this subsection is therefore read from a figure, written as approximate ($\approx$), and named with the figure it comes from. Figure~\ref{fig:ref-curves-kan} plots $M$ and $\chi$ against $T$ at zero field, with one row for each of seven values of $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45, except 0.35.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_kan.pdf}
-\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45. Curves are means over the runs of each point.}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $H_{\mathrm{ex}}=0$, one row per $K_{\mathrm{DM}}$ and one curve per $K_{\mathrm{An1}}$ from 0 to 0.45, except 0.35. Curves are means over the runs of each point, smoothed with a Savitzky--Golay filter.}
 \label{fig:ref-curves-kan}
 \end{figure}
 
 All values in this paragraph are read from Fig.~\ref{fig:ref-curves-kan}. Without DMI the global maximum of $\chi$ lies at $\approx 14.5$~K for every $K_{\mathrm{An1}}$, with $\chi_{\max}\approx 11$ to $\approx 12$ and $M\approx 1.00$ at 0.1~K, and no maximum appears below 8~K. A DMI of $K_{\mathrm{DM}}=0.10$ places the maximum at $\approx 12.5$ to $\approx 13.5$~K, and $M$ at 0.1~K then rises with $K_{\mathrm{An1}}$ from $\approx 0.64$ at 0.05 to $\approx 0.97$ at 0.45. A larger anisotropy thus keeps the magnetization higher at a fixed temperature, because it holds the spins against the twist of the DMI and leaves a nearly saturated ferromagnet. The global maximum weakens as $K_{\mathrm{DM}}$ grows, to $\chi_{\max}\approx 3.5$ to $\approx 3.6$ at $K_{\mathrm{DM}}=0.33$ and $\approx 2.0$ to $\approx 2.2$ at 0.45. The largest value of $\chi$ below 8~K lies at the window edge at $K_{\mathrm{DM}}=0.10$ for every $K_{\mathrm{An1}}$ except 0.20, whereas at $K_{\mathrm{DM}}=0.33$ and 0.45 it is a maximum at $\approx 6.5$ to $\approx 7.5$~K and $\approx 5.5$ to $\approx 7.5$~K, with $\chi\approx 3.3$ to $\approx 3.5$ and $\approx 1.9$ to $\approx 2.2$, close to the global maximum. For $K_{\mathrm{DM}}\geq 0.60$ the global maximum moves to the low-temperature window, at $\approx 2.5$ to $\approx 5.5$~K, except at $K_{\mathrm{DM}}=0.60$ with $K_{\mathrm{An1}}\geq 0.25$, where it stays at $\approx 11.5$ to $\approx 13$~K. Over $K_{\mathrm{DM}}=0.60$, 0.80 and 1.00 the maximum falls to $\chi_{\max}\approx 1.2$, $\approx 0.73$ to $\approx 0.78$ and $\approx 0.54$ to $\approx 0.55$, with $M\approx 0.01$ to $\approx 0.02$ at 0.1~K. From $K_{\mathrm{DM}}=0.60$ on, the curves no longer order by $K_{\mathrm{An1}}$, so the DMI dominates the anisotropy.
 
-Figure~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row per $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
+Figure~\ref{fig:ref-curves-hex} gives the same two quantities at $K_{\mathrm{An1}}=0.05$, with one row for each of seven values of $K_{\mathrm{DM}}$ from 0.05 to 1.00 and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/ref_curves_hex.pdf}
-\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point.}
+\caption{Magnetization $M$ and susceptibility $\chi$ against $T$ at $K_{\mathrm{An1}}=0.05$, one row per $K_{\mathrm{DM}}$ and one curve per $H_{\mathrm{ex}}$ from 0.05 to 0.50. Curves are means over the runs of each point, smoothed with a Savitzky--Golay filter.}
 \label{fig:ref-curves-hex}
 \end{figure}
 
